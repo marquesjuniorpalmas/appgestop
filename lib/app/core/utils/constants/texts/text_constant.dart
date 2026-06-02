@@ -1,0 +1,54 @@
+final class TextConstant {
+
+  static String logout = 'Sair';
+
+  static String search = 'Pesquisar...';
+
+  static String sucessRegisterAccountTitle = 'Conta Criada com Sucesso!';
+
+  static String sucessRegisterAccountMessage = 'Agora você pode fazer login.';
+
+  static String sucessLoggingAccountMessage =
+      'É sempre um prazer te ver por aqui.';
+
+  static String logoutAccountTitle = 'Sair da Conta?';
+
+  static String sucessUpdatePostMessage = 'O post foi atualizado com sucesso.';
+
+  static String sucessUpdateUserMessage =
+      'O Usuário foi atualizado com sucesso.';
+
+  static String errorTitle = 'Erro!';
+
+  static String unexpectedError = 'Erro inesperado!';
+
+  static String errorExecutingMessage =
+      'Houve um erro de execeução! Tente novamente.';
+
+  static String confirm = 'Confirmar';
+  static String cancel = 'Cancelar';
+
+  static String camera = 'Câmera';
+  static String files = 'Arquivos';
+
+  static String save = 'Salvar';
+  static String serverError = 'O sistema está fora do ar!';
+
+  static String fieldError = "Campo obrigatório!";
+  // static String emailFieldError = "O campo deve ser um e-mail válido!";
+  // static String passwordFiledMinCaractersError = 'O mínimo de caracters é 6!';
+  // static String passwordFiledMaxCaractersError = 'O máximo de caracters é 10!';
+  // static String passwordFieldLowercaseError =
+  //     'Deve conter ao menos 1 caractere minúsculo!';
+  // static String passwordFieldUppercaseError =
+  //     'Deve conter ao menos 1 caractere maiúsculo!';
+  // static String passwordFieldSpecialCharacterError =
+  //     'Deve conter ao menos 1 caractere especial!\nEx: !@#\$%&*()_+=|<>?{}[]~-';
+  // static String passwordFieldNumberError = 'Deve conter ao menos 1 número!';
+
+  //static String maxSizeFile = 'O arquivo deve ter no máximo 10MB';
+
+  static String uploadMedia = 'Upload da Mídia';
+
+  static String loggin = 'Fazer Login';
+}

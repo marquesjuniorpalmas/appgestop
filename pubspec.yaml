@@ -1,0 +1,70 @@
+name: gest_top
+description: "A new Flutter project."
+
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  uikit:
+    path: ./uikit
+
+  cupertino_icons: ^1.0.8
+  flutter_getit: ^3.0.1
+  get_it: ^7.7.0
+  mobx: ^2.6.0
+  flutter_mobx: ^2.3.0
+  dio: ^5.9.2
+  validatorless: ^1.2.5
+  envied: ^1.3.5
+  go_router: ^15.1.1
+  flutter_secure_storage: ^10.3.1
+  flutter_launcher_icons: ^0.14.2
+  flutter_native_splash: ^2.4.7
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: "assets/images/logo_vertical.png"
+  android: true
+  fullscreen: true
+
+flutter_icons:
+  image_path: "assets/images/logo_vertical.png"
+  android: "launcher_icon"
+  adaptive_icon_background: "#ffffff"
+  adaptive_icon_foreground: "assets/images/logo_vertical.png"
+
+  android_12:
+    color: "#ffffff"  
+    image: "assets/images/logo_vertical.png"  
+    icon_background_color: "#ffffff" 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.5
+  mobx_codegen: ^2.7.7
+  build_runner: ^2.15.0
+  envied_generator: ^1.3.5
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/icons/
+    - assets/images/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-SemiBold.ttf
