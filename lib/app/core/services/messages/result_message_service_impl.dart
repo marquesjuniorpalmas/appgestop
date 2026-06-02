@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:gest_top/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 
 import 'package:uikit/uikit.dart';
 

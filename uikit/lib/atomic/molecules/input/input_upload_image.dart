@@ -32,7 +32,7 @@ class InputUploadMedia extends StatelessWidget {
       children: [
         TextLabelL1Dark(text: labelText),
         const SizedBox(
-          height: SizeToken.xs,
+          height: SizeToken.sm,
         ),
         InkWell(
           onTap: onTap,

@@ -1,4 +1,13 @@
 final class TextConstant {
+  static String subtitleLogo = 'Gestor de Frotas Fácil';
+
+  static String forgetPassword = 'Esqueceu sua senha? Clique aqui';
+
+  static String wellcomeBack = 'Bem-vindo de volta';
+
+  static String accessYourAccount = 'Acesse sua conta para continuar';
+
+  static String weAreHappyToSeeYou = 'É sempre um prazer te ver por aqui.';
 
   static String logout = 'Sair';
 
@@ -7,6 +16,8 @@ final class TextConstant {
   static String sucessRegisterAccountTitle = 'Conta Criada com Sucesso!';
 
   static String sucessRegisterAccountMessage = 'Agora você pode fazer login.';
+
+  static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
 
   static String sucessLoggingAccountMessage =
       'É sempre um prazer te ver por aqui.';
@@ -22,8 +33,8 @@ final class TextConstant {
 
   static String unexpectedError = 'Erro inesperado!';
 
-  static String errorExecutingMessage =
-      'Houve um erro de execeução! Tente novamente.';
+  static String errorLoginMessage =
+      'Houve um erro ao fazer login! Tente novamente.';
 
   static String confirm = 'Confirmar';
   static String cancel = 'Cancelar';
@@ -35,7 +46,7 @@ final class TextConstant {
   static String serverError = 'O sistema está fora do ar!';
 
   static String fieldError = "Campo obrigatório!";
-  // static String emailFieldError = "O campo deve ser um e-mail válido!";
+  static String emailFieldError = "O campo deve ser um e-mail válido!";
   // static String passwordFiledMinCaractersError = 'O mínimo de caracters é 6!';
   // static String passwordFiledMaxCaractersError = 'O máximo de caracters é 10!';
   // static String passwordFieldLowercaseError =
@@ -51,4 +62,7 @@ final class TextConstant {
   static String uploadMedia = 'Upload da Mídia';
 
   static String loggin = 'Fazer Login';
+
+  static String email = 'E-mail';
+  static String password = 'Senha';
 }

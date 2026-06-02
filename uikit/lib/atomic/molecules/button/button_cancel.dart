@@ -14,7 +14,7 @@ class ButtonCancel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ButtonDefault(
-      padding: const EdgeInsets.symmetric(vertical: SizeToken.md),
+      padding: const EdgeInsets.symmetric(vertical: SizeToken.lg),
       backgroundColor: ColorToken.neutral,
       onPressed: onPressed,
       child: TextLabelL1Dark(text: text),

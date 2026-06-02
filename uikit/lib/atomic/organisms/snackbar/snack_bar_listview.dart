@@ -22,21 +22,21 @@ class SnackBarListview extends SnackBar {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SizeToken.xs),
+            borderRadius: BorderRadius.circular(SizeToken.sm),
           ),
           dismissDirection: DismissDirection.up,
           duration: const Duration(seconds: 8),
           backgroundColor: ColorToken.light,
           margin: EdgeInsets.only(
             bottom: MediaQuery.of(context).size.height - 200,
-            left: SizeToken.md,
-            right: SizeToken.md,
+            left: SizeToken.lg,
+            right: SizeToken.lg,
           ),
           behavior: SnackBarBehavior.floating,
           content: Container(
-            padding: const EdgeInsets.symmetric(horizontal: SizeToken.sm),
+            padding: const EdgeInsets.symmetric(horizontal: SizeToken.md),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(SizeToken.xs),
+                borderRadius: BorderRadius.circular(SizeToken.sm),
                 color: ColorToken.light,
                 border: Border.all(color: ColorToken.neutral, width: 1.5)),
             child: ListTile(

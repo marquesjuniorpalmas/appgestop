@@ -1,4 +1,4 @@
-package br.com.conceptsconsultoria.gest_top
+package br.com.conceptsconsultoria.gestop
 
 import io.flutter.embedding.android.FlutterActivity
 

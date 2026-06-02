@@ -14,10 +14,10 @@ class IconLargerCircularSuccess extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: SizeToken.xl3,
-      width: SizeToken.xl3,
+      height: SizeToken.xxl,
+      width: SizeToken.xxl,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(SizeToken.xl3),
+        borderRadius: BorderRadius.circular(SizeToken.xxl),
         color: ColorToken.success,
       ),
       child: IconDefault(

@@ -30,8 +30,8 @@ void showCustomModalBottomSheet({
     shape: shape ??
         const RoundedRectangleBorder(
           borderRadius: BorderRadiusDirectional.only(
-            topStart: Radius.circular(SizeToken.md),
-            topEnd: Radius.circular(SizeToken.md),
+            topStart: Radius.circular(SizeToken.lg),
+            topEnd: Radius.circular(SizeToken.lg),
           ),
         ),
     builder: (context) => Padding(

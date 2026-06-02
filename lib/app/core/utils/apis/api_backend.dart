@@ -1,4 +1,4 @@
-import 'package:gest_top/app/core/utils/envied/env.dart';
+import 'package:gestop/app/core/utils/envied/env.dart';
 
 final class ApiBackend {
   static final String baseUrl = Env.baseUrl;

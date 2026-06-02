@@ -194,6 +194,7 @@ test/
 │   │   ├── module_exemple
 │   │   │   ├── data/
 │   │   │   │   ├── models/
+│   │   │   │   ├── mappers/
 │   │   │   │   └── repositories/
 │   │   │   ├── presentation/
 └── └── └── └── └── viewmodels/

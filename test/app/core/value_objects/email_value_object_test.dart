@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gest_top/app/core/value_objects/email_value_object.dart';
+import 'package:gestop/app/core/value_objects/email_value_object.dart';
 
 void main() {
   group("EmailValueObject", () {
