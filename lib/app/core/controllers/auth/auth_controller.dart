@@ -28,4 +28,8 @@ abstract class AuthControllerBase with Store {
   Future<void> load() async {
     await userViewmodel.loadToken();
   }
+
+  Future<void> logout() async {
+    await userViewmodel.logout();
+  }
 }

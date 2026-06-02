@@ -37,7 +37,7 @@ class ClientServiceImpl implements ClientService {
   @override
   Future post(
     String uri,
-    Object value, {
+    Object? value, {
     bool requiresAuth = false,
     String contentType = Headers.jsonContentType,
   }) async {

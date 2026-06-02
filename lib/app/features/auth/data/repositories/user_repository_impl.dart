@@ -19,7 +19,7 @@ class UserRepositoryImpl implements UserRepository {
   AsyncResult<String> login(UserLoginParam data) async {
     try {
       final Response response = await clientService.post(
-        "${ApiBackend.user}/login",
+        "${ApiBackend.baseUrl}/login",
         data.toMap(),
       );
       final String result = response.data['token'];
@@ -28,6 +28,25 @@ class UserRepositoryImpl implements UserRepository {
       return Failure(
         RestException(
           message: TextConstant.errorLoginMessage,
+          statusCode: e.response?.statusCode ?? 500,
+        ),
+      );
+    }
+  }
+
+  @override
+  AsyncResult<Unit> logout() async {
+    try {
+      await clientService.post(
+        "${ApiBackend.baseUrl}/logout",
+        null,
+        requiresAuth: true,
+      );
+      return Success(unit);
+    } on DioException catch (e) {
+      return Failure(
+        RestException(
+          message: TextConstant.errorLogoutMessage,
           statusCode: e.response?.statusCode ?? 500,
         ),
       );

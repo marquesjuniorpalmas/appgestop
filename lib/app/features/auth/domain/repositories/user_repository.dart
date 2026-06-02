@@ -3,4 +3,5 @@ import 'package:result_dart/result_dart.dart';
 
 abstract interface class UserRepository {
   AsyncResult<String> login(UserLoginParam data);
+  AsyncResult<Unit> logout();
 }

@@ -145,5 +145,54 @@ void main() {
         verify(() => localStorageMock.get(any())).called(1);
       });
     });
+
+    group('logout', () {
+      test('deve realizar logout com sucesso', () async {
+        viewmodel.token = 'token123';
+
+        when(
+          () => repositoryMock.logout(),
+        ).thenAnswer((_) async => Success(unit));
+
+        when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
+
+        await viewmodel.logout();
+
+        expect(viewmodel.serverError, false);
+        expect(viewmodel.token, isNull);
+        expect(viewmodel.isLoading, false);
+
+        verify(() => repositoryMock.logout()).called(1);
+
+        verify(() => localStorageMock.delete(any())).called(1);
+
+        verifyNever(() => messageMock.showMessageError(any()));
+      });
+
+      test('deve exibir erro quando logout falhar', () async {
+        viewmodel.token = 'token123';
+
+        when(
+          () => repositoryMock.logout(),
+        ).thenAnswer((_) async => Failure(Exception()));
+
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+        await viewmodel.logout();
+
+        expect(viewmodel.serverError, true);
+
+        // mantém o token porque o logout falhou
+        expect(viewmodel.token, 'token123');
+
+        expect(viewmodel.isLoading, false);
+
+        verify(() => repositoryMock.logout()).called(1);
+
+        verify(() => messageMock.showMessageError(any())).called(1);
+
+        verifyNever(() => localStorageMock.delete(any()));
+      });
+    });
   });
 }

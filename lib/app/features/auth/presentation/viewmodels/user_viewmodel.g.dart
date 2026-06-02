@@ -83,6 +83,16 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
     return _$loadTokenAsyncAction.run(() => super.loadToken());
   }
 
+  late final _$logoutAsyncAction = AsyncAction(
+    'UserViewmodelBase.logout',
+    context: context,
+  );
+
+  @override
+  Future<void> logout() {
+    return _$logoutAsyncAction.run(() => super.logout());
+  }
+
   @override
   String toString() {
     return '''

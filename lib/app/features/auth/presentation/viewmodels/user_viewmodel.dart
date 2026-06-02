@@ -64,4 +64,22 @@ abstract class UserViewmodelBase with Store {
     );
     token ??= storedToken?.trim().isEmpty == true ? null : storedToken;
   }
+
+  @action
+  Future<void> logout() async {
+    isLoading = true;
+    final result = await userRepository.logout();
+    result.fold(
+      (success) async {
+        await localStorageService.delete(LocalStorageConstant.token);
+        serverError = false;
+        token = null;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(getErrorMessage(failure));
+      },
+    );
+    isLoading = false;
+  }
 }

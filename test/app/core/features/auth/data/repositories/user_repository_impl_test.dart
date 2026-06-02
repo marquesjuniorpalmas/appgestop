@@ -8,6 +8,7 @@ import 'package:gestop/app/features/auth/data/repositories/user_repository_impl.
 import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/user_repository.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:result_dart/result_dart.dart';
 
 class ClientServiceMock extends Mock implements ClientService {}
 
@@ -92,6 +93,91 @@ void main() {
           expect(error.statusCode, 500);
 
           verify(() => clientService.post(any(), input.toMap())).called(1);
+        },
+      );
+    });
+
+    group('logout', () {
+      test(
+        'deve retornar Success<Unit> quando logout for realizado com sucesso',
+        () async {
+          when(
+            () => clientService.post(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenAnswer(
+            (_) async => Response(requestOptions: RequestOptions(path: '')),
+          );
+
+          final result = await repository.logout();
+
+          expect(result.isSuccess(), isTrue);
+          expect(result.getOrNull(), unit);
+
+          verify(
+            () => clientService.post(any(), null, requiresAuth: true),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Failure<RestException> quando ocorrer DioException',
+        () async {
+          when(
+            () => clientService.post(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 401,
+              ),
+            ),
+          );
+
+          final result = await repository.logout();
+
+          expect(result.isError(), isTrue);
+          expect(result.exceptionOrNull(), isA<RestException>());
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 401);
+
+          verify(
+            () => clientService.post(any(), null, requiresAuth: true),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Failure com status 500 quando DioException não possuir response',
+        () async {
+          when(
+            () => clientService.post(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(DioException(requestOptions: RequestOptions(path: '')));
+
+          final result = await repository.logout();
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 500);
+
+          verify(
+            () => clientService.post(any(), null, requiresAuth: true),
+          ).called(1);
         },
       );
     });
