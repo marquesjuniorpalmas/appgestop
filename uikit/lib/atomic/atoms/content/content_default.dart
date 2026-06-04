@@ -13,8 +13,8 @@ class ContentDefault extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        left: SizeToken.md,
-        right: SizeToken.md,
+        left: SizeToken.lg,
+        right: SizeToken.lg,
       ),
       child: child,
     );

@@ -25,7 +25,7 @@ class IconLargeDark extends StatelessWidget {
     return Stack(
       children: [
         IconDefault(
-          padding: padding ?? (isNarrow != false ? SizeToken.xs : SizeToken.sm),
+          padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
           onTap: onTap,
           icon: icon,
           height: 19,

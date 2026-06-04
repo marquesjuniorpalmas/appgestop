@@ -19,12 +19,12 @@ class ProfileMenuNavDetail extends StatelessWidget {
       child: image != null
           ? Image.network(
               image!,
-              width: size ?? SizeToken.xl3,
-              height: size ?? SizeToken.xl3,
+              width: size ?? SizeToken.xxl,
+              height: size ?? SizeToken.xxl,
             )
           : Container(
-              width: size ?? SizeToken.xl3,
-              height: size ?? SizeToken.xl3,
+              width: size ?? SizeToken.xxl,
+              height: size ?? SizeToken.xxl,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(

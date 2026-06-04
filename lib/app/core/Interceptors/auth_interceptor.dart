@@ -1,7 +1,7 @@
 // auth_interceptor.dart
 import 'package:dio/dio.dart';
-import 'package:gest_top/app/core/services/local/local_storage_service.dart';
-import 'package:gest_top/app/core/utils/constants/local/local_storage_constant.dart';
+import 'package:gestop/app/core/services/local/local_storage_service.dart';
+import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 
 final class AuthInterceptor extends InterceptorsWrapper {
   final LocalStorageService localStorageService;

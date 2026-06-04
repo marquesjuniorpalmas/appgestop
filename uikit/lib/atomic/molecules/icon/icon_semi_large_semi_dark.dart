@@ -20,7 +20,7 @@ class IconSemiLargeSemiDark extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconDefault(
       isBackgroundColor: isBackgroundColor,
-      padding: padding ?? SizeToken.sm,
+      padding: padding ?? SizeToken.md,
       onTap: onTap,
       icon: icon,
       height: 15,

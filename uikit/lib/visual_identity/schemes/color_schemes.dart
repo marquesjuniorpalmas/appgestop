@@ -2,7 +2,7 @@ part of '../themes/themes.dart';
 
 const colorScheme = ColorScheme(
   brightness: Brightness.light,
-  primary: ColorToken.dark,
+  primary: ColorToken.info,
   onPrimary: ColorToken.dark,
   secondary: ColorToken.light,
   onSecondary: ColorToken.light,

@@ -19,9 +19,9 @@ class MenuItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(
-        top: SizeToken.sm,
-        left: SizeToken.md,
-        right: SizeToken.md,
+        top: SizeToken.md,
+        left: SizeToken.lg,
+        right: SizeToken.lg,
       ),
       child: InkWell(
         onTap: onPressed,
@@ -36,7 +36,7 @@ class MenuItem extends StatelessWidget {
               child: IconLargeDark(icon: icon),
             ),
             const SizedBox(
-              width: SizeToken.xs,
+              width: SizeToken.sm,
             ),
             TextLabelL2Dark(text: text)
           ],

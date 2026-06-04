@@ -33,7 +33,7 @@ class ModalSheet extends StatelessWidget {
       ),
       child: Container(
         padding: const EdgeInsets.symmetric(
-            horizontal: SizeToken.sm, vertical: SizeToken.md),
+            horizontal: SizeToken.md, vertical: SizeToken.lg),
         child: Wrap(
           children: [
             Row(
@@ -41,7 +41,7 @@ class ModalSheet extends StatelessWidget {
                 if(iconBack != null)
                 IconButtonLargeDark(onTap: () => context.pop(), icon: iconBack.toString()),
                 const SizedBox(
-                  width: SizeToken.sm,
+                  width: SizeToken.md,
                 ),
                 if (title != null)
                   Flexible(
@@ -57,7 +57,7 @@ class ModalSheet extends StatelessWidget {
                 if (description != null)
                   Padding(
                       padding: const EdgeInsets.only(
-                          top: SizeToken.sm, bottom: SizeToken.md),
+                          top: SizeToken.md, bottom: SizeToken.lg),
                       child: TextBodyB1SemiDark(
                         text: description.toString(),
                       )),
@@ -72,7 +72,7 @@ class ModalSheet extends StatelessWidget {
                     onPressed: cancelcontinueOnTap ?? () => context.pop(),
                   )),
                   const SizedBox(
-                    width: SizeToken.sm,
+                    width: SizeToken.md,
                   ),
                   Expanded(
                     child: ButtonProgress(

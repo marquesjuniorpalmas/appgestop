@@ -16,7 +16,7 @@ class IconButtonMediumDark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconDefault(
-      padding: SizeToken.xs,
+      padding: SizeToken.sm,
       onTap: onTap,
       isBackgroundColor: isBackgroundColor,
       icon: icon,

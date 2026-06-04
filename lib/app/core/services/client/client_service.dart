@@ -8,7 +8,7 @@ abstract interface class ClientService {
     ResponseType? responseType,
     Map<String, dynamic>? headers,
   });
-  Future post(String uri, Object value,
+  Future post(String uri, Object? value,
       {bool requiresAuth, String contentType});
   Future put(String uri,  Object? value, {bool requiresAuth, String contentType});
   Future patch(String uri,  Object? value, {bool requiresAuth, String contentType});

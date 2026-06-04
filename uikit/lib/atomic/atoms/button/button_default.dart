@@ -25,7 +25,7 @@ class ButtonDefault extends StatelessWidget {
         shape: WidgetStatePropertyAll<OutlinedBorder>(
           RoundedRectangleBorder(
             borderRadius: isBorderRadio
-                ? BorderRadius.circular(SizeToken.md)
+                ? BorderRadius.circular(SizeToken.lg)
                 : BorderRadius.circular(0),
           ),
         ),
