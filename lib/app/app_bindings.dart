@@ -8,9 +8,9 @@ import 'package:gestop/app/core/services/local/local_storage_service_impl.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service_impl.dart';
 import 'package:gestop/app/core/utils/navigator/navigator_global.dart';
-import 'package:gestop/app/features/auth/data/repositories/user_repository_impl.dart';
-import 'package:gestop/app/features/auth/domain/repositories/user_repository.dart';
-import 'package:gestop/app/features/auth/presentation/viewmodels/user_viewmodel.dart';
+import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 
 class AppBindings extends ApplicationBindings {
   @override
@@ -24,17 +24,17 @@ class AppBindings extends ApplicationBindings {
     ),
     Bind.singleton<ClientService>((i) => ClientServiceImpl(i())),
 
-    Bind.singleton<UserRepository>(
-      (i) => UserRepositoryImpl(clientService: i()),
+    Bind.singleton<AuthRepository>(
+      (i) => AuthRepositoryImpl(clientService: i()),
     ),
 
     Bind.singleton(
-      (i) => UserViewmodel(
-        userRepository: i(),
+      (i) => AuthViewmodel(
+        authRepository: i(),
         localStorageService: i(),
         resultMessageService: i(),
       ),
     ),
-    Bind.singleton((i) => AuthController(userViewmodel: i())),
+    Bind.singleton((i) => AuthController(authViewmodel: i())),
   ];
 }

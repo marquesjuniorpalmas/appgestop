@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'user_viewmodel.dart';
+part of 'auth_viewmodel.dart';
 
 // **************************************************************************
 // StoreGenerator
@@ -8,9 +8,9 @@ part of 'user_viewmodel.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$UserViewmodel on UserViewmodelBase, Store {
+mixin _$AuthViewmodel on AuthViewmodelBase, Store {
   late final _$tokenAtom = Atom(
-    name: 'UserViewmodelBase.token',
+    name: 'AuthViewmodelBase.token',
     context: context,
   );
 
@@ -28,7 +28,7 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
   }
 
   late final _$isLoadingAtom = Atom(
-    name: 'UserViewmodelBase.isLoading',
+    name: 'AuthViewmodelBase.isLoading',
     context: context,
   );
 
@@ -46,7 +46,7 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
   }
 
   late final _$serverErrorAtom = Atom(
-    name: 'UserViewmodelBase.serverError',
+    name: 'AuthViewmodelBase.serverError',
     context: context,
   );
 
@@ -64,17 +64,17 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
   }
 
   late final _$loginAsyncAction = AsyncAction(
-    'UserViewmodelBase.login',
+    'AuthViewmodelBase.login',
     context: context,
   );
 
   @override
-  Future<void> login(UserLoginParam data) {
+  Future<void> login(AuthLoginParam data) {
     return _$loginAsyncAction.run(() => super.login(data));
   }
 
   late final _$loadTokenAsyncAction = AsyncAction(
-    'UserViewmodelBase.loadToken',
+    'AuthViewmodelBase.loadToken',
     context: context,
   );
 
@@ -84,7 +84,7 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
   }
 
   late final _$logoutAsyncAction = AsyncAction(
-    'UserViewmodelBase.logout',
+    'AuthViewmodelBase.logout',
     context: context,
   );
 

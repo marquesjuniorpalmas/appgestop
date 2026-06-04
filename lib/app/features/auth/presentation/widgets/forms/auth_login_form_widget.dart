@@ -7,12 +7,12 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:uikit/uikit.dart';
 import 'package:validatorless/validatorless.dart';
 
-class UserLoginFormWidget extends StatelessWidget {
+class AuthLoginFormWidget extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController emailEC;
   final TextEditingController passwordEC;
 
-  UserLoginFormWidget({
+  AuthLoginFormWidget({
     super.key,
     required this.formKey,
     required this.emailEC,

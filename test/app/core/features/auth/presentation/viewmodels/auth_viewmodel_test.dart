@@ -2,44 +2,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
-import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
-import 'package:gestop/app/features/auth/domain/repositories/user_repository.dart';
-import 'package:gestop/app/features/auth/presentation/viewmodels/user_viewmodel.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 
-class UserRepositoryMock extends Mock implements UserRepository {}
+class AuthRepositoryMock extends Mock implements AuthRepository {}
 
 class LocalStorageServiceMock extends Mock implements LocalStorageService {}
 
 class ResultMessageServiceMock extends Mock implements ResultMessageService {}
 
 void main() {
-  late UserRepositoryMock repositoryMock;
+  late AuthRepositoryMock repositoryMock;
   late LocalStorageServiceMock localStorageMock;
   late ResultMessageServiceMock messageMock;
-  late UserViewmodel viewmodel;
+  late AuthViewmodel viewmodel;
 
   setUp(() {
-    repositoryMock = UserRepositoryMock();
+    repositoryMock = AuthRepositoryMock();
     localStorageMock = LocalStorageServiceMock();
     messageMock = ResultMessageServiceMock();
 
-    viewmodel = UserViewmodel(
-      userRepository: repositoryMock,
+    viewmodel = AuthViewmodel(
+      authRepository: repositoryMock,
       localStorageService: localStorageMock,
       resultMessageService: messageMock,
     );
   });
 
-  group('UserViewmodel', () {
+  group('AuthViewmodel', () {
     group('login', () {
-      late UserLoginParam param;
+      late AuthLoginParam param;
 
       setUp(() {
-        param = UserLoginParam(
+        param = AuthLoginParam(
           email: EmailValueObject('teste@email.com'),
-          password: '123456',
+          senha: '123456',
         );
       });
 
