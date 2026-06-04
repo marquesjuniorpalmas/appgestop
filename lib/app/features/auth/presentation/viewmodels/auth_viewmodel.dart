@@ -3,20 +3,21 @@ import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
-import 'package:gestop/app/features/auth/domain/repositories/user_repository.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
+
 import 'package:mobx/mobx.dart';
-part 'user_viewmodel.g.dart';
+part 'auth_viewmodel.g.dart';
 
-class UserViewmodel = UserViewmodelBase with _$UserViewmodel;
+class AuthViewmodel = AuthViewmodelBase with _$AuthViewmodel;
 
-abstract class UserViewmodelBase with Store {
-  final UserRepository userRepository;
+abstract class AuthViewmodelBase with Store {
+  final AuthRepository authRepository;
   final LocalStorageService localStorageService;
   final ResultMessageService resultMessageService;
 
-  UserViewmodelBase({
-    required this.userRepository,
+  AuthViewmodelBase({
+    required this.authRepository,
     required this.localStorageService,
     required this.resultMessageService,
   });
@@ -31,10 +32,10 @@ abstract class UserViewmodelBase with Store {
   bool serverError = false;
 
   @action
-  Future<void> login(UserLoginParam data) async {
+  Future<void> login(AuthLoginParam data) async {
     isLoading = true;
 
-    final result = await userRepository.login(data);
+    final result = await authRepository.login(data);
 
     result.fold(
       (success) async {
@@ -68,7 +69,7 @@ abstract class UserViewmodelBase with Store {
   @action
   Future<void> logout() async {
     isLoading = true;
-    final result = await userRepository.logout();
+    final result = await authRepository.logout();
     result.fold(
       (success) async {
         await localStorageService.delete(LocalStorageConstant.token);

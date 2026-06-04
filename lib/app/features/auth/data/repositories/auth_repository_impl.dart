@@ -3,20 +3,20 @@ import 'package:dio/dio.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/auth/data/mappers/user_mapper.dart';
+import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
 import 'package:result_dart/result_dart.dart';
 
 import 'package:gestop/app/core/services/client/client_service.dart';
-import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 
-import '../../domain/repositories/user_repository.dart';
+import '../../domain/repositories/auth_repository.dart';
 
-class UserRepositoryImpl implements UserRepository {
+class AuthRepositoryImpl implements AuthRepository {
   final ClientService clientService;
-  UserRepositoryImpl({required this.clientService});
+  AuthRepositoryImpl({required this.clientService});
 
   @override
-  AsyncResult<String> login(UserLoginParam data) async {
+  AsyncResult<String> login(AuthLoginParam data) async {
     try {
       final Response response = await clientService.post(
         "${ApiBackend.baseUrl}/login",
