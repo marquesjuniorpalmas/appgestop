@@ -117,6 +117,7 @@ lib/
 │   │   │   │   ├── repositories/
 │   │   │   │   └── mappers/
 │   │   │   ├── domain/
+│   │   │   │   ├── entities/
 │   │   │   │   ├── repositories/
 │   │   │   │   └── params/
 │   │   │   ├── presentation/
@@ -158,6 +159,7 @@ O diretório _features/_ contém os módulos da aplicação. Cada módulo repres
 - _mappers:_ responsáveis pela conversão entre objetos vindo de parâmetros.
 
 **_domain/:_** camada responsável pelos contratos e objetos utilizados pelas regras de negócio.
+- _entities/:_ contém os objetos centrais do domínio da aplicação.
 - _repositories/:_ interfaces dos repositórios.
 - _params/:_ objetos utilizados para entrada de dados e parâmetros de operações.
 

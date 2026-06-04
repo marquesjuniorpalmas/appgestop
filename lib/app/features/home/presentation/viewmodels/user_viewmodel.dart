@@ -1,0 +1,50 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:gestop/app/core/errors/error_handler.dart';
+import 'package:gestop/app/features/home/domain/entities/user_entity.dart';
+import 'package:mobx/mobx.dart';
+
+import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
+
+part 'user_viewmodel.g.dart';
+
+class UserViewmodel = UserViewmodelBase with _$UserViewmodel;
+
+abstract class UserViewmodelBase with Store {
+  final ResultMessageService resultMessageService;
+  final UserRepository userRepository;
+
+  UserViewmodelBase({
+    required this.resultMessageService,
+    required this.userRepository,
+  });
+
+  @observable
+  UserEntity? user;
+
+  @observable
+  bool isLoading = false;
+
+  @observable
+  bool serverError = false;
+
+  @action
+  Future<void> details() async {
+    isLoading = true;
+
+    final result = await userRepository.getUser();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        user = success;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(getErrorMessage(failure));
+      },
+    );
+
+    isLoading = false;
+  }
+}

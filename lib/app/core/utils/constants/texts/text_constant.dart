@@ -35,6 +35,9 @@ final class TextConstant {
 
   static String errorLoginMessage =
       'Houve um erro ao fazer login! Tente novamente.';
+  
+  static String errorUserDetailMessage =
+      'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
 
   static String errorLogoutMessage =
       'Houve um erro ao fazer logout! Tente novamente.';
