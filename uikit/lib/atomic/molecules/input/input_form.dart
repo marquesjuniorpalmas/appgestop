@@ -24,7 +24,7 @@ class InputForm extends StatelessWidget {
   final void Function(String)? onChanged;
 
   const InputForm({
-    Key? key,
+    super.key,
     required this.labelText,
     required this.hintText,
     this.maxLines = 1,
@@ -43,7 +43,7 @@ class InputForm extends StatelessWidget {
     this.inWallpaper = false,
     this.hasShadowInput = false,
     this.onChanged,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

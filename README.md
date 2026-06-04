@@ -1,4 +1,4 @@
-# GestTop
+# Gestop
 
 O GestTop é uma aplicação mobile desenvolvida para centralizar o acesso dos motoristas aos serviços oferecidos pela plataforma de gestão administrativa e documental da empresa. O aplicativo tem como objetivo simplificar a consulta de informações e documentos, reduzindo a necessidade de acesso ao sistema web e proporcionando uma experiência mais prática e acessível em dispositivos móveis.
 <br><br>
@@ -12,6 +12,8 @@ A aplicação permite que o motorista realize autenticação segura, mantenha su
 - Consulta de informações cadastrais e demais dados disponibilizados pela empresa;
 - Envio de documentos pelo motorista, incluindo arquivos PDF e imagens.
 
+Este repositório representa o lado servidor deste projeto, usando o framework Flutter.
+
 ## Inicialização
 
 Primeiramente, instale todas as configurações do flutter em sua máquina, caso já não esteja instalada. Siga a documentação: https://docs.flutter.dev/get-started/install
@@ -24,6 +26,8 @@ Após essa configuração, volte ao projeto e execute os seguintes comandos no t
 
 - flutter clean
 - flutter pub get
+- dart run flutter_launcher_icons
+- dart run flutter_native_splash:create
 - dart run build_runner build
 - cd uikit/
 - flutter clean
