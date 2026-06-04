@@ -5,8 +5,8 @@ import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
-import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
-import 'package:gestop/app/features/auth/presentation/widgets/forms/user_login_form_widget.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_login_form_widget.dart';
 import 'package:uikit/uikit.dart';
 
 class LoginPage extends StatefulWidget {
@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
         onRefresh: () async {
           await authController.load();
           if (authController.isTokenValid) {
-            debugPrint('Token Válido: ${authController.userViewmodel.token}');
+            debugPrint('Token Válido: ${authController.isTokenValid}');
           }
         },
         child: LayoutBuilder(
@@ -66,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
                       TextHeadlineH2(text: TextConstant.wellcomeBack),
                       TextBodyB1SemiDark(text: TextConstant.accessYourAccount),
                       SizedBox(height: SizeToken.xs),
-                      UserLoginFormWidget(
+                      AuthLoginFormWidget(
                         formKey: formKey,
                         emailEC: emailEC,
                         passwordEC: passwordEC,
@@ -81,9 +81,9 @@ class _LoginPageState extends State<LoginPage> {
                               text: TextConstant.loggin,
                               onPressed: () async {
                                 if (formKey.currentState?.validate() ?? false) {
-                                  final data = UserLoginParam(
+                                  final data = AuthLoginParam(
                                     email: EmailValueObject(emailEC.text),
-                                    password: passwordEC.text,
+                                    senha: passwordEC.text,
                                   );
                                   try {
                                     await authController.login(data);
@@ -92,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                                       await authController.load();
                                       if (authController.isTokenValid) {
                                         debugPrint(
-                                          'Token Válido: ${authController.userViewmodel.token}',
+                                          'Token Válido: ${authController.isTokenValid}',
                                         );
                                       }
                                     }

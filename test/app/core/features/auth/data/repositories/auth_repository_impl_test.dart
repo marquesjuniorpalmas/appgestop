@@ -3,10 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
-import 'package:gestop/app/features/auth/data/mappers/user_mapper.dart';
-import 'package:gestop/app/features/auth/data/repositories/user_repository_impl.dart';
-import 'package:gestop/app/features/auth/domain/params/user_login_param.dart';
-import 'package:gestop/app/features/auth/domain/repositories/user_repository.dart';
+import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
+import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 
@@ -14,21 +14,21 @@ class ClientServiceMock extends Mock implements ClientService {}
 
 void main() {
   late ClientServiceMock clientService;
-  late UserRepository repository;
+  late AuthRepository repository;
 
   setUp(() {
     clientService = ClientServiceMock();
-    repository = UserRepositoryImpl(clientService: clientService);
+    repository = AuthRepositoryImpl(clientService: clientService);
   });
 
-  group('UserRepositoryImpl', () {
+  group('AuthRepositoryImpl', () {
     group('login', () {
-      late UserLoginParam input;
+      late AuthLoginParam input;
 
       setUp(() {
-        input = UserLoginParam(
+        input = AuthLoginParam(
           email: EmailValueObject('test@email.com'),
-          password: '123456',
+          senha: '123456',
         );
       });
 

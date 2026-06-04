@@ -17,7 +17,7 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  final userController = Injector.get<AuthController>();
+  final authController = Injector.get<AuthController>();
   final localStorageService = Injector.get<LocalStorageService>();
 
   @override
@@ -27,10 +27,10 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   Future<void> init() async {
-    await userController.load();
+    await authController.load();
 
-    if (userController.isTokenValid) {
-      debugPrint('Token Válido: ${userController.userViewmodel.token}');
+    if (authController.isTokenValid) {
+      debugPrint('Token Válido: ${authController.isTokenValid}');
     } else {
       debugPrint('Token Inválido');
       context.go('/login');
@@ -50,7 +50,7 @@ class _SplashPageState extends State<SplashPage> {
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: Builder(
                   builder: (context) {
-                    if (userController.isServerError) {
+                    if (authController.isServerError) {
                       return BannerDefault(
                         image: ImageConstant.serverError,
                         text: TextConstant.serverError,
