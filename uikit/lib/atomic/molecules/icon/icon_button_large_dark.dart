@@ -19,7 +19,7 @@ class IconButtonLargeDark extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconDefault(
       backgroundColor: backgroundColor,
-      padding:  SizeToken.sm,
+      padding:  SizeToken.md,
       onTap: onTap,
       isBackgroundColor: isBackgroundColor,
       icon: icon,

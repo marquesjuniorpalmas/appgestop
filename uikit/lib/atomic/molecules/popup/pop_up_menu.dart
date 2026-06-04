@@ -32,7 +32,7 @@ class PopUpMenu extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: ColorToken.semiDark, width: 0.2),
-        borderRadius: BorderRadius.circular(SizeToken.sm),
+        borderRadius: BorderRadius.circular(SizeToken.md),
       ),
     );
   }

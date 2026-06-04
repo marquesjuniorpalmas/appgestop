@@ -24,7 +24,7 @@ class InputCopy extends StatelessWidget {
           onTap: sufixOnTap,
           sufixOnTap: sufixOnTap,
           sufixIcon: sufixIcon,
-          paddingLeftSufix: SizeToken.sm,
+          paddingLeftSufix: SizeToken.md,
           hintText: hintText,
           isTextActive: true,
         ),

@@ -29,14 +29,14 @@ class IconDefault extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      radius: padding != 0 ? SizeToken.xl3 : 0,
+      radius: padding != 0 ? SizeToken.xxl : 0,
       child: Container(
         padding: EdgeInsets.all(padding),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(borderRadius != null
               ? borderRadius!
               : padding != 0
-                  ? SizeToken.xl3
+                  ? SizeToken.xxl
                   : 0),
           color: isBackgroundColor != false
               ? backgroundColor ?? ColorToken.neutral

@@ -16,13 +16,13 @@ class ButtonSmallDark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ButtonDefault(
-      padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg, vertical: SizeToken.xs),
+      padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg, vertical: SizeToken.sm),
       backgroundColor: ColorToken.dark,
       onPressed: isLoading ? null : onPressed,
       child: isLoading
           ? const SizedBox(
-              height: SizeToken.md,
-              width: SizeToken.md,
+              height: SizeToken.lg,
+              width: SizeToken.lg,
               child: CircularProgressIndicator(
                 color: ColorToken.light,
               ),

@@ -18,7 +18,7 @@ class IconLargeSemiDark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconDefault(
-      padding: padding ?? SizeToken.sm,
+      padding: padding ?? SizeToken.md,
       onTap: onTap,
       icon: icon,
       height: 15,

@@ -1,8 +1,8 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:dio/dio.dart';
 
-import 'package:gest_top/app/core/Interceptors/auth_interceptor.dart';
-import 'package:gest_top/app/core/services/local/local_storage_service.dart';
+import 'package:gestop/app/core/Interceptors/auth_interceptor.dart';
+import 'package:gestop/app/core/services/local/local_storage_service.dart';
 
 import 'client_service.dart';
 
@@ -37,7 +37,7 @@ class ClientServiceImpl implements ClientService {
   @override
   Future post(
     String uri,
-    Object value, {
+    Object? value, {
     bool requiresAuth = false,
     String contentType = Headers.jsonContentType,
   }) async {

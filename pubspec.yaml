@@ -1,4 +1,4 @@
-name: gest_top
+name: gestop
 description: "A new Flutter project."
 
 publish_to: 'none' 
@@ -27,6 +27,8 @@ dependencies:
   flutter_secure_storage: ^10.3.1
   flutter_launcher_icons: ^0.14.2
   flutter_native_splash: ^2.4.7
+  equatable: ^2.0.8
+  result_dart: ^2.2.0
 
 flutter_native_splash:
   color: "#ffffff"

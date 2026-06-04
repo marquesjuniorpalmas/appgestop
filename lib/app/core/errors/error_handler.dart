@@ -1,5 +1,5 @@
-import 'package:gest_top/app/core/exceptions/rest_exception.dart';
-import 'package:gest_top/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/core/exceptions/rest_exception.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 
 String getErrorMessage(Object failure) {
   if (failure is RestException) {

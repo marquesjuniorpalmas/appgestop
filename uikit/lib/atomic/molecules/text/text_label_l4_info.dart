@@ -21,7 +21,7 @@ class TextLabelL4Info  extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextDefault(
       text: text,
-      textStyle: Style.l4(color: ColorToken.light),
+      textStyle: Style.l4(color: ColorToken.info),
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,

@@ -1,9 +1,14 @@
-import 'package:gest_top/app/core/utils/navigator/navigator_global.dart';
+import 'package:gestop/app/core/utils/navigator/navigator_global.dart';
+import 'package:gestop/app/features/auth/presentation/pages/login_page.dart';
+import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:go_router/go_router.dart';
 
 sealed class AppRoutes {
   static final GoRouter route = GoRouter(
     navigatorKey: NavigatorGlobal.navigatorKey,
-    routes: [],
+    routes: [
+      GoRoute(path: '/', builder: (context, state) => const SplashPage()),
+      GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+    ],
   );
 }

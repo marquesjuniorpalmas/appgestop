@@ -56,7 +56,7 @@ class InputDefault extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(SizeToken.md),
+          borderRadius: BorderRadius.circular(SizeToken.lg),
           boxShadow: hasShadowInput
               ? [
                   BoxShadow(
@@ -95,7 +95,7 @@ class InputDefault extends StatelessWidget {
               const BoxConstraints(minWidth: 0, minHeight: 0),
           suffixIcon: Padding(
             padding: EdgeInsets.only(
-                right: sufixIcon != null ? SizeToken.xs : SizeToken.sm,
+                right: sufixIcon != null ? SizeToken.sm : SizeToken.md,
                 left: sufixIcon != null ? 0 : SizeToken.xxs),
             child: sufixIcon != null
                 ? isTextActive
@@ -107,7 +107,7 @@ class InputDefault extends StatelessWidget {
                     : IconLargeSemiDark(
                         onTap: sufixOnTap,
                         icon: sufixIcon!,
-                        padding: SizeToken.xs,
+                        padding: SizeToken.sm,
                       )
                 : const SizedBox.shrink(),
           ),
@@ -128,31 +128,31 @@ class InputDefault extends StatelessWidget {
                 ),
           focusedBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
           errorBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
           enabledBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
           disabledBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
           focusedErrorBorder: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide(color: ColorToken.danger, width: 1),
           ),
@@ -171,7 +171,7 @@ class InputDefault extends StatelessWidget {
               : Style.b2(color: ColorToken.danger),
           border: const OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.md),
+              Radius.circular(SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),

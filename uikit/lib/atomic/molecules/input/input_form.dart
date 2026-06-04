@@ -13,6 +13,7 @@ class InputForm extends StatelessWidget {
   final List<TextInputFormatter>? inputFormatters;
   final String? Function(String?)? validator;
   final String? prefix;
+  final String? prefixIcon;
   final bool enable;
   final String? sufixIcon;
   final void Function()? sufixOnTap;
@@ -24,6 +25,7 @@ class InputForm extends StatelessWidget {
 
   const InputForm({
     super.key,
+    required this.labelText,
     required this.hintText,
     this.maxLines = 1,
     required this.controller,
@@ -31,13 +33,13 @@ class InputForm extends StatelessWidget {
     this.keyBoardType,
     this.inputFormatters,
     this.validator,
-    required this.labelText,
     this.prefix,
+    this.prefixIcon,
     this.enable = true,
     this.sufixIcon,
     this.sufixOnTap,
     this.errorShadow = false,
-    this.obscureText = false, 
+    this.obscureText = false,
     this.inWallpaper = false,
     this.hasShadowInput = false,
     this.onChanged,
@@ -52,7 +54,8 @@ class InputForm extends StatelessWidget {
         InputDefault(
           enable: enable,
           prefix: prefix,
-          paddingLeftPrefix: SizeToken.sm,
+          prefixIcon: prefixIcon,
+          paddingLeftPrefix: prefixIcon == null ? SizeToken.md : null,
           keyBoardType: keyBoardType,
           maxLines: maxLines,
           controller: controller,

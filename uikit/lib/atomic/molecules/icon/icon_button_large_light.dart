@@ -21,9 +21,9 @@ class IconButtonLargeLight extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconDefault(
-      borderRadius: isSquareBorderRadius ? SizeToken.xs : null,
+      borderRadius: isSquareBorderRadius ? SizeToken.sm : null,
       backgroundColor: backgroundColor,
-      padding: SizeToken.sm,
+      padding: SizeToken.md,
       onTap: onTap,
       isBackgroundColor: isBackgroundColor,
       icon: icon,
