@@ -35,12 +35,24 @@ final class TextConstant {
 
   static String errorLoginMessage =
       'Houve um erro ao fazer login! Tente novamente.';
-  
+
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
 
+  static String errorSessionLoginMessage =
+      'Sua sessão expirou! Saia e faça login novamente.';
+
+  static String errorForbiddenMessage =
+      'Acesso negado! Você não tem permissão para acessar este recurso.';
+
+  static String errorServerMessage =
+      'Estamos fora do ar! Tente novamente mais tarde.';
+
   static String errorLogoutMessage =
       'Houve um erro ao fazer logout! Tente novamente.';
+
+  static String errorUpdatePlayerIdMessage =
+      'Houve um erro ao atualizar o ID de notificação! Tente novamente.';
 
   static String confirm = 'Confirmar';
   static String cancel = 'Cancelar';

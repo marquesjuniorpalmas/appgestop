@@ -1,6 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:dio/dio.dart';
-import 'package:gestop/app/core/exceptions/rest_exception.dart';
+import 'package:gestop/app/core/errors/error_handler.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
@@ -26,10 +26,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(result);
     } on DioException catch (e) {
       return Failure(
-        RestException(
-          message: TextConstant.errorLoginMessage,
-          statusCode: e.response?.statusCode ?? 500,
-        ),
+        ErrorHandler.handleDioException(e, TextConstant.errorLoginMessage),
       );
     }
   }
@@ -45,10 +42,7 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(unit);
     } on DioException catch (e) {
       return Failure(
-        RestException(
-          message: TextConstant.errorLogoutMessage,
-          statusCode: e.response?.statusCode ?? 500,
-        ),
+        ErrorHandler.handleDioException(e, TextConstant.errorLogoutMessage),
       );
     }
   }

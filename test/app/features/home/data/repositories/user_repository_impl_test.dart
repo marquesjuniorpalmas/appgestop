@@ -2,8 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/data/mappers/user_player_id_mapper.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/entities/user_entity.dart';
+import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -54,14 +57,62 @@ void main() {
           expect(user?.nome, 'Lázaro Alexandre');
           expect(user?.email, 'test@email.com');
           expect(user?.playerId, 'player-123');
-
           expect(user?.dtCadastro, DateTime(2026, 6, 4, 12, 0, 0));
 
           verify(() => clientService.get(any(), requiresAuth: true)).called(1);
         },
       );
+
+      test('deve retornar Failure com status 401', () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 401,
+            ),
+          ),
+        );
+
+        final result = await repository.getUser();
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 401);
+        expect(error.message, TextConstant.errorSessionLoginMessage);
+      });
+
+      test('deve retornar Failure com status 403', () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 403,
+            ),
+          ),
+        );
+
+        final result = await repository.getUser();
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 403);
+        expect(error.message, TextConstant.errorForbiddenMessage);
+      });
+
       test(
-        'deve retornar Failure<RestException> quando ocorrer DioException com response',
+        'deve retornar Failure com mensagem customizada quando status for 422',
         () async {
           when(
             () => clientService.get(
@@ -73,23 +124,43 @@ void main() {
               requestOptions: RequestOptions(path: ''),
               response: Response(
                 requestOptions: RequestOptions(path: ''),
-                statusCode: 404,
+                statusCode: 422,
               ),
             ),
           );
 
           final result = await repository.getUser();
 
-          expect(result.isError(), isTrue);
-          expect(result.exceptionOrNull(), isA<RestException>());
-
           final error = result.exceptionOrNull() as RestException;
 
-          expect(error.statusCode, 404);
-
-          verify(() => clientService.get(any(), requiresAuth: true)).called(1);
+          expect(error.statusCode, 422);
+          expect(error.message, TextConstant.errorUserDetailMessage);
         },
       );
+
+      test('deve retornar Failure com status 500', () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.getUser();
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
+      });
 
       test(
         'deve retornar Failure com status 500 quando DioException não possuir response',
@@ -103,14 +174,180 @@ void main() {
 
           final result = await repository.getUser();
 
-          expect(result.isError(), isTrue);
-          expect(result.exceptionOrNull(), isA<RestException>());
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 500);
+          expect(error.message, TextConstant.errorServerMessage);
+        },
+      );
+    });
+
+    group('updatePlayerId', () {
+      late UpdatePlayerIdParam param;
+
+      setUp(() {
+        param = UpdatePlayerIdParam(playerId: 'player-456');
+      });
+
+      test(
+        'deve retornar Success<UserEntity> quando atualizar playerId com sucesso',
+        () async {
+          final responseData = {
+            'id': '1',
+            'nome': 'Lázaro Alexandre',
+            'email': 'test@email.com',
+            'dt_cadastro': '04/06/2026 12:00:00',
+            'player_id': 'player-456',
+          };
+
+          when(
+            () => clientService.patch(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenAnswer(
+            (_) async => Response(
+              requestOptions: RequestOptions(path: ''),
+              data: responseData,
+            ),
+          );
+
+          final result = await repository.updatePlayerId(param);
+
+          expect(result.isSuccess(), isTrue);
+
+          final user = result.getOrNull();
+
+          expect(user, isA<UserEntity>());
+          expect(user?.playerId, 'player-456');
+
+          verify(
+            () => clientService.patch(any(), param.toMap(), requiresAuth: true),
+          ).called(1);
+        },
+      );
+
+      test('deve retornar Failure com status 401', () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 401,
+            ),
+          ),
+        );
+
+        final result = await repository.updatePlayerId(param);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 401);
+        expect(error.message, TextConstant.errorSessionLoginMessage);
+      });
+
+      test('deve retornar Failure com status 403', () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 403,
+            ),
+          ),
+        );
+
+        final result = await repository.updatePlayerId(param);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 403);
+        expect(error.message, TextConstant.errorForbiddenMessage);
+      });
+
+      test(
+        'deve retornar Failure com mensagem customizada quando status for 422',
+        () async {
+          when(
+            () => clientService.patch(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 422,
+              ),
+            ),
+          );
+
+          final result = await repository.updatePlayerId(param);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 422);
+          expect(error.message, TextConstant.errorUpdatePlayerIdMessage);
+        },
+      );
+
+      test('deve retornar Failure com status 500', () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.updatePlayerId(param);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
+      });
+
+      test(
+        'deve retornar Failure com status 500 quando DioException não possuir response',
+        () async {
+          when(
+            () => clientService.patch(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(DioException(requestOptions: RequestOptions(path: '')));
+
+          final result = await repository.updatePlayerId(param);
 
           final error = result.exceptionOrNull() as RestException;
 
           expect(error.statusCode, 500);
-
-          verify(() => clientService.get(any(), requiresAuth: true)).called(1);
+          expect(error.message, TextConstant.errorServerMessage);
         },
       );
     });

@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
 import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
@@ -52,7 +53,94 @@ void main() {
       );
 
       test(
-        'deve retornar Failure<RestException> quando ocorrer DioException',
+        'deve retornar Failure com status 401',
+        () async {
+          when(() => clientService.post(any(), any())).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 401,
+              ),
+            ),
+          );
+
+          final result = await repository.login(input);
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 401);
+          expect(
+            error.message,
+            TextConstant.errorSessionLoginMessage,
+          );
+
+          verify(() => clientService.post(any(), input.toMap())).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Failure com status 403',
+        () async {
+          when(() => clientService.post(any(), any())).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 403,
+              ),
+            ),
+          );
+
+          final result = await repository.login(input);
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 403);
+          expect(
+            error.message,
+            TextConstant.errorForbiddenMessage,
+          );
+
+          verify(() => clientService.post(any(), input.toMap())).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Failure com mensagem customizada quando status for 422',
+        () async {
+          when(() => clientService.post(any(), any())).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 422,
+              ),
+            ),
+          );
+
+          final result = await repository.login(input);
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 422);
+          expect(
+            error.message,
+            TextConstant.errorLoginMessage,
+          );
+
+          verify(() => clientService.post(any(), input.toMap())).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Failure com status 500',
         () async {
           when(() => clientService.post(any(), any())).thenThrow(
             DioException(
@@ -67,11 +155,14 @@ void main() {
           final result = await repository.login(input);
 
           expect(result.isError(), isTrue);
-          expect(result.exceptionOrNull(), isA<RestException>());
 
           final error = result.exceptionOrNull() as RestException;
 
           expect(error.statusCode, 500);
+          expect(
+            error.message,
+            TextConstant.errorServerMessage,
+          );
 
           verify(() => clientService.post(any(), input.toMap())).called(1);
         },
@@ -82,7 +173,11 @@ void main() {
         () async {
           when(
             () => clientService.post(any(), any()),
-          ).thenThrow(DioException(requestOptions: RequestOptions(path: '')));
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+            ),
+          );
 
           final result = await repository.login(input);
 
@@ -91,6 +186,10 @@ void main() {
           final error = result.exceptionOrNull() as RestException;
 
           expect(error.statusCode, 500);
+          expect(
+            error.message,
+            TextConstant.errorServerMessage,
+          );
 
           verify(() => clientService.post(any(), input.toMap())).called(1);
         },
@@ -108,7 +207,9 @@ void main() {
               requiresAuth: any(named: 'requiresAuth'),
             ),
           ).thenAnswer(
-            (_) async => Response(requestOptions: RequestOptions(path: '')),
+            (_) async => Response(
+              requestOptions: RequestOptions(path: ''),
+            ),
           );
 
           final result = await repository.logout();
@@ -117,13 +218,17 @@ void main() {
           expect(result.getOrNull(), unit);
 
           verify(
-            () => clientService.post(any(), null, requiresAuth: true),
+            () => clientService.post(
+              any(),
+              null,
+              requiresAuth: true,
+            ),
           ).called(1);
         },
       );
 
       test(
-        'deve retornar Failure<RestException> quando ocorrer DioException',
+        'deve retornar Failure com status 401',
         () async {
           when(
             () => clientService.post(
@@ -144,15 +249,80 @@ void main() {
           final result = await repository.logout();
 
           expect(result.isError(), isTrue);
-          expect(result.exceptionOrNull(), isA<RestException>());
 
           final error = result.exceptionOrNull() as RestException;
 
           expect(error.statusCode, 401);
+          expect(
+            error.message,
+            TextConstant.errorSessionLoginMessage,
+          );
+        },
+      );
 
-          verify(
-            () => clientService.post(any(), null, requiresAuth: true),
-          ).called(1);
+      test(
+        'deve retornar Failure com status 403',
+        () async {
+          when(
+            () => clientService.post(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 403,
+              ),
+            ),
+          );
+
+          final result = await repository.logout();
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 403);
+          expect(
+            error.message,
+            TextConstant.errorForbiddenMessage,
+          );
+        },
+      );
+
+      test(
+        'deve retornar Failure com mensagem customizada quando status for 422',
+        () async {
+          when(
+            () => clientService.post(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                requestOptions: RequestOptions(path: ''),
+                statusCode: 422,
+              ),
+            ),
+          );
+
+          final result = await repository.logout();
+
+          expect(result.isError(), isTrue);
+
+          final error = result.exceptionOrNull() as RestException;
+
+          expect(error.statusCode, 422);
+          expect(
+            error.message,
+            TextConstant.errorLogoutMessage,
+          );
         },
       );
 
@@ -165,7 +335,11 @@ void main() {
               any(),
               requiresAuth: any(named: 'requiresAuth'),
             ),
-          ).thenThrow(DioException(requestOptions: RequestOptions(path: '')));
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+            ),
+          );
 
           final result = await repository.logout();
 
@@ -174,10 +348,10 @@ void main() {
           final error = result.exceptionOrNull() as RestException;
 
           expect(error.statusCode, 500);
-
-          verify(
-            () => clientService.post(any(), null, requiresAuth: true),
-          ).called(1);
+          expect(
+            error.message,
+            TextConstant.errorServerMessage,
+          );
         },
       );
     });

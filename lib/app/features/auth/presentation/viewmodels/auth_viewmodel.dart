@@ -1,4 +1,4 @@
-import 'package:gestop/app/core/errors/error_handler.dart';
+import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
@@ -51,7 +51,7 @@ abstract class AuthViewmodelBase with Store {
       },
       (failure) {
         serverError = true;
-        resultMessageService.showMessageError(getErrorMessage(failure));
+        resultMessageService.showMessageError(RestException.getErrorMessage(failure));
       },
     );
 
@@ -78,7 +78,7 @@ abstract class AuthViewmodelBase with Store {
       },
       (failure) {
         serverError = true;
-        resultMessageService.showMessageError(getErrorMessage(failure));
+        resultMessageService.showMessageError(RestException.getErrorMessage(failure));
       },
     );
     isLoading = false;

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
@@ -69,10 +71,17 @@ void main() {
         verify(() => messageMock.showMessageSuccess(any(), any())).called(1);
       });
 
-      test('deve retornar erro quando login falhar', () async {
+      test('deve exibir erro de login quando receber RestException 422', () async {
         when(
           () => repositoryMock.login(param),
-        ).thenAnswer((_) async => Failure(Exception()));
+        ).thenAnswer(
+          (_) async => Failure(
+            RestException(
+              message: TextConstant.errorLoginMessage,
+              statusCode: 422,
+            ),
+          ),
+        );
 
         when(() => messageMock.showMessageError(any())).thenReturn(null);
 
@@ -84,10 +93,69 @@ void main() {
 
         verify(() => repositoryMock.login(param)).called(1);
 
-        verify(() => messageMock.showMessageError(any())).called(1);
+        verify(
+          () => messageMock.showMessageError(
+            TextConstant.errorLoginMessage,
+          ),
+        ).called(1);
 
         verifyNever(() => localStorageMock.put(any(), any()));
       });
+
+      test(
+        'deve exibir mensagem genérica quando receber RestException 500',
+        () async {
+          when(
+            () => repositoryMock.login(param),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: 'erro interno',
+                statusCode: 500,
+              ),
+            ),
+          );
+
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+          await viewmodel.login(param);
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.token, isNull);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.serverError,
+            ),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve exibir mensagem de erro inesperado quando não receber RestException',
+        () async {
+          when(
+            () => repositoryMock.login(param),
+          ).thenAnswer(
+            (_) async => Failure(Exception()),
+          );
+
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+          await viewmodel.login(param);
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.token, isNull);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+        },
+      );
     });
 
     group('loadToken', () {
@@ -169,30 +237,93 @@ void main() {
         verifyNever(() => messageMock.showMessageError(any()));
       });
 
-      test('deve exibir erro quando logout falhar', () async {
+      test('deve exibir erro de logout quando receber RestException 422', () async {
         viewmodel.token = 'token123';
 
         when(
           () => repositoryMock.logout(),
-        ).thenAnswer((_) async => Failure(Exception()));
+        ).thenAnswer(
+          (_) async => Failure(
+            RestException(
+              message: TextConstant.errorLogoutMessage,
+              statusCode: 422,
+            ),
+          ),
+        );
 
         when(() => messageMock.showMessageError(any())).thenReturn(null);
 
         await viewmodel.logout();
 
         expect(viewmodel.serverError, true);
-
-        // mantém o token porque o logout falhou
         expect(viewmodel.token, 'token123');
-
         expect(viewmodel.isLoading, false);
 
         verify(() => repositoryMock.logout()).called(1);
 
-        verify(() => messageMock.showMessageError(any())).called(1);
+        verify(
+          () => messageMock.showMessageError(
+            TextConstant.errorLogoutMessage,
+          ),
+        ).called(1);
 
         verifyNever(() => localStorageMock.delete(any()));
       });
+
+      test(
+        'deve exibir mensagem genérica quando logout retornar erro 500',
+        () async {
+          viewmodel.token = 'token123';
+
+          when(
+            () => repositoryMock.logout(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: 'erro interno',
+                statusCode: 500,
+              ),
+            ),
+          );
+
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+          await viewmodel.logout();
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.serverError,
+            ),
+          ).called(1);
+
+          verifyNever(() => localStorageMock.delete(any()));
+        },
+      );
+
+      test(
+        'deve exibir mensagem de erro inesperado quando logout falhar com Exception',
+        () async {
+          viewmodel.token = 'token123';
+
+          when(
+            () => repositoryMock.logout(),
+          ).thenAnswer(
+            (_) async => Failure(Exception()),
+          );
+
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+          await viewmodel.logout();
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+
+          verifyNever(() => localStorageMock.delete(any()));
+        },
+      );
     });
   });
 }
