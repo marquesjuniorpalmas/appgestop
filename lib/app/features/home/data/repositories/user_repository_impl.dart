@@ -24,7 +24,7 @@ class UserRepositoryImpl implements UserRepository {
         '${ApiBackend.user}/detalhes',
         requiresAuth: true,
       );
-      final UserModel user = UserModel.fromJson(response.data);
+      final UserModel user = UserModel.fromJson(response.data['data']);
       return Success(user);
     } on DioException catch (e) {
       return Failure(
@@ -41,7 +41,7 @@ class UserRepositoryImpl implements UserRepository {
         param.toMap(),
         requiresAuth: true,
       );
-      final UserModel user = UserModel.fromJson(response.data);
+      final UserModel user = UserModel.fromJson(response.data['data']);
       return Success(user);
     } on DioException catch (e) {
       return Failure(

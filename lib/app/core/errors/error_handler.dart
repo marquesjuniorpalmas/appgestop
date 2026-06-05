@@ -5,14 +5,14 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 class ErrorHandler {
   static RestException handleDioException(
     DioException e,
-    String customMessage,
+    String? customMessage,
   ) {
     final statusCode = e.response?.statusCode ?? 500;
 
     switch (statusCode) {
       case 422:
         return RestException(
-          message: customMessage,
+          message: customMessage ?? TextConstant.errorServerMessage,
           statusCode: statusCode,
         );
 

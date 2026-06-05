@@ -3,7 +3,7 @@
 import 'package:equatable/equatable.dart';
 
 class UserEntity extends Equatable {
-  final String id;
+  final int id;
   final String nome;
   final String email;
   final String? playerId;

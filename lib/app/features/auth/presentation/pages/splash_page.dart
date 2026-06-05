@@ -30,9 +30,8 @@ class _SplashPageState extends State<SplashPage> {
     await authController.load();
 
     if (authController.isTokenValid) {
-      debugPrint('Token Válido: ${authController.isTokenValid}');
+      context.go('/home');
     } else {
-      debugPrint('Token Inválido');
       context.go('/login');
     }
   }

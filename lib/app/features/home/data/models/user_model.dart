@@ -12,7 +12,7 @@ class UserModel extends UserEntity {
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      id: json['id'] as String,
+      id: json['id'] as int,
       nome: json['nome'] as String,
       email: json['email'] as String,
       dtCadastro: DateFormat(

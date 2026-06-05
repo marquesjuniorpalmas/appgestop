@@ -33,7 +33,7 @@ void main() {
     group('details', () {
       test('deve carregar usuário com sucesso', () async {
         final user = UserEntity(
-          id: '1',
+          id: 1,
           nome: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-123',
@@ -50,7 +50,7 @@ void main() {
         expect(viewmodel.isLoading, false);
 
         expect(viewmodel.user, isNotNull);
-        expect(viewmodel.user?.id, '1');
+        expect(viewmodel.user?.id, 1);
         expect(viewmodel.user?.nome, 'Lázaro Alexandre');
         expect(viewmodel.user?.email, 'test@email.com');
         expect(viewmodel.user?.playerId, 'player-123');
@@ -144,7 +144,7 @@ void main() {
 
       test('deve atualizar playerId com sucesso', () async {
         final user = UserEntity(
-          id: '1',
+          id: 1,
           nome: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-999',

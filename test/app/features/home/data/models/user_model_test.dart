@@ -9,7 +9,7 @@ void main() {
         'deve criar UserModel corretamente quando json for válido',
         () {
           final json = {
-            'id': '1',
+            'id': 1,
             'nome': 'Lázaro Alexandre',
             'email': 'test@email.com',
             'dt_cadastro': '04/06/2026 12:00:00',
@@ -18,7 +18,7 @@ void main() {
 
           final result = UserModel.fromJson(json);
 
-          expect(result.id, '1');
+          expect(result.id, 1);
           expect(result.nome, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, 'player-123');
@@ -36,7 +36,7 @@ void main() {
         'deve criar UserModel com playerId nulo quando player_id não existir',
         () {
           final json = {
-            'id': '1',
+            'id': 1,
             'nome': 'Lázaro Alexandre',
             'email': 'test@email.com',
             'dt_cadastro': '04/06/2026 12:00:00',
@@ -44,7 +44,7 @@ void main() {
 
           final result = UserModel.fromJson(json);
 
-          expect(result.id, '1');
+          expect(result.id, 1);
           expect(result.nome, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, isNull);
@@ -62,7 +62,7 @@ void main() {
         'deve lançar FormatException quando dt_cadastro for inválida',
         () {
           final json = {
-            'id': '1',
+            'id': 1,
             'nome': 'Lázaro Alexandre',
             'email': 'test@email.com',
             'dt_cadastro': 'data-invalida',
@@ -86,7 +86,7 @@ void main() {
           ).parse('04/06/2026 12:00:00');
 
           final model = UserModel(
-            id: '1',
+            id: 1,
             nome: 'Lázaro Alexandre',
             email: 'test@email.com',
             dtCadastro: date,
@@ -98,7 +98,7 @@ void main() {
           expect(
             result,
             {
-              'id': '1',
+              'id': 1,
               'nome': 'Lázaro Alexandre',
               'email': 'test@email.com',
               'dt_cadastro': date.toIso8601String(),
@@ -112,7 +112,7 @@ void main() {
         'deve converter UserModel para Map com player_id nulo',
         () {
           final model = UserModel(
-            id: '1',
+            id: 1,
             nome: 'Lázaro Alexandre',
             email: 'test@email.com',
             dtCadastro: DateFormat(

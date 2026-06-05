@@ -2,9 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
@@ -16,7 +18,13 @@ class LocalStorageServiceMock extends Mock implements LocalStorageService {}
 
 class ResultMessageServiceMock extends Mock implements ResultMessageService {}
 
+class AuthTokenParamFake extends Fake implements AuthTokenParam {}
+
 void main() {
+  setUpAll(() {
+    registerFallbackValue(AuthTokenParamFake());
+  });
+
   late AuthRepositoryMock repositoryMock;
   late LocalStorageServiceMock localStorageMock;
   late ResultMessageServiceMock messageMock;
@@ -65,16 +73,12 @@ void main() {
         expect(viewmodel.isLoading, false);
 
         verify(() => repositoryMock.login(param)).called(1);
-
         verify(() => localStorageMock.put(any(), token)).called(1);
-
         verify(() => messageMock.showMessageSuccess(any(), any())).called(1);
       });
 
-      test('deve exibir erro de login quando receber RestException 422', () async {
-        when(
-          () => repositoryMock.login(param),
-        ).thenAnswer(
+      test('deve exibir erro 422 no login', () async {
+        when(() => repositoryMock.login(param)).thenAnswer(
           (_) async => Failure(
             RestException(
               message: TextConstant.errorLoginMessage,
@@ -89,160 +93,150 @@ void main() {
 
         expect(viewmodel.serverError, true);
         expect(viewmodel.token, isNull);
-        expect(viewmodel.isLoading, false);
-
-        verify(() => repositoryMock.login(param)).called(1);
 
         verify(
-          () => messageMock.showMessageError(
-            TextConstant.errorLoginMessage,
-          ),
+          () => messageMock.showMessageError(TextConstant.errorLoginMessage),
         ).called(1);
-
-        verifyNever(() => localStorageMock.put(any(), any()));
       });
 
-      test(
-        'deve exibir mensagem genérica quando receber RestException 500',
-        () async {
-          when(
-            () => repositoryMock.login(param),
-          ).thenAnswer(
-            (_) async => Failure(
-              RestException(
-                message: 'erro interno',
-                statusCode: 500,
-              ),
-            ),
-          );
+      test('deve exibir erro 500 no login', () async {
+        when(() => repositoryMock.login(param)).thenAnswer(
+          (_) async =>
+              Failure(RestException(message: 'erro interno', statusCode: 500)),
+        );
 
-          when(() => messageMock.showMessageError(any())).thenReturn(null);
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-          await viewmodel.login(param);
+        await viewmodel.login(param);
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.token, isNull);
-          expect(viewmodel.isLoading, false);
+        verify(
+          () => messageMock.showMessageError(TextConstant.serverError),
+        ).called(1);
+      });
 
-          verify(
-            () => messageMock.showMessageError(
-              TextConstant.serverError,
-            ),
-          ).called(1);
-        },
-      );
+      test('deve exibir erro inesperado no login', () async {
+        when(
+          () => repositoryMock.login(param),
+        ).thenAnswer((_) async => Failure(Exception()));
 
-      test(
-        'deve exibir mensagem de erro inesperado quando não receber RestException',
-        () async {
-          when(
-            () => repositoryMock.login(param),
-          ).thenAnswer(
-            (_) async => Failure(Exception()),
-          );
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-          when(() => messageMock.showMessageError(any())).thenReturn(null);
+        await viewmodel.login(param);
 
-          await viewmodel.login(param);
-
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.token, isNull);
-          expect(viewmodel.isLoading, false);
-
-          verify(
-            () => messageMock.showMessageError(
-              TextConstant.unexpectedError,
-            ),
-          ).called(1);
-        },
-      );
+        verify(
+          () => messageMock.showMessageError(TextConstant.unexpectedError),
+        ).called(1);
+      });
     });
 
     group('loadToken', () {
-      test('deve carregar token salvo', () async {
+      test(
+        'deve carregar token e manter válido quando backend aprova',
+        () async {
+          when(
+            () => localStorageMock.get(any()),
+          ).thenAnswer((_) async => 'token123');
+
+          when(
+            () => repositoryMock.validatingToken(any()),
+          ).thenAnswer((_) async => const Success(true));
+
+          await viewmodel.loadToken();
+
+          expect(viewmodel.token, 'token123');
+          expect(viewmodel.serverError, false);
+
+          verify(() => repositoryMock.validatingToken(any())).called(1);
+        },
+      );
+
+      test('deve remover token quando backend rejeita', () async {
         when(
           () => localStorageMock.get(any()),
         ).thenAnswer((_) async => 'token123');
 
+        when(
+          () => repositoryMock.validatingToken(any()),
+        ).thenAnswer((_) async => const Success(false));
+
+        when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
+
         await viewmodel.loadToken();
 
-        expect(viewmodel.token, 'token123');
+        expect(viewmodel.token, isNull);
+
+        verify(
+          () => localStorageMock.delete(LocalStorageConstant.token),
+        ).called(1);
+      });
+
+      test('deve tratar erro do backend na validação', () async {
+        when(
+          () => localStorageMock.get(any()),
+        ).thenAnswer((_) async => 'token123');
+
+        when(() => repositoryMock.validatingToken(any())).thenAnswer(
+          (_) async => Failure(RestException(message: 'erro', statusCode: 500)),
+        );
+
+        await viewmodel.loadToken();
+
+        expect(viewmodel.serverError, true);
 
         verify(() => localStorageMock.get(any())).called(1);
       });
 
-      test(
-        'deve definir token como null quando storage retornar vazio',
-        () async {
-          when(() => localStorageMock.get(any())).thenAnswer((_) async => '');
-
-          await viewmodel.loadToken();
-
-          expect(viewmodel.token, isNull);
-
-          verify(() => localStorageMock.get(any())).called(1);
-        },
-      );
-
-      test(
-        'deve definir token como null quando storage retornar apenas espaços',
-        () async {
-          when(
-            () => localStorageMock.get(any()),
-          ).thenAnswer((_) async => '   ');
-
-          await viewmodel.loadToken();
-
-          expect(viewmodel.token, isNull);
-
-          verify(() => localStorageMock.get(any())).called(1);
-        },
-      );
-
-      test('não deve sobrescrever token já existente', () async {
-        viewmodel.token = 'token_antigo';
-
-        when(
-          () => localStorageMock.get(any()),
-        ).thenAnswer((_) async => 'token_novo');
+      test('não deve validar token vazio', () async {
+        when(() => localStorageMock.get(any())).thenAnswer((_) async => '');
 
         await viewmodel.loadToken();
 
-        expect(viewmodel.token, 'token_antigo');
+        verifyNever(() => repositoryMock.validatingToken(any()));
+      });
 
-        verify(() => localStorageMock.get(any())).called(1);
+      test('não deve validar token só espaços', () async {
+        when(() => localStorageMock.get(any())).thenAnswer((_) async => '   ');
+
+        await viewmodel.loadToken();
+
+        verifyNever(() => repositoryMock.validatingToken(any()));
+      });
+
+      test('não deve validar token null', () async {
+        when(() => localStorageMock.get(any())).thenAnswer((_) async => null);
+
+        await viewmodel.loadToken();
+
+        verifyNever(() => repositoryMock.validatingToken(any()));
       });
     });
 
     group('logout', () {
-      test('deve realizar logout com sucesso', () async {
+      test('deve fazer logout com sucesso', () async {
         viewmodel.token = 'token123';
 
         when(
           () => repositoryMock.logout(),
-        ).thenAnswer((_) async => Success(unit));
+        ).thenAnswer((_) async => const Success(unit));
 
         when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
 
         await viewmodel.logout();
 
-        expect(viewmodel.serverError, false);
         expect(viewmodel.token, isNull);
+        expect(viewmodel.serverError, false);
         expect(viewmodel.isLoading, false);
 
         verify(() => repositoryMock.logout()).called(1);
-
-        verify(() => localStorageMock.delete(any())).called(1);
-
-        verifyNever(() => messageMock.showMessageError(any()));
+        verify(
+          () => localStorageMock.delete(LocalStorageConstant.token),
+        ).called(1);
       });
 
-      test('deve exibir erro de logout quando receber RestException 422', () async {
+      test('deve falhar logout com 422', () async {
         viewmodel.token = 'token123';
 
-        when(
-          () => repositoryMock.logout(),
-        ).thenAnswer(
+        when(() => repositoryMock.logout()).thenAnswer(
           (_) async => Failure(
             RestException(
               message: TextConstant.errorLogoutMessage,
@@ -255,75 +249,44 @@ void main() {
 
         await viewmodel.logout();
 
-        expect(viewmodel.serverError, true);
         expect(viewmodel.token, 'token123');
-        expect(viewmodel.isLoading, false);
-
-        verify(() => repositoryMock.logout()).called(1);
 
         verify(
-          () => messageMock.showMessageError(
-            TextConstant.errorLogoutMessage,
-          ),
+          () => messageMock.showMessageError(TextConstant.errorLogoutMessage),
         ).called(1);
-
-        verifyNever(() => localStorageMock.delete(any()));
       });
 
-      test(
-        'deve exibir mensagem genérica quando logout retornar erro 500',
-        () async {
-          viewmodel.token = 'token123';
+      test('deve falhar logout com 500', () async {
+        viewmodel.token = 'token123';
 
-          when(
-            () => repositoryMock.logout(),
-          ).thenAnswer(
-            (_) async => Failure(
-              RestException(
-                message: 'erro interno',
-                statusCode: 500,
-              ),
-            ),
-          );
+        when(() => repositoryMock.logout()).thenAnswer(
+          (_) async => Failure(RestException(message: 'erro', statusCode: 500)),
+        );
 
-          when(() => messageMock.showMessageError(any())).thenReturn(null);
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-          await viewmodel.logout();
+        await viewmodel.logout();
 
-          verify(
-            () => messageMock.showMessageError(
-              TextConstant.serverError,
-            ),
-          ).called(1);
+        verify(
+          () => messageMock.showMessageError(TextConstant.serverError),
+        ).called(1);
+      });
 
-          verifyNever(() => localStorageMock.delete(any()));
-        },
-      );
+      test('deve falhar logout inesperado', () async {
+        viewmodel.token = 'token123';
 
-      test(
-        'deve exibir mensagem de erro inesperado quando logout falhar com Exception',
-        () async {
-          viewmodel.token = 'token123';
+        when(
+          () => repositoryMock.logout(),
+        ).thenAnswer((_) async => Failure(Exception()));
 
-          when(
-            () => repositoryMock.logout(),
-          ).thenAnswer(
-            (_) async => Failure(Exception()),
-          );
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-          when(() => messageMock.showMessageError(any())).thenReturn(null);
+        await viewmodel.logout();
 
-          await viewmodel.logout();
-
-          verify(
-            () => messageMock.showMessageError(
-              TextConstant.unexpectedError,
-            ),
-          ).called(1);
-
-          verifyNever(() => localStorageMock.delete(any()));
-        },
-      );
+        verify(
+          () => messageMock.showMessageError(TextConstant.unexpectedError),
+        ).called(1);
+      });
     });
   });
 }

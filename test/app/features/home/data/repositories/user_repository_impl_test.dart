@@ -27,11 +27,13 @@ void main() {
         'deve retornar Success<UserEntity> quando buscar usuário com sucesso',
         () async {
           final responseData = {
-            'id': '1',
-            'nome': 'Lázaro Alexandre',
-            'email': 'test@email.com',
-            'dt_cadastro': '04/06/2026 12:00:00',
-            'player_id': 'player-123',
+            'data': {
+              'id': '1',
+              'nome': 'Lázaro Alexandre',
+              'email': 'test@email.com',
+              'dt_cadastro': '04/06/2026 12:00:00',
+              'player_id': 'player-123',
+            },
           };
 
           when(
@@ -193,12 +195,13 @@ void main() {
         'deve retornar Success<UserEntity> quando atualizar playerId com sucesso',
         () async {
           final responseData = {
+            'data':{
             'id': '1',
             'nome': 'Lázaro Alexandre',
             'email': 'test@email.com',
             'dt_cadastro': '04/06/2026 12:00:00',
             'player_id': 'player-456',
-          };
+          }};
 
           when(
             () => clientService.patch(

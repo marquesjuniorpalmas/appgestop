@@ -73,6 +73,16 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
     return _$detailsAsyncAction.run(() => super.details());
   }
 
+  late final _$updatePlayerIdAsyncAction = AsyncAction(
+    'UserViewmodelBase.updatePlayerId',
+    context: context,
+  );
+
+  @override
+  Future<void> updatePlayerId(UpdatePlayerIdParam param) {
+    return _$updatePlayerIdAsyncAction.run(() => super.updatePlayerId(param));
+  }
+
   @override
   String toString() {
     return '''
