@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 
 void main() {
   group('AuthLoginParamMapper', () {
@@ -11,10 +12,7 @@ void main() {
         senha: '123456',
       );
 
-      expect(param.toMap(), {
-        'email': 'user@example.com',
-        'senha': '123456',
-      });
+      expect(param.toMap(), {'email': 'user@example.com', 'senha': '123456'});
     });
 
     test('deve preservar letras maiúsculas do email', () {
@@ -23,10 +21,7 @@ void main() {
         senha: '123456',
       );
 
-      expect(param.toMap(), {
-        'email': 'User@Example.COM',
-        'senha': '123456',
-      });
+      expect(param.toMap(), {'email': 'User@Example.COM', 'senha': '123456'});
     });
 
     test('deve preservar senha vazia', () {
@@ -47,6 +42,14 @@ void main() {
       final result = param.toMap();
 
       expect(result, isA<Map<String, dynamic>>());
+    });
+  });
+
+  group('AuthTokenParamMapper', () {
+    test('deve converter AuthTokenParam para Map', () {
+      final param = AuthTokenParam(token: 'abc123');
+
+      expect(param.toMap(), {'token': 'abc123'});
     });
   });
 }

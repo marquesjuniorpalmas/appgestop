@@ -1,9 +1,10 @@
-import 'package:gestop/app/core/errors/error_handler.dart';
+import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 
 import 'package:mobx/mobx.dart';
@@ -51,7 +52,9 @@ abstract class AuthViewmodelBase with Store {
       },
       (failure) {
         serverError = true;
-        resultMessageService.showMessageError(getErrorMessage(failure));
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
       },
     );
 
@@ -60,10 +63,38 @@ abstract class AuthViewmodelBase with Store {
 
   @action
   Future<void> loadToken() async {
+    isLoading = true;
+
     final storedToken = await localStorageService.get(
       LocalStorageConstant.token,
     );
-    token ??= storedToken?.trim().isEmpty == true ? null : storedToken;
+
+    final cleanedToken = storedToken?.trim();
+    token = (cleanedToken == null || cleanedToken.isEmpty)
+        ? null
+        : cleanedToken;
+
+    if (token != null) {
+      final result = await authRepository.validatingToken(
+        AuthTokenParam(token: token!),
+      );
+
+      result.fold(
+        (success) async {
+          serverError = false;
+
+          if (success != true) {
+            await localStorageService.delete(LocalStorageConstant.token);
+            token = null;
+          }
+        },
+        (failure) {
+          serverError = true;
+        },
+      );
+    }
+
+    isLoading = false;
   }
 
   @action
@@ -78,7 +109,9 @@ abstract class AuthViewmodelBase with Store {
       },
       (failure) {
         serverError = true;
-        resultMessageService.showMessageError(getErrorMessage(failure));
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
       },
     );
     isLoading = false;
