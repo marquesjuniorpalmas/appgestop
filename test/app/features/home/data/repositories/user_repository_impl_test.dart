@@ -28,7 +28,7 @@ void main() {
         () async {
           final responseData = {
             'data': {
-              'id': '1',
+              'id': 1,
               'nome': 'Lázaro Alexandre',
               'email': 'test@email.com',
               'dt_cadastro': '04/06/2026 12:00:00',
@@ -55,7 +55,7 @@ void main() {
           final user = result.getOrNull();
 
           expect(user, isA<UserEntity>());
-          expect(user?.id, '1');
+          expect(user?.id, 1);
           expect(user?.nome, 'Lázaro Alexandre');
           expect(user?.email, 'test@email.com');
           expect(user?.playerId, 'player-123');
@@ -196,7 +196,7 @@ void main() {
         () async {
           final responseData = {
             'data':{
-            'id': '1',
+            'id': 1,
             'nome': 'Lázaro Alexandre',
             'email': 'test@email.com',
             'dt_cadastro': '04/06/2026 12:00:00',
