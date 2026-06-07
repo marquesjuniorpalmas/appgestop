@@ -1,12 +1,38 @@
+import 'package:dio/dio.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 
-String getErrorMessage(Object failure) {
-  if (failure is RestException) {
-    if (failure.statusCode == 500) return TextConstant.serverError;
+class ErrorHandler {
+  static RestException handleDioException(
+    DioException e,
+    String? customMessage,
+  ) {
+    final statusCode = e.response?.statusCode ?? 500;
 
-    return failure.message;
+    switch (statusCode) {
+      case 422:
+        return RestException(
+          message: customMessage ?? TextConstant.errorServerMessage,
+          statusCode: statusCode,
+        );
+
+      case 401:
+        return RestException(
+          message: TextConstant.errorSessionLoginMessage,
+          statusCode: statusCode,
+        );
+
+      case 403:
+        return RestException(
+          message: TextConstant.errorForbiddenMessage,
+          statusCode: statusCode,
+        );
+
+      default:
+        return RestException(
+          message: TextConstant.errorServerMessage,
+          statusCode: statusCode,
+        );
+    }
   }
-
-  return TextConstant.unexpectedError;
 }

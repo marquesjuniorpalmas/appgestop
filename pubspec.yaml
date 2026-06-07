@@ -29,6 +29,7 @@ dependencies:
   flutter_native_splash: ^2.4.7
   equatable: ^2.0.8
   result_dart: ^2.2.0
+  intl: ^0.20.2
 
 flutter_native_splash:
   color: "#ffffff"

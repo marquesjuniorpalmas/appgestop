@@ -10,7 +10,5 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-
   runApp(const AppWidget());
 }

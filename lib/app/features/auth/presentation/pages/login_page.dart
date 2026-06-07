@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_login_form_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
 class LoginPage extends StatefulWidget {
@@ -18,12 +20,29 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final authController = Injector.get<AuthController>();
+  final userController = Injector.get<UserController>();
 
   final emailEC = TextEditingController();
 
   final passwordEC = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    init();
+  }
+
+  Future<void> init() async {
+    await authController.load();
+    if (authController.isTokenValid) {
+      await userController.details();
+      context.go('/home');
+    } else {
+      context.go('/login');
+    }
+  }
 
   @override
   void dispose() {
@@ -36,12 +55,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: RefreshIndicator(
-        onRefresh: () async {
-          await authController.load();
-          if (authController.isTokenValid) {
-            debugPrint('Token Válido: ${authController.isTokenValid}');
-          }
-        },
+        onRefresh: () async => await init(),
         child: LayoutBuilder(
           builder: (context, constraints) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -91,9 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                                     if (authController.isLoading == false) {
                                       await authController.load();
                                       if (authController.isTokenValid) {
-                                        debugPrint(
-                                          'Token Válido: ${authController.isTokenValid}',
-                                        );
+                                        context.go('/home');
                                       }
                                     }
                                   }
