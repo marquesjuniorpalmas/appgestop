@@ -6,6 +6,8 @@ import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
+import 'package:gestop/app/features/home/presentation/widgets/forms/user_update_palyer_id_form.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
@@ -19,6 +21,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final authController = Injector.get<AuthController>();
   final userController = Injector.get<UserController>();
+  final formKey = GlobalKey<FormState>();
+  final playerIdEC = TextEditingController();
 
   @override
   void initState() {
@@ -36,6 +40,12 @@ class _HomePageState extends State<HomePage> {
       await authController.logout();
       context.go('/login');
     }
+  }
+
+  @override
+  void dispose() {
+    playerIdEC.dispose();
+    super.dispose();
   }
 
   @override
@@ -97,36 +107,81 @@ class _HomePageState extends State<HomePage> {
                       horizontal: SizeToken.md,
                       vertical: SizeToken.lg,
                     ),
-                    child: Observer(
-                      builder: (_) {
-                        if (userController.isLoading) {
-                          return Center(child: CircularProgressIndicator());
-                        }
-                        return Column(
-                          spacing: SizeToken.xxs,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Column(
+                      spacing: SizeToken.sm,
+                      children: [
+                        Column(
+                          spacing: SizeToken.xs,
                           children: [
-                            TextBodyB1Dark(
-                              text: "Nome: ${userController.user?.nome}",
+                            TextHeadlineH2(text: 'Atualizar o Player ID'),
+                            UserUpdatePalyerIdForm(
+                              formKey: formKey,
+                              playerIdEC: playerIdEC,
                             ),
-                            TextBodyB1Dark(
-                              text: "E-mail: ${userController.user?.email}",
-                            ),
-                            TextBodyB1Dark(
-                              text:
-                                  "Player ID: ${userController.user?.playerId}",
-                            ),
-                            TextBodyB1Dark(
-                              text:
-                                  "Cadastrado em: ${userController.user?.dtCadastro}",
-                            ),
-                            TextBodyB1Dark(
-                              text: "Token ${authController.isTokenValid}",
+                            Observer(
+                              builder: (_) {
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: ButtonSmallDark(
+                                    isLoading: userController.isLoading,
+                                    text: TextConstant.loggin,
+                                    onPressed: () async {
+                                      if (formKey.currentState?.validate() ??
+                                          false) {
+                                        final data = UpdatePlayerIdParam(
+                                          playerId: playerIdEC.text,
+                                        );
+                                        try {
+                                          await userController.updatePlayerId(
+                                            data,
+                                          );
+                                        } finally {
+                                          if (authController.isLoading ==
+                                              false) {
+                                            await init();
+                                          }
+                                        }
+                                      }
+                                    },
+                                  ),
+                                );
+                              },
                             ),
                           ],
-                        );
-                      },
+                        ),
+
+                        Observer(
+                          builder: (_) {
+                            if (userController.isLoading) {
+                              return Center(child: CircularProgressIndicator());
+                            }
+                            return Column(
+                              spacing: SizeToken.xxs,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextBodyB1Dark(
+                                  text: "Nome: ${userController.user?.nome}",
+                                ),
+                                TextBodyB1Dark(
+                                  text: "E-mail: ${userController.user?.email}",
+                                ),
+                                TextBodyB1Dark(
+                                  text:
+                                      "Player ID: ${userController.user?.playerId}",
+                                ),
+                                TextBodyB1Dark(
+                                  text:
+                                      "Cadastrado em: ${userController.user?.dtCadastro}",
+                                ),
+                                TextBodyB1Dark(
+                                  text: "Token ${authController.isTokenValid}",
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
                     ),
                   ),
                 ],
