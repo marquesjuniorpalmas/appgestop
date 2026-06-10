@@ -161,7 +161,7 @@ class _HomePageState extends State<HomePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 TextBodyB1Dark(
-                                  text: "Nome: ${userController.user?.nome}",
+                                  text: "Nome: ${userController.user?.name}",
                                 ),
                                 TextBodyB1Dark(
                                   text: "E-mail: ${userController.user?.email}",
@@ -172,7 +172,7 @@ class _HomePageState extends State<HomePage> {
                                 ),
                                 TextBodyB1Dark(
                                   text:
-                                      "Cadastrado em: ${userController.user?.dtCadastro}",
+                                      "Cadastrado em: ${userController.user?.createdAt}",
                                 ),
                                 TextBodyB1Dark(
                                   text: "Token ${authController.isTokenValid}",

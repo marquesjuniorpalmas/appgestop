@@ -10,21 +10,21 @@ void main() {
         () {
           final json = {
             'id': 1,
-            'nome': 'Lázaro Alexandre',
+            'name': 'Lázaro Alexandre',
             'email': 'test@email.com',
-            'dt_cadastro': '04/06/2026 12:00:00',
+            'created_at': '04/06/2026 12:00:00',
             'player_id': 'player-123',
           };
 
           final result = UserModel.fromJson(json);
 
           expect(result.id, 1);
-          expect(result.nome, 'Lázaro Alexandre');
+          expect(result.name, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, 'player-123');
 
           expect(
-            result.dtCadastro,
+            result.createdAt,
             DateFormat(
               'dd/MM/yyyy HH:mm:ss',
             ).parse('04/06/2026 12:00:00'),
@@ -37,20 +37,20 @@ void main() {
         () {
           final json = {
             'id': 1,
-            'nome': 'Lázaro Alexandre',
+            'name': 'Lázaro Alexandre',
             'email': 'test@email.com',
-            'dt_cadastro': '04/06/2026 12:00:00',
+            'created_at': '04/06/2026 12:00:00',
           };
 
           final result = UserModel.fromJson(json);
 
           expect(result.id, 1);
-          expect(result.nome, 'Lázaro Alexandre');
+          expect(result.name, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, isNull);
 
           expect(
-            result.dtCadastro,
+            result.createdAt,
             DateFormat(
               'dd/MM/yyyy HH:mm:ss',
             ).parse('04/06/2026 12:00:00'),
@@ -59,13 +59,13 @@ void main() {
       );
 
       test(
-        'deve lançar FormatException quando dt_cadastro for inválida',
+        'deve lançar FormatException quando created_at for inválida',
         () {
           final json = {
             'id': 1,
-            'nome': 'Lázaro Alexandre',
+            'name': 'Lázaro Alexandre',
             'email': 'test@email.com',
-            'dt_cadastro': 'data-invalida',
+            'created_at': 'data-invalida',
             'player_id': 'player-123',
           };
 
@@ -87,9 +87,9 @@ void main() {
 
           final model = UserModel(
             id: 1,
-            nome: 'Lázaro Alexandre',
+            name: 'Lázaro Alexandre',
             email: 'test@email.com',
-            dtCadastro: date,
+            createdAt: date,
             playerId: 'player-123',
           );
 
@@ -99,9 +99,9 @@ void main() {
             result,
             {
               'id': 1,
-              'nome': 'Lázaro Alexandre',
+              'name': 'Lázaro Alexandre',
               'email': 'test@email.com',
-              'dt_cadastro': date.toIso8601String(),
+              'created_at': date.toIso8601String(),
               'player_id': 'player-123',
             },
           );
@@ -113,9 +113,9 @@ void main() {
         () {
           final model = UserModel(
             id: 1,
-            nome: 'Lázaro Alexandre',
+            name: 'Lázaro Alexandre',
             email: 'test@email.com',
-            dtCadastro: DateFormat(
+            createdAt: DateFormat(
               'dd/MM/yyyy HH:mm:ss',
             ).parse('04/06/2026 12:00:00'),
           );

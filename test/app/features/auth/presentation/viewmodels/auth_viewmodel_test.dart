@@ -49,7 +49,7 @@ void main() {
       setUp(() {
         param = AuthLoginParam(
           email: EmailValueObject('teste@email.com'),
-          senha: '123456',
+          password: '123456',
         );
       });
 
