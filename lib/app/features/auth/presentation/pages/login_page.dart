@@ -97,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
                                 if (formKey.currentState?.validate() ?? false) {
                                   final data = AuthLoginParam(
                                     email: EmailValueObject(emailEC.text),
-                                    senha: passwordEC.text,
+                                    password: passwordEC.text,
                                   );
                                   try {
                                     await authController.login(data);

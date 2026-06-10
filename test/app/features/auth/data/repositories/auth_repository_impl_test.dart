@@ -30,7 +30,7 @@ void main() {
       setUp(() {
         input = AuthLoginParam(
           email: EmailValueObject('test@email.com'),
-          senha: '123456',
+          password: '123456',
         );
       });
 

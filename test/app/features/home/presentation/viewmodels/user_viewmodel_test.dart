@@ -34,10 +34,10 @@ void main() {
       test('deve carregar usuário com sucesso', () async {
         final user = UserEntity(
           id: 1,
-          nome: 'Lázaro Alexandre',
+          name: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-123',
-          dtCadastro: DateTime(2026, 6, 4, 12, 0, 0),
+          createdAt: DateTime(2026, 6, 4, 12, 0, 0),
         );
 
         when(
@@ -51,7 +51,7 @@ void main() {
 
         expect(viewmodel.user, isNotNull);
         expect(viewmodel.user?.id, 1);
-        expect(viewmodel.user?.nome, 'Lázaro Alexandre');
+        expect(viewmodel.user?.name, 'Lázaro Alexandre');
         expect(viewmodel.user?.email, 'test@email.com');
         expect(viewmodel.user?.playerId, 'player-123');
 
@@ -145,10 +145,10 @@ void main() {
       test('deve atualizar playerId com sucesso', () async {
         final user = UserEntity(
           id: 1,
-          nome: 'Lázaro Alexandre',
+          name: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-999',
-          dtCadastro: DateTime(2026, 6, 4, 12, 0, 0),
+          createdAt: DateTime(2026, 6, 4, 12, 0, 0),
         );
 
         when(

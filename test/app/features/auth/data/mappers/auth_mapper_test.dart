@@ -9,34 +9,34 @@ void main() {
     test('deve converter AuthLoginParam para Map', () {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
-        senha: '123456',
+        password: '123456',
       );
 
-      expect(param.toMap(), {'email': 'user@example.com', 'senha': '123456'});
+      expect(param.toMap(), {'email': 'user@example.com', 'password': '123456'});
     });
 
     test('deve preservar letras maiúsculas do email', () {
       final param = AuthLoginParam(
         email: EmailValueObject('User@Example.COM'),
-        senha: '123456',
+        password: '123456',
       );
 
-      expect(param.toMap(), {'email': 'User@Example.COM', 'senha': '123456'});
+      expect(param.toMap(), {'email': 'User@Example.COM', 'password': '123456'});
     });
 
     test('deve preservar senha vazia', () {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
-        senha: '',
+        password: '',
       );
 
-      expect(param.toMap(), {'email': 'user@example.com', 'senha': ''});
+      expect(param.toMap(), {'email': 'user@example.com', 'password': ''});
     });
 
     test('deve retornar Map<String, dynamic>', () {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
-        senha: '123456',
+        password: '123456',
       );
 
       final result = param.toMap();
