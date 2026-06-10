@@ -4,20 +4,20 @@ import 'package:intl/intl.dart';
 class UserModel extends UserEntity {
   const UserModel({
     required super.id,
-    required super.nome,
+    required super.name,
     required super.email,
-    required super.dtCadastro,
+    required super.createdAt,
     super.playerId,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       id: json['id'] as int,
-      nome: json['nome'] as String,
+      name: json['name'] as String,
       email: json['email'] as String,
-      dtCadastro: DateFormat(
+      createdAt: DateFormat(
         'dd/MM/yyyy HH:mm:ss',
-      ).parse(json['dt_cadastro'] as String),
+      ).parse(json['created_at'] as String),
       playerId: json['player_id'] as String?,
     );
   }
@@ -25,9 +25,9 @@ class UserModel extends UserEntity {
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
       'id': id,
-      'nome': nome,
+      'name': name,
       'email': email,
-      'dt_cadastro': dtCadastro.toIso8601String(),
+      'created_at': createdAt.toIso8601String(),
       'player_id': playerId,
     };
   }

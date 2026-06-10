@@ -29,9 +29,9 @@ void main() {
           final responseData = {
             'data': {
               'id': 1,
-              'nome': 'Lázaro Alexandre',
+              'name': 'Lázaro Alexandre',
               'email': 'test@email.com',
-              'dt_cadastro': '04/06/2026 12:00:00',
+              'created_at': '04/06/2026 12:00:00',
               'player_id': 'player-123',
             },
           };
@@ -56,10 +56,10 @@ void main() {
 
           expect(user, isA<UserEntity>());
           expect(user?.id, 1);
-          expect(user?.nome, 'Lázaro Alexandre');
+          expect(user?.name, 'Lázaro Alexandre');
           expect(user?.email, 'test@email.com');
           expect(user?.playerId, 'player-123');
-          expect(user?.dtCadastro, DateTime(2026, 6, 4, 12, 0, 0));
+          expect(user?.createdAt, DateTime(2026, 6, 4, 12, 0, 0));
 
           verify(() => clientService.get(any(), requiresAuth: true)).called(1);
         },
@@ -197,9 +197,9 @@ void main() {
           final responseData = {
             'data':{
             'id': 1,
-            'nome': 'Lázaro Alexandre',
+            'name': 'Lázaro Alexandre',
             'email': 'test@email.com',
-            'dt_cadastro': '04/06/2026 12:00:00',
+            'created_at': '04/06/2026 12:00:00',
             'player_id': 'player-456',
           }};
 
