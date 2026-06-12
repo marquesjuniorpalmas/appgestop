@@ -5,11 +5,25 @@ final class TextConstant {
 
   static String wellcomeBack = 'Bem-vindo de volta';
 
+  static String documentType = 'Tipo de documento';
+
+  static String documentData = 'Dados do documento';
+
+  static String fillOutFormWithFile =
+      'Preencha as informações e envie a foto ou arquivo';
+
   static String accessYourAccount = 'Acesse sua conta para continuar';
 
   static String weAreHappyToSeeYou = 'É sempre um prazer te ver por aqui.';
 
   static String logout = 'Sair';
+
+  static String select = 'Selecione...';
+
+  static String fileFieldTitle = 'Foto / Arquivo do documento';
+  static String observationFieldTitle = 'Observação (opcional)';
+  static String observationFieldDescription =
+      'Ex: Documento um pouco apagado, pode tirar outra foto se necessário';
 
   static String search = 'Pesquisar...';
 
@@ -18,6 +32,11 @@ final class TextConstant {
   static String sucessRegisterAccountMessage = 'Agora você pode fazer login.';
 
   static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
+
+  static String sucessRegisterPessoaDocumentoTitle =
+      'Documento enviado com Sucesso!';
+  static String sucessRegisterPessoaDocumentoMessage =
+      'O seu documento foi enviado com Sucesso!';
 
   static String sucessLoggingAccountMessage =
       'É sempre um prazer te ver por aqui.';
@@ -38,6 +57,9 @@ final class TextConstant {
 
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
+
+  static String errorPessoaDocumentoSaveMessage =
+      'Houve um erro ao savar o documento! Tente novamente.';
 
   static String errorSessionLoginMessage =
       'Sua sessão expirou! Saia e faça login novamente.';
@@ -75,9 +97,12 @@ final class TextConstant {
   //     'Deve conter ao menos 1 caractere especial!\nEx: !@#\$%&*()_+=|<>?{}[]~-';
   // static String passwordFieldNumberError = 'Deve conter ao menos 1 número!';
 
-  //static String maxSizeFile = 'O arquivo deve ter no máximo 10MB';
+  static String maxSizeFile = 'O arquivo deve ter no máximo 10MB';
 
-  static String uploadMedia = 'Upload da Mídia';
+  static String acceptedFileFormats =
+      'Formatos aceitos: JPG, JPEG, PNG, PDF • Máx. 10MB';
+
+  static String uploadMedia = 'Toque para tirar foto ou escolher arquivo';
 
   static String loggin = 'Fazer Login';
 

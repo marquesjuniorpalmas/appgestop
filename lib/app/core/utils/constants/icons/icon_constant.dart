@@ -8,4 +8,5 @@ final class IconConstant {
   static const String success = 'assets/icons/success.svg';
   static const String visibility = 'assets/icons/visibility_on.svg';
   static const String visibilityOff = 'assets/icons/visibility_off.svg';
+  static const String upload = 'assets/icons/upload.svg';
 }

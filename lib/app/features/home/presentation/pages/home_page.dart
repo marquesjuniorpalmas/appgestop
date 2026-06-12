@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
-import 'package:gestop/app/features/home/presentation/widgets/forms/user_update_palyer_id_form.dart';
+import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
@@ -21,8 +23,11 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final authController = Injector.get<AuthController>();
   final userController = Injector.get<UserController>();
+  final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
+  final localUploadController = Injector.get<LocalUploadController>();
   final formKey = GlobalKey<FormState>();
-  final playerIdEC = TextEditingController();
+  final documentTypeEC = TextEditingController();
+  final observationEC = TextEditingController();
 
   @override
   void initState() {
@@ -44,7 +49,8 @@ class _HomePageState extends State<HomePage> {
 
   @override
   void dispose() {
-    playerIdEC.dispose();
+    documentTypeEC.dispose();
+    observationEC.dispose();
     super.dispose();
   }
 
@@ -113,10 +119,14 @@ class _HomePageState extends State<HomePage> {
                         Column(
                           spacing: SizeToken.xs,
                           children: [
-                            TextHeadlineH2(text: 'Atualizar o Player ID'),
-                            UserUpdatePalyerIdForm(
+                            TextHeadlineH2(text: TextConstant.documentData),
+                            TextLabelL3SemiDark(
+                              text: TextConstant.fillOutFormWithFile,
+                            ),
+                            PessoaDocumentoRegisterForm(
                               formKey: formKey,
-                              playerIdEC: playerIdEC,
+                              documentTypeEC: documentTypeEC,
+                              observationEC: observationEC,
                             ),
                             Observer(
                               builder: (_) {
@@ -126,15 +136,20 @@ class _HomePageState extends State<HomePage> {
                                     isLoading: userController.isLoading,
                                     text: TextConstant.loggin,
                                     onPressed: () async {
-                                      if (formKey.currentState?.validate() ??
-                                          false) {
-                                        final data = UpdatePlayerIdParam(
-                                          playerId: playerIdEC.text,
-                                        );
+                                      if ((formKey.currentState?.validate() ??
+                                              false) &&
+                                          localUploadController.file != null) {
+                                        final data =
+                                            PessoaDocumentoRegisterParam(
+                                              observacao: observationEC.text,
+                                              tipoDocumento:
+                                                  documentTypeEC.text,
+                                              documento:
+                                                  localUploadController.file!,
+                                            );
                                         try {
-                                          await userController.updatePlayerId(
-                                            data,
-                                          );
+                                          await pessoaDocumentoController
+                                              .registerMe(data);
                                         } finally {
                                           if (authController.isLoading ==
                                               false) {

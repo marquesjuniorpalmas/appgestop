@@ -1,0 +1,7 @@
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
+import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
+import 'package:result_dart/result_dart.dart';
+
+abstract interface class PessoaDocumentoRepository {
+    AsyncResult<PessoaDocumentoEntity> registerMe(PessoaDocumentoRegisterParam param);
+}
