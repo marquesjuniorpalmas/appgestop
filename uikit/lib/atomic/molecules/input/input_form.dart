@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:uikit/uikit.dart';
 
 class InputForm extends StatelessWidget {
-  final String labelText;
+  final String? labelText;
   final String hintText;
   final int maxLines;
   final TextEditingController controller;
@@ -25,7 +25,7 @@ class InputForm extends StatelessWidget {
 
   const InputForm({
     super.key,
-    required this.labelText,
+    this.labelText,
     required this.hintText,
     this.maxLines = 1,
     required this.controller,
@@ -50,7 +50,9 @@ class InputForm extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: SizeToken.xs,
       children: [
+        if (labelText != null) TextLabelL1Dark(text: labelText.toString()),
         InputDefault(
           enable: enable,
           prefix: prefix,

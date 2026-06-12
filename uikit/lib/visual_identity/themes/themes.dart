@@ -9,8 +9,8 @@ ThemeData get theme => ThemeData(
       appBarTheme: const AppBarTheme(
           titleSpacing: 0,
           toolbarHeight: kToolbarHeight,
-          backgroundColor: Colors.transparent,
-          surfaceTintColor: Colors.transparent),
+          backgroundColor: ColorToken.light,
+          surfaceTintColor: ColorToken.light),
     );
 
 void showCustomModalBottomSheet({

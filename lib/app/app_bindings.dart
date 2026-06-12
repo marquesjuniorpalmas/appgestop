@@ -1,6 +1,8 @@
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
+import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/services/client/client_service_impl.dart';
@@ -12,9 +14,13 @@ import 'package:gestop/app/core/utils/navigator/navigator_global.dart';
 import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
+import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
+import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
-import 'package:gestop/app/features/home/presentation/viewmodels/user_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
 class AppBindings extends ApplicationBindings {
   @override
@@ -36,6 +42,10 @@ class AppBindings extends ApplicationBindings {
       (i) => UserRepositoryImpl(clientService: i()),
     ),
 
+    Bind.singleton<PessoaDocumentoRepository>(
+      (i) => PessoaDocumentoRepositoryImpl(clientService: i()),
+    ),
+
     Bind.singleton(
       (i) => AuthViewmodel(
         authRepository: i(),
@@ -48,7 +58,20 @@ class AppBindings extends ApplicationBindings {
       (i) => UserViewmodel(userRepository: i(), resultMessageService: i()),
     ),
 
+    Bind.lazySingleton(
+      (i) => PessoaDocumentoViewmodel(
+        pessoaDocumentoRepository: i(),
+        resultMessageService: i(),
+      ),
+    ),
+
     Bind.singleton((i) => AuthController(authViewmodel: i())),
     Bind.lazySingleton((i) => UserController(userViewmodel: i())),
+    Bind.lazySingleton(
+      (i) => PessoaDocumentoController(pessoaDocumentoViewmodel: i()),
+    ),
+
+    Bind.lazySingleton((i) => LocalUploadController()),
+    Bind.lazySingleton((i) => SelectInputController()),
   ];
 }

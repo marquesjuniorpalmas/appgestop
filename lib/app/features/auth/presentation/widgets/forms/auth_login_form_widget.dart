@@ -32,7 +32,6 @@ class AuthLoginFormWidget extends StatelessWidget {
             hintText: TextConstant.email,
             controller: emailEC,
             textInputAction: TextInputAction.next,
-            labelText: TextConstant.email,
             prefixIcon: IconConstant.person,
             validator: Validatorless.multiple([
               Validatorless.email(TextConstant.emailFieldError),
@@ -46,7 +45,6 @@ class AuthLoginFormWidget extends StatelessWidget {
                 controller: passwordEC,
                 prefixIcon: IconConstant.lock,
                 textInputAction: TextInputAction.done,
-                labelText: TextConstant.password,
                 obscureText: visiblityFieldController.isVisible,
                 sufixOnTap: visiblityFieldController.toggleVisibility,
                 sufixIcon: visiblityFieldController.isVisible
