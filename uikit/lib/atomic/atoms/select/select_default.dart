@@ -60,7 +60,7 @@ class SelectDefault extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<dynamic>(
-      value: value,
+      initialValue: value,
       validator: validator,
       isExpanded: true,
       items: items,
