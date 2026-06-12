@@ -5,7 +5,7 @@ import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/mappers/user_player_id_mapper.dart';
 import 'package:gestop/app/features/home/data/models/user_model.dart';
-import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
+import 'package:gestop/app/features/home/domain/params/user/update_player_id_param.dart';
 import 'package:result_dart/result_dart.dart';
 
 import 'package:gestop/app/core/services/client/client_service.dart';

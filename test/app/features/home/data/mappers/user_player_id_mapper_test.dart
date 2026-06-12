@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/features/home/data/mappers/user_player_id_mapper.dart';
-import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
+import 'package:gestop/app/features/home/domain/params/user/update_player_id_param.dart';
 
 void main() {
   group('UserPlayerIdMapper', () {

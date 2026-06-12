@@ -6,7 +6,7 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/mappers/user_player_id_mapper.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/entities/user_entity.dart';
-import 'package:gestop/app/features/home/domain/params/update_player_id_param.dart';
+import 'package:gestop/app/features/home/domain/params/user/update_player_id_param.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
