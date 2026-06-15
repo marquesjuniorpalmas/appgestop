@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
@@ -19,6 +20,7 @@ class SplashPage extends StatefulWidget {
 class _SplashPageState extends State<SplashPage> {
   final authController = Injector.get<AuthController>();
   final localStorageService = Injector.get<LocalStorageService>();
+  final userController = Injector.get<UserController>();
 
   @override
   void initState() {
@@ -30,6 +32,8 @@ class _SplashPageState extends State<SplashPage> {
     await authController.load();
 
     if (authController.isTokenValid) {
+      await userController.details();
+      await userController.syncPlayerIdByNotification();
       context.go('/home');
     } else {
       context.go('/login');

@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
-import 'package:gestop/app/features/home/presentation/controller/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -23,6 +24,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final authController = Injector.get<AuthController>();
   final userController = Injector.get<UserController>();
+  final notificacaoController = Injector.get<NotificacaoController>();
+
   final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
   final localUploadController = Injector.get<LocalUploadController>();
   final formKey = GlobalKey<FormState>();
@@ -32,7 +35,6 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    userController.details();
     init();
   }
 
@@ -40,7 +42,7 @@ class _HomePageState extends State<HomePage> {
     await authController.load();
     if (authController.isTokenValid) {
       await userController.details();
-      context.go('/home');
+      await notificacaoController.listMe();
     } else {
       await authController.logout();
       context.go('/login');
@@ -71,15 +73,31 @@ class _HomePageState extends State<HomePage> {
           child: AppBar(
             title: Image.asset(ImageConstant.logoSplash, height: SizeToken.xl),
             actions: [
-              IconButtonLargeDark(
-                onTap: () async {
-                  await authController.load();
-                  if (authController.isTokenValid) {
-                    await authController.logout();
-                  }
-                  context.go('/login');
-                },
-                icon: IconConstant.logout,
+              Row(
+                spacing: SizeToken.sm,
+                children: [
+                  Observer(
+                    builder: (context) {
+                      return IconButtonLargeDark(
+                        number: notificacaoController.lengthNotChecked,
+                        onTap: () {
+                          context.go('/notification');
+                        },
+                        icon: IconConstant.notifications,
+                      );
+                    },
+                  ),
+                  IconButtonLargeDark(
+                    onTap: () async {
+                      await authController.load();
+                      if (authController.isTokenValid) {
+                        await authController.logout();
+                      }
+                      context.go('/login');
+                    },
+                    icon: IconConstant.logout,
+                  ),
+                ],
               ),
             ],
           ),

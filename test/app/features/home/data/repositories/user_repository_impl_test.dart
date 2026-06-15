@@ -59,7 +59,7 @@ void main() {
           expect(user?.name, 'Lázaro Alexandre');
           expect(user?.email, 'test@email.com');
           expect(user?.playerId, 'player-123');
-          expect(user?.createdAt, DateTime(2026, 6, 4, 12, 0, 0));
+          expect(user?.createdAt, '04/06/2026 12:00:00');
 
           verify(() => clientService.get(any(), requiresAuth: true)).called(1);
         },

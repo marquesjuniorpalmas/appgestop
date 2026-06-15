@@ -128,7 +128,7 @@ void main() {
         expect(error.statusCode, 422);
         expect(
           error.message,
-          TextConstant.errorPessoaDocumentoSaveMessage,
+          TextConstant.errorPersonDocumentSaveMessage,
         );
       },
     );

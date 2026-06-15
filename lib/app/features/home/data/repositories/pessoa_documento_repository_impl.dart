@@ -31,7 +31,7 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
       });
 
       final Response response = await clientService.post(
-        "${ApiBackend.pessoaDocumento}/registrar-me",
+        "${ApiBackend.personDocument}/registrar-me",
         formData,
         requiresAuth: true,
         contentType: 'multipart/form-data',
@@ -45,7 +45,7 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
       return Failure(
         ErrorHandler.handleDioException(
           e,
-          TextConstant.errorPessoaDocumentoSaveMessage,
+          TextConstant.errorPersonDocumentSaveMessage,
         ),
       );
     }

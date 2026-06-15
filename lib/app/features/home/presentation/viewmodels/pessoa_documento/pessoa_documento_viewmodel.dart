@@ -36,8 +36,8 @@ abstract class PessoaDocumentoViewmodelBase with Store {
       (success) async {
         serverError = false;
         resultMessageService.showMessageSuccess(
-          TextConstant.sucessRegisterPessoaDocumentoTitle,
-          TextConstant.sucessRegisterPessoaDocumentoMessage,
+          TextConstant.sucessRegisterDocumentTitle,
+          TextConstant.sucessRegisterDocumentMessage,
         );
       },
       (failure) {

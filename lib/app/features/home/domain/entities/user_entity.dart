@@ -7,7 +7,7 @@ class UserEntity extends Equatable {
   final String name;
   final String email;
   final String? playerId;
-  final DateTime createdAt;
+  final String createdAt;
   const UserEntity({
     required this.id,
     required this.name,
