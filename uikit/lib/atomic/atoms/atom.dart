@@ -6,3 +6,4 @@ export 'divider/divider_default.dart';
 export 'content/content_default.dart';
 export 'icon/icon_default.dart';
 export 'select/select_default.dart';
+export 'label/label_default.dart';

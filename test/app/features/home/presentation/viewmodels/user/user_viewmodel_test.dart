@@ -37,7 +37,7 @@ void main() {
           name: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-123',
-          createdAt: DateTime(2026, 6, 4, 12, 0, 0),
+          createdAt: '22:58 08/06/2026',
         );
 
         when(
@@ -148,7 +148,7 @@ void main() {
           name: 'Lázaro Alexandre',
           email: 'test@email.com',
           playerId: 'player-999',
-          createdAt: DateTime(2026, 6, 4, 12, 0, 0),
+          createdAt:'22:58 08/06/2026',
         );
 
         when(

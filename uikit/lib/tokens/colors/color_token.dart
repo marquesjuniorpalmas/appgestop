@@ -4,6 +4,7 @@ final class ColorToken {
   static const Color danger = Color(0xffFE0000);
   static const Color dark = Color(0xff0f0f0f);
   static const Color info = Color(0xfffc7a01);
+  static const Color semiInfo = Color(0xfffff3e8); 
   static const Color semiDark = Color(0xff9e968f);
   static const Color neutral = Color(0xfffaf8f5);
   static const Color light = Color(0xffffffff);

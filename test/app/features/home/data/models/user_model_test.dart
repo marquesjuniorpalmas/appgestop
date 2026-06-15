@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/features/home/data/models/user_model.dart';
-import 'package:intl/intl.dart';
 
 void main() {
   group('UserModel', () {
@@ -22,12 +21,9 @@ void main() {
           expect(result.name, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, 'player-123');
-
           expect(
             result.createdAt,
-            DateFormat(
-              'dd/MM/yyyy HH:mm:ss',
-            ).parse('04/06/2026 12:00:00'),
+            '04/06/2026 12:00:00',
           );
         },
       );
@@ -48,30 +44,99 @@ void main() {
           expect(result.name, 'Lázaro Alexandre');
           expect(result.email, 'test@email.com');
           expect(result.playerId, isNull);
-
           expect(
             result.createdAt,
-            DateFormat(
-              'dd/MM/yyyy HH:mm:ss',
-            ).parse('04/06/2026 12:00:00'),
+            '04/06/2026 12:00:00',
           );
         },
       );
 
       test(
-        'deve lançar FormatException quando created_at for inválida',
+        'deve lançar TypeError quando id for String',
         () {
           final json = {
-            'id': 1,
+            'id': '1',
             'name': 'Lázaro Alexandre',
             'email': 'test@email.com',
-            'created_at': 'data-invalida',
+            'created_at': '04/06/2026 12:00:00',
             'player_id': 'player-123',
           };
 
           expect(
             () => UserModel.fromJson(json),
-            throwsA(isA<FormatException>()),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando name for inválido',
+        () {
+          final json = {
+            'id': 1,
+            'name': 123,
+            'email': 'test@email.com',
+            'created_at': '04/06/2026 12:00:00',
+            'player_id': 'player-123',
+          };
+
+          expect(
+            () => UserModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando email for inválido',
+        () {
+          final json = {
+            'id': 1,
+            'name': 'Lázaro Alexandre',
+            'email': 123,
+            'created_at': '04/06/2026 12:00:00',
+            'player_id': 'player-123',
+          };
+
+          expect(
+            () => UserModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando created_at for inválido',
+        () {
+          final json = {
+            'id': 1,
+            'name': 'Lázaro Alexandre',
+            'email': 'test@email.com',
+            'created_at': 123,
+            'player_id': 'player-123',
+          };
+
+          expect(
+            () => UserModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando player_id for inválido',
+        () {
+          final json = {
+            'id': 1,
+            'name': 'Lázaro Alexandre',
+            'email': 'test@email.com',
+            'created_at': '04/06/2026 12:00:00',
+            'player_id': 123,
+          };
+
+          expect(
+            () => UserModel.fromJson(json),
+            throwsA(isA<TypeError>()),
           );
         },
       );
@@ -81,15 +146,11 @@ void main() {
       test(
         'deve converter UserModel para Map<String, dynamic>',
         () {
-          final date = DateFormat(
-            'dd/MM/yyyy HH:mm:ss',
-          ).parse('04/06/2026 12:00:00');
-
-          final model = UserModel(
+          const model = UserModel(
             id: 1,
             name: 'Lázaro Alexandre',
             email: 'test@email.com',
-            createdAt: date,
+            createdAt: '22:58 08/06/2026',
             playerId: 'player-123',
           );
 
@@ -101,7 +162,7 @@ void main() {
               'id': 1,
               'name': 'Lázaro Alexandre',
               'email': 'test@email.com',
-              'created_at': date.toIso8601String(),
+              'created_at': '22:58 08/06/2026',
               'player_id': 'player-123',
             },
           );
@@ -111,18 +172,25 @@ void main() {
       test(
         'deve converter UserModel para Map com player_id nulo',
         () {
-          final model = UserModel(
+          const model = UserModel(
             id: 1,
             name: 'Lázaro Alexandre',
             email: 'test@email.com',
-            createdAt: DateFormat(
-              'dd/MM/yyyy HH:mm:ss',
-            ).parse('04/06/2026 12:00:00'),
+            createdAt: '22:58 08/06/2026',
           );
 
           final result = model.toJson();
 
-          expect(result['player_id'], isNull);
+          expect(
+            result,
+            {
+              'id': 1,
+              'name': 'Lázaro Alexandre',
+              'email': 'test@email.com',
+              'created_at': '22:58 08/06/2026',
+              'player_id': null,
+            },
+          );
         },
       );
     });

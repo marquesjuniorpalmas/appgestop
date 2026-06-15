@@ -38,6 +38,7 @@ class _LoginPageState extends State<LoginPage> {
     await authController.load();
     if (authController.isTokenValid) {
       await userController.details();
+      await userController.syncPlayerIdByNotification();
       context.go('/home');
     } else {
       context.go('/login');
@@ -105,6 +106,9 @@ class _LoginPageState extends State<LoginPage> {
                                     if (authController.isLoading == false) {
                                       await authController.load();
                                       if (authController.isTokenValid) {
+                                        await userController.details();
+                                        await userController
+                                            .syncPlayerIdByNotification();
                                         context.go('/home');
                                       }
                                     }
