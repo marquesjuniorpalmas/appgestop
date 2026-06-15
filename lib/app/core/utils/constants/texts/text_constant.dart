@@ -8,6 +8,8 @@ final class TextConstant {
   static String documentType = 'Tipo de documento';
 
   static String documentData = 'Dados do documento';
+  static String myNotification = 'Minhas notificações';
+  static String emptyNofification = 'Notificações não encontradas!';
 
   static String fillOutFormWithFile =
       'Preencha as informações e envie a foto ou arquivo';
@@ -33,9 +35,8 @@ final class TextConstant {
 
   static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
 
-  static String sucessRegisterPessoaDocumentoTitle =
-      'Documento enviado com Sucesso!';
-  static String sucessRegisterPessoaDocumentoMessage =
+  static String sucessRegisterDocumentTitle = 'Documento enviado com Sucesso!';
+  static String sucessRegisterDocumentMessage =
       'O seu documento foi enviado com Sucesso!';
 
   static String sucessLoggingAccountMessage =
@@ -58,8 +59,14 @@ final class TextConstant {
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
 
-  static String errorPessoaDocumentoSaveMessage =
+  static String errorPersonDocumentSaveMessage =
       'Houve um erro ao savar o documento! Tente novamente.';
+
+  static String errorNofticationListMessage =
+      'Houve um erro ao listar as notificações! Tente novamente.';
+
+  static String errorNofticationUpdateMessage =
+      'Houve um erro ao atualizar as notificações! Tente novamente.';
 
   static String errorSessionLoginMessage =
       'Sua sessão expirou! Saia e faça login novamente.';

@@ -21,6 +21,7 @@ export 'text/text_label_l4_success.dart';
 export 'text/text_label_l4_secondary.dart';
 export 'text/text_label_l5_dark.dart';
 export 'text/text_label_l5_info.dart';
+export 'text/text_label_l5_light.dart';
 export 'text/text_label_l6_semi_dark.dart';
 
 export 'button/button_small_dark.dart';
@@ -40,6 +41,7 @@ export 'menu/menu_item.dart';
 export 'link/link_see_more.dart';
 
 export 'icon/icon_button_large_dark.dart';
+export 'icon/icon_button_large_info.dart';
 export 'icon/icon_button_large_light.dart';
 export 'icon/icon_button_medium_dark.dart';
 export 'icon/icon_large_dark.dart';
@@ -53,3 +55,5 @@ export 'icon/icon_larger_circular_success.dart';
 export 'popup/pop_up_menu.dart';
 
 export 'pdf/pdf_preview.dart';
+
+export 'label/label_notification.dart';

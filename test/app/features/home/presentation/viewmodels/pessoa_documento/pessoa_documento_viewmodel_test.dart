@@ -77,8 +77,8 @@ void main() {
 
           verify(
             () => messageMock.showMessageSuccess(
-              TextConstant.sucessRegisterPessoaDocumentoTitle,
-              TextConstant.sucessRegisterPessoaDocumentoMessage,
+              TextConstant.sucessRegisterDocumentTitle,
+              TextConstant.sucessRegisterDocumentMessage,
             ),
           ).called(1);
 
@@ -96,7 +96,7 @@ void main() {
           ).thenAnswer(
             (_) async => Failure(
               RestException(
-                message: TextConstant.errorPessoaDocumentoSaveMessage,
+                message: TextConstant.errorPersonDocumentSaveMessage,
                 statusCode: 422,
               ),
             ),
@@ -113,7 +113,7 @@ void main() {
 
           verify(
             () => messageMock.showMessageError(
-              TextConstant.errorPessoaDocumentoSaveMessage,
+              TextConstant.errorPersonDocumentSaveMessage,
             ),
           ).called(1);
 

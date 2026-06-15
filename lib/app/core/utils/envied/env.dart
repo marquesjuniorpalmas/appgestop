@@ -5,4 +5,6 @@ part 'env.g.dart';
 abstract class Env {
   @EnviedField(varName: 'BASE_URL', obfuscate: true)
   static final String baseUrl = _Env.baseUrl;
+  @EnviedField(varName: 'APP_ID', obfuscate: true)
+  static final String appId = _Env.appId;
 }

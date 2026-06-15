@@ -1,5 +1,4 @@
 import 'package:gestop/app/features/home/domain/entities/user_entity.dart';
-import 'package:intl/intl.dart';
 
 class UserModel extends UserEntity {
   const UserModel({
@@ -15,9 +14,7 @@ class UserModel extends UserEntity {
       id: json['id'] as int,
       name: json['name'] as String,
       email: json['email'] as String,
-      createdAt: DateFormat(
-        'dd/MM/yyyy HH:mm:ss',
-      ).parse(json['created_at'] as String),
+      createdAt: json['created_at'] as String,
       playerId: json['player_id'] as String?,
     );
   }
@@ -27,7 +24,7 @@ class UserModel extends UserEntity {
       'id': id,
       'name': name,
       'email': email,
-      'created_at': createdAt.toIso8601String(),
+      'created_at': createdAt,
       'player_id': playerId,
     };
   }
