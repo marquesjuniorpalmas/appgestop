@@ -12,4 +12,9 @@ abstract class SelectInputControllerBase with Store {
   void selectItem(dynamic newValueItem) {
     valueItem = newValueItem;
   }
+
+  @action
+  void clear() {
+    valueItem = null;
+  }
 }

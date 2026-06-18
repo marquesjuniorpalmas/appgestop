@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:pdfx/pdfx.dart';
 
-class PdfPreview extends StatelessWidget {
+class PdfPreview extends StatefulWidget {
   final File? file;
   final String? pdfUrl;
   const PdfPreview({
@@ -14,17 +14,31 @@ class PdfPreview extends StatelessWidget {
   });
 
   @override
+  State<PdfPreview> createState() => _PdfPreviewState();
+}
+
+class _PdfPreviewState extends State<PdfPreview> {
+  late PdfControllerPinch controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    controller = PdfControllerPinch(
+      document: PdfDocument.openFile(widget.file!.path),
+    );
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return PdfViewPinch(
-      controller: file != null
-          ? PdfControllerPinch(
-              document: PdfDocument.openFile(file!.path),
-            )
-          : PdfControllerPinch(
-              document: PdfDocument.openData(
-                Uri.parse(pdfUrl!).data!.contentAsBytes(),
-              ),
-            ),
+      controller: controller,
     );
   }
 }

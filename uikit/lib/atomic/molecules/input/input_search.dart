@@ -16,13 +16,12 @@ class InputSearch extends StatelessWidget {
     required this.prefixIcon,
     this.sufixIcon,
     this.sufixOnTap,
-    this.hasShadowInput = false,
+    this.hasShadowInput = true,
   });
 
   @override
   Widget build(BuildContext context) {
     return InputDefault(
-      
       hintText: hintText,
       prefixIcon: prefixIcon,
       sufixIcon: sufixIcon,

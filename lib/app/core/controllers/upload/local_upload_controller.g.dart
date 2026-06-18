@@ -63,10 +63,22 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
     });
   }
 
+  late final _$isClickedAtom = Atom(
+    name: 'LocalUploadControllerBase.isClicked',
+    context: context,
+  );
+
   @override
-  ObservableFuture<void> pickImageFromCamera() {
-    final _$future = super.pickImageFromCamera();
-    return ObservableFuture<void>(_$future, context: context);
+  bool get isClicked {
+    _$isClickedAtom.reportRead();
+    return super.isClicked;
+  }
+
+  @override
+  set isClicked(bool value) {
+    _$isClickedAtom.reportWrite(value, super.isClicked, () {
+      super.isClicked = value;
+    });
   }
 
   late final _$uploadMediaAsyncAction = AsyncAction(
@@ -79,10 +91,33 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
     return _$uploadMediaAsyncAction.run(() => super.uploadMedia());
   }
 
+  late final _$pickImageFromCameraAsyncAction = AsyncAction(
+    'LocalUploadControllerBase.pickImageFromCamera',
+    context: context,
+  );
+
+  @override
+  Future<void> pickImageFromCamera() {
+    return _$pickImageFromCameraAsyncAction.run(
+      () => super.pickImageFromCamera(),
+    );
+  }
+
   late final _$LocalUploadControllerBaseActionController = ActionController(
     name: 'LocalUploadControllerBase',
     context: context,
   );
+
+  @override
+  dynamic clicked() {
+    final _$actionInfo = _$LocalUploadControllerBaseActionController
+        .startAction(name: 'LocalUploadControllerBase.clicked');
+    try {
+      return super.clicked();
+    } finally {
+      _$LocalUploadControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
 
   @override
   void removeMedia() {
@@ -100,7 +135,8 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
     return '''
 file: ${file},
 isSizeValid: ${isSizeValid},
-isPdf: ${isPdf}
+isPdf: ${isPdf},
+isClicked: ${isClicked}
     ''';
   }
 }

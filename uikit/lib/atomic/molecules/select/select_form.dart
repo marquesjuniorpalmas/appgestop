@@ -44,7 +44,7 @@ class SelectForm extends StatelessWidget {
     this.errorShadow = false,
     this.obscureText = false,
     this.inWallpaper = false,
-    this.hasShadowInput = false,
+    this.hasShadowInput = true,
     required this.items,
     required this.onChanged,
   });
@@ -54,11 +54,13 @@ class SelectForm extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: SizeToken.xs,
+      spacing: SizeToken.sm,
       children: [
         if (labelText != null) TextLabelL1Dark(text: labelText.toString()),
         SelectDefault(
+          key: ValueKey(value),
           value: value,
+          borderRadius: SizeToken.md,
           enable: enable,
           prefix: prefix,
           prefixIcon: prefixIcon,

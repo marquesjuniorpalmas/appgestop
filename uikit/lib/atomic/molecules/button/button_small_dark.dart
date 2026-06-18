@@ -16,6 +16,7 @@ class ButtonSmallDark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ButtonDefault(
+      borderRadius: SizeToken.md,
       padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg, vertical: SizeToken.sm),
       backgroundColor: ColorToken.dark,
       onPressed: isLoading ? null : onPressed,

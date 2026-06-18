@@ -33,10 +33,7 @@ class MenuItem extends StatelessWidget {
               padding: paddinIcon != null
                   ? EdgeInsets.symmetric(horizontal: paddinIcon!)
                   : EdgeInsets.zero,
-              child: IconLargeDark(icon: icon),
-            ),
-            const SizedBox(
-              width: SizeToken.sm,
+              child: IconLargeDark(icon: icon,),
             ),
             TextLabelL2Dark(text: text)
           ],

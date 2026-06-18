@@ -41,7 +41,7 @@ class InputForm extends StatelessWidget {
     this.errorShadow = false,
     this.obscureText = false,
     this.inWallpaper = false,
-    this.hasShadowInput = false,
+    this.hasShadowInput = true,
     this.onChanged,
   });
 
@@ -50,10 +50,11 @@ class InputForm extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: SizeToken.xs,
+      spacing: SizeToken.sm,
       children: [
         if (labelText != null) TextLabelL1Dark(text: labelText.toString()),
         InputDefault(
+          borderRadius: SizeToken.md,
           enable: enable,
           prefix: prefix,
           prefixIcon: prefixIcon,

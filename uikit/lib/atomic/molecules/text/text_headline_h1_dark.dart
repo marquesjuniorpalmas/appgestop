@@ -8,6 +8,8 @@ class TextHeadlineH1Dark extends StatelessWidget {
   final bool overflow;
   final Color? color;
   final bool dropShadow;
+  final TextAlign? textAlign;
+
   const TextHeadlineH1Dark({
     super.key,
     this.maxLines,
@@ -15,6 +17,7 @@ class TextHeadlineH1Dark extends StatelessWidget {
     this.overflow = false,
     this.color,
     this.dropShadow = false,
+    this.textAlign,
   });
 
   @override
@@ -25,6 +28,7 @@ class TextHeadlineH1Dark extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
+      textAlign: textAlign,
     );
   }
 }
