@@ -3,35 +3,42 @@ import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:uikit/uikit.dart';
 
 class InputUploadMedia extends StatelessWidget {
   final void Function() onTap;
+  final void Function() onTapClose;
   final String labelText;
   final String hintText;
   final String subHintText;
-  final String icon;
+  final String iconImageUpload;
+  final String iconClose;
   final bool isPdf;
   final File? file;
   final String? fileUrl;
   final String? fileName;
+  final String nameSelectFile;
   const InputUploadMedia({
     super.key,
     required this.onTap,
     required this.labelText,
     required this.hintText,
     required this.subHintText,
-    required this.icon,
+    required this.iconImageUpload,
+    required this.iconClose,
     required this.isPdf,
     this.file,
     this.fileUrl,
     this.fileName,
+    required this.onTapClose,
+    required this.nameSelectFile,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: SizeToken.xs,
+      spacing: SizeToken.sm,
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -39,12 +46,17 @@ class InputUploadMedia extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: DottedBorder(
-            color: ColorToken.semiDark,
+            color: ColorToken.dark.withValues(alpha: 0.25),
             strokeWidth: 1,
+            borderType: BorderType.RRect,
+            radius: const Radius.circular(SizeToken.md),
             dashPattern: const [8, 3],
             child: Container(
               height: 160,
-              color: ColorToken.neutral,
+              decoration: BoxDecoration(
+                color: ColorToken.neutral,
+                borderRadius: BorderRadius.circular(SizeToken.md),
+              ),
               width: double.infinity,
               child: file != null
                   ? Stack(
@@ -55,40 +67,20 @@ class InputUploadMedia extends StatelessWidget {
                               )
                             : Image.file(
                                 File(file!.path),
-                                height: 120,
+                                height: 160,
                                 width: double.infinity,
                                 fit: BoxFit.contain,
                               ),
                         Positioned(
                           top: -10,
                           right: -10,
-                          child: IconSemiLargeSemiDark(
-                            icon: icon,
-                            padding: SizeToken.lg,
-                          ),
-                        ),
-                        Positioned(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  IconSemiLargeSemiDark(
-                                    icon: icon,
-                                    padding: SizeToken.lg,
-                                  ),
-                                  TextLabelL1Dark(
-                                    text: hintText,
-                                  ),
-                                  TextLabelL3SemiDark(
-                                    text: subHintText,
-                                  ),
-                                ],
-                              ),
-                            ],
+                          child: Padding(
+                            padding: const EdgeInsets.all(SizeToken.md),
+                            child: IconButtonMediumInfo(
+                              onTap: onTapClose,
+                              icon: iconClose,
+                              isBackgroundColor: true,
+                            ),
                           ),
                         ),
                       ],
@@ -102,57 +94,43 @@ class InputUploadMedia extends StatelessWidget {
                                   )
                                 : Image.network(
                                     fileUrl!,
-                                    height: 120,
+                                    height: 160,
                                     width: double.infinity,
                                     fit: BoxFit.contain,
                                   ),
                             Positioned(
-                              child: Column(
-                                spacing: SizeToken.sm,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  IconSemiLargeSemiDark(
-                                    icon: icon,
-                                    padding: SizeToken.lg,
-                                  ),
-                                  TextLabelL1Dark(
-                                    text: hintText,
-                                  ),
-                                  TextLabelL3SemiDark(
-                                    text: subHintText,
-                                  ),
-                                ],
+                              top: -10,
+                              right: -10,
+                              child: Padding(
+                                padding: const EdgeInsets.all(SizeToken.md),
+                                child: IconButtonMediumInfo(
+                                  onTap: onTapClose,
+                                  icon: iconClose,
+                                  isBackgroundColor: true,
+                                ),
                               ),
                             ),
                           ],
                         )
-                      : Stack(
+                      : Column(
+                          spacing: SizeToken.sm,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Column(
-                              spacing: SizeToken.sm,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                IconSemiLargeSemiDark(
-                                  icon: icon,
-                                  padding: SizeToken.lg,
-                                ),
-                                TextLabelL1Dark(
-                                  text: hintText,
-                                ),
-                                TextLabelL3SemiDark(
-                                  text: subHintText,
-                                ),
-                              ],
-                            ),
-                            Positioned(
-                              top: -10,
-                              right: -10,
-                              child: IconSemiLargeSemiDark(
-                                icon: icon,
-                                padding: SizeToken.lg,
+                            Padding(
+                              padding:
+                                  const EdgeInsets.only(bottom: SizeToken.xxs),
+                              child: SvgPicture.asset(
+                                iconImageUpload,
+                                height: SizeToken.xl3,
                               ),
+                            ),
+                            TextLabelL2Dark(
+                              text: hintText,
+                            ),
+                            TextLabelL6SemiDark(
+                              text: subHintText,
+                              color: ColorToken.info,
                             ),
                           ],
                         ),
@@ -160,9 +138,20 @@ class InputUploadMedia extends StatelessWidget {
           ),
         ),
         if (file != null || fileUrl != null)
-          TextLabelL3SemiDark(
-            text: fileName.toString(),
-          ),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: nameSelectFile,
+                  style: Style.l6(color: ColorToken.semiDark),
+                ),
+                TextSpan(
+                  text: fileName.toString(),
+                  style: Style.l6(color: ColorToken.info),
+                ),
+              ],
+            ),
+          )
       ],
     );
   }

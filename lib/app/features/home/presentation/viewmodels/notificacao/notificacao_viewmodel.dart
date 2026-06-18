@@ -59,6 +59,13 @@ abstract class NotificacaoViewmodelBase with Store {
     result.fold(
       (success) {
         serverError = false;
+        notifications = notifications
+            ?.map(
+              (notification) => notification.id == param
+                  ? notification.copyWith(checked: 'Y')
+                  : notification,
+            )
+            .toList();
       },
       (failure) {
         serverError = true;

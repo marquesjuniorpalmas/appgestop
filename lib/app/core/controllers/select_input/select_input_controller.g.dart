@@ -44,6 +44,17 @@ mixin _$SelectInputController on SelectInputControllerBase, Store {
   }
 
   @override
+  void clear() {
+    final _$actionInfo = _$SelectInputControllerBaseActionController
+        .startAction(name: 'SelectInputControllerBase.clear');
+    try {
+      return super.clear();
+    } finally {
+      _$SelectInputControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   String toString() {
     return '''
 valueItem: ${valueItem}

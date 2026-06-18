@@ -1,0 +1,160 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_getit/flutter_getit.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
+import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
+import 'package:gestop/app/core/controllers/user/user_controller.dart';
+import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uikit/uikit.dart';
+
+class DocumentPage extends StatefulWidget {
+  const DocumentPage({super.key});
+
+  @override
+  State<DocumentPage> createState() => _DocumentPageState();
+}
+
+class _DocumentPageState extends State<DocumentPage> {
+  final userController = Injector.get<UserController>();
+  final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
+  final localUploadController = Injector.get<LocalUploadController>();
+  final selectInputController = Injector.get<SelectInputController>();
+  final formKey = GlobalKey<FormState>();
+  final documentTypeEC = TextEditingController();
+  final observationEC = TextEditingController();
+  final resultMessageService = Injector.get<ResultMessageService>();
+
+  @override
+  void dispose() {
+    clearForm();
+    super.dispose();
+  }
+
+  void clearForm() {
+    selectInputController.clear();
+    documentTypeEC.clear();
+    observationEC.clear();
+    localUploadController.removeMedia();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: RefreshIndicator(
+        onRefresh: () async => dispose(),
+        child: LayoutBuilder(
+          builder: (context, constraints) => ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            children: [
+              Column(
+                children: [
+                  const SizedBox(height: SizeToken.md),
+                  ContentDefault(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      spacing: SizeToken.lg,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                IconButtonLargeDark(
+                                  onTap: () {
+                                    context.go('/home');
+                                  },
+                                  icon: IconConstant.arrowLeft,
+                                ),
+                                const SizedBox(width: SizeToken.sm),
+                                TextHeadlineH2(
+                                  text: TextConstant.documentData,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        TextLabelL3Dark(text: TextConstant.fillOutFormWithFile),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: SizeToken.sm),
+
+                  DividerDefault(),
+
+                  Padding(
+                    padding: EdgeInsetsGeometry.symmetric(
+                      horizontal: SizeToken.lg,
+                      vertical: SizeToken.md,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      spacing: SizeToken.sm,
+                      children: [
+                        Column(
+                          spacing: SizeToken.lg,
+                          children: [
+                            PessoaDocumentoRegisterForm(
+                              formKey: formKey,
+                              documentTypeEC: documentTypeEC,
+                              observationEC: observationEC,
+                            ),
+
+                            Observer(
+                              builder: (_) {
+                                return SizedBox(
+                                  width: double.infinity,
+                                  child: ButtonSmallDark(
+                                    isLoading:
+                                        pessoaDocumentoController.isLoading,
+                                    text: TextConstant.send,
+                                    onPressed: () async {
+                                      await localUploadController.clicked();
+                                      if ((formKey.currentState?.validate() ??
+                                              false) &&
+                                          localUploadController.file != null) {
+                                        final data =
+                                            PessoaDocumentoRegisterParam(
+                                              observacao: observationEC.text,
+                                              tipoDocumento:
+                                                  documentTypeEC.text,
+                                              documento:
+                                                  localUploadController.file!,
+                                            );
+                                        try {
+                                          await pessoaDocumentoController
+                                              .registerMe(data);
+                                        } finally {
+                                          if (!pessoaDocumentoController
+                                              .isLoading) {
+                                            clearForm();
+                                          }
+                                        }
+                                      }
+                                    },
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: SizeToken.md),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

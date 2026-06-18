@@ -18,12 +18,24 @@ abstract class LocalUploadControllerBase with Store {
   @observable
   bool isPdf = false;
 
+  @observable
+  bool isClicked = false;
+
   File? get selectedFile => file != null ? File(file!.path) : null;
 
   String? get fileName {
     if (file == null) return null;
 
     return file!.path.split('/').last;
+  }
+
+  @action
+  clicked() {
+    if (file == null) {
+      isClicked = true;
+    } else {
+      isClicked = false;
+    }
   }
 
   @action
@@ -50,7 +62,7 @@ abstract class LocalUploadControllerBase with Store {
     }
   }
 
-  @observable
+  @action
   Future<void> pickImageFromCamera() async {
     final ImagePicker picker = ImagePicker();
 
@@ -81,5 +93,6 @@ abstract class LocalUploadControllerBase with Store {
     file = null;
     isSizeValid = true;
     isPdf = false;
+    isClicked = false;
   }
 }

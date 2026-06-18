@@ -2,12 +2,13 @@
 import 'package:flutter/material.dart';
 import 'package:uikit/uikit.dart';
 
-class TextLabelL3SemiDark  extends StatelessWidget {
+class TextLabelL3SemiDark extends StatelessWidget {
   final int? maxLines;
   final String text;
   final bool overflow;
   final Color? color;
-    final bool dropShadow;
+  final bool dropShadow;
+  final TextAlign? textAlign;
 
   const TextLabelL3SemiDark({
     super.key,
@@ -16,6 +17,7 @@ class TextLabelL3SemiDark  extends StatelessWidget {
     this.overflow = false,
     this.color,
     this.dropShadow = false,
+    this.textAlign,
   });
 
   @override
@@ -24,8 +26,9 @@ class TextLabelL3SemiDark  extends StatelessWidget {
       text: text,
       textStyle: Style.l3(color: ColorToken.semiDark),
       overflow: overflow,
+      textAlign: textAlign,
       maxLines: maxLines,
-      dropShadow: dropShadow, 
+      dropShadow: dropShadow,
     );
   }
 }

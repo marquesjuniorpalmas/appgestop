@@ -6,6 +6,7 @@ import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class ListAllNotificationWidget extends StatelessWidget {
   ListAllNotificationWidget({super.key});
@@ -46,11 +47,13 @@ class ListAllNotificationWidget extends StatelessWidget {
                   onTap: item.checked == 'N'
                       ? () async {
                           await notificationController.markAsRead(item.id);
-                          if (notificationController.isLoading == false) {
-                            await notificationController.listMe();
+                          if (item.actionUrl != null) {
+                            launchUrlString(item.actionUrl.toString());
                           }
                         }
-                      : null,
+                      : () => item.actionUrl != null
+                            ? launchUrlString(item.actionUrl.toString())
+                            : null,
                   child: ContentDefault(
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,

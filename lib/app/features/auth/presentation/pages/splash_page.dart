@@ -32,7 +32,9 @@ class _SplashPageState extends State<SplashPage> {
     await authController.load();
 
     if (authController.isTokenValid) {
-      await userController.details();
+      if (userController.user == null) {
+        await userController.details();
+      }
       await userController.syncPlayerIdByNotification();
       context.go('/home');
     } else {

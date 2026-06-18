@@ -10,6 +10,7 @@ import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_login_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -37,7 +38,9 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> init() async {
     await authController.load();
     if (authController.isTokenValid) {
-      await userController.details();
+      if (userController.user == null) {
+        await userController.details();
+      }
       await userController.syncPlayerIdByNotification();
       context.go('/home');
     } else {
@@ -104,9 +107,10 @@ class _LoginPageState extends State<LoginPage> {
                                     await authController.login(data);
                                   } finally {
                                     if (authController.isLoading == false) {
-                                      await authController.load();
                                       if (authController.isTokenValid) {
-                                        await userController.details();
+                                        if (userController.user == null) {
+                                          await userController.details();
+                                        }
                                         await userController
                                             .syncPlayerIdByNotification();
                                         context.go('/home');
@@ -121,8 +125,10 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       SizedBox(height: SizeToken.xxs),
                       LinkSeeMore(
-                        text: TextConstant.forgetPassword,
-                        onTap: () {},
+                        text: TextConstant.helpHere,
+                        onTap: () => launchUrlString(
+                          'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+                        ),
                       ),
                     ],
                   ),

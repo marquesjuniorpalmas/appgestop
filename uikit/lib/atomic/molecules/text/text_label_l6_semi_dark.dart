@@ -2,12 +2,12 @@
 import 'package:flutter/material.dart';
 import 'package:uikit/uikit.dart';
 
-class TextLabelL6SemiDark  extends StatelessWidget {
+class TextLabelL6SemiDark extends StatelessWidget {
   final int? maxLines;
   final String text;
   final bool overflow;
   final Color? color;
-    final bool dropShadow;
+  final bool dropShadow;
 
   const TextLabelL6SemiDark({
     super.key,
@@ -22,7 +22,7 @@ class TextLabelL6SemiDark  extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextDefault(
       text: text,
-      textStyle: Style.l6(color: ColorToken.semiDark),
+      textStyle: Style.l6(color: color ?? ColorToken.semiDark),
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
