@@ -9,9 +9,11 @@ class ModalSheet extends StatelessWidget {
   final String? description;
   final String? cancelText;
   final String? continueText;
+  final String? iconBannerLeft;
+  final String? iconBannerRigth;
   final bool isLoading;
   final void Function()? continueOnTap;
-  final void Function()? cancelcontinueOnTap;
+  final void Function()? cancelOnTap;
 
   const ModalSheet({
     super.key,
@@ -22,7 +24,9 @@ class ModalSheet extends StatelessWidget {
     this.continueText,
     this.isLoading = false,
     this.continueOnTap,
-    this.cancelcontinueOnTap,
+    this.cancelOnTap,
+    this.iconBannerLeft,
+    this.iconBannerRigth,
   });
 
   @override
@@ -38,8 +42,9 @@ class ModalSheet extends StatelessWidget {
           children: [
             Row(
               children: [
-                if(iconBack != null)
-                IconButtonLargeDark(onTap: () => context.pop(), icon: iconBack.toString()),
+                if (iconBack != null)
+                  IconButtonLargeDark(
+                      onTap: () => context.pop(), icon: iconBack.toString()),
                 const SizedBox(
                   width: SizeToken.md,
                 ),
@@ -63,27 +68,28 @@ class ModalSheet extends StatelessWidget {
                       )),
               ],
             ),
-            if (cancelText != null && continueText != null)
+            if (iconBannerLeft != null && iconBannerRigth != null)
               Row(
                 children: [
                   Expanded(
-                      child: ButtonCancel(
-                    text: cancelText!,
-                    onPressed: cancelcontinueOnTap ?? () => context.pop(),
-                  )),
+                    child: ButtonBanner(
+                      text: cancelText.toString(),
+                      icon: iconBannerLeft.toString(),
+                      onPressed: cancelOnTap,
+                    ),
+                  ),
                   const SizedBox(
                     width: SizeToken.md,
                   ),
                   Expanded(
-                    child: ButtonProgress(
-                      key: const Key("confirm"),
-                      isLoading: isLoading,
-                      text: continueText!,
+                    child: ButtonBanner(
+                      text: continueText.toString(),
+                      icon: iconBannerRigth.toString(),
                       onPressed: continueOnTap,
                     ),
-                  )
+                  ),
                 ],
-              )
+              ),
           ],
         ),
       ),

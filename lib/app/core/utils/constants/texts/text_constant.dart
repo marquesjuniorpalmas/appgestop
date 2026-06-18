@@ -1,6 +1,8 @@
 final class TextConstant {
   static String appName = 'Gestop';
 
+  static String openCamera = 'Abrir Câmera';
+  static String openFiles = 'Abrir Arquivos';
   static String subtitleLogo = 'Gestor de Frotas Fácil';
 
   static String helpHere = 'Precisa de ajuda? Clique aqui';

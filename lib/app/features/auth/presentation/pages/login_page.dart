@@ -38,7 +38,9 @@ class _LoginPageState extends State<LoginPage> {
   Future<void> init() async {
     await authController.load();
     if (authController.isTokenValid) {
-      await userController.details();
+      if (userController.user == null) {
+        await userController.details();
+      }
       await userController.syncPlayerIdByNotification();
       context.go('/home');
     } else {
@@ -105,9 +107,10 @@ class _LoginPageState extends State<LoginPage> {
                                     await authController.login(data);
                                   } finally {
                                     if (authController.isLoading == false) {
-                                      await authController.load();
                                       if (authController.isTokenValid) {
-                                        await userController.details();
+                                        if (userController.user == null) {
+                                          await userController.details();
+                                        }
                                         await userController
                                             .syncPlayerIdByNotification();
                                         context.go('/home');

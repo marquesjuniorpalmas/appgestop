@@ -34,7 +34,9 @@ class _HomePageState extends State<HomePage> {
   Future<void> init() async {
     await authController.load();
     if (authController.isTokenValid) {
-      await userController.details();
+      if (userController.user == null) {
+        await userController.details();
+      }
       await notificacaoController.listMe();
     } else {
       await authController.logout();
@@ -120,10 +122,7 @@ class _HomePageState extends State<HomePage> {
               'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
             ),
             logoutOnPressed: () async {
-              await authController.load();
-              if (authController.isTokenValid) {
-                await authController.logout();
-              }
+              await authController.logout();
               context.go('/login');
             },
             nameUser: userController.user?.name ?? '?',

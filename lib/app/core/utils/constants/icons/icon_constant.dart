@@ -5,6 +5,7 @@ final class IconConstant {
   static const String close = 'assets/icons/close.svg';
   static const String editDocument = 'assets/icons/edit_document.svg';
   static const String error = 'assets/icons/error.svg';
+  static const String folder = 'assets/icons/folder.svg';
   static const String help = 'assets/icons/help.svg';
   static const String home = 'assets/icons/home.svg';
   static const String lock = 'assets/icons/lock.svg';
@@ -16,6 +17,7 @@ final class IconConstant {
   static const String notificationsUnread =
       'assets/icons/notifications_unread.svg';
   static const String person = 'assets/icons/person.svg';
+    static const String photoCamera = 'assets/icons/photo_camera.svg';
   static const String search = 'assets/icons/search.svg';
   static const String sms = 'assets/icons/sms.svg';
   static const String success = 'assets/icons/success.svg';

@@ -22,7 +22,7 @@ class SnackBarListview extends SnackBar {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(SizeToken.sm),
+            borderRadius: BorderRadius.circular(SizeToken.lg),
           ),
           dismissDirection: DismissDirection.up,
           duration: const Duration(seconds: 8),
@@ -36,13 +36,13 @@ class SnackBarListview extends SnackBar {
           content: Container(
             padding: const EdgeInsets.symmetric(horizontal: SizeToken.md),
             decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(SizeToken.sm),
+                borderRadius: BorderRadius.circular(SizeToken.lg),
                 color: ColorToken.light,
                 border: Border.all(color: ColorToken.neutral, width: 1.5)),
             child: ListTile(
-              minVerticalPadding: 0,
+              minVerticalPadding: 12,
               contentPadding: EdgeInsets.zero,
-              title: TextLabelL1Dark(text: title),
+              title: TextLabelL4Dark(text: title),
               subtitle: TextBodyB2Dark(
                 text: subtitle,
                 overflow: true,

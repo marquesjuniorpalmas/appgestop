@@ -33,6 +33,7 @@ export 'button/button_small_light.dart';
 export 'button/button_cancel.dart';
 export 'button/button_progress.dart';
 export 'button/button_text_info.dart';
+export 'button/button_banner.dart';
 
 export 'input/input_form.dart';
 export 'input/input_search.dart';

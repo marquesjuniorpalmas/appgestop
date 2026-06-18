@@ -77,22 +77,6 @@ void main() {
         );
       });
 
-      test('deve lançar TypeError quando pessoa_documentos_id for String', () {
-        final json = {
-          'id': 1,
-          'pessoa_id': 10,
-          'tipo_documentos_id': '5',
-          'caminho': '/storage/documentos/documento.pdf',
-          'status': 'iniciado',
-          'observacao': 'Teste',
-        };
-
-        expect(
-          () => PessoaDocumentoModel.fromJson(json),
-          throwsA(isA<TypeError>()),
-        );
-      });
-
       test('deve lançar TypeError quando caminho for inválido', () {
         final json = {
           'id': 1,

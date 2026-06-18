@@ -76,9 +76,11 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                       showCustomModalBottomSheet(
                         context: context,
                         builder: (context) => ModalSheet(
-                          cancelText: TextConstant.camera,
-                          continueText: TextConstant.files,
-                          cancelcontinueOnTap: () {
+                          cancelText: TextConstant.openCamera,
+                          continueText: TextConstant.openFiles,
+                          iconBannerLeft: IconConstant.photoCamera,
+                          iconBannerRigth: IconConstant.folder,
+                          cancelOnTap: () {
                             uploadController.pickImageFromCamera();
                             context.pop();
                           },
@@ -126,7 +128,7 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
             hintText: TextConstant.observationFieldDescription,
             controller: observationEC,
             textInputAction: TextInputAction.done,
-            maxLines: 6,
+            maxLines: 5,
           ),
         ],
       ),

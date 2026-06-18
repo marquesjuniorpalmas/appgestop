@@ -32,6 +32,8 @@ abstract class AuthViewmodelBase with Store {
   @observable
   bool serverError = false;
 
+  bool hasTokenBeenValidated = false;
+
   @action
   Future<void> login(AuthLoginParam data) async {
     isLoading = true;
@@ -42,6 +44,7 @@ abstract class AuthViewmodelBase with Store {
       (success) async {
         serverError = false;
         token = success;
+        hasTokenBeenValidated = true;
 
         await localStorageService.put(LocalStorageConstant.token, success);
 
@@ -63,6 +66,10 @@ abstract class AuthViewmodelBase with Store {
 
   @action
   Future<void> loadToken() async {
+    if (hasTokenBeenValidated) {
+      return;
+    }
+
     isLoading = true;
 
     final storedToken = await localStorageService.get(
@@ -94,6 +101,7 @@ abstract class AuthViewmodelBase with Store {
       );
     }
 
+    hasTokenBeenValidated = true;
     isLoading = false;
   }
 
@@ -106,6 +114,7 @@ abstract class AuthViewmodelBase with Store {
         await localStorageService.delete(LocalStorageConstant.token);
         serverError = false;
         token = null;
+        hasTokenBeenValidated = false;
       },
       (failure) {
         serverError = true;

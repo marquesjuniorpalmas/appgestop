@@ -4,6 +4,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
+import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
@@ -27,6 +28,7 @@ class _DocumentPageState extends State<DocumentPage> {
   final formKey = GlobalKey<FormState>();
   final documentTypeEC = TextEditingController();
   final observationEC = TextEditingController();
+  final resultMessageService = Injector.get<ResultMessageService>();
 
   @override
   void dispose() {
@@ -71,7 +73,9 @@ class _DocumentPageState extends State<DocumentPage> {
                                   icon: IconConstant.arrowLeft,
                                 ),
                                 const SizedBox(width: SizeToken.sm),
-                                TextHeadlineH2(text: TextConstant.documentData),
+                                TextHeadlineH2(
+                                  text: TextConstant.documentData,
+                                ),
                               ],
                             ),
                           ],
@@ -129,7 +133,7 @@ class _DocumentPageState extends State<DocumentPage> {
                                               .registerMe(data);
                                         } finally {
                                           if (!pessoaDocumentoController
-                                                  .isLoading) {
+                                              .isLoading) {
                                             clearForm();
                                           }
                                         }

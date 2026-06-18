@@ -19,4 +19,22 @@ class NotificacaoEntity extends Equatable {
 
   @override
   List<Object?> get props => [id, subject, message, dtMessage, actionUrl, checked];
+
+  NotificacaoEntity copyWith({
+    int? id,
+    String? subject,
+    String? message,
+    String? dtMessage,
+    String? actionUrl,
+    String? checked,
+  }) {
+    return NotificacaoEntity(
+      id: id ?? this.id,
+      subject: subject ?? this.subject,
+      message: message ?? this.message,
+      dtMessage: dtMessage ?? this.dtMessage,
+      actionUrl: actionUrl ?? this.actionUrl,
+      checked: checked ?? this.checked,
+    );
+  }
 }
