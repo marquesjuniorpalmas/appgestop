@@ -5,6 +5,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
+import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/list/list_type_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:go_router/go_router.dart';
@@ -15,6 +16,7 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController documentTypeEC;
   final TextEditingController observationEC;
+  final localUploadController = Injector.get<LocalUploadController>();
 
   PessoaDocumentoRegisterForm({
     super.key,
@@ -36,7 +38,9 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
           Observer(
             builder: (context) {
               return SelectForm(
+                prefixIcon: IconConstant.arrowDropDownCircle,
                 labelText: TextConstant.documentType,
+                errorShadow: false,
                 value: selectInputController.valueItem,
                 hintText: TextConstant.select,
                 controller: documentTypeEC,
@@ -44,10 +48,10 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                 items: ListTypeConstant.documentType.map((String item) {
                   return DropdownMenuItem<String>(
                     value: item,
-                    child: TextLabelL3Dark(text: item),
+                    child: TextBodyB1Dark(text: item),
                   );
                 }).toList(),
-               validator: Validatorless.required(TextConstant.fieldError),
+                validator: Validatorless.required(TextConstant.fieldError),
                 onChanged: (value) {
                   selectInputController.selectItem(value);
                   documentTypeEC.text = value ?? '';
@@ -60,10 +64,14 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: SizeToken.xxs,
+                spacing: SizeToken.sm,
                 children: [
                   InputUploadMedia(
+                    nameSelectFile: TextConstant.fileSelected,
+                    onTapClose: () => localUploadController.removeMedia(),
+                    iconClose: IconConstant.close,
                     file: uploadController.selectedFile,
+                    fileName: uploadController.fileName,
                     onTap: () {
                       showCustomModalBottomSheet(
                         context: context,
@@ -84,12 +92,31 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                     labelText: TextConstant.fileFieldTitle,
                     hintText: TextConstant.uploadMedia,
                     subHintText: TextConstant.acceptedFileFormats,
-                    icon: IconConstant.upload,
+                    iconImageUpload: ImageConstant.cameraFront,
                     isPdf: uploadController.isPdf,
                   ),
-                  uploadController.isSizeValid
-                      ? SizedBox.shrink()
-                      : TextBodyB2Danger(text: TextConstant.maxSizeFile),
+                  if (!uploadController.isSizeValid)
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: TextConstant.maxSizeFile,
+                            style: Style.l6(color: ColorToken.danger),
+                          ),
+                        ],
+                      ),
+                    ),
+                  if (localUploadController.isClicked)
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: TextConstant.fieldError,
+                            style: Style.l6(color: ColorToken.danger),
+                          ),
+                        ],
+                      ),
+                    ),
                 ],
               );
             },
@@ -99,6 +126,7 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
             hintText: TextConstant.observationFieldDescription,
             controller: observationEC,
             textInputAction: TextInputAction.done,
+            maxLines: 6,
           ),
         ],
       ),

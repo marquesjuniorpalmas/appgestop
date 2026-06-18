@@ -26,15 +26,18 @@ class InputDefault extends StatelessWidget {
   final bool enable;
   final bool errorShadow;
   final bool hasShadowInput;
+  final double? borderRadius;
   const InputDefault({
     super.key,
     this.prefixIcon,
     this.prefix,
     this.sufixIcon,
+    this.inWallpaper = false,
     this.onTap,
     this.keyBoardType,
     required this.hintText,
     this.maxLines = 1,
+    this.obscureText = false,
     this.focusNode,
     this.textInputAction,
     this.inputFormatters,
@@ -47,16 +50,15 @@ class InputDefault extends StatelessWidget {
     this.isTextActive = false,
     this.enable = true,
     this.errorShadow = false,
-    this.obscureText = false,
-    this.inWallpaper = false,
     this.hasShadowInput = false,
+    this.borderRadius,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(SizeToken.lg),
+          borderRadius: BorderRadius.circular(borderRadius ?? SizeToken.lg),
           boxShadow: hasShadowInput
               ? [
                   BoxShadow(
@@ -111,14 +113,14 @@ class InputDefault extends StatelessWidget {
                       )
                 : const SizedBox.shrink(),
           ),
-          
           prefixIcon: isTextActive
               ? const Padding(
                   padding: EdgeInsetsGeometry.only(right: SizeToken.sm))
               : Padding(
                   padding: EdgeInsets.only(
                       right: paddingLeftPrefix != null ? paddingLeftPrefix! : 0,
-                      left: SizeToken.lg, bottom: 3),
+                      left: prefixIcon != null? SizeToken.lg: SizeToken.sm,
+                      bottom: 3),
                   child: prefixIcon != null
                       ? IconLargeSemiDark(
                           icon: prefixIcon!,
@@ -126,35 +128,35 @@ class InputDefault extends StatelessWidget {
                         )
                       : const SizedBox.shrink(),
                 ),
-          focusedBorder: const OutlineInputBorder(
+          focusedBorder:  OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
-          errorBorder: const OutlineInputBorder(
+          errorBorder:  OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
-          enabledBorder: const OutlineInputBorder(
+          enabledBorder:  OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
-          disabledBorder: const OutlineInputBorder(
+          disabledBorder:  OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),
-          focusedErrorBorder: const OutlineInputBorder(
+          focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
-            borderSide: BorderSide(color: ColorToken.danger, width: 1),
+            borderSide: const BorderSide(color: ColorToken.danger, width: 1),
           ),
           errorStyle: errorShadow
               ? Style.b2(
@@ -169,9 +171,9 @@ class InputDefault extends StatelessWidget {
                   ],
                 )
               : Style.b2(color: ColorToken.danger),
-          border: const OutlineInputBorder(
+          border:  OutlineInputBorder(
             borderRadius: BorderRadius.all(
-              Radius.circular(SizeToken.lg),
+              Radius.circular(borderRadius ?? SizeToken.lg),
             ),
             borderSide: BorderSide.none,
           ),

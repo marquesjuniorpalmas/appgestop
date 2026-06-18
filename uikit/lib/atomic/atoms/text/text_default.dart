@@ -9,6 +9,10 @@ class TextDefault extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
   final bool dropShadow;
+  final TextDecoration? decoration;
+  final Color? decorationColor;
+  final double? decorationThickness;
+
   const TextDefault({
     super.key,
     required this.text,
@@ -17,6 +21,9 @@ class TextDefault extends StatelessWidget {
     this.maxLines,
     this.textAlign,
     this.dropShadow = false,
+    this.decoration,
+    this.decorationColor,
+    this.decorationThickness,
   });
 
   @override
@@ -25,17 +32,22 @@ class TextDefault extends StatelessWidget {
       text,
       softWrap: true,
       overflow: overflow ? TextOverflow.ellipsis : null,
-      style: dropShadow
-          ? textStyle.copyWith(
-              shadows: const [
-                Shadow(
-                  offset: Offset(0, 0),
-                  blurRadius: 50,
-                  color: ColorToken.dark,
-                ),
-              ],
-            )
-          : textStyle,
+      style: (dropShadow
+              ? textStyle.copyWith(
+                  shadows: const [
+                    Shadow(
+                      offset: Offset(0, 0),
+                      blurRadius: 50,
+                      color: ColorToken.dark,
+                    ),
+                  ],
+                )
+              : textStyle)
+          .copyWith(
+        decoration: decoration,
+        decorationColor: decorationColor,
+        decorationThickness: decorationThickness,
+      ),
       maxLines: maxLines,
       textAlign: textAlign,
     );

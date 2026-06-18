@@ -62,7 +62,7 @@ class _NotificationPageState extends State<NotificationPage> {
                             Row(
                               children: [
                                 IconButtonLargeDark(
-                                  onTap: () async {
+                                  onTap: () {
                                     context.go('/home');
                                   },
                                   icon: IconConstant.arrowLeft,

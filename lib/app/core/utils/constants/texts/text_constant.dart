@@ -1,9 +1,23 @@
 final class TextConstant {
+  static String appName = 'Gestop';
+
   static String subtitleLogo = 'Gestor de Frotas Fácil';
 
-  static String forgetPassword = 'Esqueceu sua senha? Clique aqui';
+  static String helpHere = 'Precisa de ajuda? Clique aqui';
 
   static String wellcomeBack = 'Bem-vindo de volta';
+  static String myDocuments = 'Meus Documentos';
+  static String help = 'Ajuda';
+  static String home = 'Home';
+
+  static String wellcomeUser(String name) => 'Bem-vindo, $name!';
+
+  static String subtitleWellcome =
+      'Acesse seus documentos, notificações ou obtenha ajuda.';
+
+  static String loading = 'Carregando...';
+
+  static String goLoging = 'Faça login novamente ;)';
 
   static String documentType = 'Tipo de documento';
 
@@ -12,7 +26,7 @@ final class TextConstant {
   static String emptyNofification = 'Notificações não encontradas!';
 
   static String fillOutFormWithFile =
-      'Preencha as informações e envie a foto ou arquivo';
+      'Preencha as informações abaixo e envie a foto ou arquivo.';
 
   static String accessYourAccount = 'Acesse sua conta para continuar';
 
@@ -23,6 +37,8 @@ final class TextConstant {
   static String select = 'Selecione...';
 
   static String fileFieldTitle = 'Foto / Arquivo do documento';
+  static String fileSelected = 'Arquivo selecionado: ';
+
   static String observationFieldTitle = 'Observação (opcional)';
   static String observationFieldDescription =
       'Ex: Documento um pouco apagado, pode tirar outra foto se necessário';
@@ -34,6 +50,7 @@ final class TextConstant {
   static String sucessRegisterAccountMessage = 'Agora você pode fazer login.';
 
   static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
+  static String send = 'Enviar';
 
   static String sucessRegisterDocumentTitle = 'Documento enviado com Sucesso!';
   static String sucessRegisterDocumentMessage =

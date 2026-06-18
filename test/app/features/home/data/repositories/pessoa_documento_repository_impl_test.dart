@@ -60,7 +60,6 @@ void main() {
               'data': {
                 'id': 1,
                 'pessoa_id': 10,
-                'pessoa_documentos_id': 5,
                 'caminho': '/storage/documentos/teste.pdf',
                 'status': 'iniciado',
                 'observacao': 'Observação teste',
@@ -77,7 +76,6 @@ void main() {
 
         expect(entity?.id, 1);
         expect(entity?.pessoaId, 10);
-        expect(entity?.pessoaDocumentosId, 5);
         expect(entity?.caminho, '/storage/documentos/teste.pdf');
         expect(
           entity?.status,

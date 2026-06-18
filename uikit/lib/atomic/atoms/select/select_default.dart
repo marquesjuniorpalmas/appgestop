@@ -27,17 +27,21 @@ class SelectDefault extends StatelessWidget {
   final bool enable;
   final bool errorShadow;
   final bool hasShadowInput;
+  final double? borderRadius;
   final List<DropdownMenuItem<dynamic>> items;
 
   const SelectDefault({
     super.key,
+    this.value,
     this.prefixIcon,
     this.prefix,
     this.sufixIcon,
+    this.inWallpaper = false,
     this.onTap,
     this.keyBoardType,
     required this.hintText,
     this.maxLines = 1,
+    this.obscureText = false,
     this.focusNode,
     this.textInputAction,
     this.inputFormatters,
@@ -50,136 +54,178 @@ class SelectDefault extends StatelessWidget {
     this.isTextActive = false,
     this.enable = true,
     this.errorShadow = false,
-    this.obscureText = false,
-    this.inWallpaper = false,
     this.hasShadowInput = false,
-    this.value,
+    this.borderRadius,
     required this.items,
   });
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<dynamic>(
+    return FormField<dynamic>(
       initialValue: value,
       validator: validator,
-      isExpanded: true,
-      items: items,
-      onChanged: enable ? onChanged : null,
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: ColorToken.neutral,
-        contentPadding: const EdgeInsets.all(SizeToken.sm),
-        isDense: true,
-        prefixText: prefix,
-        prefixStyle: Style.b1(color: ColorToken.dark),
-        prefixIconConstraints: const BoxConstraints(
-          minWidth: 0,
-          minHeight: 0,
-        ),
-        suffixIconConstraints: const BoxConstraints(
-          minWidth: 0,
-          minHeight: 0,
-        ),
-        suffixIcon: Padding(
-          padding: EdgeInsets.only(
-            right: sufixIcon != null ? SizeToken.sm : SizeToken.md,
-            left: sufixIcon != null ? 0 : SizeToken.xxs,
-          ),
-          child: sufixIcon != null
-              ? isTextActive
-                    ? IconLargeDark(
-                        onTap: sufixOnTap,
-                        icon: sufixIcon!,
-                        isNarrow: true,
-                      )
-                    : IconLargeSemiDark(
-                        onTap: sufixOnTap,
-                        icon: sufixIcon!,
-                        padding: SizeToken.sm,
-                      )
-              : const SizedBox.shrink(),
-        ),
-        prefixIcon: isTextActive
-            ? const Padding(
-                padding: EdgeInsets.only(right: SizeToken.sm),
-              )
-            : Padding(
-                padding: EdgeInsets.only(
-                  right: paddingLeftPrefix ?? 0,
-                  left: SizeToken.lg,
-                  bottom: 3,
-                ),
-                child: prefixIcon != null
-                    ? IconLargeSemiDark(
-                        icon: prefixIcon!,
-                        padding: 3,
-                      )
-                    : const SizedBox.shrink(),
+      builder: (field) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                borderRadius:
+                    BorderRadius.circular(borderRadius ?? SizeToken.lg),
+                boxShadow: hasShadowInput
+                    ? [
+                        BoxShadow(
+                          color: ColorToken.dark.withValues(alpha: 0.25),
+                          offset: const Offset(0, 0),
+                          blurRadius: 0.1,
+                          spreadRadius: 0,
+                        ),
+                      ]
+                    : [],
               ),
-        focusedBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide.none,
-        ),
-        errorBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide(
-            color: ColorToken.danger,
-            width: 1,
-          ),
-        ),
-        enabledBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide.none,
-        ),
-        disabledBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide.none,
-        ),
-        focusedErrorBorder: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide(
-            color: ColorToken.danger,
-            width: 1,
-          ),
-        ),
-        errorStyle: errorShadow
-            ? Style.b2(
-                color: inWallpaper
-                    ? ColorToken.light
-                    : ColorToken.danger,
-              ).copyWith(
-                shadows: const [
-                  Shadow(
-                    offset: Offset(0, 0),
-                    blurRadius: 12,
-                    color: ColorToken.dark,
+              child: DropdownButtonFormField<dynamic>(
+                initialValue: field.value,
+                validator: (_) => null,
+                style: Style.b1(color: ColorToken.dark),
+                isExpanded: true,
+                items: items,
+                onChanged: enable
+                    ? (value) {
+                        field.didChange(value);
+                        onChanged(value);
+                      }
+                    : null,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: ColorToken.neutral,
+                  contentPadding: const EdgeInsets.all(SizeToken.sm),
+                  isDense: true,
+                  prefixText: prefix,
+                  prefixStyle: Style.b1(color: ColorToken.dark),
+                  prefixIconConstraints: const BoxConstraints(
+                    minWidth: 0,
+                    minHeight: 0,
                   ),
-                ],
-              )
-            : Style.b2(color: ColorToken.danger),
-        border: const OutlineInputBorder(
-          borderRadius: BorderRadius.all(
-            Radius.circular(SizeToken.lg),
-          ),
-          borderSide: BorderSide.none,
-        ),
-        hintText: hintText,
-        hintStyle: Style.b1(
-          color: isTextActive
-              ? ColorToken.dark
-              : ColorToken.semiDark,
-        ),
-      ),
+                  suffixIconConstraints: const BoxConstraints(
+                    minWidth: 0,
+                    minHeight: 0,
+                  ),
+                  suffixIcon: Padding(
+                    padding: EdgeInsets.only(
+                      right: sufixIcon != null ? SizeToken.sm : SizeToken.md,
+                      left: sufixIcon != null ? 0 : SizeToken.xxs,
+                    ),
+                    child: sufixIcon != null
+                        ? isTextActive
+                            ? IconLargeDark(
+                                onTap: sufixOnTap,
+                                icon: sufixIcon!,
+                                isNarrow: true,
+                              )
+                            : IconLargeSemiDark(
+                                onTap: sufixOnTap,
+                                icon: sufixIcon!,
+                                padding: SizeToken.sm,
+                              )
+                        : const SizedBox.shrink(),
+                  ),
+                  prefixIcon: isTextActive
+                      ? const Padding(
+                          padding: EdgeInsets.only(
+                            right: SizeToken.sm,
+                          ),
+                        )
+                      : Padding(
+                          padding: EdgeInsets.only(
+                            right: paddingLeftPrefix ?? 0,
+                            left: prefixIcon != null
+                                ? SizeToken.lg
+                                : SizeToken.sm,
+                          ),
+                          child: prefixIcon != null
+                              ? IconLargeSemiDark(
+                                  icon: prefixIcon!,
+                                  padding: 3,
+                                )
+                              : const SizedBox.shrink(),
+                        ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
+                    ),
+                    borderSide: BorderSide.none,
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
+                    ),
+                    borderSide: BorderSide.none,
+                  ),
+                  disabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
+                    ),
+                    borderSide: BorderSide.none,
+                  ),
+                  errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
+                    ),
+                    borderSide: const BorderSide(
+                      color: ColorToken.danger,
+                      width: 1,
+                    ),
+                  ),
+                  focusedErrorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
+                    ),
+                    borderSide: const BorderSide(
+                      color: ColorToken.danger,
+                      width: 1,
+                    ),
+                  ),
+                  errorStyle: const TextStyle(
+                    height: 0,
+                    fontSize: 0,
+                  ),
+                  hintText: hintText,
+                  hintStyle: Style.b1(
+                    color: isTextActive ? ColorToken.dark : ColorToken.semiDark,
+                  ),
+                ),
+              ),
+            ),
+            if (field.hasError)
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.xxs,
+                  left: SizeToken.xs,
+                ),
+                child: Text(
+                  field.errorText!,
+                  style: errorShadow
+                      ? Style.b2(
+                          color: inWallpaper
+                              ? ColorToken.light
+                              : ColorToken.danger,
+                        ).copyWith(
+                          shadows: const [
+                            Shadow(
+                              offset: Offset(0, 0),
+                              blurRadius: 12,
+                              color: ColorToken.dark,
+                            ),
+                          ],
+                        )
+                      : Style.b2(
+                          color: ColorToken.danger,
+                        ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
