@@ -5,8 +5,9 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 class ErrorHandler {
   static RestException handleDioException(
     DioException e,
-    String? customMessage,
-  ) {
+    String? customMessage, {
+    bool isLogin = false,
+  }) {
     final statusCode = e.response?.statusCode ?? 500;
 
     switch (statusCode) {
@@ -18,7 +19,9 @@ class ErrorHandler {
 
       case 401:
         return RestException(
-          message: TextConstant.errorSessionLoginMessage,
+          message: isLogin
+              ? customMessage ?? TextConstant.errorServerMessage
+              : TextConstant.errorSessionLoginMessage,
           statusCode: statusCode,
         );
 

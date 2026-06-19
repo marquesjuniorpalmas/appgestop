@@ -73,7 +73,7 @@ final class TextConstant {
   static String unexpectedError = 'Erro inesperado!';
 
   static String errorLoginMessage =
-      'Houve um erro ao fazer login! Tente novamente.';
+      'E-mail ou senha incorretos! Tente novamente.';
 
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
