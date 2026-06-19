@@ -27,7 +27,11 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(result);
     } on DioException catch (e) {
       return Failure(
-        ErrorHandler.handleDioException(e, TextConstant.errorLoginMessage),
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorLoginMessage,
+          isLogin: true,
+        ),
       );
     }
   }
