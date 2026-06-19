@@ -71,7 +71,7 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
+        expect(error.message, TextConstant.errorLoginMessage);
 
         verify(() => clientService.post(any(), input.toMap())).called(1);
       });
