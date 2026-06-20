@@ -28,7 +28,7 @@ class SelectDefault extends StatelessWidget {
   final bool errorShadow;
   final bool hasShadowInput;
   final double? borderRadius;
-  final List<DropdownMenuItem<dynamic>> items;
+  final List<DropdownMenuItem<dynamic>>? items;
 
   const SelectDefault({
     super.key,
@@ -56,7 +56,7 @@ class SelectDefault extends StatelessWidget {
     this.errorShadow = false,
     this.hasShadowInput = false,
     this.borderRadius,
-    required this.items,
+    this.items,
   });
 
   @override
@@ -89,6 +89,21 @@ class SelectDefault extends StatelessWidget {
                 style: Style.b1(color: ColorToken.dark),
                 isExpanded: true,
                 items: items,
+                selectedItemBuilder: (context) {
+                  return items?.map((item) {
+                        return Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            item.value.toString(),
+                            softWrap: true,
+                            maxLines: 3,
+                            overflow: TextOverflow.visible,
+                            style: Style.b1(color: ColorToken.dark),
+                          ),
+                        );
+                      }).toList() ??
+                      [];
+                },
                 onChanged: enable
                     ? (value) {
                         field.didChange(value);

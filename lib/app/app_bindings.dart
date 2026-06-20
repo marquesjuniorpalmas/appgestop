@@ -18,14 +18,18 @@ import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dar
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
 import 'package:gestop/app/features/home/data/repositories/notificacao_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/repository/notificacao_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/tipo_documento_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/notificacao/notificacao_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/tipo_documento/tipo_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
 class AppBindings extends ApplicationBindings {
@@ -56,6 +60,10 @@ class AppBindings extends ApplicationBindings {
       (i) => NotificacaoRepositoryImpl(clientService: i()),
     ),
 
+    Bind.lazySingleton<TipoDocumentoRepository>(
+      (i) => TipoDocumentoRepositoryImpl(clientService: i()),
+    ),
+
     Bind.singleton(
       (i) => AuthViewmodel(
         authRepository: i(),
@@ -82,6 +90,13 @@ class AppBindings extends ApplicationBindings {
       ),
     ),
 
+    Bind.lazySingleton(
+      (i) => TipoDocumentoViewmodel(
+        tipoDocumentoRepository: i(),
+        resultMessageService: i(),
+      ),
+    ),
+
     Bind.lazySingleton<NotificationService>((i) => NotificationServiceImpl()),
 
     Bind.singleton((i) => AuthController(authViewmodel: i())),
@@ -93,6 +108,9 @@ class AppBindings extends ApplicationBindings {
     ),
 
     Bind.lazySingleton((i) => NotificacaoController(notificacaoViewmodel: i())),
+    Bind.lazySingleton(
+      (i) => TipoDocumentoController(tipoDocumentoViewmodel: i()),
+    ),
 
     Bind.lazySingleton((i) => LocalUploadController()),
     Bind.lazySingleton((i) => SelectInputController()),

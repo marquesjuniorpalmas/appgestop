@@ -84,6 +84,9 @@ final class TextConstant {
   static String errorNofticationListMessage =
       'Houve um erro ao listar as notificações! Tente novamente.';
 
+  static String errorDocumentTypeListMessage =
+      'Houve um erro ao listar os tipos de documentos! Tente novamente.';
+
   static String errorNofticationUpdateMessage =
       'Houve um erro ao atualizar as notificações! Tente novamente.';
 
