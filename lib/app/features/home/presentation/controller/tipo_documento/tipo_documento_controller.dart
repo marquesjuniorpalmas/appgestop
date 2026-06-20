@@ -1,0 +1,30 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:gestop/app/features/home/domain/entities/tipo_documento_entity.dart';
+import 'package:mobx/mobx.dart';
+
+import 'package:gestop/app/features/home/presentation/viewmodels/tipo_documento/tipo_documento_viewmodel.dart';
+
+part 'tipo_documento_controller.g.dart';
+
+class TipoDocumentoController = TipoDocumentoControllerBase
+    with _$TipoDocumentoController;
+
+abstract class TipoDocumentoControllerBase with Store {
+  final TipoDocumentoViewmodel tipoDocumentoViewmodel;
+  TipoDocumentoControllerBase({required this.tipoDocumentoViewmodel});
+
+  @computed
+  bool get isLoading => tipoDocumentoViewmodel.isLoading;
+
+  @computed
+  bool get isServerError => tipoDocumentoViewmodel.serverError;
+
+  @computed
+  List<TipoDocumentoEntity>? get documentTypes =>
+      tipoDocumentoViewmodel.documentTypes;
+
+  @action
+  Future<void> listAllActive() async {
+    await tipoDocumentoViewmodel.listAllActive();
+  }
+}

@@ -9,6 +9,7 @@ import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -22,6 +23,7 @@ class DocumentPage extends StatefulWidget {
 
 class _DocumentPageState extends State<DocumentPage> {
   final userController = Injector.get<UserController>();
+  final tipoDocumentoController = Injector.get<TipoDocumentoController>();
   final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
   final localUploadController = Injector.get<LocalUploadController>();
   final selectInputController = Injector.get<SelectInputController>();
@@ -31,7 +33,14 @@ class _DocumentPageState extends State<DocumentPage> {
   final resultMessageService = Injector.get<ResultMessageService>();
 
   @override
+  void initState() {
+    tipoDocumentoController.listAllActive();
+    super.initState();
+  }
+
+  @override
   void dispose() {
+    tipoDocumentoController.listAllActive();
     clearForm();
     super.dispose();
   }
@@ -73,9 +82,7 @@ class _DocumentPageState extends State<DocumentPage> {
                                   icon: IconConstant.arrowLeft,
                                 ),
                                 const SizedBox(width: SizeToken.sm),
-                                TextHeadlineH2(
-                                  text: TextConstant.documentData,
-                                ),
+                                TextHeadlineH2(text: TextConstant.documentData),
                               ],
                             ),
                           ],
@@ -101,10 +108,18 @@ class _DocumentPageState extends State<DocumentPage> {
                         Column(
                           spacing: SizeToken.lg,
                           children: [
-                            PessoaDocumentoRegisterForm(
-                              formKey: formKey,
-                              documentTypeEC: documentTypeEC,
-                              observationEC: observationEC,
+                            Observer(
+                              builder: (context) {
+                                return PessoaDocumentoRegisterForm(
+                                  formKey: formKey,
+                                  documentTypeEC: documentTypeEC,
+                                  lisDocumentType: tipoDocumentoController
+                                      .documentTypes
+                                      ?.map((e) => e.nome)
+                                      .toList(),
+                                  observationEC: observationEC,
+                                );
+                              },
                             ),
 
                             Observer(

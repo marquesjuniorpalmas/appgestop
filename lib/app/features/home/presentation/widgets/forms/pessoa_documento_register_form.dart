@@ -2,27 +2,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uikit/uikit.dart';
+import 'package:validatorless/validatorless.dart';
+
 import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
-import 'package:gestop/app/core/utils/constants/list/list_type_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:go_router/go_router.dart';
-import 'package:uikit/uikit.dart';
-import 'package:validatorless/validatorless.dart';
 
 class PessoaDocumentoRegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController documentTypeEC;
   final TextEditingController observationEC;
   final localUploadController = Injector.get<LocalUploadController>();
-
+  final List<String>? lisDocumentType;
   PessoaDocumentoRegisterForm({
     super.key,
     required this.formKey,
     required this.documentTypeEC,
     required this.observationEC,
+    this.lisDocumentType,
   });
 
   final uploadController = Injector.get<LocalUploadController>();
@@ -45,7 +46,7 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                 hintText: TextConstant.select,
                 controller: documentTypeEC,
                 textInputAction: TextInputAction.next,
-                items: ListTypeConstant.documentType.map((String item) {
+                items: lisDocumentType?.map((String item) {
                   return DropdownMenuItem<String>(
                     value: item,
                     child: TextBodyB1Dark(text: item),
