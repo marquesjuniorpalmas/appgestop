@@ -71,6 +71,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/images/
+    - shorebird.yaml
 
   fonts:
     - family: Inter
