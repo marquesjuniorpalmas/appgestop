@@ -22,7 +22,7 @@ class SelectForm extends StatelessWidget {
   final bool obscureText;
   final bool inWallpaper;
   final bool hasShadowInput;
-  final List<DropdownMenuItem<dynamic>> items;
+  final List<DropdownMenuItem<dynamic>>? items;
   final void Function(dynamic value) onChanged;
 
   const SelectForm({
@@ -45,7 +45,7 @@ class SelectForm extends StatelessWidget {
     this.obscureText = false,
     this.inWallpaper = false,
     this.hasShadowInput = true,
-    required this.items,
+    this.items,
     required this.onChanged,
   });
 
