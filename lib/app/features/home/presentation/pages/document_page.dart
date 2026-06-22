@@ -34,13 +34,13 @@ class _DocumentPageState extends State<DocumentPage> {
 
   @override
   void initState() {
-    tipoDocumentoController.listAllActive();
+    tipoDocumentoController.listAllActiveByCategory('');
     super.initState();
   }
 
   @override
   void dispose() {
-    tipoDocumentoController.listAllActive();
+    tipoDocumentoController.listAllActiveByCategory('');
     clearForm();
     super.dispose();
   }

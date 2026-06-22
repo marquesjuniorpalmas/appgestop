@@ -19,6 +19,8 @@ void main() {
   late ResultMessageServiceMock messageMock;
   late TipoDocumentoViewmodel viewmodel;
 
+  const category = 'documentos-pessoais';
+
   setUp(() {
     repositoryMock = TipoDocumentoRepositoryMock();
     messageMock = ResultMessageServiceMock();
@@ -30,7 +32,7 @@ void main() {
   });
 
   group('TipoDocumentoViewmodel', () {
-    group('listAllActive', () {
+    group('listAllActiveByCategory', () {
       test(
         'deve listar tipos de documentos ativos com sucesso',
         () async {
@@ -48,12 +50,12 @@ void main() {
           ];
 
           when(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).thenAnswer(
             (_) async => Success(documentTypes),
           );
 
-          await viewmodel.listAllActive();
+          await viewmodel.listAllActiveByCategory(category);
 
           expect(viewmodel.serverError, false);
           expect(viewmodel.isLoading, false);
@@ -69,7 +71,7 @@ void main() {
           expect(viewmodel.documentTypes![1].ativo, true);
 
           verify(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).called(1);
 
           verifyNever(
@@ -79,10 +81,10 @@ void main() {
       );
 
       test(
-        'deve exibir erro quando listAllActive retornar RestException',
+        'deve exibir erro quando listAllActiveByCategory retornar RestException',
         () async {
           when(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).thenAnswer(
             (_) async => Failure(
               RestException(
@@ -96,7 +98,7 @@ void main() {
             () => messageMock.showMessageError(any()),
           ).thenReturn(null);
 
-          await viewmodel.listAllActive();
+          await viewmodel.listAllActiveByCategory(category);
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
@@ -108,16 +110,16 @@ void main() {
           ).called(1);
 
           verify(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).called(1);
         },
       );
 
       test(
-        'deve exibir erro inesperado quando listAllActive falhar',
+        'deve exibir erro inesperado quando listAllActiveByCategory falhar',
         () async {
           when(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).thenAnswer(
             (_) async => Failure(
               Exception(),
@@ -128,7 +130,7 @@ void main() {
             () => messageMock.showMessageError(any()),
           ).thenReturn(null);
 
-          await viewmodel.listAllActive();
+          await viewmodel.listAllActiveByCategory(category);
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
@@ -140,7 +142,7 @@ void main() {
           ).called(1);
 
           verify(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).called(1);
         },
       );
@@ -149,19 +151,19 @@ void main() {
         'deve retornar lista vazia com sucesso',
         () async {
           when(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).thenAnswer(
             (_) async => Success(<TipoDocumentoEntity>[]),
           );
 
-          await viewmodel.listAllActive();
+          await viewmodel.listAllActiveByCategory(category);
 
           expect(viewmodel.serverError, false);
           expect(viewmodel.isLoading, false);
           expect(viewmodel.documentTypes, isEmpty);
 
           verify(
-            () => repositoryMock.listAllActive(),
+            () => repositoryMock.listAllActiveByCategory(category),
           ).called(1);
 
           verifyNever(

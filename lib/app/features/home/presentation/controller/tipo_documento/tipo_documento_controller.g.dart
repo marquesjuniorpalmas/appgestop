@@ -32,14 +32,16 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
         name: 'TipoDocumentoControllerBase.documentTypes',
       )).value;
 
-  late final _$listAllActiveAsyncAction = AsyncAction(
-    'TipoDocumentoControllerBase.listAllActive',
+  late final _$listAllActiveByCategoryAsyncAction = AsyncAction(
+    'TipoDocumentoControllerBase.listAllActiveByCategory',
     context: context,
   );
 
   @override
-  Future<void> listAllActive() {
-    return _$listAllActiveAsyncAction.run(() => super.listAllActive());
+  Future<void> listAllActiveByCategory(String param) {
+    return _$listAllActiveByCategoryAsyncAction.run(
+      () => super.listAllActiveByCategory(param),
+    );
   }
 
   @override
