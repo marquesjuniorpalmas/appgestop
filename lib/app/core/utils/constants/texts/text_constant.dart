@@ -23,6 +23,8 @@ final class TextConstant {
 
   static String documentType = 'Tipo de documento';
 
+  static String categoryDocumentoType = 'Categoria do documento';
+
   static String documentData = 'Dados do documento';
   static String myNotification = 'Minhas notificações';
   static String emptyNofification = 'Notificações não encontradas!';
@@ -86,6 +88,9 @@ final class TextConstant {
 
   static String errorDocumentTypeListMessage =
       'Houve um erro ao listar os tipos de documentos! Tente novamente.';
+
+  static String errorCategoryDocumentTypeListMessage =
+      'Houve um erro ao listar as categorias de documentos! Tente novamente.';
 
   static String errorNofticationUpdateMessage =
       'Houve um erro ao atualizar as notificações! Tente novamente.';

@@ -24,7 +24,7 @@ abstract class TipoDocumentoControllerBase with Store {
       tipoDocumentoViewmodel.documentTypes;
 
   @action
-  Future<void> listAllActive() async {
-    await tipoDocumentoViewmodel.listAllActive();
+  Future<void> listAllActiveByCategory(String param) async {
+    await tipoDocumentoViewmodel.listAllActiveByCategory(param);
   }
 }

@@ -63,14 +63,16 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
     });
   }
 
-  late final _$listAllActiveAsyncAction = AsyncAction(
-    'TipoDocumentoViewmodelBase.listAllActive',
+  late final _$listAllActiveByCategoryAsyncAction = AsyncAction(
+    'TipoDocumentoViewmodelBase.listAllActiveByCategory',
     context: context,
   );
 
   @override
-  Future<void> listAllActive() {
-    return _$listAllActiveAsyncAction.run(() => super.listAllActive());
+  Future<void> listAllActiveByCategory(String param) {
+    return _$listAllActiveByCategoryAsyncAction.run(
+      () => super.listAllActiveByCategory(param),
+    );
   }
 
   @override

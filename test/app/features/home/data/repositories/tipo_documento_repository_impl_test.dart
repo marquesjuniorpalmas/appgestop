@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
+import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
 import 'package:mocktail/mocktail.dart';
@@ -12,6 +13,8 @@ void main() {
   late ClientServiceMock clientService;
   late TipoDocumentoRepositoryImpl repository;
 
+  const category = 'documentos-pessoais';
+
   setUp(() {
     clientService = ClientServiceMock();
 
@@ -20,14 +23,14 @@ void main() {
     );
   });
 
-  group('listAllActive', () {
+  group('listAllActiveByCategory', () {
     test(
       'deve retornar Success quando listar tipos de documentos ativos com sucesso',
       () async {
         when(
           () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
           ),
         ).thenAnswer(
           (_) async => Response(
@@ -49,7 +52,9 @@ void main() {
           ),
         );
 
-        final result = await repository.listAllActive();
+        final result = await repository.listAllActiveByCategory(
+          category,
+        );
 
         expect(result.isSuccess(), isTrue);
 
@@ -68,7 +73,7 @@ void main() {
 
         verify(
           () => clientService.get(
-            any(),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
             requiresAuth: true,
           ),
         ).called(1);
@@ -80,8 +85,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
           ),
         ).thenAnswer(
           (_) async => Response(
@@ -92,7 +97,9 @@ void main() {
           ),
         );
 
-        final result = await repository.listAllActive();
+        final result = await repository.listAllActiveByCategory(
+          category,
+        );
 
         expect(result.isSuccess(), isTrue);
 
@@ -100,6 +107,13 @@ void main() {
 
         expect(list, isNotNull);
         expect(list, isEmpty);
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
+          ),
+        ).called(1);
       },
     );
 
@@ -108,8 +122,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
           ),
         ).thenThrow(
           DioException(
@@ -121,7 +135,9 @@ void main() {
           ),
         );
 
-        final result = await repository.listAllActive();
+        final result = await repository.listAllActiveByCategory(
+          category,
+        );
 
         expect(result.isError(), isTrue);
 
@@ -140,8 +156,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
           ),
         ).thenThrow(
           DioException(
@@ -153,7 +169,9 @@ void main() {
           ),
         );
 
-        final result = await repository.listAllActive();
+        final result = await repository.listAllActiveByCategory(
+          category,
+        );
 
         expect(result.isError(), isTrue);
 
@@ -172,8 +190,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+            '${ApiBackend.documentType}/listar-ativos-categoria/$category',
+            requiresAuth: true,
           ),
         ).thenThrow(
           DioException(
@@ -185,7 +203,9 @@ void main() {
           ),
         );
 
-        final result = await repository.listAllActive();
+        final result = await repository.listAllActiveByCategory(
+          category,
+        );
 
         expect(result.isError(), isTrue);
 
@@ -196,6 +216,38 @@ void main() {
           error.message,
           TextConstant.errorServerMessage,
         );
+      },
+    );
+
+    test(
+      'deve enviar a categoria corretamente para a api',
+      () async {
+        const customCategory = 'cnh';
+
+        when(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-ativos-categoria/$customCategory',
+            requiresAuth: true,
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            data: {
+              'data': [],
+            },
+          ),
+        );
+
+        await repository.listAllActiveByCategory(
+          customCategory,
+        );
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-ativos-categoria/$customCategory',
+            requiresAuth: true,
+          ),
+        ).called(1);
       },
     );
   });

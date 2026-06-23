@@ -29,10 +29,10 @@ abstract class TipoDocumentoViewmodelBase with Store {
   List<TipoDocumentoEntity>? documentTypes;
 
   @action
-  Future<void> listAllActive() async {
+  Future<void> listAllActiveByCategory(String param) async {
     isLoading = true;
 
-    final result = await tipoDocumentoRepository.listAllActive();
+    final result = await tipoDocumentoRepository.listAllActiveByCategory(param);
 
     result.fold(
       (success) {
