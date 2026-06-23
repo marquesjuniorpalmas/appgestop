@@ -18,10 +18,10 @@ class TipoDocumentoRepositoryImpl implements TipoDocumentoRepository {
   });
 
   @override
-  AsyncResult<List<TipoDocumentoEntity>> listAllActive() async {
+  AsyncResult<List<TipoDocumentoEntity>> listAllActiveByCategory(String param) async {
     try {
       final Response response = await clientService.get(
-        "${ApiBackend.documentType}/listar-ativos",
+        "${ApiBackend.documentType}/listar-ativos-categoria/$param",
         requiresAuth: true,
       );
       final List<dynamic> result = response.data['data'];
