@@ -8,6 +8,7 @@ import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
+import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
@@ -23,30 +24,41 @@ class DocumentPage extends StatefulWidget {
 
 class _DocumentPageState extends State<DocumentPage> {
   final userController = Injector.get<UserController>();
+  final categoriaTipoDocumentoController =
+      Injector.get<CategoriaTipoDocumentoController>();
   final tipoDocumentoController = Injector.get<TipoDocumentoController>();
   final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
   final localUploadController = Injector.get<LocalUploadController>();
-  final selectInputController = Injector.get<SelectInputController>();
+  final SelectInputController selectCategoryController =
+      SelectInputController();
+  final SelectInputController selectDocumentController =
+      SelectInputController();
   final formKey = GlobalKey<FormState>();
+  final categoryDocumentTypeEC = TextEditingController();
   final documentTypeEC = TextEditingController();
   final observationEC = TextEditingController();
   final resultMessageService = Injector.get<ResultMessageService>();
 
   @override
   void initState() {
-    tipoDocumentoController.listAllActiveByCategory('');
     super.initState();
+    clearForm();
+    categoriaTipoDocumentoController.listAllActive();
   }
 
   @override
   void dispose() {
-    tipoDocumentoController.listAllActiveByCategory('');
     clearForm();
+    categoryDocumentTypeEC.dispose();
+    documentTypeEC.dispose();
+    observationEC.dispose();
     super.dispose();
   }
 
   void clearForm() {
-    selectInputController.clear();
+    selectCategoryController.clear();
+    selectDocumentController.clear();
+    categoryDocumentTypeEC.clear();
     documentTypeEC.clear();
     observationEC.clear();
     localUploadController.removeMedia();
@@ -56,7 +68,10 @@ class _DocumentPageState extends State<DocumentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: RefreshIndicator(
-        onRefresh: () async => dispose(),
+        onRefresh: () async {
+          clearForm();
+          await categoriaTipoDocumentoController.listAllActive();
+        },
         child: LayoutBuilder(
           builder: (context, constraints) => ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -112,12 +127,19 @@ class _DocumentPageState extends State<DocumentPage> {
                               builder: (context) {
                                 return PessoaDocumentoRegisterForm(
                                   formKey: formKey,
+                                  categoryDocumentTypeEC:
+                                      categoryDocumentTypeEC,
                                   documentTypeEC: documentTypeEC,
-                                  lisDocumentType: tipoDocumentoController
-                                      .documentTypes
-                                      ?.map((e) => e.nome)
-                                      .toList(),
+                                  listCategoryDocumentType:
+                                      categoriaTipoDocumentoController
+                                          .categoryDocumentTypes
+                                          ?.map((e) => e.nome)
+                                          .toList(),
                                   observationEC: observationEC,
+                                  selectInputControllerCategoryDocumentType:
+                                      selectCategoryController,
+                                  selectInputControllerDocumentType:
+                                      selectDocumentController,
                                 );
                               },
                             ),

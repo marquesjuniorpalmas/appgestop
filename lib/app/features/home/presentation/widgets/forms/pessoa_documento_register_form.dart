@@ -11,23 +11,32 @@ import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart'
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 
 class PessoaDocumentoRegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
+  final TextEditingController categoryDocumentTypeEC;
   final TextEditingController documentTypeEC;
   final TextEditingController observationEC;
   final localUploadController = Injector.get<LocalUploadController>();
-  final List<String>? lisDocumentType;
+  final List<String>? listCategoryDocumentType;
+
+  final uploadController = Injector.get<LocalUploadController>();
+  final SelectInputController selectInputControllerCategoryDocumentType;
+  final SelectInputController selectInputControllerDocumentType;
+
+  final tipoDocumentoController = Injector.get<TipoDocumentoController>();
+
   PessoaDocumentoRegisterForm({
     super.key,
     required this.formKey,
+    required this.categoryDocumentTypeEC,
     required this.documentTypeEC,
     required this.observationEC,
-    this.lisDocumentType,
+    this.listCategoryDocumentType,
+    required this.selectInputControllerCategoryDocumentType,
+    required this.selectInputControllerDocumentType,
   });
-
-  final uploadController = Injector.get<LocalUploadController>();
-  final selectInputController = Injector.get<SelectInputController>();
 
   @override
   Widget build(BuildContext context) {
@@ -38,23 +47,110 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
         children: [
           Observer(
             builder: (context) {
+              final categoryItems = listCategoryDocumentType == null
+                  ? <String>[]
+                  : listCategoryDocumentType!
+                        .whereType<String>()
+                        .map((s) => s.trim())
+                        .where((s) => s.isNotEmpty)
+                        .toSet()
+                        .toList();
+
+              final trimmedCategoryValue =
+                  selectInputControllerCategoryDocumentType.valueItem
+                      ?.toString()
+                      .trim();
+              final currentCategoryValue =
+                  (trimmedCategoryValue != null &&
+                      categoryItems.contains(trimmedCategoryValue))
+                  ? trimmedCategoryValue
+                  : null;
+
               return SelectForm(
+                prefixIcon: IconConstant.arrowDropDownCircle,
+                labelText: TextConstant.categoryDocumentoType,
+                errorShadow: false,
+                value: currentCategoryValue,
+                hintText: TextConstant.select,
+                controller: categoryDocumentTypeEC,
+                textInputAction: TextInputAction.next,
+                items: categoryItems
+                    .map(
+                      (String item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: TextBodyB1Dark(text: item),
+                      ),
+                    )
+                    .toList(),
+                validator: Validatorless.required(TextConstant.fieldError),
+                onChanged: (value) {
+                  final v = value?.trim();
+                  selectInputControllerCategoryDocumentType.selectItem(v);
+                  categoryDocumentTypeEC.text = v ?? '';
+
+                  selectInputControllerDocumentType.clear();
+                  documentTypeEC.clear();
+
+                  if (v != null && v.isNotEmpty) {
+                    tipoDocumentoController.listAllActiveByCategory(v);
+                  }
+
+                  if (categoryDocumentTypeEC.text.toLowerCase() ==
+                      'documento de seguro') {
+                    uploadController.removeMedia();
+                  }
+                },
+              );
+            },
+          ),
+          Observer(
+            builder: (context) {
+              final items = tipoDocumentoController.documentTypes == null
+                  ? <String>[]
+                  : tipoDocumentoController.documentTypes!
+                        .map((e) => e.nome)
+                        .whereType<String>()
+                        .toSet()
+                        .toList();
+
+              final trimmedDocValue = selectInputControllerDocumentType
+                  .valueItem
+                  ?.toString()
+                  .trim();
+              final currentValue =
+                  (trimmedDocValue != null && items.contains(trimmedDocValue))
+                  ? trimmedDocValue
+                  : null;
+
+              return SelectForm(
+                enable:
+                    !tipoDocumentoController.isLoading &&
+                    selectInputControllerCategoryDocumentType.valueItem !=
+                        null &&
+                    selectInputControllerCategoryDocumentType.valueItem
+                        .toString()
+                        .isNotEmpty &&
+                    items.isNotEmpty,
                 prefixIcon: IconConstant.arrowDropDownCircle,
                 labelText: TextConstant.documentType,
                 errorShadow: false,
-                value: selectInputController.valueItem,
+                value: currentValue,
                 hintText: TextConstant.select,
                 controller: documentTypeEC,
                 textInputAction: TextInputAction.next,
-                items: lisDocumentType?.map((String item) {
-                  return DropdownMenuItem<String>(
-                    value: item,
-                    child: TextBodyB1Dark(text: item),
-                  );
-                }).toList(),
+                items: items
+                    .map(
+                      (item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: TextBodyB1Dark(text: item),
+                      ),
+                    )
+                    .toList(),
+
                 validator: Validatorless.required(TextConstant.fieldError),
+
                 onChanged: (value) {
-                  selectInputController.selectItem(value);
+                  selectInputControllerDocumentType.selectItem(value);
                   documentTypeEC.text = value ?? '';
                 },
               );
@@ -74,23 +170,28 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                     file: uploadController.selectedFile,
                     fileName: uploadController.fileName,
                     onTap: () {
-                      showCustomModalBottomSheet(
-                        context: context,
-                        builder: (context) => ModalSheet(
-                          cancelText: TextConstant.openCamera,
-                          continueText: TextConstant.openFiles,
-                          iconBannerLeft: IconConstant.photoCamera,
-                          iconBannerRigth: IconConstant.folder,
-                          cancelOnTap: () {
-                            uploadController.pickImageFromCamera();
-                            context.pop();
-                          },
-                          continueOnTap: () {
-                            uploadController.uploadMedia();
-                            context.pop();
-                          },
-                        ),
-                      );
+                      if (categoryDocumentTypeEC.text.toLowerCase() ==
+                          'documento de seguro') {
+                        uploadController.pickImageFromCamera();
+                      } else {
+                        showCustomModalBottomSheet(
+                          context: context,
+                          builder: (context) => ModalSheet(
+                            cancelText: TextConstant.openCamera,
+                            continueText: TextConstant.openFiles,
+                            iconBannerLeft: IconConstant.photoCamera,
+                            iconBannerRigth: IconConstant.folder,
+                            cancelOnTap: () {
+                              uploadController.pickImageFromCamera();
+                              context.pop();
+                            },
+                            continueOnTap: () {
+                              uploadController.uploadMedia();
+                              context.pop();
+                            },
+                          ),
+                        );
+                      }
                     },
                     labelText: TextConstant.fileFieldTitle,
                     hintText: TextConstant.uploadMedia,
