@@ -89,7 +89,15 @@ class _LoginPageState extends State<LoginPage> {
                         emailEC: emailEC,
                         passwordEC: passwordEC,
                       ),
-                      SizedBox(height: SizeToken.xxs),
+                      Container(
+                        padding: EdgeInsets.symmetric(vertical: SizeToken.xxs),
+                        alignment: Alignment.centerRight,
+                        child: LinkSeeMore(
+                          beforeText: TextConstant.resetPasswordHere,
+                          text: TextConstant.clickHere,
+                          onTap: () => context.go('/forgot-password'),
+                        ),
+                      ),
                       Observer(
                         builder: (_) {
                           return SizedBox(
@@ -125,7 +133,8 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       SizedBox(height: SizeToken.xxs),
                       LinkSeeMore(
-                        text: TextConstant.helpHere,
+                        beforeText: TextConstant.helpHere,
+                        text: TextConstant.clickHere,
                         onTap: () => launchUrlString(
                           'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
                         ),
