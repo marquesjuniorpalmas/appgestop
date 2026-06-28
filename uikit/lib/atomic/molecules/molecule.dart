@@ -35,6 +35,9 @@ export 'button/button_progress.dart';
 export 'button/button_text_info.dart';
 export 'button/button_banner.dart';
 
+export 'text_button/text_button_icon_semi_dark.dart';
+export 'text_button/text_button_icon_info.dart';
+
 export 'input/input_form.dart';
 export 'input/input_search.dart';
 export 'input/input_copy.dart';
@@ -53,12 +56,13 @@ export 'icon/icon_button_medium_dark.dart';
 export 'icon/icon_button_medium_info.dart';
 export 'icon/icon_large_dark.dart';
 export 'icon/icon_medium_dark.dart';
+export 'icon/icon_medium_info.dart';
+export 'icon/icon_medium_semi_dark.dart';
 export 'icon/icon_large_light.dart';
 export 'icon/icon_large_semi_dark.dart';
 export 'icon/icon_semi_large_semi_dark.dart';
 export 'icon/icon_larger_circular_danger.dart';
 export 'icon/icon_larger_circular_success.dart';
-export 'icon/icon_medium_info.dart';
 
 export 'popup/pop_up_menu.dart';
 

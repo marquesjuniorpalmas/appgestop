@@ -7,4 +7,5 @@ final class ApiBackend {
   static final String notification = "$baseUrl/notificacao";
   static final String documentType = "$baseUrl/tipo-documento";
   static final String categoryDocumentType = "$baseUrl/categoria-tipo-documento";
+  static final String password = "$baseUrl/password";
 }

@@ -8,7 +8,7 @@ import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
-import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
+import 'package:gestop/app/features/auth/presentation/viewmodels/auth/auth_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 

@@ -5,14 +5,24 @@ final class TextConstant {
   static String openFiles = 'Abrir Arquivos';
   static String subtitleLogo = 'Gestor de Frotas Fácil';
 
-  static String helpHere = 'Precisa de ajuda? Clique aqui';
+  static String helpHere = 'Precisa de ajuda? ';
+  static String resetPasswordHere = 'Esqueceu a senha? ';
 
   static String wellcomeBack = 'Bem-vindo de volta';
+  static String recoveringAccess = 'Recuperando o Acesso';
+  static String updatePassword = 'Atualizando a Senha';
+  static String inputingCode = 'Inserindo o Código';
+
   static String myDocuments = 'Meus Documentos';
   static String help = 'Ajuda';
   static String home = 'Home';
 
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';
+  static String waitTime(String time) => 'Aguarde: $time';
+
+  static String resendCode = 'Reenviar código';
+
+  static String notReceiveCode = 'Não recebeu o código? ';
 
   static String subtitleWellcome =
       'Acesse seus documentos, notificações ou obtenha ajuda.';
@@ -33,6 +43,13 @@ final class TextConstant {
       'Preencha as informações abaixo e envie a foto ou arquivo.';
 
   static String accessYourAccount = 'Acesse sua conta para continuar';
+
+  static String inputYourEmailForgotPassword =
+      'Insira o seu e-mail para continuar';
+
+  static String inputNewResetPassword = 'Insira uma nova senha para continuar';
+
+  static String inputCodeEmail = 'Insira o código enviado para continuar';
 
   static String weAreHappyToSeeYou = 'É sempre um prazer te ver por aqui.';
 
@@ -60,6 +77,17 @@ final class TextConstant {
   static String sucessRegisterDocumentMessage =
       'O seu documento foi enviado com Sucesso!';
 
+  static String sucessSendCodEmailTitle = 'Código Enviado!';
+  static String sucessSendCodEmailMessage =
+      'Aguarde! Um código de verificação chegará ao seu e-mail.';
+
+  static String sucessVerifyCodTitle = 'Código Verificado!';
+  static String sucessVerifyCodMessage = 'Código verificado com sucesso!';
+
+  static String sucessResetPasswordTitle = 'Senha alterada!';
+  static String sucessResetPasswordMessage =
+      'Senha alterada com sucesso! Agora faça login.';
+
   static String sucessLoggingAccountMessage =
       'É sempre um prazer te ver por aqui.';
 
@@ -76,6 +104,15 @@ final class TextConstant {
 
   static String errorLoginMessage =
       'E-mail ou senha incorretos! Tente novamente.';
+
+  static String errorForgotPassword =
+      'Houve um erro ao enviar o código neste e-mail! Tente novamente.';
+
+  static String errorVerifyEmail =
+      'Houve um erro ao verificar o código! Tente novamente.';
+
+  static String errorResetPassword =
+      'Houve um erro ao atualizar a senha! Tente novamente.';
 
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
@@ -111,6 +148,8 @@ final class TextConstant {
       'Houve um erro ao atualizar o ID de notificação! Tente novamente.';
 
   static String confirm = 'Confirmar';
+  static String verify = 'Verificar';
+
   static String cancel = 'Cancelar';
 
   static String camera = 'Câmera';
@@ -121,15 +160,9 @@ final class TextConstant {
 
   static String fieldError = "Campo obrigatório!";
   static String emailFieldError = "O campo deve ser um e-mail válido!";
-  // static String passwordFiledMinCaractersError = 'O mínimo de caracters é 6!';
-  // static String passwordFiledMaxCaractersError = 'O máximo de caracters é 10!';
-  // static String passwordFieldLowercaseError =
-  //     'Deve conter ao menos 1 caractere minúsculo!';
-  // static String passwordFieldUppercaseError =
-  //     'Deve conter ao menos 1 caractere maiúsculo!';
-  // static String passwordFieldSpecialCharacterError =
-  //     'Deve conter ao menos 1 caractere especial!\nEx: !@#\$%&*()_+=|<>?{}[]~-';
-  // static String passwordFieldNumberError = 'Deve conter ao menos 1 número!';
+  static String passwordOrCodeFiledMinCaractersError =
+      'O mínimo de caracters é 6!';
+  static String passwordFiledNotEqualsError = 'As senhas não são iguais!';
 
   static String maxSizeFile = 'O arquivo deve ter no máximo 10MB';
 
@@ -140,6 +173,12 @@ final class TextConstant {
 
   static String loggin = 'Fazer Login';
 
+  static String goBackLoginScreen = 'Lembrou da senha? ';
+
+  static String clickHere = 'Clique aqui';
+  static String goBackRestuareAccess = 'E-mail incorreto? ';
+
   static String email = 'E-mail';
   static String password = 'Senha';
+  static String passwordConfirmation = 'Confirmar senha';
 }

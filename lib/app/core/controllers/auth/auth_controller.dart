@@ -2,7 +2,7 @@
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
 import 'package:mobx/mobx.dart';
 
-import 'package:gestop/app/features/auth/presentation/viewmodels/auth_viewmodel.dart';
+import 'package:gestop/app/features/auth/presentation/viewmodels/auth/auth_viewmodel.dart';
 
 part 'auth_controller.g.dart';
 
