@@ -1,0 +1,58 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'reset_password_controller.dart';
+
+// **************************************************************************
+// StoreGenerator
+// **************************************************************************
+
+// ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
+
+mixin _$ResetPasswordController on ResetPasswordControllerBase, Store {
+  Computed<String?>? _$codeComputed;
+
+  @override
+  String? get code => (_$codeComputed ??= Computed<String?>(
+    () => super.code,
+    name: 'ResetPasswordControllerBase.code',
+  )).value;
+  Computed<String?>? _$timeComputed;
+
+  @override
+  String? get time => (_$timeComputed ??= Computed<String?>(
+    () => super.time,
+    name: 'ResetPasswordControllerBase.time',
+  )).value;
+  Computed<bool>? _$isLoadingComputed;
+
+  @override
+  bool get isLoading => (_$isLoadingComputed ??= Computed<bool>(
+    () => super.isLoading,
+    name: 'ResetPasswordControllerBase.isLoading',
+  )).value;
+  Computed<bool>? _$isServerErrorComputed;
+
+  @override
+  bool get isServerError => (_$isServerErrorComputed ??= Computed<bool>(
+    () => super.isServerError,
+    name: 'ResetPasswordControllerBase.isServerError',
+  )).value;
+  Computed<bool>? _$canResendComputed;
+
+  @override
+  bool get canResend => (_$canResendComputed ??= Computed<bool>(
+    () => super.canResend,
+    name: 'ResetPasswordControllerBase.canResend',
+  )).value;
+
+  @override
+  String toString() {
+    return '''
+code: ${code},
+time: ${time},
+isLoading: ${isLoading},
+isServerError: ${isServerError},
+canResend: ${canResend}
+    ''';
+  }
+}

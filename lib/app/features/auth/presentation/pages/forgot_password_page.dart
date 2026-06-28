@@ -1,0 +1,124 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_getit/flutter_getit.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/core/value_objects/email_value_object.dart';
+import 'package:gestop/app/features/auth/domain/params/forgot_password_param.dart';
+import 'package:gestop/app/features/auth/presentation/controllers/reset_password/reset_password_controller.dart';
+import 'package:gestop/app/features/auth/presentation/widgets/forms/forgot_password_form_widget.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uikit/uikit.dart';
+
+class ForgotPasswordPage extends StatefulWidget {
+  const ForgotPasswordPage({super.key});
+
+  @override
+  State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
+}
+
+class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
+  final passwordResetController = Injector.get<ResetPasswordController>();
+
+  final emailEC = TextEditingController();
+
+  final formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+    super.initState();
+    passwordResetController.loadTime();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: RefreshIndicator(
+        onRefresh: () async => {},
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: EdgeInsets.all(SizeToken.lg),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: SizeToken.lg,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    spacing: SizeToken.sm,
+                    children: [
+                      Image.asset(
+                        ImageConstant.logoSplash,
+                        height: SizeToken.xl3,
+                      ),
+                      TextBodyB1SemiDark(text: TextConstant.subtitleLogo),
+                      TextHeadlineH2(text: TextConstant.recoveringAccess),
+                      TextBodyB1SemiDark(
+                        text: TextConstant.inputYourEmailForgotPassword,
+                      ),
+                      SizedBox(height: SizeToken.xs),
+                      ForgotPasswordFormWidget(
+                        formKey: formKey,
+                        emailEC: emailEC,
+                      ),
+
+                      Observer(
+                        builder: (_) {
+                          return SizedBox(
+                            width: double.infinity,
+                            child: ButtonSmallDark(
+                              isActive: passwordResetController.canResend,
+                              isLoading: passwordResetController.isLoading,
+                              text: passwordResetController.canResend
+                                  ? TextConstant.send
+                                  : TextConstant.waitTime(
+                                      passwordResetController.time.toString(),
+                                    ),
+                              onPressed: () async {
+                                if (formKey.currentState?.validate() ?? false) {
+                                  final data = ForgotPasswordParam(
+                                    email: EmailValueObject(emailEC.text),
+                                  );
+                                  try {
+                                    await passwordResetController
+                                        .forgotPassword(data);
+                                  } finally {
+                                    if (passwordResetController.isLoading ==
+                                        false) {
+                                      if (passwordResetController
+                                              .isServerError ==
+                                          false) {
+                                        context.go(
+                                          '/verify-opt',
+                                          extra: emailEC.text,
+                                        );
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      SizedBox(height: SizeToken.xxs),
+                      LinkSeeMore(
+                        beforeText: TextConstant.goBackLoginScreen,
+                        text: TextConstant.clickHere,
+                        onTap: () => context.go('/login'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
