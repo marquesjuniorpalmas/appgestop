@@ -5,13 +5,11 @@ class PessoaDocumentoEntity extends Equatable {
   final int id;
   final int pessoaId;
   final String caminho;
-  final String status;
   final String? observacao;
   const PessoaDocumentoEntity({
     required this.id,
     required this.pessoaId,
     required this.caminho,
-    required this.status,
     this.observacao,
   });
 
@@ -20,7 +18,6 @@ class PessoaDocumentoEntity extends Equatable {
     id,
     pessoaId,
     caminho,
-    status,
     observacao,
   ];
 }

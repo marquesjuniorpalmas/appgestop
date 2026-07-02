@@ -23,6 +23,13 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
     () => super.isServerError,
     name: 'TipoDocumentoControllerBase.isServerError',
   )).value;
+  Computed<bool>? _$searchedComputed;
+
+  @override
+  bool get searched => (_$searchedComputed ??= Computed<bool>(
+    () => super.searched,
+    name: 'TipoDocumentoControllerBase.searched',
+  )).value;
   Computed<List<TipoDocumentoEntity>?>? _$documentTypesComputed;
 
   @override
@@ -44,11 +51,28 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
     );
   }
 
+  late final _$TipoDocumentoControllerBaseActionController = ActionController(
+    name: 'TipoDocumentoControllerBase',
+    context: context,
+  );
+
+  @override
+  void clear() {
+    final _$actionInfo = _$TipoDocumentoControllerBaseActionController
+        .startAction(name: 'TipoDocumentoControllerBase.clear');
+    try {
+      return super.clear();
+    } finally {
+      _$TipoDocumentoControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 isServerError: ${isServerError},
+searched: ${searched},
 documentTypes: ${documentTypes}
     ''';
   }

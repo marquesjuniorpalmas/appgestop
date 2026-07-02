@@ -1,6 +1,7 @@
 export '';
 
 export 'text/text_body_b1_dark.dart';
+export 'text/text_body_b1_success.dart';
 export 'text/text_body_b1_semi_dark.dart';
 export 'text/text_body_b2_dark.dart';
 export 'text/text_body_b2_semi_dark.dart';
@@ -59,6 +60,7 @@ export 'icon/icon_medium_dark.dart';
 export 'icon/icon_medium_info.dart';
 export 'icon/icon_medium_semi_dark.dart';
 export 'icon/icon_large_light.dart';
+export 'icon/icon_large_success.dart';
 export 'icon/icon_large_semi_dark.dart';
 export 'icon/icon_semi_large_semi_dark.dart';
 export 'icon/icon_larger_circular_danger.dart';
