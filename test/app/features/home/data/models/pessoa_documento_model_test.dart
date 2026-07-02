@@ -12,7 +12,6 @@ void main() {
             'pessoa_id': 10,
             'tipo_documentos_id': 5,
             'caminho': '/storage/documentos/documento.pdf',
-            'status': 'iniciado',
             'observacao': 'Documento enviado',
           };
 
@@ -21,7 +20,6 @@ void main() {
           expect(result.id, 1);
           expect(result.pessoaId, 10);
           expect(result.caminho, '/storage/documentos/documento.pdf');
-          expect(result.status, 'iniciado');
           expect(result.observacao, 'Documento enviado');
         },
       );
@@ -32,7 +30,6 @@ void main() {
           'pessoa_id': 10,
 
           'caminho': '/storage/documentos/documento.pdf',
-          'status': 'iniciado',
           'observacao': null,
         };
 
@@ -41,7 +38,6 @@ void main() {
         expect(result.id, 1);
         expect(result.pessoaId, 10);
         expect(result.caminho, '/storage/documentos/documento.pdf');
-        expect(result.status, 'iniciado');
         expect(result.observacao, isNull);
       });
 
@@ -51,7 +47,6 @@ void main() {
           'pessoa_id': 10,
           'tipo_documentos_id': 5,
           'caminho': '/storage/documentos/documento.pdf',
-          'status': 'iniciado',
           'observacao': 'Teste',
         };
 
@@ -67,7 +62,6 @@ void main() {
           'pessoa_id': '10',
           'tipo_documentos_id': 5,
           'caminho': '/storage/documentos/documento.pdf',
-          'status': 'iniciado',
           'observacao': 'Teste',
         };
 
@@ -83,22 +77,6 @@ void main() {
           'pessoa_id': 10,
           'tipo_documentos_id': 5,
           'caminho': 123,
-          'status': 'iniciado',
-          'observacao': 'Teste',
-        };
-
-        expect(
-          () => PessoaDocumentoModel.fromJson(json),
-          throwsA(isA<TypeError>()),
-        );
-      });
-
-      test('deve lançar TypeError quando status for int', () {
-        final json = {
-          'id': 1,
-          'pessoa_id': 10,
-          'caminho': '/storage/documentos/documento.pdf',
-          'status': 123,
           'observacao': 'Teste',
         };
 
@@ -115,7 +93,6 @@ void main() {
           id: 1,
           pessoaId: 10,
           caminho: '/storage/documentos/documento.pdf',
-          status: 'iniciado',
           observacao: 'Documento enviado',
         );
 
@@ -125,7 +102,6 @@ void main() {
           'id': 1,
           'pessoa_id': 10,
           'caminho': '/storage/documentos/documento.pdf',
-          'status': 'iniciado',
           'observacao': 'Documento enviado',
         });
       });
@@ -137,7 +113,6 @@ void main() {
             id: 1,
             pessoaId: 10,
             caminho: '/storage/documentos/documento.pdf',
-            status: 'iniciado',
             observacao: null,
           );
 

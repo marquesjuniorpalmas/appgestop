@@ -155,6 +155,8 @@ final class TextConstant {
   static String camera = 'Câmera';
   static String files = 'Arquivos';
 
+  static String checkAllDocuments = 'Documentos da categoria já enviados!';
+
   static String save = 'Salvar';
   static String serverError = 'O sistema está fora do ar!';
 

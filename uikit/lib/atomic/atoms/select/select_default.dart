@@ -28,6 +28,7 @@ class SelectDefault extends StatelessWidget {
   final bool errorShadow;
   final bool hasShadowInput;
   final double? borderRadius;
+  final bool allSent;
   final List<DropdownMenuItem<dynamic>>? items;
 
   const SelectDefault({
@@ -56,6 +57,7 @@ class SelectDefault extends StatelessWidget {
     this.errorShadow = false,
     this.hasShadowInput = false,
     this.borderRadius,
+    this.allSent = false,
     this.items,
   });
 
@@ -111,6 +113,7 @@ class SelectDefault extends StatelessWidget {
                       }
                     : null,
                 decoration: InputDecoration(
+                  
                   filled: true,
                   fillColor: ColorToken.neutral,
                   contentPadding: const EdgeInsets.all(SizeToken.sm),
@@ -157,12 +160,17 @@ class SelectDefault extends StatelessWidget {
                                 ? SizeToken.lg
                                 : SizeToken.sm,
                           ),
-                          child: prefixIcon != null
+                          child: (prefixIcon != null && allSent == false)
                               ? IconLargeSemiDark(
                                   icon: prefixIcon!,
                                   padding: 3,
                                 )
-                              : const SizedBox.shrink(),
+                              : (prefixIcon != null && allSent == true)
+                                  ? IconLargeSuccess(
+                                      icon: prefixIcon!,
+                                      padding: 3,
+                                    )
+                                  : const SizedBox.shrink(),
                         ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(
@@ -208,6 +216,7 @@ class SelectDefault extends StatelessWidget {
                   hintStyle: Style.b1(
                     color: isTextActive ? ColorToken.dark : ColorToken.semiDark,
                   ),
+                
                 ),
               ),
             ),

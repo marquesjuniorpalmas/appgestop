@@ -11,6 +11,7 @@ void main() {
             'id': 1,
             'nome': 'CPF',
             'ativo': true,
+            'enviado': true,
           };
 
           final result = TipoDocumentoModel.fromJson(json);
@@ -18,6 +19,7 @@ void main() {
           expect(result.id, 1);
           expect(result.nome, 'CPF');
           expect(result.ativo, true);
+          expect(result.enviado, true);
         },
       );
 
@@ -28,6 +30,7 @@ void main() {
             'id': 2,
             'nome': 'RG',
             'ativo': false,
+            'enviado': false,
           };
 
           final result = TipoDocumentoModel.fromJson(json);
@@ -35,6 +38,7 @@ void main() {
           expect(result.id, 2);
           expect(result.nome, 'RG');
           expect(result.ativo, false);
+          expect(result.enviado, false);
         },
       );
 
@@ -45,6 +49,7 @@ void main() {
             'id': '1',
             'nome': 'CPF',
             'ativo': true,
+            'enviado': true,
           };
 
           expect(
@@ -61,6 +66,7 @@ void main() {
             'id': 1,
             'nome': 123,
             'ativo': true,
+            'enviado': true,
           };
 
           expect(
@@ -77,6 +83,7 @@ void main() {
             'id': 1,
             'nome': 'CPF',
             'ativo': 'true',
+            'enviado': true,
           };
 
           expect(
@@ -93,6 +100,7 @@ void main() {
             'id': 1,
             'nome': 'CPF',
             'ativo': 1,
+            'enviado': true,
           };
 
           expect(
@@ -111,6 +119,7 @@ void main() {
             id: 1,
             nome: 'CPF',
             ativo: true,
+            enviado: true,
           );
 
           final result = model.toJson();
@@ -121,6 +130,7 @@ void main() {
               'id': 1,
               'nome': 'CPF',
               'ativo': true,
+              'enviado': true,
             },
           );
         },
@@ -133,6 +143,7 @@ void main() {
             id: 2,
             nome: 'RG',
             ativo: false,
+            enviado: false,
           );
 
           final result = model.toJson();
@@ -143,6 +154,7 @@ void main() {
               'id': 2,
               'nome': 'RG',
               'ativo': false,
+              'enviado': false,
             },
           );
         },

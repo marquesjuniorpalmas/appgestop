@@ -48,7 +48,6 @@ void main() {
             id: 1,
             pessoaId: 10,
             caminho: '/storage/documentos/teste.pdf',
-            status: 'iniciado',
             observacao: 'Documento teste',
           );
 

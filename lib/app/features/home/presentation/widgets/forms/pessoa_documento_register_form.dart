@@ -84,6 +84,7 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                     .toList(),
                 validator: Validatorless.required(TextConstant.fieldError),
                 onChanged: (value) {
+                  tipoDocumentoController.clear();
                   final v = value?.trim();
                   selectInputControllerCategoryDocumentType.selectItem(v);
                   categoryDocumentTypeEC.text = v ?? '';
@@ -113,10 +114,13 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                         .toSet()
                         .toList();
 
+              final allSent = tipoDocumentoController.searched && items.isEmpty;
+
               final trimmedDocValue = selectInputControllerDocumentType
                   .valueItem
                   ?.toString()
                   .trim();
+
               final currentValue =
                   (trimmedDocValue != null && items.contains(trimmedDocValue))
                   ? trimmedDocValue
@@ -131,11 +135,16 @@ class PessoaDocumentoRegisterForm extends StatelessWidget {
                         .toString()
                         .isNotEmpty &&
                     items.isNotEmpty,
-                prefixIcon: IconConstant.arrowDropDownCircle,
+                allSent: allSent,
+                prefixIcon: allSent
+                    ? IconConstant.success
+                    : IconConstant.arrowDropDownCircle,
                 labelText: TextConstant.documentType,
                 errorShadow: false,
                 value: currentValue,
-                hintText: TextConstant.select,
+                hintText: allSent
+                    ? TextConstant.checkAllDocuments
+                    : TextConstant.select,
                 controller: documentTypeEC,
                 textInputAction: TextInputAction.next,
                 items: items

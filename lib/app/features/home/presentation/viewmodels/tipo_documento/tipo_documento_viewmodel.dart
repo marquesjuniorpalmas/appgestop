@@ -26,11 +26,22 @@ abstract class TipoDocumentoViewmodelBase with Store {
   bool serverError = false;
 
   @observable
+  bool searched = false;
+
+  @observable
   List<TipoDocumentoEntity>? documentTypes;
+
+  @action
+  void clear() {
+    searched = false;
+    documentTypes = null;
+  }
 
   @action
   Future<void> listAllActiveByCategory(String param) async {
     isLoading = true;
+    searched = false;
+    documentTypes = null;
 
     final result = await tipoDocumentoRepository.listAllActiveByCategory(param);
 
@@ -38,9 +49,11 @@ abstract class TipoDocumentoViewmodelBase with Store {
       (success) {
         serverError = false;
         documentTypes = success;
+        searched = true;
       },
       (failure) {
         serverError = true;
+        searched = true;
         resultMessageService.showMessageError(
           RestException.getErrorMessage(failure),
         );
