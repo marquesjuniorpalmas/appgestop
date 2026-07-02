@@ -41,11 +41,13 @@ void main() {
                   'id': 1,
                   'nome': 'CPF',
                   'ativo': true,
+                  'enviado': true,
                 },
                 {
                   'id': 2,
                   'nome': 'RG',
                   'ativo': true,
+                  'enviado': true,
                 },
               ],
             },
@@ -66,10 +68,12 @@ void main() {
         expect(list[0].id, 1);
         expect(list[0].nome, 'CPF');
         expect(list[0].ativo, true);
+        expect(list[0].enviado, true);
 
         expect(list[1].id, 2);
         expect(list[1].nome, 'RG');
         expect(list[1].ativo, true);
+        expect(list[1].enviado, true);
 
         verify(
           () => clientService.get(

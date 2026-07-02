@@ -5,7 +5,6 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
     required super.id,
     required super.pessoaId,
     required super.caminho,
-    required super.status,
     required super.observacao,
   });
 
@@ -14,7 +13,6 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
       id: json['id'] as int,
       pessoaId: json['pessoa_id'] as int,
       caminho: json['caminho'] as String,
-      status: json['status'] as String,
       observacao: json['observacao'] as String?,
     );
   }
@@ -24,7 +22,6 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
       'id': id,
       'pessoa_id': pessoaId,
       'caminho': caminho,
-      'status': status,
       'observacao': observacao,
     };
   }

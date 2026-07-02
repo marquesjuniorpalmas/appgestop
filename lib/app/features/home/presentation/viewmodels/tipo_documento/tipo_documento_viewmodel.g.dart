@@ -45,6 +45,24 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
     });
   }
 
+  late final _$searchedAtom = Atom(
+    name: 'TipoDocumentoViewmodelBase.searched',
+    context: context,
+  );
+
+  @override
+  bool get searched {
+    _$searchedAtom.reportRead();
+    return super.searched;
+  }
+
+  @override
+  set searched(bool value) {
+    _$searchedAtom.reportWrite(value, super.searched, () {
+      super.searched = value;
+    });
+  }
+
   late final _$documentTypesAtom = Atom(
     name: 'TipoDocumentoViewmodelBase.documentTypes',
     context: context,
@@ -75,11 +93,28 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
     );
   }
 
+  late final _$TipoDocumentoViewmodelBaseActionController = ActionController(
+    name: 'TipoDocumentoViewmodelBase',
+    context: context,
+  );
+
+  @override
+  void clear() {
+    final _$actionInfo = _$TipoDocumentoViewmodelBaseActionController
+        .startAction(name: 'TipoDocumentoViewmodelBase.clear');
+    try {
+      return super.clear();
+    } finally {
+      _$TipoDocumentoViewmodelBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 serverError: ${serverError},
+searched: ${searched},
 documentTypes: ${documentTypes}
     ''';
   }

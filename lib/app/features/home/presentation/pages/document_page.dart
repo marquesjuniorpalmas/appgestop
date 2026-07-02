@@ -58,6 +58,7 @@ class _DocumentPageState extends State<DocumentPage> {
   void clearForm() {
     selectCategoryController.clear();
     selectDocumentController.clear();
+    tipoDocumentoController.clear();
     categoryDocumentTypeEC.clear();
     documentTypeEC.clear();
     observationEC.clear();

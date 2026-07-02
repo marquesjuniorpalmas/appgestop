@@ -20,11 +20,19 @@ abstract class TipoDocumentoControllerBase with Store {
   bool get isServerError => tipoDocumentoViewmodel.serverError;
 
   @computed
+  bool get searched => tipoDocumentoViewmodel.searched;
+
+  @computed
   List<TipoDocumentoEntity>? get documentTypes =>
       tipoDocumentoViewmodel.documentTypes;
 
   @action
   Future<void> listAllActiveByCategory(String param) async {
     await tipoDocumentoViewmodel.listAllActiveByCategory(param);
+  }
+
+  @action
+  void clear() {
+    tipoDocumentoViewmodel.clear();
   }
 }
