@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
 import 'package:mobx/mobx.dart';
 
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth/auth_viewmodel.dart';
@@ -31,5 +32,9 @@ abstract class AuthControllerBase with Store {
 
   Future<void> logout() async {
     await authViewmodel.logout();
+  }
+
+  Future<void> register(AuthRegisterParam params) async {
+    await authViewmodel.register(params);
   }
 }

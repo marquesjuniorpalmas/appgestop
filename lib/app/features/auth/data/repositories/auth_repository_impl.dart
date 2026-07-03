@@ -4,6 +4,7 @@ import 'package:gestop/app/core/errors/error_handler.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:result_dart/result_dart.dart';
 
@@ -63,6 +64,18 @@ class AuthRepositoryImpl implements AuthRepository {
       return Success(result);
     } on DioException catch (e) {
       return Failure(ErrorHandler.handleDioException(e, null));
+    }
+  }
+
+  @override
+  AsyncResult<Unit> register(AuthRegisterParam data) async {
+    try {
+      await clientService.post("${ApiBackend.baseUrl}/register", data.toMap());
+      return Success(unit);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(e, TextConstant.errorRegisterMessage),
+      );
     }
   }
 }

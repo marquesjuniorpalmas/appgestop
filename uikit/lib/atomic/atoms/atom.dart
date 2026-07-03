@@ -8,3 +8,4 @@ export 'icon/icon_default.dart';
 export 'select/select_default.dart';
 export 'label/label_default.dart';
 export 'pinput/pinput_default.dart';
+export 'input/input_phone.dart';

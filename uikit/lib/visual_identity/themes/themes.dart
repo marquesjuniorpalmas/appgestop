@@ -11,6 +11,9 @@ ThemeData get theme => ThemeData(
           toolbarHeight: kToolbarHeight,
           backgroundColor: ColorToken.light,
           surfaceTintColor: ColorToken.light),
+      textSelectionTheme: const TextSelectionThemeData(
+        
+      ),
     );
 
 void showCustomModalBottomSheet({

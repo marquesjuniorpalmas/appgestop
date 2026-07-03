@@ -4,6 +4,7 @@ import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 
@@ -116,6 +117,31 @@ abstract class AuthViewmodelBase with Store {
         token = null;
         hasTokenBeenValidated = false;
       },
+      (failure) async {
+        serverError = true;
+        await localStorageService.delete(LocalStorageConstant.token);
+        serverError = false;
+        token = null;
+        hasTokenBeenValidated = false;
+      },
+    );
+    isLoading = false;
+  }
+
+  @action
+  Future<void> register(AuthRegisterParam data) async {
+    isLoading = true;
+
+    final result = await authRepository.register(data);
+
+    result.fold(
+      (success) async {
+        serverError = false;
+        resultMessageService.showMessageSuccess(
+          TextConstant.sucessRegisterAccountTitle,
+          TextConstant.sucessRegisterAccountMessage,
+        );
+      },
       (failure) {
         serverError = true;
         resultMessageService.showMessageError(
@@ -123,6 +149,7 @@ abstract class AuthViewmodelBase with Store {
         );
       },
     );
+
     isLoading = false;
   }
 }
