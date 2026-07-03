@@ -18,6 +18,7 @@ final class TextConstant {
 
   static String myDocuments = 'Meus Documentos';
   static String help = 'Ajuda';
+  static String suport = 'Suporte';
   static String home = 'Home';
 
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';

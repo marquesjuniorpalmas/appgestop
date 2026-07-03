@@ -28,6 +28,7 @@ export 'text/text_label_l5_light.dart';
 export 'text/text_label_l6_semi_dark.dart';
 export 'text/text_label_l6_danger.dart';
 export 'text/text_label_l6_info.dart';
+export 'text/text_label_l6_light.dart';
 
 export 'button/button_small_dark.dart';
 export 'button/button_small_light.dart';
@@ -58,6 +59,7 @@ export 'icon/icon_button_medium_info.dart';
 export 'icon/icon_large_dark.dart';
 export 'icon/icon_medium_dark.dart';
 export 'icon/icon_medium_info.dart';
+export 'icon/icon_medium_light.dart';
 export 'icon/icon_medium_semi_dark.dart';
 export 'icon/icon_large_light.dart';
 export 'icon/icon_large_success.dart';

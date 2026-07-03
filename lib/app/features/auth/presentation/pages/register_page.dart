@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
+import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
@@ -12,6 +13,7 @@ import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart'
 import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_register_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -140,6 +142,26 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
       ),
+       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => launchUrlString(
+                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+              ),
+              elevation: 0.1,
+              focusElevation: 0.1,
+              hoverElevation: 0,
+              highlightElevation: 0,
+              disabledElevation: 0,
+              extendedIconLabelSpacing: 2,
+              backgroundColor: ColorToken.neutral,
+              label: TextLabelL6Info(text: TextConstant.suport),
+              icon: IconMediumInfo(
+                isBackgroundColor: false,
+                icon: IconConstant.help,
+                padding: SizeToken.xxs,
+              ),
+            ),
     );
   }
 }

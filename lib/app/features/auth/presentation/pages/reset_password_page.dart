@@ -13,6 +13,7 @@ import 'package:gestop/app/features/auth/presentation/controllers/reset_password
 import 'package:gestop/app/features/auth/presentation/widgets/forms/reset_password_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   final String? email;
@@ -139,6 +140,26 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           ),
         ),
       ),
+       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => launchUrlString(
+                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+              ),
+              elevation: 0.1,
+              focusElevation: 0.1,
+              hoverElevation: 0,
+              highlightElevation: 0,
+              disabledElevation: 0,
+              extendedIconLabelSpacing: 2,
+              backgroundColor: ColorToken.neutral,
+              label: TextLabelL6Info(text: TextConstant.suport),
+              icon: IconMediumInfo(
+                isBackgroundColor: false,
+                icon: IconConstant.help,
+                padding: SizeToken.xxs,
+              ),
+            ),
     );
   }
 }

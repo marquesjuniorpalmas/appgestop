@@ -117,11 +117,12 @@ abstract class AuthViewmodelBase with Store {
         token = null;
         hasTokenBeenValidated = false;
       },
-      (failure) {
+      (failure) async {
         serverError = true;
-        resultMessageService.showMessageError(
-          RestException.getErrorMessage(failure),
-        );
+        await localStorageService.delete(LocalStorageConstant.token);
+        serverError = false;
+        token = null;
+        hasTokenBeenValidated = false;
       },
     );
     isLoading = false;
