@@ -2,6 +2,9 @@ final class TextConstant {
   static String appName = 'Gestop';
 
   static String openCamera = 'Abrir Câmera';
+
+  static String registerAccount = 'Registrar Conta';
+
   static String openFiles = 'Abrir Arquivos';
   static String subtitleLogo = 'Gestor de Frotas Fácil';
 
@@ -15,6 +18,7 @@ final class TextConstant {
 
   static String myDocuments = 'Meus Documentos';
   static String help = 'Ajuda';
+  static String suport = 'Suporte';
   static String home = 'Home';
 
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';
@@ -47,7 +51,12 @@ final class TextConstant {
   static String inputYourEmailForgotPassword =
       'Insira o seu e-mail para continuar';
 
+  static String haveAccount = 'Já possui uma conta? ';
+
   static String inputNewResetPassword = 'Insira uma nova senha para continuar';
+
+  static String inputRegisterAccount =
+      'Insira os dados de cadastro para continuar';
 
   static String inputCodeEmail = 'Insira o código enviado para continuar';
 
@@ -105,6 +114,8 @@ final class TextConstant {
   static String errorLoginMessage =
       'E-mail ou senha incorretos! Tente novamente.';
 
+  static String errorRegisterMessage = 'Conta já cadastrada! Tente novamente.';
+
   static String errorForgotPassword =
       'Houve um erro ao enviar o código neste e-mail! Tente novamente.';
 
@@ -158,10 +169,13 @@ final class TextConstant {
   static String checkAllDocuments = 'Documentos da categoria já enviados!';
 
   static String save = 'Salvar';
+  static String registerMe = 'Registrar-se';
+
   static String serverError = 'O sistema está fora do ar!';
 
   static String fieldError = "Campo obrigatório!";
   static String emailFieldError = "O campo deve ser um e-mail válido!";
+  static String phoneFieldError = "O campo deve ser um telefone válido!";
   static String passwordOrCodeFiledMinCaractersError =
       'O mínimo de caracters é 6!';
   static String passwordFiledNotEqualsError = 'As senhas não são iguais!';
@@ -176,10 +190,12 @@ final class TextConstant {
   static String loggin = 'Fazer Login';
 
   static String goBackLoginScreen = 'Lembrou da senha? ';
+  static String dontHaveAccount = 'Não tem uma conta? ';
 
   static String clickHere = 'Clique aqui';
   static String goBackRestuareAccess = 'E-mail incorreto? ';
-
+  static String name = 'Nome';
+  static String phone = 'Telemóvel';
   static String email = 'E-mail';
   static String password = 'Senha';
   static String passwordConfirmation = 'Confirmar senha';

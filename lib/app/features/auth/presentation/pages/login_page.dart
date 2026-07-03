@@ -3,6 +3,7 @@ import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
+import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
@@ -133,11 +134,9 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       SizedBox(height: SizeToken.xxs),
                       LinkSeeMore(
-                        beforeText: TextConstant.helpHere,
+                        beforeText: TextConstant.dontHaveAccount,
                         text: TextConstant.clickHere,
-                        onTap: () => launchUrlString(
-                          'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
-                        ),
+                        onTap: () => context.go('/register'),
                       ),
                     ],
                   ),
@@ -147,6 +146,26 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
       ),
+      floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => launchUrlString(
+                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+              ),
+              elevation: 0.1,
+              focusElevation: 0.1,
+              hoverElevation: 0,
+              highlightElevation: 0,
+              disabledElevation: 0,
+              extendedIconLabelSpacing: 2,
+              backgroundColor: ColorToken.neutral,
+              label: TextLabelL6Info(text: TextConstant.suport),
+              icon: IconMediumInfo(
+                isBackgroundColor: false,
+                icon: IconConstant.help,
+                padding: SizeToken.xxs,
+              ),
+            ),
     );
   }
 }

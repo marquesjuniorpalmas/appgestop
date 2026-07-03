@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
@@ -9,6 +10,7 @@ import 'package:gestop/app/features/auth/presentation/controllers/reset_password
 import 'package:gestop/app/features/auth/presentation/widgets/forms/forgot_password_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
@@ -119,6 +121,26 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           ),
         ),
       ),
+      floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => launchUrlString(
+                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+              ),
+              elevation: 0.1,
+              focusElevation: 0.1,
+              hoverElevation: 0,
+              highlightElevation: 0,
+              disabledElevation: 0,
+              extendedIconLabelSpacing: 2,
+              backgroundColor: ColorToken.neutral,
+              label: TextLabelL6Info(text: TextConstant.suport),
+              icon: IconMediumInfo(
+                isBackgroundColor: false,
+                icon: IconConstant.help,
+                padding: SizeToken.xxs,
+              ),
+            ),
     );
   }
 }

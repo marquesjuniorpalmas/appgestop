@@ -4,9 +4,12 @@ import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
+import 'package:gestop/app/core/value_objects/password_value_object.dart';
+import 'package:gestop/app/core/value_objects/phone_value_object.dart';
 import 'package:gestop/app/features/auth/data/mappers/auth_mapper.dart';
 import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:mocktail/mocktail.dart';
@@ -350,5 +353,148 @@ void main() {
         expect(result.exceptionOrNull(), isNotNull);
       });
     });
+  });
+  group('register', () {
+    late AuthRegisterParam input;
+
+    setUp(() {
+      input = AuthRegisterParam(
+        name: 'Lázaro Alexandre',
+        email: EmailValueObject('test@email.com'),
+        telemovel: PhoneValueObject('+351917086042'),
+        password: PasswordValueObject('123456'),
+      );
+    });
+
+    test(
+      'deve retornar Success<Unit> quando registro for realizado com sucesso',
+      () async {
+        when(() => clientService.post(any(), any())).thenAnswer(
+          (_) async => Response(requestOptions: RequestOptions(path: '')),
+        );
+
+        final result = await repository.register(input);
+
+        expect(result.isSuccess(), isTrue);
+        expect(result.getOrNull(), unit);
+
+        verify(() => clientService.post(any(), input.toMap())).called(1);
+      },
+    );
+
+    test('deve retornar Failure com status 401', () async {
+      when(() => clientService.post(any(), any())).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: ''),
+          response: Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 401,
+          ),
+        ),
+      );
+
+      final result = await repository.register(input);
+
+      expect(result.isError(), isTrue);
+
+      final error = result.exceptionOrNull() as RestException;
+
+      expect(error.statusCode, 401);
+      expect(error.message, TextConstant.errorSessionLoginMessage);
+
+      verify(() => clientService.post(any(), input.toMap())).called(1);
+    });
+
+    test('deve retornar Failure com status 403', () async {
+      when(() => clientService.post(any(), any())).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: ''),
+          response: Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 403,
+          ),
+        ),
+      );
+
+      final result = await repository.register(input);
+
+      expect(result.isError(), isTrue);
+
+      final error = result.exceptionOrNull() as RestException;
+
+      expect(error.statusCode, 403);
+      expect(error.message, TextConstant.errorForbiddenMessage);
+
+      verify(() => clientService.post(any(), input.toMap())).called(1);
+    });
+
+    test(
+      'deve retornar Failure com mensagem customizada quando status for 422',
+      () async {
+        when(() => clientService.post(any(), any())).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 422,
+            ),
+          ),
+        );
+
+        final result = await repository.register(input);
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 422);
+        expect(error.message, TextConstant.errorRegisterMessage);
+
+        verify(() => clientService.post(any(), input.toMap())).called(1);
+      },
+    );
+
+    test('deve retornar Failure com status 500', () async {
+      when(() => clientService.post(any(), any())).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(path: ''),
+          response: Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 500,
+          ),
+        ),
+      );
+
+      final result = await repository.register(input);
+
+      expect(result.isError(), isTrue);
+
+      final error = result.exceptionOrNull() as RestException;
+
+      expect(error.statusCode, 500);
+      expect(error.message, TextConstant.errorServerMessage);
+
+      verify(() => clientService.post(any(), input.toMap())).called(1);
+    });
+
+    test(
+      'deve retornar Failure com status 500 quando DioException não possuir response',
+      () async {
+        when(
+          () => clientService.post(any(), any()),
+        ).thenThrow(DioException(requestOptions: RequestOptions(path: '')));
+
+        final result = await repository.register(input);
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
+
+        verify(() => clientService.post(any(), input.toMap())).called(1);
+      },
+    );
   });
 }

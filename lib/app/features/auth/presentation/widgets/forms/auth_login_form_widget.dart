@@ -32,7 +32,7 @@ class AuthLoginFormWidget extends StatelessWidget {
             hintText: TextConstant.email,
             controller: emailEC,
             textInputAction: TextInputAction.next,
-            prefixIcon: IconConstant.person,
+            prefixIcon: IconConstant.mail,
             validator: Validatorless.multiple([
               Validatorless.email(TextConstant.emailFieldError),
               Validatorless.required(TextConstant.fieldError),

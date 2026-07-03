@@ -5,7 +5,10 @@ import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/local/local_storage_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
+import 'package:gestop/app/core/value_objects/password_value_object.dart';
+import 'package:gestop/app/core/value_objects/phone_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 import 'package:gestop/app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth/auth_viewmodel.dart';
@@ -233,7 +236,7 @@ void main() {
         ).called(1);
       });
 
-      test('deve falhar logout com 422', () async {
+      test('deve limpar token mesmo quando logout retorna 422', () async {
         viewmodel.token = 'token123';
 
         when(() => repositoryMock.logout()).thenAnswer(
@@ -245,47 +248,177 @@ void main() {
           ),
         );
 
-        when(() => messageMock.showMessageError(any())).thenReturn(null);
+        when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
 
         await viewmodel.logout();
 
-        expect(viewmodel.token, 'token123');
+        expect(viewmodel.token, isNull);
+        expect(viewmodel.serverError, false);
+        expect(viewmodel.isLoading, false);
+        expect(viewmodel.hasTokenBeenValidated, false);
 
+        verify(() => repositoryMock.logout()).called(1);
         verify(
-          () => messageMock.showMessageError(TextConstant.errorLogoutMessage),
+          () => localStorageMock.delete(LocalStorageConstant.token),
         ).called(1);
+
+        verifyNever(() => messageMock.showMessageError(any()));
+        verifyNever(() => messageMock.showMessageSuccess(any(), any()));
       });
 
-      test('deve falhar logout com 500', () async {
+      test('deve limpar token mesmo quando logout retorna 500', () async {
         viewmodel.token = 'token123';
 
         when(() => repositoryMock.logout()).thenAnswer(
           (_) async => Failure(RestException(message: 'erro', statusCode: 500)),
         );
 
-        when(() => messageMock.showMessageError(any())).thenReturn(null);
+        when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
 
         await viewmodel.logout();
+
+        expect(viewmodel.token, isNull);
+        expect(viewmodel.serverError, false);
+        expect(viewmodel.isLoading, false);
+        expect(viewmodel.hasTokenBeenValidated, false);
+
+        verify(() => repositoryMock.logout()).called(1);
+        verify(
+          () => localStorageMock.delete(LocalStorageConstant.token),
+        ).called(1);
+
+        verifyNever(() => messageMock.showMessageError(any()));
+        verifyNever(() => messageMock.showMessageSuccess(any(), any()));
+      });
+
+      test(
+        'deve limpar token quando ocorre erro inesperado no logout',
+        () async {
+          viewmodel.token = 'token123';
+
+          when(
+            () => repositoryMock.logout(),
+          ).thenAnswer((_) async => Failure(Exception()));
+
+          when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
+
+          await viewmodel.logout();
+
+          expect(viewmodel.token, isNull);
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.hasTokenBeenValidated, false);
+
+          verify(() => repositoryMock.logout()).called(1);
+          verify(
+            () => localStorageMock.delete(LocalStorageConstant.token),
+          ).called(1);
+
+          verifyNever(() => messageMock.showMessageError(any()));
+          verifyNever(() => messageMock.showMessageSuccess(any(), any()));
+        },
+      );
+    });
+    group('register', () {
+      late AuthRegisterParam param;
+
+      setUp(() {
+        param = AuthRegisterParam(
+          name: 'Lázaro',
+          email: EmailValueObject('teste@email.com'),
+          telemovel: PhoneValueObject('+5584992017118'),
+          password: PasswordValueObject('123456'),
+        );
+      });
+
+      test('deve registrar com sucesso', () async {
+        when(
+          () => repositoryMock.register(param),
+        ).thenAnswer((_) async => const Success(unit));
+
+        when(
+          () => messageMock.showMessageSuccess(any(), any()),
+        ).thenReturn(null);
+
+        await viewmodel.register(param);
+
+        expect(viewmodel.serverError, false);
+        expect(viewmodel.isLoading, false);
+
+        verify(() => repositoryMock.register(param)).called(1);
+
+        verify(
+          () => messageMock.showMessageSuccess(
+            TextConstant.sucessRegisterAccountTitle,
+            TextConstant.sucessRegisterAccountMessage,
+          ),
+        ).called(1);
+
+        verifyNever(() => messageMock.showMessageError(any()));
+      });
+
+      test('deve exibir erro 422 no registro', () async {
+        when(() => repositoryMock.register(param)).thenAnswer(
+          (_) async => Failure(
+            RestException(
+              message: TextConstant.errorRegisterMessage,
+              statusCode: 422,
+            ),
+          ),
+        );
+
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+        await viewmodel.register(param);
+
+        expect(viewmodel.serverError, true);
+        expect(viewmodel.isLoading, false);
+
+        verify(() => repositoryMock.register(param)).called(1);
+
+        verify(
+          () => messageMock.showMessageError(TextConstant.errorRegisterMessage),
+        ).called(1);
+
+        verifyNever(() => messageMock.showMessageSuccess(any(), any()));
+      });
+
+      test('deve exibir erro 500 no registro', () async {
+        when(() => repositoryMock.register(param)).thenAnswer(
+          (_) async => Failure(RestException(message: 'erro', statusCode: 500)),
+        );
+
+        when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+        await viewmodel.register(param);
+
+        expect(viewmodel.serverError, true);
+        expect(viewmodel.isLoading, false);
 
         verify(
           () => messageMock.showMessageError(TextConstant.serverError),
         ).called(1);
+
+        verifyNever(() => messageMock.showMessageSuccess(any(), any()));
       });
 
-      test('deve falhar logout inesperado', () async {
-        viewmodel.token = 'token123';
-
+      test('deve exibir erro inesperado no registro', () async {
         when(
-          () => repositoryMock.logout(),
+          () => repositoryMock.register(param),
         ).thenAnswer((_) async => Failure(Exception()));
 
         when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-        await viewmodel.logout();
+        await viewmodel.register(param);
+
+        expect(viewmodel.serverError, true);
+        expect(viewmodel.isLoading, false);
 
         verify(
           () => messageMock.showMessageError(TextConstant.unexpectedError),
         ).called(1);
+
+        verifyNever(() => messageMock.showMessageSuccess(any(), any()));
       });
     });
   });

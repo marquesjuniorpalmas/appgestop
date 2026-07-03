@@ -14,6 +14,7 @@ import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/reset_password/reset_password_controller.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class VerifyOtpPage extends StatefulWidget {
   final String? email;
@@ -157,6 +158,26 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
           ),
         ),
       ),
+      floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => launchUrlString(
+                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
+              ),
+              elevation: 0.1,
+              focusElevation: 0.1,
+              hoverElevation: 0,
+              highlightElevation: 0,
+              disabledElevation: 0,
+              extendedIconLabelSpacing: 2,
+              backgroundColor: ColorToken.neutral,
+              label: TextLabelL6Info(text: TextConstant.suport),
+              icon: IconMediumInfo(
+                isBackgroundColor: false,
+                icon: IconConstant.help,
+                padding: SizeToken.xxs,
+              ),
+            ),
     );
   }
 }
