@@ -10,4 +10,6 @@ final class RegexToken {
   static const String length = r'^\S{6,}$';
 
   static const String email = r'^[^\s@]+@[^\s@]+\.[^\s@]+$';
+
+  static const String phone = r'^\+[1-9]\d{8,14}$';
 }

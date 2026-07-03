@@ -93,6 +93,16 @@ mixin _$AuthViewmodel on AuthViewmodelBase, Store {
     return _$logoutAsyncAction.run(() => super.logout());
   }
 
+  late final _$registerAsyncAction = AsyncAction(
+    'AuthViewmodelBase.register',
+    context: context,
+  );
+
+  @override
+  Future<void> register(AuthRegisterParam data) {
+    return _$registerAsyncAction.run(() => super.register(data));
+  }
+
   @override
   String toString() {
     return '''

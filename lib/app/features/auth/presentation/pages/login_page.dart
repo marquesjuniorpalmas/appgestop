@@ -133,6 +133,11 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       SizedBox(height: SizeToken.xxs),
                       LinkSeeMore(
+                        beforeText: TextConstant.dontHaveAccount,
+                        text: TextConstant.clickHere,
+                        onTap: () => context.go('/register'),
+                      ),
+                      LinkSeeMore(
                         beforeText: TextConstant.helpHere,
                         text: TextConstant.clickHere,
                         onTap: () => launchUrlString(

@@ -1,6 +1,7 @@
 import 'package:gestop/app/core/utils/navigator/navigator_global.dart';
 import 'package:gestop/app/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/login_page.dart';
+import 'package:gestop/app/features/auth/presentation/pages/register_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
@@ -15,6 +16,7 @@ sealed class AppRoutes {
     routes: [
       GoRoute(path: '/', builder: (context, state) => const SplashPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
       GoRoute(
         path: '/forgot-password',
         builder: (context, state) => const ForgotPasswordPage(),

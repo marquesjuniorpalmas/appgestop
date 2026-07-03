@@ -15,6 +15,9 @@ dependencies:
   uikit:
     path: ./uikit
 
+  flutter_localizations:
+    sdk: flutter
+
   cupertino_icons: ^1.0.8
   flutter_getit: ^3.0.1
   get_it: ^7.7.0
@@ -37,6 +40,7 @@ dependencies:
   firebase_core: ^4.10.0
   url_launcher: ^6.3.2
   pinput: ^6.0.2
+  intl_phone_number_input: ^0.7.5
 
 flutter_native_splash:
   color: "#ffffff"

@@ -3,6 +3,7 @@ final class IconConstant {
   static const String arrowDropDownCircle =
       'assets/icons/arrow_drop_down_circle.svg';
   static const String arrowLeft = 'assets/icons/arrow_left.svg';
+  static const String call = 'assets/icons/call.svg';
   static const String close = 'assets/icons/close.svg';
   static const String editDocument = 'assets/icons/edit_document.svg';
   static const String error = 'assets/icons/error.svg';
