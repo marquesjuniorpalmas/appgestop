@@ -134,7 +134,7 @@ class _HomePageState extends State<HomePage> {
                   )
                 : TextConstant.goLoging,
             firstText: TextConstant.home,
-            secoundText: TextConstant.myDocuments,
+            secoundText: TextConstant.sendDocuments,
             thirdText: TextConstant.myNotification,
             fourthText: TextConstant.help,
             logoutText: TextConstant.logout,
