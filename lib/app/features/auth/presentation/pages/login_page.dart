@@ -90,54 +90,63 @@ class _LoginPageState extends State<LoginPage> {
                         emailEC: emailEC,
                         passwordEC: passwordEC,
                       ),
-                      Container(
-                        padding: EdgeInsets.symmetric(vertical: SizeToken.xxs),
-                        alignment: Alignment.centerRight,
-                        child: LinkSeeMore(
-                          beforeText: TextConstant.resetPasswordHere,
-                          text: TextConstant.clickHere,
-                          onTap: () => context.go('/forgot-password'),
-                        ),
+                      LinkSeeMore(
+                        beforeText: TextConstant.resetPasswordHere,
+                        text: TextConstant.clickHere,
+                        onTap: () => context.go('/forgot-password'),
                       ),
-                      Observer(
-                        builder: (_) {
-                          return SizedBox(
-                            width: double.infinity,
-                            child: ButtonSmallDark(
-                              isLoading: authController.isLoading,
-                              text: TextConstant.loggin,
-                              onPressed: () async {
-                                if (formKey.currentState?.validate() ?? false) {
-                                  final data = AuthLoginParam(
-                                    email: EmailValueObject(emailEC.text),
-                                    password: passwordEC.text,
-                                  );
-                                  try {
-                                    await authController.login(data);
-                                  } finally {
-                                    if (authController.isLoading == false) {
-                                      if (authController.isTokenValid) {
-                                        if (userController.user == null) {
-                                          await userController.details();
+                      Column(
+                        spacing: SizeToken.xxs,
+                        children: [
+                          Observer(
+                            builder: (_) {
+                              return SizedBox(
+                                width: double.infinity,
+                                child: ButtonSmallDark(
+                                  isLoading: authController.isLoading,
+                                  text: TextConstant.loggin,
+                                  onPressed: () async {
+                                    if (formKey.currentState?.validate() ??
+                                        false) {
+                                      final data = AuthLoginParam(
+                                        email: EmailValueObject(emailEC.text),
+                                        password: passwordEC.text,
+                                      );
+                                      try {
+                                        await authController.login(data);
+                                      } finally {
+                                        if (authController.isLoading == false) {
+                                          if (authController.isTokenValid) {
+                                            if (userController.user == null) {
+                                              await userController.details();
+                                            }
+                                            await userController
+                                                .syncPlayerIdByNotification();
+                                            context.go('/home');
+                                          }
                                         }
-                                        await userController
-                                            .syncPlayerIdByNotification();
-                                        context.go('/home');
                                       }
                                     }
-                                  }
-                                }
-                              },
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ButtonSmallInfo(
+                              text: "${TextConstant.dontHaveAccount}${TextConstant.clickHere}",
+                              onPressed: () => context.go('/register'),
                             ),
-                          );
-                        },
+                          ),
+                        ],
                       ),
-                      SizedBox(height: SizeToken.xxs),
-                      LinkSeeMore(
-                        beforeText: TextConstant.dontHaveAccount,
-                        text: TextConstant.clickHere,
-                        onTap: () => context.go('/register'),
-                      ),
+
+                      // LinkSeeMore(
+                      //   beforeText: TextConstant.dontHaveAccount,
+                      //   text: TextConstant.clickHere,
+                      //   onTap: () => context.go('/register'),
+                      // ),
                     ],
                   ),
                 ],

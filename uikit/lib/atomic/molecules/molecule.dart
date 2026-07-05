@@ -31,6 +31,8 @@ export 'text/text_label_l6_info.dart';
 export 'text/text_label_l6_light.dart';
 
 export 'button/button_small_dark.dart';
+export 'button/button_small_info.dart';
+export 'button/button_small_neutral.dart';
 export 'button/button_small_light.dart';
 export 'button/button_cancel.dart';
 export 'button/button_progress.dart';

@@ -8,6 +8,7 @@ class ButtonDefault extends StatelessWidget {
   final Color backgroundColor;
   final EdgeInsets padding;
   final double? borderRadius;
+  final bool isBorder;
   const ButtonDefault({
     super.key,
     this.onPressed,
@@ -15,6 +16,7 @@ class ButtonDefault extends StatelessWidget {
     required this.backgroundColor,
     required this.padding,
     this.borderRadius,
+    this.isBorder = false,
   });
 
   @override
@@ -24,8 +26,14 @@ class ButtonDefault extends StatelessWidget {
       style: ButtonStyle(
         shape: WidgetStatePropertyAll<OutlinedBorder>(
           RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? SizeToken.lg)
-          ),
+              side: isBorder
+                  ?  BorderSide(
+                      color: ColorToken.dark.withValues(alpha: 0.25),
+                      width: 0.2
+                    )
+                  : BorderSide.none,
+              borderRadius:
+                  BorderRadius.circular(borderRadius ?? SizeToken.lg)),
         ),
         elevation: const WidgetStatePropertyAll<double>(0),
         padding: WidgetStatePropertyAll(padding),
