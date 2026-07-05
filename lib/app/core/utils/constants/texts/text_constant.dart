@@ -16,7 +16,7 @@ final class TextConstant {
   static String updatePassword = 'Atualizando a Senha';
   static String inputingCode = 'Inserindo o Código';
 
-  static String myDocuments = 'Meus Documentos';
+  static String sendDocuments = 'Enviar Documentos';
   static String help = 'Ajuda';
   static String suport = 'Suporte';
   static String home = 'Home';

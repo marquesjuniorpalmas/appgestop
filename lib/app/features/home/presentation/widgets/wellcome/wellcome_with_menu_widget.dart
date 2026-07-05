@@ -57,7 +57,7 @@ class WellcomeWithMenuWidget extends StatelessWidget {
             children: [
               ButtonTextInfo(
                 icon: IconConstant.editDocument,
-                text: TextConstant.myDocuments,
+                text: TextConstant.sendDocuments,
                 onPressed: () => context.go('/document'),
               ),
               ButtonTextInfo(
