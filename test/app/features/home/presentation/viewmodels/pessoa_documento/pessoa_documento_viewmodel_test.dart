@@ -75,8 +75,8 @@ void main() {
 
           verify(
             () => messageMock.showMessageSuccess(
-              TextConstant.sucessRegisterDocumentTitle,
-              TextConstant.sucessRegisterDocumentMessage,
+              TextConstant.sucessRegisterDocumentTitle(param.tipoDocumento),
+              TextConstant.sucessRegisterDocumentMessage(param.tipoDocumento),
             ),
           ).called(1);
 
