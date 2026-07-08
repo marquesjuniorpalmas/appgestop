@@ -19,7 +19,7 @@ class SnackBarListview extends SnackBar {
     required this.context,
     this.isSuccess = true,
   }) : super(
-          elevation: 0,
+          elevation: 0.2,
           padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(SizeToken.lg),
@@ -28,7 +28,7 @@ class SnackBarListview extends SnackBar {
           duration: const Duration(seconds: 8),
           backgroundColor: ColorToken.light,
           margin: EdgeInsets.only(
-            bottom: MediaQuery.of(context).size.height - 200,
+            bottom: MediaQuery.of(context).padding.bottom + SizeToken.lg,
             left: SizeToken.lg,
             right: SizeToken.lg,
           ),
