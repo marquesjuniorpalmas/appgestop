@@ -22,8 +22,6 @@ jobs:
 
       - name: Install Shorebird CLI
         uses: shorebirdtech/setup-shorebird@v1
-        with:
-          token: ${{ secrets.SHOREBIRD_TOKEN }}
 
       - name: Install Apple Certificate and Provisioning Profile
         env:
@@ -63,4 +61,6 @@ jobs:
           APP_ID: ${{ secrets.APP_ID }}
 
       - name: Shorebird Build & Release iOS
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
         run: shorebird release ios --no-codesign
