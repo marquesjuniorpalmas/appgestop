@@ -8,7 +8,7 @@ on:
 jobs:
   build-ios:
     name: Build and Release iOS via Shorebird
-    runs-on: macos-latest  # MUDANÇA: Atualizado para usar o Xcode mais novo
+    runs-on: macos-latest
     
     steps:
       - name: Checkout Repository
@@ -50,23 +50,25 @@ jobs:
         run: flutter pub get
 
       - name: Run Build Runner
-        run: dart run build_runner build --delete-conflicting-outputs
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
+        run: dart run build_runner build --delete-conflicting-outputs
 
       - name: Shorebird Build & Release iOS
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
-        # MUDANÇA: Removido o --no-codesign para permitir que o GitHub assine o app
+          BASE_URL: ${{ secrets.BASE_URL }}
+          APP_ID: ${{ secrets.APP_ID }}
         run: shorebird release ios --flutter-version=3.44.2
 
       - name: Build IPA
-        # MUDANÇA: Adicionado passo para criar o arquivo .ipa final
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          APP_ID: ${{ secrets.APP_ID }}
         run: flutter build ipa --release --export-options-plist=ios/Runner/ExportOptions.plist
 
       - name: Upload IPA as Artifact
-        # MUDANÇA: Isso permite que você baixe o .ipa pronto no GitHub
         uses: actions/upload-artifact@v4
         with:
           name: GESTOP-IPA
