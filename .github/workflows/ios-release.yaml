@@ -69,11 +69,15 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
         run: |
-          # 1. Cria o IPA a partir do archive que o Shorebird gerou
+          # Define o caminho do keychain criado no passo de instalação
+          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          
+          # Exporta o arquivo usando o keychain e o plist corrigido
           xcodebuild -exportArchive \
             -archivePath build/ios/archive/Runner.xcarchive \
             -exportPath build/ios/ipa \
-            -exportOptionsPlist ios/Runner/ExportOptions.plist
+            -exportOptionsPlist ios/Runner/ExportOptions.plist \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH"
 
       - name: Upload IPA as Artifact
         uses: actions/upload-artifact@v4
