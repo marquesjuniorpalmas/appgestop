@@ -69,9 +69,11 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
         run: |
-          flutter build ipa --release \
-            --export-options-plist=ios/Runner/ExportOptions.plist \
-            --codesign-identity="Apple Distribution"
+          # 1. Cria o IPA a partir do archive que o Shorebird gerou
+          xcodebuild -exportArchive \
+            -archivePath build/ios/archive/Runner.xcarchive \
+            -exportPath build/ios/ipa \
+            -exportOptionsPlist ios/Runner/ExportOptions.plist
 
       - name: Upload IPA as Artifact
         uses: actions/upload-artifact@v4
