@@ -68,12 +68,10 @@ jobs:
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
-        # ADICIONEI --no-codesign para evitar que o Xcode procure contas logadas
-        # O arquivo ExportOptions.plist já contém as instruções de TeamID e assinatura
         run: |
           flutter build ipa --release \
             --export-options-plist=ios/Runner/ExportOptions.plist \
-            --no-codesign
+            --codesign-identity="Apple Distribution"
 
       - name: Upload IPA as Artifact
         uses: actions/upload-artifact@v4
