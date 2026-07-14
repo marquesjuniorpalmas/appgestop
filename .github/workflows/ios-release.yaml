@@ -60,8 +60,16 @@ jobs:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
-        run: |
-          shorebird release ios --flutter-version=3.44.2 --export-options-plist=ios/Runner/ExportOptions.plist
+        # Rodamos sem --no-codesign aqui apenas para o Shorebird preparar o release, 
+        # mas sem forçar a assinatura conflitante com o ExportOptions.
+        run: shorebird release ios --no-codesign --flutter-version=3.44.2
+
+      - name: Build and Sign IPA
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          APP_ID: ${{ secrets.APP_ID }}
+        # Aqui o Flutter faz o trabalho pesado de assinar usando o seu arquivo ExportOptions.plist
+        run: flutter build ipa --release --export-options-plist=ios/Runner/ExportOptions.plist
 
       - name: Upload IPA as Artifact
         uses: actions/upload-artifact@v4
