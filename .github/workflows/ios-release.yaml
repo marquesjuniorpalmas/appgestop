@@ -64,23 +64,22 @@ jobs:
         # mas sem forçar a assinatura conflitante com o ExportOptions.
         run: shorebird release ios --no-codesign --flutter-version=3.44.2
 
-      - name: Build and Sign IPA
-        env:
-          BASE_URL: ${{ secrets.BASE_URL }}
-          APP_ID: ${{ secrets.APP_ID }}
-        run: |
-          # 1. Identifica o perfil de provisionamento que instalamos
-          PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
-          
-          # 2. Exporta usando o perfil de provisionamento explicitamente
-          xcodebuild -exportArchive \
-            -archivePath build/ios/archive/Runner.xcarchive \
-            -exportPath build/ios/ipa \
-            -exportOptionsPlist ios/Runner/ExportOptions.plist \
-            -allowProvisioningUpdates
+      # --- PASSO QUE FALHA E CONSOME MINUTOS ---
+      # - name: Build and Sign IPA
+      #   env:
+      #     BASE_URL: ${{ secrets.BASE_URL }}
+      #     APP_ID: ${{ secrets.APP_ID }}
+      #   run: |
+      #     PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
+      #     xcodebuild -exportArchive \
+      #       -archivePath build/ios/archive/Runner.xcarchive \
+      #       -exportPath build/ios/ipa \
+      #       -exportOptionsPlist ios/Runner/ExportOptions.plist \
+      #       -allowProvisioningUpdates
 
-      - name: Upload IPA as Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: GESTOP-IPA
-          path: build/ios/ipa/*.ipa
+      # --- PASSO QUE DEPENDIA DO ANTERIOR E TAMBÉM NÃO FUNCIONARÁ ---
+      # - name: Upload IPA as Artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: GESTOP-IPA
+      #     path: build/ios/ipa/*.ipa
