@@ -46,11 +46,13 @@ flutter_native_splash:
   color: "#ffffff"
   image: "assets/images/logo_vertical.png"
   android: true
+  ios: true
   fullscreen: true
 
 flutter_icons:
   image_path: "assets/images/logo_vertical.png"
   android: "launcher_icon"
+  ios: true
   adaptive_icon_background: "#ffffff"
   adaptive_icon_foreground: "assets/images/logo_vertical.png"
 
