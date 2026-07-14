@@ -69,15 +69,15 @@ jobs:
           BASE_URL: ${{ secrets.BASE_URL }}
           APP_ID: ${{ secrets.APP_ID }}
         run: |
-          # Define o caminho do keychain criado no passo de instalação
-          KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
+          # 1. Identifica o perfil de provisionamento que instalamos
+          PP_PATH=$RUNNER_TEMP/build_pp.mobileprovision
           
-          # Exporta o arquivo usando o keychain e o plist corrigido
+          # 2. Exporta usando o perfil de provisionamento explicitamente
           xcodebuild -exportArchive \
             -archivePath build/ios/archive/Runner.xcarchive \
             -exportPath build/ios/ipa \
             -exportOptionsPlist ios/Runner/ExportOptions.plist \
-            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH"
+            -allowProvisioningUpdates
 
       - name: Upload IPA as Artifact
         uses: actions/upload-artifact@v4
