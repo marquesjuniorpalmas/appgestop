@@ -1,4 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -14,6 +16,7 @@ import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/reset_password/reset_password_controller.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class VerifyOtpPage extends StatefulWidget {
@@ -161,9 +164,15 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
           ? null
           : FloatingActionButton.extended(
-              onPressed: () => launchUrlString(
-                'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?',
-              ),
+              onPressed: ()  async{
+              const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+              if (Platform.isIOS) {
+                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+              } else {
+                await launchUrlString(urlOriginal);
+              }
+            },
               elevation: 0.1,
               focusElevation: 0.1,
               hoverElevation: 0,
