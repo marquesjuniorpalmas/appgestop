@@ -29,15 +29,6 @@ workflows:
           
       - name: Build IPA
         script: |
-          # 1. Limpa qualquer configuração manual do projeto (isso é vital)
-          cd ios
-          # Remove referências a perfis manuais no arquivo do projeto
-          sed -i '' 's/PROVISIONING_PROFILE =.*;//g' Runner.xcodeproj/project.pbxproj
-          # Força o modo automático
-          sed -i '' 's/signingStyle = manual;/signingStyle = automatic;/g' Runner.xcodeproj/project.pbxproj
-          cd ..
-          
-          # 2. Build LIMPO: Sem apontar para o seu ExportOptions.plist
-          # O Codemagic vai detectar que a assinatura está 'automatic' 
-          # e vai usar a API Key automaticamente.
+          # Isso diz ao Codemagic para usar os arquivos que você subiu no painel
+          xcode-project use-profiles
           flutter build ipa --release
