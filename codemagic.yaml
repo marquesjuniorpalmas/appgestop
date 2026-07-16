@@ -29,5 +29,4 @@ workflows:
           
       - name: Build IPA
         script: |
-          # O comando correto para usar --export-options-plist é 'flutter build ipa'
-          flutter build ipa --debug --export-options-plist=ios/ExportOptions.plist
+          flutter build ipa --debug --export-options-plist=ios/Runner/ExportOptions.plist
