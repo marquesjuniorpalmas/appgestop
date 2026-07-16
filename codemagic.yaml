@@ -6,6 +6,8 @@ workflows:
     environment:
       flutter: stable
       xcode: latest
+      groups:
+        - minhas-variaveis-ambiente
       # O Codemagic injeta automaticamente as variáveis que você 
       # cadastrou nas 'Environment variables' dentro das configurações do App
     
