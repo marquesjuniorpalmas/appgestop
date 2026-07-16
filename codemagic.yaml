@@ -29,4 +29,4 @@ workflows:
           
       - name: Build IPA
         script: |
-          flutter build ipa --debug --export-options-plist=ios/Runner/ExportOptions.plist
+          flutter build ipa --release --export-options-plist=ios/Runner/ExportOptions.plist
