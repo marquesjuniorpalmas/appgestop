@@ -29,10 +29,19 @@ workflows:
           
       - name: Build IPA
         script: |
-          # Isso força o projeto a usar o provisionamento automático que o Codemagic preparou
+          # 1. Força a assinatura automática no projeto
           cd ios
           sed -i '' 's/signingStyle = manual;/signingStyle = automatic;/g' Runner.xcodeproj/project.pbxproj
           cd ..
-      
-          # Agora rodamos o build
-          flutter build ipa --release --export-options-plist=$HOME/export_options.plist
+  
+          # 2. Gera os perfis e o arquivo de exportação (o arquivo será criado em $HOME/export_options.plist)
+          xcode-project use-profiles
+  
+          # 3. Verifica se o arquivo foi criado antes de rodar o build
+          if [ ! -f "$HOME/export_options.plist" ]; then
+            echo "ERRO: O arquivo export_options.plist não foi gerado pelo xcode-project use-profiles."
+            exit 1
+          fi
+  
+          # 4. Build com o caminho absoluto verificado
+          flutter build ipa --release --export-options-plist="$HOME/export_options.plist"
