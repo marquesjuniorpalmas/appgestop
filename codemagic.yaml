@@ -8,8 +8,6 @@ workflows:
       xcode: latest
       groups:
         - minhas-variaveis-ambiente
-      # O Codemagic injeta automaticamente as variáveis que você 
-      # cadastrou nas 'Environment variables' dentro das configuraçõAes do App
     
     scripts:
       - name: Flutter Pub Get
@@ -17,18 +15,26 @@ workflows:
 
       - name: Generate Code (Envied)
         script: |
-          # Gera o env.g.dart usando as variáveis do painel do Codemagic
           dart run build_runner build --delete-conflicting-outputs
           
       - name: Clean and Install Pods
         script: |
           cd ios
-          rm -rf Pods
-          rm -rf Podfile.lock
+          pod deintegrate
           pod install --repo-update
           
+      - name: Set up code signing
+        # Este comando busca os certificados e perfis que você subiu 
+        # na seção 'iOS code signing' do Codemagic
+        script: xcode-project use-profiles
+        
       - name: Build IPA
         script: |
-          # Isso diz ao Codemagic para usar os arquivos que você subiu no painel
-          xcode-project use-profiles
+          # O parâmetro --release garante a build de produção
+          # O uso do xcode-project use-profiles acima já configura o plist automaticamente
           flutter build ipa --release
+    
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - build/ios/xcarchive/*.xcarchive
