@@ -29,8 +29,10 @@ workflows:
           
       - name: Build IPA
         script: |
-          # 1. Configura automaticamente a assinatura usando o que está no painel do Codemagic
-          xcode-project use-profiles
-          
-          # 2. Faz o build usando o modo release e apontando o export_options gerado pelo codemagic
+          # Isso força o projeto a usar o provisionamento automático que o Codemagic preparou
+          cd ios
+          sed -i '' 's/signingStyle = manual;/signingStyle = automatic;/g' Runner.xcodeproj/project.pbxproj
+          cd ..
+      
+          # Agora rodamos o build
           flutter build ipa --release --export-options-plist=$HOME/export_options.plist
