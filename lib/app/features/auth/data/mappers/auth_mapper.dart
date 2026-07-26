@@ -13,6 +13,7 @@ extension AuthTokenParamMapper on AuthTokenParam {
 extension AuthRegisterParamMapper on AuthRegisterParam {
   Map<String, dynamic> toMap() => {
     'name': name,
+    'surname': surname,
     'email': email.value,
     'password': password.value,
     'telemovel': telemovel.value,

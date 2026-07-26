@@ -39,10 +39,7 @@ void main() {
         password: '',
       );
 
-      expect(param.toMap(), {
-        'email': 'user@example.com',
-        'password': '',
-      });
+      expect(param.toMap(), {'email': 'user@example.com', 'password': ''});
     });
 
     test('deve retornar Map<String, dynamic>', () {
@@ -75,6 +72,7 @@ void main() {
     test('deve converter AuthRegisterParam para Map', () {
       final param = AuthRegisterParam(
         name: 'Lázaro',
+        surname: 'Alexandre',
         email: EmailValueObject('user@example.com'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+5584992017118'),
@@ -82,6 +80,7 @@ void main() {
 
       expect(param.toMap(), {
         'name': 'Lázaro',
+        'surname': 'Alexandre',
         'email': 'user@example.com',
         'password': '123456',
         'telemovel': '+5584992017118',
@@ -91,6 +90,7 @@ void main() {
     test('deve preservar letras maiúsculas do email', () {
       final param = AuthRegisterParam(
         name: 'Lázaro',
+        surname: 'Alexandre',
         email: EmailValueObject('User@Example.COM'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+351917086042'),
@@ -98,6 +98,7 @@ void main() {
 
       expect(param.toMap(), {
         'name': 'Lázaro',
+        'surname': 'Alexandre',
         'email': 'User@Example.COM',
         'password': '123456',
         'telemovel': '+351917086042',
@@ -107,6 +108,7 @@ void main() {
     test('deve preservar caracteres especiais no nome', () {
       final param = AuthRegisterParam(
         name: 'José da Silva',
+        surname: 'Alexandre',
         email: EmailValueObject('user@example.com'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+5584992017118'),
@@ -114,6 +116,7 @@ void main() {
 
       expect(param.toMap(), {
         'name': 'José da Silva',
+        'surname': 'Alexandre',
         'email': 'user@example.com',
         'password': '123456',
         'telemovel': '+5584992017118',
@@ -123,6 +126,7 @@ void main() {
     test('deve retornar Map<String, dynamic>', () {
       final param = AuthRegisterParam(
         name: 'Lázaro',
+        surname: 'Alexandre',
         email: EmailValueObject('user@example.com'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+5584992017118'),
