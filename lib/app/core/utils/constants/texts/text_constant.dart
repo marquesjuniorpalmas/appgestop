@@ -82,7 +82,8 @@ final class TextConstant {
   static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
   static String send = 'Enviar';
 
-  static String sucessRegisterDocumentTitle(String documentName) => "Documento '$documentName' enviado com Sucesso!";
+  static String sucessRegisterDocumentTitle(String documentName) =>
+      "Documento '$documentName' enviado com Sucesso!";
   static String sucessRegisterDocumentMessage(String documentName) =>
       "O documento '$documentName' foi enviado com Sucesso!";
 
@@ -195,6 +196,7 @@ final class TextConstant {
   static String clickHere = 'Clique aqui';
   static String goBackRestuareAccess = 'E-mail incorreto? ';
   static String name = 'Nome';
+  static String surname = 'Sobrenome';
   static String phone = 'Telemóvel';
   static String email = 'E-mail';
   static String password = 'Senha';

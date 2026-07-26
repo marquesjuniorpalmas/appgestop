@@ -325,6 +325,7 @@ void main() {
       setUp(() {
         param = AuthRegisterParam(
           name: 'Lázaro',
+          surname: 'Alexandre',
           email: EmailValueObject('teste@email.com'),
           telemovel: PhoneValueObject('+5584992017118'),
           password: PasswordValueObject('123456'),

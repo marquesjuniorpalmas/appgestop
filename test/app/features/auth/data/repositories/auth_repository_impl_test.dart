@@ -360,6 +360,7 @@ void main() {
     setUp(() {
       input = AuthRegisterParam(
         name: 'Lázaro Alexandre',
+        surname: 'Alexandre',
         email: EmailValueObject('test@email.com'),
         telemovel: PhoneValueObject('+351917086042'),
         password: PasswordValueObject('123456'),

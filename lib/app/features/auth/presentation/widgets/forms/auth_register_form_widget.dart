@@ -1,7 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:gestop/app/features/auth/presentation/controllers/cod_country/cod_country_phone_controller.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:uikit/uikit.dart';
 import 'package:validatorless/validatorless.dart';
@@ -9,10 +8,12 @@ import 'package:validatorless/validatorless.dart';
 import 'package:gestop/app/core/controllers/visibility_field/visibility_field_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/auth/presentation/controllers/cod_country/cod_country_phone_controller.dart';
 
 class AuthRegisterFormWidget extends StatefulWidget {
   final GlobalKey<FormState> formKey;
   final TextEditingController nameEC;
+  final TextEditingController surnameEC;
   final TextEditingController emailEC;
   final TextEditingController phoneEC;
   final TextEditingController passwordEC;
@@ -23,6 +24,7 @@ class AuthRegisterFormWidget extends StatefulWidget {
     super.key,
     required this.formKey,
     required this.nameEC,
+    required this.surnameEC,
     required this.emailEC,
     required this.phoneEC,
     required this.passwordEC,
@@ -52,6 +54,15 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
           InputForm(
             hintText: TextConstant.name,
             controller: widget.nameEC,
+            textInputAction: TextInputAction.next,
+            prefixIcon: IconConstant.person,
+            validator: Validatorless.multiple([
+              Validatorless.required(TextConstant.fieldError),
+            ]),
+          ),
+             InputForm(
+            hintText: TextConstant.surname,
+            controller: widget.surnameEC,
             textInputAction: TextInputAction.next,
             prefixIcon: IconConstant.person,
             validator: Validatorless.multiple([
