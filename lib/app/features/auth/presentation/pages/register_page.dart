@@ -27,8 +27,8 @@ class RegisterPage extends StatefulWidget {
 
 class _RegisterPageState extends State<RegisterPage> {
   final authController = Injector.get<AuthController>();
-
   final nameEC = TextEditingController();
+  final surnameEC = TextEditingController();
   final emailEC = TextEditingController();
   final phoneEC = TextEditingController();
   final passwordEC = TextEditingController();
@@ -40,6 +40,7 @@ class _RegisterPageState extends State<RegisterPage> {
   @override
   void dispose() {
     nameEC.dispose();
+    surnameEC.dispose();
     emailEC.dispose();
     phoneEC.dispose();
     passwordEC.dispose();
@@ -84,6 +85,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         child: AuthRegisterFormWidget(
                           formKey: formKey,
                           nameEC: nameEC,
+                          surnameEC: surnameEC,
                           emailEC: emailEC,
                           phoneEC: phoneEC,
                           passwordEC: passwordEC,
@@ -107,6 +109,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                         internationalPhone != '')) {
                                   final data = AuthRegisterParam(
                                     name: nameEC.text,
+                                    surname: surnameEC.text,
                                     email: EmailValueObject(emailEC.text),
                                     telemovel: PhoneValueObject(
                                       internationalPhone,
@@ -145,18 +148,19 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
         ),
       ),
-       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+      floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
           ? null
           : FloatingActionButton.extended(
-              onPressed: ()  async{
-              const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-            },
+              onPressed: () async {
+                const String urlOriginal =
+                    'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                if (Platform.isIOS) {
+                  final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                  await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                } else {
+                  await launchUrlString(urlOriginal);
+                }
+              },
               elevation: 0.1,
               focusElevation: 0.1,
               hoverElevation: 0,
