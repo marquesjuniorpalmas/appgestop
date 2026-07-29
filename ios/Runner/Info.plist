@@ -24,6 +24,10 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- ADICIONE ABAIXO -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+    <!-- FIM DA ADIÇÃO -->
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>
