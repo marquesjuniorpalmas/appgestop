@@ -21,6 +21,8 @@ final class TextConstant {
   static String suport = 'Suporte';
   static String home = 'Home';
 
+
+
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';
   static String waitTime(String time) => 'Aguarde: $time';
 
@@ -201,4 +203,8 @@ final class TextConstant {
   static String email = 'E-mail';
   static String password = 'Senha';
   static String passwordConfirmation = 'Confirmar senha';
+
+  static String privacyPolicy = 'Política de privacidade';
+
+  static String requestDeleteAccount = 'Solicitar exclusão da conta';
 }
