@@ -201,4 +201,40 @@ final class TextConstant {
   static String email = 'E-mail';
   static String password = 'Senha';
   static String passwordConfirmation = 'Confirmar senha';
+
+  static String completeDocumentation = 'Documentação completa';
+  static String vehicleDocuments = 'Documentação da viatura';
+  static String personalDocuments = 'Documentos pessoais';
+
+  static String amountDocs(int amount) =>
+      amount == 1 ? "$amount documento" : "$amount documentos";
+
+  static String sendAt(String? date) =>
+      (date != null || date != '') ? "Enviado em $date" : "Ainda não enviado";
+
+  static String validatedCount(int value) =>
+      value == 1 ? "Validado" : "Validados";
+
+  static String pendingCount(int value) =>
+      value == 1 ? "Pendente" : "Pendentes";
+
+  static String expiredCount(int value) =>
+      value == 1 ? "Expirado" : "Expirados";
+
+  static String underReview = "Em análise";
+
+  static String overallProgress = 'Progresso geral';
+
+  static String numberCompletedDocuments(int availables, int total) =>
+      '$availables de $total documentos concluídos';
+
+  static String summary = 'Resumo';
+
+  static String financial = 'Financeiro';
+  static String vehicles = 'Viaturas';
+  static String drivers = 'Motoristas';
+  static String documents = 'Documentos';
+  static String orders = 'Pedidos';
+  static String messages = 'Mensagens';
+  static String settings = 'Configurações';
 }

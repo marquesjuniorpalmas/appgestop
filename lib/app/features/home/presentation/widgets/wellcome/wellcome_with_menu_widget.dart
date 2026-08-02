@@ -25,7 +25,12 @@ class WellcomeWithMenuWidget extends StatelessWidget {
         Observer(
           builder: (context) {
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg),
+              padding: const EdgeInsets.only(
+                left: SizeToken.lg,
+                right: SizeToken.lg,
+                top: SizeToken.xl3,
+                bottom: SizeToken.md,
+              ),
               child: TextHeadlineH1Dark(
                 textAlign: TextAlign.center,
                 text: userController.isLoading
@@ -39,7 +44,6 @@ class WellcomeWithMenuWidget extends StatelessWidget {
             );
           },
         ),
-        SizedBox(height: SizeToken.md),
         ConstrainedBox(
           constraints: BoxConstraints(maxWidth: 300),
           child: TextLabelL3SemiDark(
@@ -50,6 +54,44 @@ class WellcomeWithMenuWidget extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(vertical: SizeToken.sm),
           child: DividerDefault(),
+        ),
+        Wrap(
+          children: [
+            QuickShortcutsCardInfo(
+              label: 'Meus Dados',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(
+              label: 'Carta Verde',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(label: 'Contratos', icon: IconConstant.user),
+            QuickShortcutsCardInfo(
+              label: 'Declaração Amigável',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(label: 'Extratos', icon: IconConstant.user),
+            QuickShortcutsCardInfo(
+              label: 'Envio de Recibos Verdes e Faturas',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(
+              label: 'Financeiro',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(
+              label: 'Participação Acidentes',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(
+              label: 'Status meus Documentos',
+              icon: IconConstant.user,
+            ),
+            QuickShortcutsCardInfo(
+              label: 'Envio comprovativo transferência bancária',
+              icon: IconConstant.user,
+            ),
+          ],
         ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg),
@@ -66,15 +108,19 @@ class WellcomeWithMenuWidget extends StatelessWidget {
               ButtonTextInfo(
                 icon: IconConstant.help,
                 text: TextConstant.help,
-                onPressed: ()async {
-                  const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                onPressed: () async {
+                  const String urlOriginal =
+                      'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
                   if (Platform.isIOS) {
                     final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                    await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                    await launchUrl(
+                      iosUri,
+                      mode: LaunchMode.externalApplication,
+                    );
                   } else {
                     await launchUrlString(urlOriginal);
                   }
-                }
+                },
               ),
               ButtonTextInfo(
                 icon: IconConstant.notifications,

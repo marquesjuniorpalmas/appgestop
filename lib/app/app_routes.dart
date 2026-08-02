@@ -5,7 +5,7 @@ import 'package:gestop/app/features/auth/presentation/pages/register_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
-import 'package:gestop/app/features/home/presentation/pages/document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/register_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/home_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/notification_page.dart';
 import 'package:go_router/go_router.dart';
@@ -42,8 +42,8 @@ sealed class AppRoutes {
         builder: (context, state) => const NotificationPage(),
       ),
       GoRoute(
-        path: '/document',
-        builder: (context, state) => const DocumentPage(),
+        path: '/document/register',
+        builder: (context, state) => const RegisterDocumentPage(),
       ),
     ],
   );
