@@ -202,6 +202,10 @@ final class TextConstant {
   static String password = 'Senha';
   static String passwordConfirmation = 'Confirmar senha';
 
+  static String privacyPolicy = 'Política de privacidade';
+
+  static String requestDeleteAccount = 'Solicitar exclusão da conta';
+
   static String completeDocumentation = 'Documentação completa';
   static String vehicleDocuments = 'Documentação da viatura';
   static String personalDocuments = 'Documentos pessoais';

@@ -9,6 +9,8 @@ class DrawerMenu extends StatelessWidget {
   final void Function() secoundOnPressed;
   final void Function() thirdOnPressed;
   final void Function() fourthOnPressed;
+  final void Function() privacyPolicyOnPressed;
+  final void Function() deleteAccountOnPressed;
   final void Function() logoutOnPressed;
   final String nameUser;
   final String wellcome;
@@ -16,11 +18,15 @@ class DrawerMenu extends StatelessWidget {
   final String secoundText;
   final String thirdText;
   final String fourthText;
+  final String privacyPolicyText;
+  final String deleteAccountText;
   final String logoutText;
   final String firstIcon;
   final String secoundIcon;
   final String thirdIcon;
   final String fourthIcon;
+  final String privacyPolicyIcon;
+  final String deleteAccountIcon;
   final String logoutIcon;
   final String logo;
   final bool isLoading;
@@ -31,6 +37,8 @@ class DrawerMenu extends StatelessWidget {
     required this.secoundOnPressed,
     required this.thirdOnPressed,
     required this.fourthOnPressed,
+    required this.privacyPolicyOnPressed,
+    required this.deleteAccountOnPressed,
     required this.logoutOnPressed,
     required this.nameUser,
     required this.wellcome,
@@ -38,11 +46,15 @@ class DrawerMenu extends StatelessWidget {
     required this.secoundText,
     required this.thirdText,
     required this.fourthText,
+    required this.privacyPolicyText,
+    required this.deleteAccountText,
     required this.logoutText,
     required this.firstIcon,
     required this.secoundIcon,
     required this.thirdIcon,
     required this.fourthIcon,
+    required this.privacyPolicyIcon,
+    required this.deleteAccountIcon,
     required this.logoutIcon,
     required this.logo,
     this.isLoading = false,
@@ -128,6 +140,21 @@ class DrawerMenu extends StatelessWidget {
                         icon: fourthIcon,
                         onPressed: fourthOnPressed,
                       ),
+                       MenuItem(
+                        text: privacyPolicyText,
+                        icon: privacyPolicyIcon,
+                        onPressed: privacyPolicyOnPressed,
+                      ),
+                       const SizedBox(
+                        height: SizeToken.xs,
+                      ),
+                       MenuItem(
+                        text: deleteAccountText,
+                        icon: deleteAccountIcon,
+                        onPressed: deleteAccountOnPressed,
+                        isDanger: true,
+                        paddinIcon:  SizeToken.sm,
+                                             ),
                     ],
                   ),
                 ],

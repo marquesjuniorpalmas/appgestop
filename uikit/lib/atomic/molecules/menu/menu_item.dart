@@ -7,12 +7,14 @@ class MenuItem extends StatelessWidget {
   final void Function()? onPressed;
   final double? paddinIcon;
   final String icon;
+  final bool isDanger;
   const MenuItem({
     super.key,
     required this.text,
     this.onPressed,
     this.paddinIcon,
     required this.icon,
+    this.isDanger = false,
   });
 
   @override
@@ -33,9 +35,9 @@ class MenuItem extends StatelessWidget {
               padding: paddinIcon != null
                   ? EdgeInsets.symmetric(horizontal: paddinIcon!)
                   : EdgeInsets.zero,
-              child: IconLargeDark(icon: icon,),
+              child: isDanger? IconLargeDanger(icon: icon,) : IconLargeDark(icon: icon,),
             ),
-            TextLabelL2Dark(text: text)
+            isDanger? TextLabelL2Danger(text: text) : TextLabelL2Dark(text: text)
           ],
         ),
       ),

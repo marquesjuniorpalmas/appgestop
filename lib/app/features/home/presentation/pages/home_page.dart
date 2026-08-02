@@ -152,7 +152,25 @@ class _HomePageState extends State<HomePage> {
             thirdIcon: IconConstant.notifications,
             fourthIcon: IconConstant.help,
             logoutIcon: IconConstant.logout,
-            logo: TextConstant.appName,
+            logo: TextConstant.appName, 
+            deleteAccountOnPressed: () async{ 
+              const String urlOriginal = 'https://conceptsconsultoria.com.br/#contact';
+              if (Platform.isIOS) {
+                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+              } else {
+                await launchUrlString(urlOriginal);
+              }
+             }, deleteAccountText: TextConstant.requestDeleteAccount, deleteAccountIcon:  IconConstant.delete, 
+             privacyPolicyOnPressed: () async{ 
+               const String urlOriginal = 'https://app.gestop.pt/app/out/politicaprivacidade.html';
+              if (Platform.isIOS) {
+                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+              } else {
+                await launchUrlString(urlOriginal);
+              }
+              }, privacyPolicyText: TextConstant.privacyPolicy, privacyPolicyIcon: IconConstant.shieldLocked,
           );
         },
       ),
