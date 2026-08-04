@@ -31,6 +31,8 @@ class IconLargeWarning extends StatelessWidget {
           height: 19,
           isBackgroundColor: isBackgroundColor,
           colorIcon: ColorToken.warning,
+          backgroundColor:
+              isBackgroundColor == true ? ColorToken.semiWarning : null,
         ),
         Positioned(
           top: 0,

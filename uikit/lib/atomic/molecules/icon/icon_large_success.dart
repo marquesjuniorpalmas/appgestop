@@ -24,6 +24,8 @@ class IconLargeSuccess extends StatelessWidget {
       height: 15,
       isBackgroundColor: isBackgroundColor,
       colorIcon: ColorToken.success,
+      backgroundColor:
+          isBackgroundColor == true ? ColorToken.semiSuccess : null,
     );
   }
 }

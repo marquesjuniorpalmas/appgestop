@@ -3,7 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:uikit/uikit.dart';
 
-class DrawerMenu extends StatelessWidget {
+class DrawerMenu extends StatefulWidget {
   final void Function() menuOnPressed;
   final void Function() firstOnPressed;
   final void Function() secoundOnPressed;
@@ -61,115 +61,162 @@ class DrawerMenu extends StatelessWidget {
   });
 
   @override
+  State<DrawerMenu> createState() => _DrawerMenuState();
+}
+
+class _DrawerMenuState extends State<DrawerMenu> {
+  final _controller = ScrollController();
+
+  bool hasScroll = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      setState(() {
+        hasScroll = _controller.position.maxScrollExtent > 0;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Drawer(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Column(
-            children: [
-              Container(
-                color: ColorToken.info,
-                padding: const EdgeInsets.only(
-                    top: SizeToken.xl3, bottom: SizeToken.lg),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          controller: _controller,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight,
+            ),
+            child: IntrinsicHeight(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
                     children: [
-                      Row(
-                        spacing: SizeToken.sm,
-                        children: [
-                          ProfileMenuNavDetail(
-                            name: nameUser,
-                            onTap: menuOnPressed,
-                            isLoading: isLoading,
+                      Container(
+                        color: ColorToken.info,
+                        padding: const EdgeInsets.only(
+                            top: SizeToken.xl3, bottom: SizeToken.lg),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: SizeToken.lg),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                spacing: SizeToken.sm,
+                                children: [
+                                  ProfileMenuNavDetail(
+                                    name: widget.nameUser,
+                                    onTap: widget.menuOnPressed,
+                                    isLoading: widget.isLoading,
+                                  ),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        TextHeadlineH1Light(text: widget.logo),
+                                        TextLabelL2Light(
+                                          text: widget.wellcome,
+                                          overflow: true,
+                                          maxLines: 1,
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextHeadlineH1Light(text: logo),
-                                TextLabelL2Light(
-                                  text: wellcome,
-                                  overflow: true,
-                                  maxLines: 1,
-                                )
-                              ],
-                            ),
+                        ),
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(
+                            height: SizeToken.xs,
+                          ),
+                          Column(
+                            children: [
+                              MenuItem(
+                                text: widget.firstText,
+                                icon: widget.firstIcon,
+                                onPressed: widget.firstOnPressed,
+                              ),
+                              MenuItem(
+                                text: widget.secoundText,
+                                icon: widget.secoundIcon,
+                                onPressed: widget.secoundOnPressed,
+                              ),
+                              MenuItem(
+                                text: widget.thirdText,
+                                icon: widget.thirdIcon,
+                                onPressed: widget.thirdOnPressed,
+                              ),
+                              const SizedBox(
+                                height: SizeToken.sm,
+                              ),
+                              const DividerDefault(),
+                              MenuItem(
+                                text: widget.fourthText,
+                                icon: widget.fourthIcon,
+                                onPressed: widget.fourthOnPressed,
+                              ),
+                              MenuItem(
+                                text: widget.privacyPolicyText,
+                                icon: widget.privacyPolicyIcon,
+                                onPressed: widget.privacyPolicyOnPressed,
+                              ),
+                              const SizedBox(
+                                height: SizeToken.xs,
+                              ),
+                              MenuItem(
+                                text: widget.deleteAccountText,
+                                icon: widget.deleteAccountIcon,
+                                onPressed: widget.deleteAccountOnPressed,
+                                isDanger: true,
+                                paddinIcon: SizeToken.sm,
+                              ),
+                            ],
                           ),
                         ],
                       ),
                     ],
                   ),
-                ),
-              ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(
-                    height: SizeToken.xs,
+                  if (hasScroll) const Padding(
+                    padding:  EdgeInsets.only(top: SizeToken.lg),
+                    child: DividerDefault(),
                   ),
-                  Column(
-                    children: [
-                      MenuItem(
-                        text: firstText,
-                        icon: firstIcon,
-                        onPressed: firstOnPressed,
-                      ),
-                      MenuItem(
-                        text: secoundText,
-                        icon: secoundIcon,
-                        onPressed: secoundOnPressed,
-                      ),
-                      MenuItem(
-                        text: thirdText,
-                        icon: thirdIcon,
-                        onPressed: thirdOnPressed,
-                      ),
-                      const SizedBox(
-                        height: SizeToken.sm,
-                      ),
-                      const DividerDefault(),
-                      MenuItem(
-                        text: fourthText,
-                        icon: fourthIcon,
-                        onPressed: fourthOnPressed,
-                      ),
-                       MenuItem(
-                        text: privacyPolicyText,
-                        icon: privacyPolicyIcon,
-                        onPressed: privacyPolicyOnPressed,
-                      ),
-                       const SizedBox(
-                        height: SizeToken.xs,
-                      ),
-                       MenuItem(
-                        text: deleteAccountText,
-                        icon: deleteAccountIcon,
-                        onPressed: deleteAccountOnPressed,
-                        isDanger: true,
-                        paddinIcon:  SizeToken.sm,
-                                             ),
-                    ],
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: SizeToken.lg),
+                    child: MenuItem(
+                      text: widget.logoutText,
+                      icon: widget.logoutIcon,
+                      onPressed: widget.logoutOnPressed,
+                    ),
                   ),
                 ],
               ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: SizeToken.lg),
-            child: MenuItem(
-              text: logoutText,
-              icon: logoutIcon,
-              onPressed: logoutOnPressed,
             ),
           ),
-        ],
+        ),
       ),
     );
   }

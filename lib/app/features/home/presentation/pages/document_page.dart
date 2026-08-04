@@ -3,7 +3,6 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:go_router/go_router.dart';
-import 'package:uikit/atomic/atomic.dart';
 import 'package:uikit/uikit.dart';
 
 class DocumentPage extends StatefulWidget {
@@ -53,7 +52,7 @@ class _DocumentPageState extends State<DocumentPage> {
                                     ),
                                     const SizedBox(width: SizeToken.sm),
                                     TextHeadlineH2(
-                                      text: TextConstant.myNotification,
+                                      text: TextConstant.myNotifications,
                                     ),
                                   ],
                                 ),

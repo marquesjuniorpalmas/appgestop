@@ -16,7 +16,7 @@ final class TextConstant {
   static String updatePassword = 'Atualizando a Senha';
   static String inputingCode = 'Inserindo o Código';
 
-  static String sendDocuments = 'Enviar Documentos';
+  static String sendDocuments = 'Enviar documentos';
   static String help = 'Ajuda';
   static String suport = 'Suporte';
   static String home = 'Home';
@@ -40,7 +40,7 @@ final class TextConstant {
   static String categoryDocumentoType = 'Categoria do documento';
 
   static String documentData = 'Dados do documento';
-  static String myNotification = 'Minhas notificações';
+  static String myNotifications = 'Minhas notificações';
   static String emptyNofification = 'Notificações não encontradas!';
 
   static String fillOutFormWithFile =
@@ -241,4 +241,21 @@ final class TextConstant {
   static String orders = 'Pedidos';
   static String messages = 'Mensagens';
   static String settings = 'Configurações';
+
+  static String sendingDocuments = 'Envio de documentos';
+
+  static String sendingDocumentsDescription =
+      'Envie e acompanhe seus documentos';
+
+  static String helpDescription = 'Tire dúvidas ou fale com o suporte';
+
+  static String myNotificationsDescription = 'Veja suas notificações e alertas';
+
+  static String quickShortcut = 'Atalhos rápidos';
+
+  static String youHavePendingTitle = 'Há documentos pendentes!';
+  static String youHaveNotPendingTitle = 'Não há documentos pendentes!';
+
+  static String pendingDescription =
+      'Mantenha suas informações sempre atualizadas.';
 }

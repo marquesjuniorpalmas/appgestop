@@ -76,7 +76,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                     ),
                                     const SizedBox(width: SizeToken.sm),
                                     TextHeadlineH2(
-                                      text: TextConstant.myNotification,
+                                      text: TextConstant.myNotifications,
                                     ),
                                   ],
                                 ),

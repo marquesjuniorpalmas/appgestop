@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: drawerKey,
-      extendBodyBehindAppBar: true,
+      extendBodyBehindAppBar: false,
       backgroundColor: ColorToken.light,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(80),
@@ -144,7 +144,7 @@ class _HomePageState extends State<HomePage> {
                 : TextConstant.goLoging,
             firstText: TextConstant.home,
             secoundText: TextConstant.sendDocuments,
-            thirdText: TextConstant.myNotification,
+            thirdText: TextConstant.myNotifications,
             fourthText: TextConstant.help,
             logoutText: TextConstant.logout,
             firstIcon: IconConstant.home,
