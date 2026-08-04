@@ -60,7 +60,7 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
               Validatorless.required(TextConstant.fieldError),
             ]),
           ),
-             InputForm(
+          InputForm(
             hintText: TextConstant.surname,
             controller: widget.surnameEC,
             textInputAction: TextInputAction.next,
@@ -95,13 +95,9 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
                 countries: ['PT', 'BR'],
                 controller: widget.phoneEC,
                 hintText: TextConstant.phone,
-                validator: Validatorless.multiple([
-                  Validatorless.required(TextConstant.fieldError),
-                ]),
               );
             },
           ),
-
           Observer(
             builder: (_) {
               return InputForm(

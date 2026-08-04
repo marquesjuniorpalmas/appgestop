@@ -16,18 +16,18 @@ class ButtonProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ButtonDefault(
-      padding: const EdgeInsets.symmetric(vertical: SizeToken.lg),
+      padding: const EdgeInsets.symmetric(vertical: SizeToken.md),
       backgroundColor: ColorToken.danger,
       onPressed: onPressed,
       child: isLoading
           ? const SizedBox(
-              height: SizeToken.lg,
-              width: SizeToken.lg,
+              height: SizeToken.md,
+              width: SizeToken.md,
               child: CircularProgressIndicator(
                 color: ColorToken.light,
               ),
             )
-          : TextLabelL1Light(
+          : TextLabelL2Light(
               text: text,
             ),
     );

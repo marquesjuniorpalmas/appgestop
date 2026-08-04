@@ -8,4 +8,5 @@ abstract interface class AuthRepository {
   AsyncResult<Unit> logout();
   AsyncResult<bool> validatingToken(AuthTokenParam data);
   AsyncResult<Unit> register(AuthRegisterParam data);
+  AsyncResult<Unit> deleteAccount();
 }

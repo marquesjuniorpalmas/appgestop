@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 
 final class RestException implements Exception {
-  final String message;
+  final String? message;
   final int statusCode;
   final Response? response;
   RestException({
@@ -16,7 +16,7 @@ final class RestException implements Exception {
   String toString() =>
       'RestException(message: $message, statusCode: $statusCode, response: $response)';
 
-  static String getErrorMessage(Object failure) {
+  static String? getErrorMessage(Object failure) {
     if (failure is RestException) {
       if (failure.statusCode == 500) return TextConstant.serverError;
 

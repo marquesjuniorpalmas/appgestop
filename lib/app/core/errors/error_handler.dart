@@ -20,7 +20,7 @@ class ErrorHandler {
       case 401:
         return RestException(
           message: isLogin
-              ? customMessage ?? TextConstant.errorServerMessage
+              ? (customMessage ?? TextConstant.errorServerMessage)
               : TextConstant.errorSessionLoginMessage,
           statusCode: statusCode,
         );

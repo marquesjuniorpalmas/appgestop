@@ -78,4 +78,20 @@ class AuthRepositoryImpl implements AuthRepository {
       );
     }
   }
+
+  @override
+  AsyncResult<Unit> deleteAccount() async {
+    try {
+      await clientService.patch(
+        "${ApiBackend.baseUrl}/deactivate-account",
+        null,
+        requiresAuth: true,
+      );
+      return Success(unit);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(e, TextConstant.errorDeleteAccountMessage),
+      );
+    }
+  }
 }
