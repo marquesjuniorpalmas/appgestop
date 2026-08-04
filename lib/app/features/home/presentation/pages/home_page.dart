@@ -89,7 +89,7 @@ class _HomePageState extends State<HomePage> {
                       return IconButtonLargeDark(
                         number: notificacaoController.lengthNotChecked,
                         onTap: () {
-                          context.go('/notification');
+                          context.push('/notification');
                         },
                         icon: notificacaoController.lengthNotChecked > 0
                             ? IconConstant.notificationsActive
@@ -99,7 +99,7 @@ class _HomePageState extends State<HomePage> {
                   ),
                   IconButtonLargeDark(
                     onTap: () {
-                      context.go('/document');
+                      context.push('/document');
                     },
                     icon: IconConstant.add,
                   ),
@@ -116,13 +116,14 @@ class _HomePageState extends State<HomePage> {
             menuOnPressed: () => context.pop(),
             firstOnPressed: () => {context.go('/home'), context.pop()},
             secoundOnPressed: () {
-              context.go('/document');
+              context.push('/document');
             },
             thirdOnPressed: () {
-              context.go('/notification');
+              context.push('/notification');
             },
-            fourthOnPressed: () async{
-              const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+            fourthOnPressed: () async {
+              const String urlOriginal =
+                  'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
               if (Platform.isIOS) {
                 final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
                 await launchUrl(iosUri, mode: LaunchMode.externalApplication);
@@ -152,25 +153,48 @@ class _HomePageState extends State<HomePage> {
             thirdIcon: IconConstant.notifications,
             fourthIcon: IconConstant.help,
             logoutIcon: IconConstant.logout,
-            logo: TextConstant.appName, 
-            deleteAccountOnPressed: () async{ 
-              const String urlOriginal = 'https://conceptsconsultoria.com.br/#contact';
+            logo: TextConstant.appName,
+            deleteAccountOnPressed: () {
+              showModalBottomSheet(
+                context: context,
+                builder: (context) => Observer(
+                  builder: (context) {
+                    return ModalSheet(
+                      title: TextConstant.deleteMyAccountTitle,
+                      description: TextConstant.deleteMyAccountDescription,
+                      isLoading: authController.isLoading,
+                      cancelText: TextConstant.cancel,
+                      continueText: TextConstant.confirm,
+                      cancelOnTap: () {
+                        context.pop();
+                      },
+                      continueOnTap: () async {
+                        try {
+                          await authController.deleteAccount();
+                          context.go('/login');
+                        } catch (e) {
+                          context.pop();
+                        }
+                      },
+                    );
+                  }
+                ),
+              );
+            },
+            deleteAccountText: TextConstant.deleteMyAccount,
+            deleteAccountIcon: IconConstant.delete,
+            privacyPolicyOnPressed: () async {
+              const String urlOriginal =
+                  'https://app.gestop.pt/app/out/politicaprivacidade.html';
               if (Platform.isIOS) {
                 final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
                 await launchUrl(iosUri, mode: LaunchMode.externalApplication);
               } else {
                 await launchUrlString(urlOriginal);
               }
-             }, deleteAccountText: TextConstant.requestDeleteAccount, deleteAccountIcon:  IconConstant.delete, 
-             privacyPolicyOnPressed: () async{ 
-               const String urlOriginal = 'https://app.gestop.pt/app/out/politicaprivacidade.html';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-              }, privacyPolicyText: TextConstant.privacyPolicy, privacyPolicyIcon: IconConstant.shieldLocked,
+            },
+            privacyPolicyText: TextConstant.privacyPolicy,
+            privacyPolicyIcon: IconConstant.shieldLocked,
           );
         },
       ),

@@ -524,4 +524,57 @@ void main() {
       },
     );
   });
+
+  group('deleteAccount', () {
+      test(
+        'deve retornar Success<Unit> quando a desativação for realizada com sucesso',
+        () async {
+          when(
+            () => clientService.patch(
+              any(),
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+            ),
+          ).thenAnswer(
+            (_) async => Response(requestOptions: RequestOptions(path: '')),
+          );
+
+          final result = await repository.deleteAccount();
+
+          expect(result.isSuccess(), isTrue);
+          expect(result.getOrNull(), unit);
+
+          verify(
+            () => clientService.patch(any(), null, requiresAuth: true),
+          ).called(1);
+        },
+      );
+
+      test('deve retornar Failure com status 500 quando houver um erro na requisição', () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.deleteAccount();
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
+      });
+    });
 }

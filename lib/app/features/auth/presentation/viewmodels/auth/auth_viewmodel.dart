@@ -152,4 +152,29 @@ abstract class AuthViewmodelBase with Store {
 
     isLoading = false;
   }
+
+  @action
+  Future<void> deleteAccount() async {
+    isLoading = true;
+    final result = await authRepository.deleteAccount();
+    result.fold(
+      (success) async {
+        await localStorageService.delete(LocalStorageConstant.token);
+        serverError = false;
+        token = null;
+        hasTokenBeenValidated = false;
+        resultMessageService.showMessageSuccess(
+          TextConstant.sucessDeleteAccountTitle,
+          TextConstant.sucessDeleteAccountMessage,
+        );
+      },
+      (failure) async {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+    isLoading = false;
+  }
 }

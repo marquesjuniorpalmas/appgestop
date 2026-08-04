@@ -103,6 +103,16 @@ mixin _$AuthViewmodel on AuthViewmodelBase, Store {
     return _$registerAsyncAction.run(() => super.register(data));
   }
 
+  late final _$deleteAccountAsyncAction = AsyncAction(
+    'AuthViewmodelBase.deleteAccount',
+    context: context,
+  );
+
+  @override
+  Future<void> deleteAccount() {
+    return _$deleteAccountAsyncAction.run(() => super.deleteAccount());
+  }
+
   @override
   String toString() {
     return '''

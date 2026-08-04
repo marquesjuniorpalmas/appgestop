@@ -127,7 +127,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     if (authController.isLoading == false) {
                                       if (authController.isServerError ==
                                           false) {
-                                        context.go('/login');
+                                        context.push('/login');
                                       }
                                     }
                                   }
@@ -141,7 +141,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.haveAccount,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/login'),
+                        onTap: () => context.push('/login'),
                       ),
                     ],
                   ),

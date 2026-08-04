@@ -61,7 +61,7 @@ class WellcomeWithMenuWidget extends StatelessWidget {
               ButtonTextInfo(
                 icon: IconConstant.editDocument,
                 text: TextConstant.sendDocuments,
-                onPressed: () => context.go('/document'),
+                onPressed: () => context.push('/document'),
               ),
               ButtonTextInfo(
                 icon: IconConstant.help,
@@ -79,7 +79,7 @@ class WellcomeWithMenuWidget extends StatelessWidget {
               ButtonTextInfo(
                 icon: IconConstant.notifications,
                 text: TextConstant.myNotification,
-                onPressed: () => context.go('/notification'),
+                onPressed: () => context.push('/notification'),
               ),
             ],
           ),

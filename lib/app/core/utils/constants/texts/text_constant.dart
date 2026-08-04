@@ -21,8 +21,6 @@ final class TextConstant {
   static String suport = 'Suporte';
   static String home = 'Home';
 
-
-
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';
   static String waitTime(String time) => 'Aguarde: $time';
 
@@ -76,6 +74,9 @@ final class TextConstant {
       'Ex: Documento um pouco apagado, pode tirar outra foto se necessário';
 
   static String search = 'Pesquisar...';
+
+  static String sucessDeleteAccountTitle = 'Conta Excluída com Sucesso!';
+  static String sucessDeleteAccountMessage = 'Sua conta foi excluída com sucesso.';
 
   static String sucessRegisterAccountTitle = 'Conta Criada com Sucesso!';
 
@@ -161,6 +162,9 @@ final class TextConstant {
   static String errorUpdatePlayerIdMessage =
       'Houve um erro ao atualizar o ID de notificação! Tente novamente.';
 
+  static String errorDeleteAccountMessage =
+      'Houve um erro ao excluir a conta! Tente novamente.';
+
   static String confirm = 'Confirmar';
   static String verify = 'Verificar';
 
@@ -206,5 +210,11 @@ final class TextConstant {
 
   static String privacyPolicy = 'Política de privacidade';
 
-  static String requestDeleteAccount = 'Solicitar exclusão da conta';
+  static String deleteMyAccount = 'Excluir minha conta';
+
+  static String deleteMyAccountTitle =
+      'Tem certeza que deseja excluir sua conta?';
+
+  static String deleteMyAccountDescription =
+      'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
 }

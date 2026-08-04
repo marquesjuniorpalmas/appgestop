@@ -423,4 +423,65 @@ void main() {
       });
     });
   });
+
+  group('deleteAccount', () {
+    test('deve deletar a conta com sucesso', () async {
+      viewmodel.token = 'token123';
+
+      when(
+        () => repositoryMock.deleteAccount(),
+      ).thenAnswer((_) async => const Success(unit));
+
+      when(() => localStorageMock.delete(any())).thenAnswer((_) async {});
+
+      when(() => messageMock.showMessageSuccess(any(), any())).thenReturn(null);
+
+      await viewmodel.deleteAccount();
+
+      expect(viewmodel.token, isNull);
+      expect(viewmodel.serverError, false);
+      expect(viewmodel.isLoading, false);
+      expect(viewmodel.hasTokenBeenValidated, false);
+
+      verify(() => repositoryMock.deleteAccount()).called(1);
+      verify(
+        () => localStorageMock.delete(LocalStorageConstant.token),
+      ).called(1);
+      verify(
+        () => messageMock.showMessageSuccess(
+          TextConstant.sucessDeleteAccountTitle,
+          TextConstant.sucessDeleteAccountMessage,
+        ),
+      ).called(1);
+
+      verifyNever(() => messageMock.showMessageError(any()));
+    });
+
+    test('deve exibir erro ao falhar em deletar a conta', () async {
+      when(() => repositoryMock.deleteAccount()).thenAnswer(
+        (_) async => Failure(
+          RestException(
+            message: TextConstant.errorDeleteAccountMessage,
+            statusCode: 422,
+          ),
+        ),
+      );
+
+      when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+      await viewmodel.deleteAccount();
+
+      expect(viewmodel.serverError, true);
+      expect(viewmodel.isLoading, false);
+
+      verify(() => repositoryMock.deleteAccount()).called(1);
+      verify(
+        () => messageMock.showMessageError(
+          TextConstant.errorDeleteAccountMessage,
+        ),
+      ).called(1);
+
+      verifyNever(() => messageMock.showMessageSuccess(any(), any()));
+    });
+  });
 }

@@ -37,4 +37,8 @@ abstract class AuthControllerBase with Store {
   Future<void> register(AuthRegisterParam params) async {
     await authViewmodel.register(params);
   }
+
+   Future<void> deleteAccount() async {
+    await authViewmodel.deleteAccount();
+  }
 }

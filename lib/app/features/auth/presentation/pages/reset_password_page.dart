@@ -119,7 +119,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                       if (passwordResetController
                                               .isServerError ==
                                           false) {
-                                        context.go('/login');
+                                        context.push('/login');
                                       }
                                     }
                                   }
@@ -133,7 +133,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.goBackLoginScreen,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/login'),
+                        onTap: () => context.push('/login'),
                       ),
                     ],
                   ),
