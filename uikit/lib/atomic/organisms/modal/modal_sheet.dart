@@ -62,7 +62,10 @@ class ModalSheet extends StatelessWidget {
                 if (description != null)
                   Padding(
                       padding: const EdgeInsets.only(
-                          top: SizeToken.md, bottom: SizeToken.lg),
+                          top: SizeToken.md,
+                          bottom: SizeToken.lg,
+                          left: SizeToken.md,
+                          right: SizeToken.md),
                       child: TextBodyB1SemiDark(
                         text: description.toString(),
                       )),
@@ -86,6 +89,27 @@ class ModalSheet extends StatelessWidget {
                       text: continueText.toString(),
                       icon: iconBannerRigth.toString(),
                       onPressed: continueOnTap,
+                    ),
+                  ),
+                ],
+              ),
+            if (iconBannerLeft == null && iconBannerRigth == null)
+              Row(
+                children: [
+                  Expanded(
+                    child: ButtonCancel(
+                      text: cancelText.toString(),
+                      onPressed: cancelOnTap,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: SizeToken.md,
+                  ),
+                  Expanded(
+                    child: ButtonProgress(
+                      text: continueText.toString(),
+                      onPressed: continueOnTap,
+                      isLoading: isLoading,
                     ),
                   ),
                 ],

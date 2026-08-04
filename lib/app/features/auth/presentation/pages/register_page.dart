@@ -103,17 +103,20 @@ class _RegisterPageState extends State<RegisterPage> {
                               isLoading: authController.isLoading,
                               text: TextConstant.registerMe,
                               onPressed: () async {
+                                debugPrint('Telemóvel: $internationalPhone');
+                                debugPrint(
+                                  'Form valid: ${formKey.currentState?.validate()}',
+                                );
                                 if ((formKey.currentState?.validate() ??
-                                        false) &&
-                                    (internationalPhone.isNotEmpty &&
-                                        internationalPhone != '')) {
+                                    false)) {
                                   final data = AuthRegisterParam(
                                     name: nameEC.text,
                                     surname: surnameEC.text,
                                     email: EmailValueObject(emailEC.text),
-                                    telemovel: PhoneValueObject(
-                                      internationalPhone,
-                                    ),
+                                    telemovel:
+                                        internationalPhone.trim().isNotEmpty
+                                        ? PhoneValueObject(internationalPhone)
+                                        : null,
                                     password: PasswordValueObject(
                                       passwordEC.text,
                                     ),
@@ -124,7 +127,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     if (authController.isLoading == false) {
                                       if (authController.isServerError ==
                                           false) {
-                                        context.go('/login');
+                                        context.push('/login');
                                       }
                                     }
                                   }
@@ -138,7 +141,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.haveAccount,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/login'),
+                        onTap: () => context.push('/login'),
                       ),
                     ],
                   ),

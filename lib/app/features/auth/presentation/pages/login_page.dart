@@ -96,7 +96,7 @@ class _LoginPageState extends State<LoginPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.resetPasswordHere,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/forgot-password'),
+                        onTap: () => context.push('/forgot-password'),
                       ),
                       Column(
                         spacing: SizeToken.xxs,
@@ -118,11 +118,11 @@ class _LoginPageState extends State<LoginPage> {
                                       try {
                                         await authController.login(data);
                                       } finally {
+                                        if (userController.user == null) {
+                                          await userController.details();
+                                        }
                                         if (authController.isLoading == false) {
                                           if (authController.isTokenValid) {
-                                            if (userController.user == null) {
-                                              await userController.details();
-                                            }
                                             await userController
                                                 .syncPlayerIdByNotification();
                                             context.go('/home');
@@ -138,8 +138,9 @@ class _LoginPageState extends State<LoginPage> {
                           SizedBox(
                             width: double.infinity,
                             child: ButtonSmallInfo(
-                              text: "${TextConstant.dontHaveAccount}${TextConstant.clickHere}",
-                              onPressed: () => context.go('/register'),
+                              text:
+                                  "${TextConstant.dontHaveAccount}${TextConstant.clickHere}",
+                              onPressed: () => context.push('/register'),
                             ),
                           ),
                         ],
@@ -155,15 +156,16 @@ class _LoginPageState extends State<LoginPage> {
       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
           ? null
           : FloatingActionButton.extended(
-              onPressed: () async{
-              const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-            },
+              onPressed: () async {
+                const String urlOriginal =
+                    'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                if (Platform.isIOS) {
+                  final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                  await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                } else {
+                  await launchUrlString(urlOriginal);
+                }
+              },
               elevation: 0.1,
               focusElevation: 0.1,
               hoverElevation: 0,
