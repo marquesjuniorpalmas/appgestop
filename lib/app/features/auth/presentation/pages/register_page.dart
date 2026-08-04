@@ -103,17 +103,20 @@ class _RegisterPageState extends State<RegisterPage> {
                               isLoading: authController.isLoading,
                               text: TextConstant.registerMe,
                               onPressed: () async {
+                                debugPrint('Telemóvel: $internationalPhone');
+                                debugPrint(
+                                  'Form valid: ${formKey.currentState?.validate()}',
+                                );
                                 if ((formKey.currentState?.validate() ??
-                                        false) &&
-                                    (internationalPhone.isNotEmpty &&
-                                        internationalPhone != '')) {
+                                    false)) {
                                   final data = AuthRegisterParam(
                                     name: nameEC.text,
                                     surname: surnameEC.text,
                                     email: EmailValueObject(emailEC.text),
-                                    telemovel: PhoneValueObject(
-                                      internationalPhone,
-                                    ),
+                                    telemovel:
+                                        internationalPhone.trim().isNotEmpty
+                                        ? PhoneValueObject(internationalPhone)
+                                        : null,
                                     password: PasswordValueObject(
                                       passwordEC.text,
                                     ),

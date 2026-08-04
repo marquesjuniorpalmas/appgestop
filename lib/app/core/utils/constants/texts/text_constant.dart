@@ -199,7 +199,7 @@ final class TextConstant {
   static String goBackRestuareAccess = 'E-mail incorreto? ';
   static String name = 'Nome';
   static String surname = 'Sobrenome';
-  static String phone = 'Telemóvel';
+  static String phone = 'Telemóvel (Opcional)';
   static String email = 'E-mail';
   static String password = 'Senha';
   static String passwordConfirmation = 'Confirmar senha';

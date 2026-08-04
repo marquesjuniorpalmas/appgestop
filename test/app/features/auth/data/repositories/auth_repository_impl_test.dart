@@ -354,8 +354,10 @@ void main() {
       });
     });
   });
+
   group('register', () {
     late AuthRegisterParam input;
+    late AuthRegisterParam inputWithoutPhone;
 
     setUp(() {
       input = AuthRegisterParam(
@@ -365,10 +367,18 @@ void main() {
         telemovel: PhoneValueObject('+351917086042'),
         password: PasswordValueObject('123456'),
       );
+
+      inputWithoutPhone = AuthRegisterParam(
+        name: 'Lázaro Alexandre',
+        surname: 'Alexandre',
+        email: EmailValueObject('test@email.com'),
+        telemovel: null,
+        password: PasswordValueObject('123456'),
+      );
     });
 
     test(
-      'deve retornar Success<Unit> quando registro for realizado com sucesso',
+      'deve retornar Success<Unit> quando registro for realizado com sucesso (com telefone)',
       () async {
         when(() => clientService.post(any(), any())).thenAnswer(
           (_) async => Response(requestOptions: RequestOptions(path: '')),
@@ -380,6 +390,22 @@ void main() {
         expect(result.getOrNull(), unit);
 
         verify(() => clientService.post(any(), input.toMap())).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Success<Unit> quando registro for realizado com sucesso sem telefone',
+      () async {
+        when(() => clientService.post(any(), any())).thenAnswer(
+          (_) async => Response(requestOptions: RequestOptions(path: '')),
+        );
+
+        final result = await repository.register(inputWithoutPhone);
+
+        expect(result.isSuccess(), isTrue);
+        expect(result.getOrNull(), unit);
+
+        verify(() => clientService.post(any(), inputWithoutPhone.toMap())).called(1);
       },
     );
 

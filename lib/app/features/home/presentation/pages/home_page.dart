@@ -51,7 +51,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: drawerKey,
-      extendBodyBehindAppBar: true,
+      extendBodyBehindAppBar: false,
       backgroundColor: ColorToken.light,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(80),
