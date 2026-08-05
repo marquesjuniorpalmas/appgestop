@@ -16,6 +16,6 @@ extension AuthRegisterParamMapper on AuthRegisterParam {
     'surname': surname,
     'email': email.value,
     'password': password.value,
-    'telemovel': telemovel.value,
+    'telemovel': telemovel?.value,
   };
 }

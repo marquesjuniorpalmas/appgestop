@@ -11,6 +11,7 @@ import 'package:uikit/uikit.dart';
 class WellcomeWithMenuWidget extends StatelessWidget {
   WellcomeWithMenuWidget({super.key});
   final userController = Injector.get<UserController>();
+
   @override
   Widget build(BuildContext context) {
     return Column(

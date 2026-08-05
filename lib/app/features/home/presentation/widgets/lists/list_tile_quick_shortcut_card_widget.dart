@@ -21,7 +21,7 @@ class ListTileQuickShortcutCardWidget extends StatelessWidget {
           subtitle: TextConstant.sendingDocumentsDescription,
           leadingIcon: IconConstant.uploadFile,
           trailingIcon: IconConstant.arrowForwardIos,
-          onTap: () => context.go('/document'),
+          onTap: () => context.push('/document'),
         ),
         ListTileQuickShortcutsCardInfo(
           title: TextConstant.help,
@@ -44,7 +44,7 @@ class ListTileQuickShortcutCardWidget extends StatelessWidget {
           subtitle: TextConstant.myNotificationsDescription,
           leadingIcon: IconConstant.notifications,
           trailingIcon: IconConstant.arrowForwardIos,
-          onTap: () => context.go('/notification'),
+          onTap: () => context.push('/notification'),
         )
       ],
     );

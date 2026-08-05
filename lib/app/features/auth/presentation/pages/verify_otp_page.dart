@@ -103,7 +103,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                       if (passwordResetController
                                               .isServerError ==
                                           false) {
-                                        context.go(
+                                        context.push(
                                           '/reset-password',
                                           extra: {
                                             'email': emailEC.text,
@@ -151,7 +151,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.goBackRestuareAccess,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/forgot-password'),
+                        onTap: () => context.push('/forgot-password'),
                       ),
                     ],
                   ),

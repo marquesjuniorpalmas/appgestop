@@ -69,7 +69,7 @@ void main() {
   });
 
   group('AuthRegisterParamMapper', () {
-    test('deve converter AuthRegisterParam para Map', () {
+    test('deve converter AuthRegisterParam para Map com telemovel preenchido', () {
       final param = AuthRegisterParam(
         name: 'Lázaro',
         surname: 'Alexandre',
@@ -84,6 +84,24 @@ void main() {
         'email': 'user@example.com',
         'password': '123456',
         'telemovel': '+5584992017118',
+      });
+    });
+
+    test('deve converter AuthRegisterParam para Map com telemovel nulo (opcional)', () {
+      final param = AuthRegisterParam(
+        name: 'Lázaro',
+        surname: 'Alexandre',
+        email: EmailValueObject('user@example.com'),
+        password: PasswordValueObject('123456'),
+        telemovel: null,
+      );
+
+      expect(param.toMap(), {
+        'name': 'Lázaro',
+        'surname': 'Alexandre',
+        'email': 'user@example.com',
+        'password': '123456',
+        'telemovel': null,
       });
     });
 

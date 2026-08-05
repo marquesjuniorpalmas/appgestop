@@ -97,7 +97,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                       if (passwordResetController
                                               .isServerError ==
                                           false) {
-                                        context.go(
+                                        context.push(
                                           '/verify-opt',
                                           extra: emailEC.text,
                                         );
@@ -114,7 +114,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       LinkSeeMore(
                         beforeText: TextConstant.goBackLoginScreen,
                         text: TextConstant.clickHere,
-                        onTap: () => context.go('/login'),
+                        onTap: () => context.push('/login'),
                       ),
                     ],
                   ),
