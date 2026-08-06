@@ -13,6 +13,8 @@ final class IconConstant {
   static const String folder = 'assets/icons/folder.svg';
   static const String help = 'assets/icons/help.svg';
   static const String home = 'assets/icons/home.svg';
+  static const String idCard = 'assets/icons/id_card.svg';
+  static const String info = 'assets/icons/info.svg';
   static const String lock = 'assets/icons/lock.svg';
   static const String logout = 'assets/icons/logout.svg';
   static const String mail = 'assets/icons/mail.svg';
@@ -26,6 +28,7 @@ final class IconConstant {
   static const String privacyTip = 'assets/icons/privacy_tip.svg';
   static const String photoCamera = 'assets/icons/photo_camera.svg';
   static const String search = 'assets/icons/search.svg';
+  static const String schedule = 'assets/icons/schedule.svg';
   static const String shieldLocked = 'assets/icons/shield_locked.svg';
   static const String sms = 'assets/icons/sms.svg';
   static const String success = 'assets/icons/success.svg';
@@ -33,6 +36,7 @@ final class IconConstant {
   static const String visibility = 'assets/icons/visibility_on.svg';
   static const String visibilityOff = 'assets/icons/visibility_off.svg';
   static const String timer = 'assets/icons/timer.svg';
+  static const String timerOff = 'assets/icons/timer_off.svg';
   static const String upload = 'assets/icons/upload.svg';
   static const String uploadFile = 'assets/icons/upload_file.svg';
   static const String user = 'assets/icons/user.svg';

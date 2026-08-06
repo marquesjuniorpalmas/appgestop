@@ -237,6 +237,9 @@ final class TextConstant {
   static String numberCompletedDocuments(int availables, int total) =>
       '$availables de $total documentos concluídos';
 
+  static String countDocuments(int total) =>
+      total == 1 ? '$total documento' : '$total documentos';
+
   static String summary = 'Resumo';
 
   static String financial = 'Financeiro';
@@ -271,7 +274,6 @@ final class TextConstant {
 
   static String deleteMyAccountDescription =
       'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
-
 
 
 }

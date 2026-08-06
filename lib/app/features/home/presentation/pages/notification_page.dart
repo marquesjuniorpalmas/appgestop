@@ -80,7 +80,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                     ),
                                   ],
                                 ),
-                            
+
                                 notificacaoController.lengthNotChecked > 0
                                     ? IconButtonLargeInfo(
                                         onTap: () async {
@@ -96,13 +96,11 @@ class _NotificationPageState extends State<NotificationPage> {
                                       ),
                               ],
                             );
-                          }
+                          },
                         ),
-            
                       ],
                     ),
                   ),
-
                   Padding(
                     padding: const EdgeInsets.only(top: SizeToken.lg),
                     child: ListAllNotificationWidget(),

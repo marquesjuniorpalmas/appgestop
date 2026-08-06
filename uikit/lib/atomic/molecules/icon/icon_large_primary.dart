@@ -3,12 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:uikit/uikit.dart';
 
 class IconLargePrimary extends StatelessWidget {
-  final void Function()? onTap;
+     final void Function()? onTap;
   final String icon;
   final bool? isBackgroundColor;
   final bool? isNarrow;
   final double? padding;
   final String? count;
+  final double? borderRadius;
+  final Color? backgroundColor;
+    final String? messageTootip;
+
 
   const IconLargePrimary({
     super.key,
@@ -18,6 +22,8 @@ class IconLargePrimary extends StatelessWidget {
     this.isNarrow = false,
     this.padding,
     this.count,
+    this.borderRadius,
+    this.backgroundColor, this.messageTootip,
   });
 
   @override
@@ -25,12 +31,17 @@ class IconLargePrimary extends StatelessWidget {
     return Stack(
       children: [
         IconDefault(
+                    messageTootip: messageTootip,
           padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
           onTap: onTap,
           icon: icon,
           height: 19,
           isBackgroundColor: isBackgroundColor,
+          backgroundColor: isBackgroundColor == true
+              ? backgroundColor ?? ColorToken.semiPrimary
+              : null,
           colorIcon: ColorToken.primary,
+          borderRadius: borderRadius,
         ),
         Positioned(
           top: 0,

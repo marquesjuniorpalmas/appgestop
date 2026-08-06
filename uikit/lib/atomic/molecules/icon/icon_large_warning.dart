@@ -9,6 +9,9 @@ class IconLargeWarning extends StatelessWidget {
   final bool? isNarrow;
   final double? padding;
   final String? count;
+  final double? borderRadius;
+  final Color? backgroundColor;
+  final String? messageTootip;
 
   const IconLargeWarning({
     super.key,
@@ -18,6 +21,9 @@ class IconLargeWarning extends StatelessWidget {
     this.isNarrow = false,
     this.padding,
     this.count,
+    this.borderRadius,
+    this.backgroundColor,
+    this.messageTootip,
   });
 
   @override
@@ -25,14 +31,17 @@ class IconLargeWarning extends StatelessWidget {
     return Stack(
       children: [
         IconDefault(
+          messageTootip: messageTootip,
           padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
           onTap: onTap,
           icon: icon,
           height: 19,
           isBackgroundColor: isBackgroundColor,
+          backgroundColor: isBackgroundColor == true
+              ? backgroundColor ?? ColorToken.semiWarning
+              : null,
           colorIcon: ColorToken.warning,
-          backgroundColor:
-              isBackgroundColor == true ? ColorToken.semiWarning : null,
+          borderRadius: borderRadius,
         ),
         Positioned(
           top: 0,

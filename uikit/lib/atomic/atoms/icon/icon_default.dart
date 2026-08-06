@@ -5,6 +5,7 @@ import 'package:uikit/tokens/token.dart';
 
 class IconDefault extends StatelessWidget {
   final String icon;
+  final String? messageTootip;
   final double height;
   final Color colorIcon;
   final double padding;
@@ -16,6 +17,7 @@ class IconDefault extends StatelessWidget {
   const IconDefault({
     super.key,
     required this.icon,
+    this.messageTootip,
     required this.height,
     required this.colorIcon,
     this.padding = SizeToken.sm,
@@ -27,18 +29,16 @@ class IconDefault extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    Widget iconWidget = InkWell(
       onTap: onTap,
       radius: padding != 0 ? SizeToken.xxl : 0,
       child: Container(
         padding: EdgeInsets.all(padding),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadius != null
-              ? borderRadius!
-              : padding != 0
-                  ? SizeToken.xxl
-                  : 0),
-          color: isBackgroundColor != false
+          borderRadius: BorderRadius.circular(
+            borderRadius ?? (padding != 0 ? SizeToken.xxl : 0),
+          ),
+          color: isBackgroundColor == true
               ? backgroundColor ?? ColorToken.neutral
               : null,
         ),
@@ -49,5 +49,15 @@ class IconDefault extends StatelessWidget {
         ),
       ),
     );
+
+    if (messageTootip != null && messageTootip!.isNotEmpty) {
+      return Tooltip(
+        message: messageTootip!,
+        triggerMode: TooltipTriggerMode.tap,
+        child: iconWidget,
+      );
+    }
+
+    return iconWidget;
   }
 }

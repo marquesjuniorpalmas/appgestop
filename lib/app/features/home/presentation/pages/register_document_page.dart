@@ -93,7 +93,7 @@ class _RegisterDocumentPageState extends State<RegisterDocumentPage> {
                               children: [
                                 IconButtonLargeDark(
                                   onTap: () {
-                                    context.go('/home');
+                                    context.pop();
                                   },
                                   icon: IconConstant.arrowLeft,
                                 ),

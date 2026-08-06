@@ -3,29 +3,53 @@ import 'package:flutter/material.dart';
 import 'package:uikit/uikit.dart';
 
 class IconLargeSuccess extends StatelessWidget {
-  final void Function()? onTap;
+   final void Function()? onTap;
   final String icon;
   final bool? isBackgroundColor;
+  final bool? isNarrow;
   final double? padding;
+  final String? count;
+  final double? borderRadius;
+  final Color? backgroundColor;
+    final String? messageTootip;
+
   const IconLargeSuccess({
     super.key,
     this.onTap,
     required this.icon,
     this.isBackgroundColor = false,
+    this.isNarrow,
     this.padding,
+    this.count,
+    this.borderRadius,
+    this.backgroundColor, this.messageTootip,
   });
 
   @override
   Widget build(BuildContext context) {
-    return IconDefault(
-      padding: padding ?? SizeToken.md,
-      onTap: onTap,
-      icon: icon,
-      height: 15,
-      isBackgroundColor: isBackgroundColor,
-      colorIcon: ColorToken.success,
-      backgroundColor:
-          isBackgroundColor == true ? ColorToken.semiSuccess : null,
+    return Stack(
+      children: [
+        IconDefault(
+
+          messageTootip: messageTootip,          padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
+          onTap: onTap,
+          icon: icon,
+          height: 19,
+          isBackgroundColor: isBackgroundColor,
+          backgroundColor: isBackgroundColor == true
+              ? backgroundColor ?? ColorToken.semiSuccess
+              : null,
+          colorIcon: ColorToken.success,
+          borderRadius: borderRadius,
+        ),
+        Positioned(
+          top: 0,
+          right: 7,
+          child: count != null
+              ? TextLabelL5Info(text: count.toString())
+              : const SizedBox.shrink(),
+        ),
+      ],
     );
   }
 }
