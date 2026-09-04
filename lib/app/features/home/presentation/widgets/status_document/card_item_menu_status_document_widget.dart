@@ -1,0 +1,106 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/material.dart';
+import 'package:uikit/uikit.dart';
+
+import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/enums/document_status_enum.dart';
+
+class CardItemMenuStatusDocumentWidget extends StatelessWidget {
+  final DocumentStatusEnum documentStatusEnum;
+  final String title;
+  final String subtitle;
+  final String leadingIcon;
+  final Function()? onTap;
+  final BorderRadius? borderRadiusOnTap;
+  const CardItemMenuStatusDocumentWidget({
+    super.key,
+    required this.documentStatusEnum,
+    required this.title,
+    required this.subtitle,
+    required this.leadingIcon,
+    this.onTap,
+    this.borderRadiusOnTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    switch (documentStatusEnum) {
+      case DocumentStatusEnum.PENDENTE:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuDanger(
+              title: title,
+              subtitle: TextConstant.sendAt(null),
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.semiDanger,
+                icon: IconLargeDanger(icon: IconConstant.error, padding: 0),
+              ),
+            ),
+          ),
+        );
+      case DocumentStatusEnum.EM_ANALISE:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuWarning(
+              title: title,
+              subtitle: TextConstant.sendAt(subtitle),
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.semiWarning,
+                icon: IconLargeWarning(icon: IconConstant.schedule, padding: 0),
+              ),
+            ),
+          ),
+        );
+      case DocumentStatusEnum.EXPIRADO:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuPrimary(
+              title: title,
+              subtitle: TextConstant.sendAt(subtitle),
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.semiPrimary,
+                icon: IconLargePrimary(
+                  icon: IconConstant.directorySync,
+                  padding: 0,
+                ),
+              ),
+            ),
+          ),
+        );
+      default:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuSuccess(
+              title: title,
+              subtitle: TextConstant.sendAt(subtitle),
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.semiSuccess,
+                icon: IconLargeSuccess(icon: IconConstant.success, padding: 0),
+              ),
+            ),
+          ),
+        );
+    }
+  }
+}

@@ -75,7 +75,8 @@ class _InputDefaultState extends State<InputDefault> {
       builder: (context, hasError, child) {
         return Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(widget.borderRadius ?? SizeToken.lg),
+            borderRadius:
+                BorderRadius.circular(widget.borderRadius ?? SizeToken.lg),
             boxShadow: (widget.hasShadowInput && !hasError)
                 ? [
                     BoxShadow(
@@ -95,7 +96,8 @@ class _InputDefaultState extends State<InputDefault> {
             readOnly: widget.onTap != null,
             keyboardType: widget.keyBoardType,
             maxLines: widget.maxLines,
-            style: Style.b1(color: ColorToken.dark),
+            style: Style.b1(
+                color: widget.enable ? ColorToken.dark : ColorToken.semiDark),
             textInputAction: widget.textInputAction,
             controller: widget.controller,
             autovalidateMode: AutovalidateMode.disabled,
@@ -119,11 +121,14 @@ class _InputDefaultState extends State<InputDefault> {
               isDense: true,
               prefixText: widget.prefix,
               prefixStyle: Style.b1(color: ColorToken.dark),
-              prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
-              suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+              prefixIconConstraints:
+                  const BoxConstraints(minWidth: 0, minHeight: 0),
+              suffixIconConstraints:
+                  const BoxConstraints(minWidth: 0, minHeight: 0),
               suffixIcon: Padding(
                 padding: EdgeInsets.only(
-                    right: widget.sufixIcon != null ? SizeToken.sm : SizeToken.md,
+                    right:
+                        widget.sufixIcon != null ? SizeToken.sm : SizeToken.md,
                     left: widget.sufixIcon != null ? 0 : SizeToken.xxs),
                 child: widget.sufixIcon != null
                     ? widget.isTextActive
@@ -144,7 +149,9 @@ class _InputDefaultState extends State<InputDefault> {
                   : Padding(
                       padding: EdgeInsets.only(
                           right: widget.paddingLeftPrefix ?? 0,
-                          left: widget.prefixIcon != null ? SizeToken.lg : SizeToken.sm,
+                          left: widget.prefixIcon != null
+                              ? SizeToken.lg
+                              : SizeToken.sm,
                           bottom: 3),
                       child: widget.prefixIcon != null
                           ? IconLargeSemiDark(
@@ -154,27 +161,38 @@ class _InputDefaultState extends State<InputDefault> {
                           : const SizedBox.shrink(),
                     ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? SizeToken.lg)),
+                borderRadius: BorderRadius.all(
+                    Radius.circular(widget.borderRadius ?? SizeToken.lg)),
                 borderSide: BorderSide.none,
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? SizeToken.lg)),
+                borderRadius: BorderRadius.all(
+                    Radius.circular(widget.borderRadius ?? SizeToken.lg)),
                 borderSide: BorderSide.none,
               ),
               disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? SizeToken.lg)),
+                borderRadius: BorderRadius.all(
+                    Radius.circular(widget.borderRadius ?? SizeToken.lg)),
                 borderSide: BorderSide.none,
               ),
               errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? SizeToken.lg)),
-                borderSide: const BorderSide(color: ColorToken.danger, width: 1),
+                borderRadius: BorderRadius.all(
+                    Radius.circular(widget.borderRadius ?? SizeToken.lg)),
+                borderSide:
+                    const BorderSide(color: ColorToken.danger, width: 1),
               ),
               focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(widget.borderRadius ?? SizeToken.lg)),
-                borderSide: const BorderSide(color: ColorToken.danger, width: 1),
+                borderRadius: BorderRadius.all(
+                    Radius.circular(widget.borderRadius ?? SizeToken.lg)),
+                borderSide:
+                    const BorderSide(color: ColorToken.danger, width: 1),
               ),
               errorStyle: widget.errorShadow
-                  ? Style.b2(color: widget.inWallpaper ? ColorToken.light : ColorToken.danger).copyWith(
+                  ? Style.b2(
+                          color: widget.inWallpaper
+                              ? ColorToken.light
+                              : ColorToken.danger)
+                      .copyWith(
                       shadows: const [
                         Shadow(
                           offset: Offset(0, 0),
@@ -185,7 +203,7 @@ class _InputDefaultState extends State<InputDefault> {
                     )
                   : Style.b2(color: ColorToken.danger),
               hintText: widget.hintText,
-              hintStyle: Style.b1(color: widget.isTextActive ? ColorToken.dark : ColorToken.semiDark),
+              hintStyle: Style.b1(color: ColorToken.semiDark),
             ),
             onChanged: widget.onChanged,
           ),

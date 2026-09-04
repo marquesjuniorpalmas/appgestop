@@ -7,7 +7,9 @@ class TextLabelL4Dark extends StatelessWidget {
   final String text;
   final bool overflow;
   final Color? color;
-    final bool dropShadow;
+  final bool dropShadow;
+  final TextAlign? textAlign;
+  final Color? dropShadowColor;
 
   const TextLabelL4Dark({
     super.key,
@@ -16,6 +18,8 @@ class TextLabelL4Dark extends StatelessWidget {
     this.overflow = false,
     this.color,
     this.dropShadow = false,
+    this.textAlign,
+    this.dropShadowColor,
   });
 
   @override
@@ -26,6 +30,8 @@ class TextLabelL4Dark extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
+      textAlign: textAlign,
+      dropShadowColor: dropShadowColor,
     );
   }
 }

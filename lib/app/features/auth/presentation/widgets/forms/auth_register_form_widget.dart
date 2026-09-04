@@ -1,6 +1,9 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/features/auth/domain/entites/sistem_unit_entity.dart';
+import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:uikit/uikit.dart';
 import 'package:validatorless/validatorless.dart';
@@ -43,6 +46,7 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
       VisibilityFieldController();
 
   final codCountryPhoneController = CodCountryPhoneController();
+  final systemUnitController = Injector.get<SystemUnitController>();
 
   @override
   Widget build(BuildContext context) {
@@ -146,6 +150,42 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
                     TextConstant.passwordFiledNotEqualsError,
                   ),
                 ]),
+              );
+            },
+          ),
+          Observer(
+            builder: (_) {
+              final units = systemUnitController.systemUnits ?? [];
+              final selectedUnit = systemUnitController.systemUnit;
+
+              return SelectForm(
+                controller: TextEditingController(
+                  text: selectedUnit?.name ?? '',
+                ),
+                value: selectedUnit,
+                prefixIcon: IconConstant.arrowDropDownCircle,
+                errorShadow: false,
+                hintText: TextConstant.select,
+                textInputAction: TextInputAction.done,
+                validator: (value) {
+                  if (value == null) {
+                    return TextConstant.fieldError;
+                  }
+                  return null;
+                },
+                onChanged: (value) async {
+                  if (value is SystemUnitEntity) {
+                    await systemUnitController.setSystemUnit(value);
+                  }
+                },
+                items: units
+                    .map(
+                      (unit) => DropdownMenuItem<SystemUnitEntity>(
+                        value: unit,
+                        child: Text(unit.name),
+                      ),
+                    )
+                    .toList(),
               );
             },
           ),

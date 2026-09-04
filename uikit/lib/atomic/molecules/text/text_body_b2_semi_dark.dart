@@ -8,6 +8,8 @@ class TextBodyB2SemiDark extends StatelessWidget {
   final bool overflow;
   final Color? color;
   final bool dropShadow;
+  final TextAlign? textAlign;
+  final Color? dropShadowColor;
   const TextBodyB2SemiDark({
     super.key,
     this.maxLines,
@@ -15,6 +17,8 @@ class TextBodyB2SemiDark extends StatelessWidget {
     this.overflow = false,
     this.color,
     this.dropShadow = false,
+    this.textAlign,
+    this.dropShadowColor,
   });
 
   @override
@@ -25,6 +29,7 @@ class TextBodyB2SemiDark extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
+      textAlign: textAlign,
     );
   }
 }

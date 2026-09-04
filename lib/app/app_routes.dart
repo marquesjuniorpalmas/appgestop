@@ -6,8 +6,11 @@ import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/extract_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/register_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/home_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/notification_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
 import 'package:go_router/go_router.dart';
 
 sealed class AppRoutes {
@@ -16,15 +19,20 @@ sealed class AppRoutes {
     routes: [
       GoRoute(path: '/', builder: (context, state) => const SplashPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
-      GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
+      GoRoute(
+        path: '/register',
+        builder: (context, state) => const RegisterPage(),
+      ),
       GoRoute(
         path: '/forgot-password',
         builder: (context, state) => const ForgotPasswordPage(),
       ),
       GoRoute(
         path: '/verify-opt',
-        builder: (context, state) =>
-            VerifyOtpPage(email: state.extra as String?),
+        builder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          return VerifyOtpPage(email: extra?['email'], unit: extra?['unit']);
+        },
       ),
       GoRoute(
         path: '/reset-password',
@@ -33,6 +41,7 @@ sealed class AppRoutes {
           return ResetPasswordPage(
             email: extra?['email'] as String?,
             code: extra?['code'] as String?,
+            unit: extra?['unit'] as int?,
           );
         },
       ),
@@ -44,6 +53,18 @@ sealed class AppRoutes {
       GoRoute(
         path: '/document',
         builder: (context, state) => const DocumentPage(),
+      ),
+      GoRoute(
+        path: '/document/register',
+        builder: (context, state) => const RegisterDocumentPage(),
+      ),
+      GoRoute(
+        path: '/document/register/green-receipts-invoice',
+        builder: (context, state) => const RegisterGreenReceiptsInvoicePage(),
+      ),
+        GoRoute(
+        path: '/document/extract',
+        builder: (context, state) => const ExtractPage(),
       ),
     ],
   );

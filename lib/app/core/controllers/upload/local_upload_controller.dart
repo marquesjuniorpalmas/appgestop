@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cunning_document_scanner/cunning_document_scanner.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:mobx/mobx.dart';
@@ -63,19 +64,42 @@ abstract class LocalUploadControllerBase with Store {
   }
 
   @action
-  Future<void> pickImageFromCamera() async {
-    final ImagePicker picker = ImagePicker();
+  Future<void> pickImageFromCamera({bool isScanner = false}) async {
+    String? imagePath;
 
-    final XFile? image = await picker.pickImage(
-      source: ImageSource.camera,
-      imageQuality: 80,
-    );
+    if (isScanner) {
+      try {
+        final imagesPath = await CunningDocumentScanner.getPictures(
+          scannerSource: ScannerSource.camera,
+          androidScannerMode: AndroidScannerMode.full,
+          iosScannerOptions: IosScannerOptions(
+            defaultFilter: IosDocumentFilter.color,
+            showFilterBar: true,
+          ),
+          asPdf: false,
+        );
 
-    if (image == null) return;
-    final File imageFile = File(image.path);
+        if (imagesPath != null && imagesPath.isNotEmpty) {
+          imagePath = imagesPath.first;
+        }
+      } catch (e) {
+        return;
+      }
+    } else {
+      final ImagePicker picker = ImagePicker();
 
+      final XFile? image = await picker.pickImage(
+        source: ImageSource.camera,
+        imageQuality: 80,
+      );
+
+      imagePath = image?.path;
+    }
+
+    if (imagePath == null) return;
+
+    final File imageFile = File(imagePath);
     final int fileSizeBytes = await imageFile.length();
-
     const int maxSizeFile = 10 * 1024 * 1024;
 
     if (fileSizeBytes > maxSizeFile) {

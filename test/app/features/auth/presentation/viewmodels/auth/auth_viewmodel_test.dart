@@ -53,6 +53,7 @@ void main() {
         param = AuthLoginParam(
           email: EmailValueObject('teste@email.com'),
           password: '123456',
+          systemUnitId: 2
         );
       });
 
@@ -329,6 +330,7 @@ void main() {
           email: EmailValueObject('teste@email.com'),
           telemovel: PhoneValueObject('+5584992017118'),
           password: PasswordValueObject('123456'),
+          systemUnitId: 2
         );
       });
 

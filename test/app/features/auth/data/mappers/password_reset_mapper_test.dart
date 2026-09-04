@@ -12,22 +12,25 @@ void main() {
     test('deve converter ForgotPasswordParam para Map', () {
       final param = ForgotPasswordParam(
         email: EmailValueObject('user@example.com'),
+        systemUnitId: 2
       );
 
-      expect(param.toMap(), {'email': 'user@example.com'});
+      expect(param.toMap(), {'email': 'user@example.com', 'system_unit_id': 2});
     });
 
     test('deve preservar letras maiúsculas do email', () {
       final param = ForgotPasswordParam(
         email: EmailValueObject('User@Example.COM'),
+        systemUnitId: 2
       );
 
-      expect(param.toMap(), {'email': 'User@Example.COM'});
+      expect(param.toMap(), {'email': 'User@Example.COM', 'system_unit_id': 2});
     });
 
     test('deve retornar Map<String, dynamic>', () {
       final param = ForgotPasswordParam(
         email: EmailValueObject('user@example.com'),
+        systemUnitId: 2
       );
 
       final result = param.toMap();
@@ -41,11 +44,13 @@ void main() {
       final param = VerifyEmailParam(
         email: EmailValueObject('user@example.com'),
         code: CodeValueObject('123456'),
+        systemUnitId: 2
       );
 
       expect(param.toMap(), {
         'email': 'user@example.com',
         'code': '123456',
+        'system_unit_id': 2
       });
     });
 
@@ -53,18 +58,20 @@ void main() {
       final param = VerifyEmailParam(
         email: EmailValueObject('User@Example.COM'),
         code: CodeValueObject('ABC123'),
+        systemUnitId: 2
       );
 
       expect(param.toMap(), {
         'email': 'User@Example.COM',
         'code': 'ABC123',
+        'system_unit_id': 2
       });
     });
 
     test('deve retornar Map<String, dynamic>', () {
       final param = VerifyEmailParam(
         email: EmailValueObject('user@example.com'),
-        code: CodeValueObject('123456'),
+        code: CodeValueObject('123456'),systemUnitId: 2
       );
 
       final result = param.toMap();
@@ -80,6 +87,7 @@ void main() {
         code: CodeValueObject('123456'),
         password: PasswordValueObject('123456'),
         passwordConfirmation: PasswordValueObject('123456'),
+        systemUnitId: 2
       );
 
       expect(param.toMap(), {
@@ -87,6 +95,7 @@ void main() {
         'code': '123456',
         'password': '123456',
         'password_confirmation': '123456',
+        'system_unit_id': 2
       });
     });
 
@@ -96,6 +105,7 @@ void main() {
         code: CodeValueObject('ABC123'),
         password: PasswordValueObject('MinhaSenha123'),
         passwordConfirmation: PasswordValueObject('MinhaSenha123'),
+        systemUnitId: 2
       );
 
       expect(param.toMap(), {
@@ -103,6 +113,7 @@ void main() {
         'code': 'ABC123',
         'password': 'MinhaSenha123',
         'password_confirmation': 'MinhaSenha123',
+        'system_unit_id': 2
       });
     });
 
@@ -112,6 +123,7 @@ void main() {
         code: CodeValueObject('123456'),
         password: PasswordValueObject('123456'),
         passwordConfirmation: PasswordValueObject('123456'),
+        systemUnitId: 2
       );
 
       final result = param.toMap();

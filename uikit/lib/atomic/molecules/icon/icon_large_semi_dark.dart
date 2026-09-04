@@ -7,17 +7,20 @@ class IconLargeSemiDark extends StatelessWidget {
   final String icon;
   final bool? isBackgroundColor;
   final double? padding;
+    final String? messageTootip;
+
   const IconLargeSemiDark({
     super.key,
     this.onTap,
     required this.icon,
     this.isBackgroundColor = false,
-    this.padding,
+    this.padding, this.messageTootip,
   });
 
   @override
   Widget build(BuildContext context) {
     return IconDefault(
+                messageTootip: messageTootip,
       padding: padding ?? SizeToken.md,
       onTap: onTap,
       icon: icon,

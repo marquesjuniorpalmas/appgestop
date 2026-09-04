@@ -27,6 +27,7 @@ dependencies:
   pinput: ^6.0.2
   intl_phone_number_input: ^0.7.5
   validatorless: ^1.2.5
+  percent_indicator: ^4.2.5
 
 
 dev_dependencies:

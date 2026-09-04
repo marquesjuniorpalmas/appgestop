@@ -7,8 +7,8 @@ class TextBodyB1Dark extends StatelessWidget {
   final String text;
   final bool overflow;
   final Color? color;
-    final bool dropShadow;
-
+  final bool dropShadow;
+  final bool isCenter;
   const TextBodyB1Dark({
     super.key,
     this.maxLines,
@@ -16,6 +16,7 @@ class TextBodyB1Dark extends StatelessWidget {
     this.overflow = false,
     this.color,
     this.dropShadow = false,
+    this.isCenter = false,
   });
 
   @override
@@ -26,6 +27,7 @@ class TextBodyB1Dark extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
+      textAlign: isCenter ? TextAlign.center : null,
     );
   }
 }

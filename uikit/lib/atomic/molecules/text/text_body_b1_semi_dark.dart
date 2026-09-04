@@ -9,6 +9,7 @@ class TextBodyB1SemiDark extends StatelessWidget {
   final Color? color;
   final bool isLimited;
     final bool dropShadow;
+    final TextAlign? textAlign;
 
   TextBodyB1SemiDark({
     super.key,
@@ -16,8 +17,9 @@ class TextBodyB1SemiDark extends StatelessWidget {
     required this.text,
     this.overflow = false,
     this.color,
-    this.dropShadow = false,
     this.isLimited = false,
+    this.dropShadow = false,
+    this.textAlign,
   });
 
   late final displayChars =
@@ -31,6 +33,7 @@ class TextBodyB1SemiDark extends StatelessWidget {
       overflow: overflow,
       maxLines: maxLines,
       dropShadow: dropShadow,
+      textAlign: textAlign,
     );
   }
 }

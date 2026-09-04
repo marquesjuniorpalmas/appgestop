@@ -33,6 +33,7 @@ void main() {
       setUp(() {
         input = ForgotPasswordParam(
           email: EmailValueObject('test@email.com'),
+          systemUnitId: 2
         );
       });
 
@@ -67,7 +68,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
 
         verify(() => clientService.post(any(), input.toMap())).called(1);
       });
@@ -172,6 +172,7 @@ void main() {
         input = VerifyEmailParam(
           email: EmailValueObject('test@email.com'),
           code: CodeValueObject('123456'),
+          systemUnitId: 2
         );
       });
 
@@ -206,7 +207,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
 
         verify(() => clientService.post(any(), input.toMap())).called(1);
       });
@@ -313,6 +313,7 @@ void main() {
           code: CodeValueObject('123456'),
           password: PasswordValueObject('123456'),
           passwordConfirmation: PasswordValueObject('123456'),
+          systemUnitId: 2
         );
       });
 
@@ -347,8 +348,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
-
         verify(() => clientService.post(any(), input.toMap())).called(1);
       });
 

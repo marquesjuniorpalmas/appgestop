@@ -30,13 +30,53 @@ mixin _$UserController on UserControllerBase, Store {
     () => super.user,
     name: 'UserControllerBase.user',
   )).value;
+  Computed<bool>? _$hasPlayerIdComputed;
+
+  @override
+  bool get hasPlayerId => (_$hasPlayerIdComputed ??= Computed<bool>(
+    () => super.hasPlayerId,
+    name: 'UserControllerBase.hasPlayerId',
+  )).value;
+
+  late final _$detailsAsyncAction = AsyncAction(
+    'UserControllerBase.details',
+    context: context,
+  );
+
+  @override
+  Future<void> details() {
+    return _$detailsAsyncAction.run(() => super.details());
+  }
+
+  late final _$cleanAsyncAction = AsyncAction(
+    'UserControllerBase.clean',
+    context: context,
+  );
+
+  @override
+  Future<void> clean() {
+    return _$cleanAsyncAction.run(() => super.clean());
+  }
+
+  late final _$syncPlayerIdByNotificationAsyncAction = AsyncAction(
+    'UserControllerBase.syncPlayerIdByNotification',
+    context: context,
+  );
+
+  @override
+  Future<void> syncPlayerIdByNotification() {
+    return _$syncPlayerIdByNotificationAsyncAction.run(
+      () => super.syncPlayerIdByNotification(),
+    );
+  }
 
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 isServerError: ${isServerError},
-user: ${user}
+user: ${user},
+hasPlayerId: ${hasPlayerId}
     ''';
   }
 }
