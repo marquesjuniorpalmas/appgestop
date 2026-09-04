@@ -9,6 +9,10 @@ class IconLargeDark extends StatelessWidget {
   final bool? isNarrow;
   final double? padding;
   final String? count;
+  final double? borderRadius;
+  final Color? backgroundColor;
+    final String? messageTootip;
+
 
   const IconLargeDark({
     super.key,
@@ -18,6 +22,9 @@ class IconLargeDark extends StatelessWidget {
     this.isNarrow = false,
     this.padding,
     this.count,
+    this.borderRadius,
+    this.backgroundColor,
+    this.messageTootip,
   });
 
   @override
@@ -25,12 +32,17 @@ class IconLargeDark extends StatelessWidget {
     return Stack(
       children: [
         IconDefault(
+                    messageTootip: messageTootip,
           padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
           onTap: onTap,
           icon: icon,
           height: 19,
           isBackgroundColor: isBackgroundColor,
+          backgroundColor: isBackgroundColor == true
+              ? backgroundColor ?? ColorToken.semiDark
+              : null,
           colorIcon: ColorToken.dark,
+          borderRadius: borderRadius,
         ),
         Positioned(
           top: 0,

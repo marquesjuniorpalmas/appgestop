@@ -41,8 +41,10 @@ class _NotificationPageState extends State<NotificationPage> {
         await notificacaoController.listMe();
       }
     } else {
+      final router = GoRouter.of(context);
+      router.go('/login');
+      await userController.clean();
       await authController.logout();
-      context.go('/login');
     }
   }
 
@@ -76,11 +78,11 @@ class _NotificationPageState extends State<NotificationPage> {
                                     ),
                                     const SizedBox(width: SizeToken.sm),
                                     TextHeadlineH2(
-                                      text: TextConstant.myNotification,
+                                      text: TextConstant.myNotifications,
                                     ),
                                   ],
                                 ),
-                            
+
                                 notificacaoController.lengthNotChecked > 0
                                     ? IconButtonLargeInfo(
                                         onTap: () async {
@@ -96,13 +98,11 @@ class _NotificationPageState extends State<NotificationPage> {
                                       ),
                               ],
                             );
-                          }
+                          },
                         ),
-            
                       ],
                     ),
                   ),
-
                   Padding(
                     padding: const EdgeInsets.only(top: SizeToken.lg),
                     child: ListAllNotificationWidget(),

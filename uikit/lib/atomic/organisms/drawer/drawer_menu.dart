@@ -192,7 +192,7 @@ class _DrawerMenuState extends State<DrawerMenu> {
                                 icon: widget.deleteAccountIcon,
                                 onPressed: widget.deleteAccountOnPressed,
                                 isDanger: true,
-                                paddinIcon: SizeToken.sm,
+                                paddinIcon: SizeToken.xxs,
                               ),
                             ],
                           ),

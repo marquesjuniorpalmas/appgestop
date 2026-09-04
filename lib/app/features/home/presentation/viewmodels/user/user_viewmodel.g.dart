@@ -83,6 +83,23 @@ mixin _$UserViewmodel on UserViewmodelBase, Store {
     return _$updatePlayerIdAsyncAction.run(() => super.updatePlayerId(param));
   }
 
+  late final _$UserViewmodelBaseActionController = ActionController(
+    name: 'UserViewmodelBase',
+    context: context,
+  );
+
+  @override
+  void clean() {
+    final _$actionInfo = _$UserViewmodelBaseActionController.startAction(
+      name: 'UserViewmodelBase.clean',
+    );
+    try {
+      return super.clean();
+    } finally {
+      _$UserViewmodelBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
   @override
   String toString() {
     return '''

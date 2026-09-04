@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:uikit/uikit.dart';
 
 class CodeValueObject {

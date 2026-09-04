@@ -4,6 +4,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uikit/uikit.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
+
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
@@ -13,16 +18,13 @@ import 'package:gestop/app/core/value_objects/password_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/reset_password_param.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/reset_password/reset_password_controller.dart';
 import 'package:gestop/app/features/auth/presentation/widgets/forms/reset_password_form_widget.dart';
-import 'package:go_router/go_router.dart';
-import 'package:uikit/uikit.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class ResetPasswordPage extends StatefulWidget {
   final String? email;
   final String? code;
+  final int? unit;
 
-  const ResetPasswordPage({super.key, this.email, this.code});
+  const ResetPasswordPage({super.key, this.email, this.code, this.unit});
 
   @override
   State<ResetPasswordPage> createState() => _ResetPasswordPageState();
@@ -98,7 +100,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                     (emailEC.text.isNotEmpty &&
                                         emailEC.text != '') &&
                                     (codeEC.text.isNotEmpty &&
-                                        codeEC.text != '')) {
+                                        codeEC.text != '') &&
+                                    widget.unit != null) {
                                   final data = ResetPasswordParam(
                                     email: EmailValueObject(emailEC.text),
                                     code: CodeValueObject(codeEC.text),
@@ -108,6 +111,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
                                     passwordConfirmation: PasswordValueObject(
                                       passwordConfirmationEC.text,
                                     ),
+                                    systemUnitId: widget.unit!,
                                   );
                                   try {
                                     await passwordResetController.resetPassword(
@@ -143,18 +147,19 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           ),
         ),
       ),
-       floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
+      floatingActionButton: MediaQuery.of(context).viewInsets.bottom > 0
           ? null
           : FloatingActionButton.extended(
-              onPressed: ()  async{
-              const String urlOriginal = 'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-            },
+              onPressed: () async {
+                const String urlOriginal =
+                    'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                if (Platform.isIOS) {
+                  final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                  await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                } else {
+                  await launchUrlString(urlOriginal);
+                }
+              },
               elevation: 0.1,
               focusElevation: 0.1,
               hoverElevation: 0,

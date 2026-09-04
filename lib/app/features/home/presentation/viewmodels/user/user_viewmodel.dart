@@ -72,4 +72,9 @@ abstract class UserViewmodelBase with Store {
 
     isLoading = false;
   }
+
+  @action
+  void clean() {
+    user = null;
+  }
 }

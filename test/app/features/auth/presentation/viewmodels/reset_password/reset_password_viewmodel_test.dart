@@ -48,6 +48,7 @@ void main() {
       setUp(() {
         param = ForgotPasswordParam(
           email: EmailValueObject(validEmail),
+          systemUnitId: 2
         );
       });
 
@@ -96,6 +97,7 @@ void main() {
         param = VerifyEmailParam(
           email: EmailValueObject(validEmail),
           code: CodeValueObject(validCode),
+          systemUnitId: 2
         );
       });
 
@@ -143,6 +145,7 @@ void main() {
           code: CodeValueObject(validCode),
           password: PasswordValueObject(validPassword),
           passwordConfirmation: PasswordValueObject(validPassword),
+          systemUnitId: 2
         );
       });
 

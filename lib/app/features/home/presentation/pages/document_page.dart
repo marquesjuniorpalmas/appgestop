@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
-import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
-import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
-import 'package:gestop/app/core/controllers/user/user_controller.dart';
-import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
-import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
-import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
-import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
-import 'package:gestop/app/features/home/presentation/widgets/forms/pessoa_documento_register_form.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_personal_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_vehicle_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/label/label_group_status_icon_text_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
@@ -23,56 +16,19 @@ class DocumentPage extends StatefulWidget {
 }
 
 class _DocumentPageState extends State<DocumentPage> {
-  final userController = Injector.get<UserController>();
-  final categoriaTipoDocumentoController =
-      Injector.get<CategoriaTipoDocumentoController>();
-  final tipoDocumentoController = Injector.get<TipoDocumentoController>();
-  final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
-  final localUploadController = Injector.get<LocalUploadController>();
-  final SelectInputController selectCategoryController =
-      SelectInputController();
-  final SelectInputController selectDocumentController =
-      SelectInputController();
-  final formKey = GlobalKey<FormState>();
-  final categoryDocumentTypeEC = TextEditingController();
-  final documentTypeEC = TextEditingController();
-  final observationEC = TextEditingController();
-  final resultMessageService = Injector.get<ResultMessageService>();
-
   @override
   void initState() {
     super.initState();
-    clearForm();
-    categoriaTipoDocumentoController.listAllActive();
+    init();
   }
 
-  @override
-  void dispose() {
-    clearForm();
-    categoryDocumentTypeEC.dispose();
-    documentTypeEC.dispose();
-    observationEC.dispose();
-    super.dispose();
-  }
-
-  void clearForm() {
-    selectCategoryController.clear();
-    selectDocumentController.clear();
-    tipoDocumentoController.clear();
-    categoryDocumentTypeEC.clear();
-    documentTypeEC.clear();
-    observationEC.clear();
-    localUploadController.removeMedia();
-  }
+  Future<void> init() async {}
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: RefreshIndicator(
-        onRefresh: () async {
-          clearForm();
-          await categoriaTipoDocumentoController.listAllActive();
-        },
+        onRefresh: () async => init(),
         child: LayoutBuilder(
           builder: (context, constraints) => ListView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -82,115 +38,150 @@ class _DocumentPageState extends State<DocumentPage> {
                   const SizedBox(height: SizeToken.md),
                   ContentDefault(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      spacing: SizeToken.lg,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Row(
+                        Observer(
+                          builder: (context) {
+                            return Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                IconButtonLargeDark(
-                                  onTap: () {
-                                    context.go('/home');
-                                  },
-                                  icon: IconConstant.arrowLeft,
+                                Row(
+                                  children: [
+                                    IconButtonLargeDark(
+                                      onTap: () {
+                                        context.pop();
+                                      },
+                                      icon: IconConstant.arrowLeft,
+                                    ),
+                                    const SizedBox(width: SizeToken.sm),
+                                    TextHeadlineH2(
+                                      text: TextConstant.documents,
+                                    ),
+                                  ],
                                 ),
-                                const SizedBox(width: SizeToken.sm),
-                                TextHeadlineH2(text: TextConstant.documentData),
                               ],
-                            ),
-                          ],
+                            );
+                          },
                         ),
-                        TextLabelL3Dark(text: TextConstant.fillOutFormWithFile),
                       ],
                     ),
                   ),
-                  SizedBox(height: SizeToken.sm),
-
-                  DividerDefault(),
-
                   Padding(
-                    padding: EdgeInsetsGeometry.symmetric(
-                      horizontal: SizeToken.lg,
-                      vertical: SizeToken.md,
+                    padding: const EdgeInsets.only(
+                      top: SizeToken.lg,
+                      bottom: SizeToken.xs,
                     ),
+                    child: DividerDefault(),
+                  ),
+                  ContentDefault(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      spacing: SizeToken.sm,
+                      spacing: SizeToken.xs,
                       children: [
-                        Column(
-                          spacing: SizeToken.lg,
+                        TextButtonIconLargeSemiDark(
+                          text: TextConstant.completeDocumentation,
+                          icon: IconConstant.info,
+                          isRightIcon: true,
+                          messageTootip: TextConstant.completeDocumentation,
+                        ),
+                        Row(
+                          spacing: SizeToken.xs,
                           children: [
-                            Observer(
-                              builder: (context) {
-                                return PessoaDocumentoRegisterForm(
-                                  formKey: formKey,
-                                  categoryDocumentTypeEC:
-                                      categoryDocumentTypeEC,
-                                  documentTypeEC: documentTypeEC,
-                                  listCategoryDocumentType:
-                                      categoriaTipoDocumentoController
-                                          .categoryDocumentTypes
-                                          ?.map((e) => e.nome)
-                                          .toList(),
-                                  observationEC: observationEC,
-                                  selectInputControllerCategoryDocumentType:
-                                      selectCategoryController,
-                                  selectInputControllerDocumentType:
-                                      selectDocumentController,
-                                );
-                              },
+                            Expanded(
+                              child: CardNotificationSuccess(
+                                title: '1',
+                                subtitle: TextConstant.validatedCount(1),
+                                leadingIcon: IconConstant.success,
+                              ),
                             ),
-
-                            Observer(
-                              builder: (_) {
-                                return SizedBox(
-                                  width: double.infinity,
-                                  child: ButtonSmallDark(
-                                    isLoading:
-                                        pessoaDocumentoController.isLoading,
-                                    text: TextConstant.send,
-                                    onPressed: () async {
-                                      await localUploadController.clicked();
-                                      if ((formKey.currentState?.validate() ??
-                                              false) &&
-                                          localUploadController.file != null) {
-                                        final data =
-                                            PessoaDocumentoRegisterParam(
-                                              observacao: observationEC.text,
-                                              tipoDocumento:
-                                                  documentTypeEC.text,
-                                              documento:
-                                                  localUploadController.file!,
-                                            );
-                                        try {
-                                          await pessoaDocumentoController
-                                              .registerMe(data);
-                                        } finally {
-                                          if (!pessoaDocumentoController
-                                              .isLoading) {
-                                            clearForm();
-                                          }
-                                        }
-                                      }
-                                    },
-                                  ),
-                                );
-                              },
+                            Expanded(
+                              child: CardNotificationWarning(
+                                title: '1',
+                                subtitle: TextConstant.underReview,
+                                leadingIcon: IconConstant.schedule,
+                              ),
                             ),
                           ],
+                        ),
+                        Row(
+                          spacing: SizeToken.xs,
+                          children: [
+                            Expanded(
+                              child: CardNotificationDanger(
+                                title: '1',
+                                subtitle: TextConstant.pendingCount(1),
+                                leadingIcon: IconConstant.error,
+                              ),
+                            ),
+                            Expanded(
+                              child: CardNotificationPrimary(
+                                title: '1',
+                                subtitle: TextConstant.expiredCount(1),
+                                leadingIcon: IconConstant.directorySync,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: SizeToken.xs),
+                        PercentIndicatorLinear(
+                          percent: (8 / 11),
+                          title: TextConstant.overallProgress,
+                          legend: TextConstant.numberCompletedDocuments(8, 11),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: SizeToken.md),
                 ],
               ),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.lg,
+                  bottom: SizeToken.xs,
+                ),
+                child: DividerDefault(),
+              ),
+              CardGroupPersonalDocumentsWidget(),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.lg,
+                  bottom: SizeToken.xs,
+                ),
+                child: DividerDefault(),
+              ),
+              CardGroupVehicleDocumentsWidget(),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.lg,
+                  bottom: SizeToken.lg,
+                ),
+                child: DividerDefault(),
+              ),
+              LabelGroupStatusIconTextWidget(),
+              SizedBox(height: 120),
             ],
           ),
+        ),
+      ),
+      floatingActionButton: SizedBox(
+        width: 100,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: SizeToken.xxs,
+          children: [
+            FloatingActionButton(
+              onPressed: () => context.push('/document/register'),
+              elevation: 1,
+              focusColor: ColorToken.dark.withValues(alpha: 0.25),
+              shape: const CircleBorder(),
+              child: IconSuperLargeLight(icon: IconConstant.add),
+            ),
+            TextLabelL6Dark(
+              text: TextConstant.sendDocuments,
+              isCenter: true,
+              dropShadow: true,
+              dropShadowColor: ColorToken.neutral,
+            ),
+          ],
         ),
       ),
     );

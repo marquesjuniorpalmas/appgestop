@@ -97,9 +97,9 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
   );
 
   @override
-  Future<void> pickImageFromCamera() {
+  Future<void> pickImageFromCamera({bool isScanner = false}) {
     return _$pickImageFromCameraAsyncAction.run(
-      () => super.pickImageFromCamera(),
+      () => super.pickImageFromCamera(isScanner: isScanner),
     );
   }
 

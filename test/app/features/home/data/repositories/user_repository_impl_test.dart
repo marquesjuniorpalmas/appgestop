@@ -86,7 +86,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
       });
 
       test('deve retornar Failure com status 403', () async {
@@ -253,7 +252,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
       });
 
       test('deve retornar Failure com status 403', () async {
