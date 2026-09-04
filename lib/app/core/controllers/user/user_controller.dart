@@ -28,10 +28,22 @@ abstract class UserControllerBase with Store {
   @computed
   UserEntity? get user => userViewmodel.user;
 
+  @computed
+  bool get hasPlayerId =>
+      userViewmodel.user?.playerId != null &&
+      userViewmodel.user!.playerId!.trim().isNotEmpty;
+
+  @action
   Future<void> details() async {
     await userViewmodel.details();
   }
 
+  @action
+  Future<void> clean() async {
+    userViewmodel.clean();
+  }
+
+  @action
   Future<void> syncPlayerIdByNotification() async {
     final subscriptionId = await notificationService.getSubscriptionId(
       user?.playerId,

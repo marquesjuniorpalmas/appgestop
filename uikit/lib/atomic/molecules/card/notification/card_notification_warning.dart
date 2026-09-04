@@ -19,17 +19,13 @@ class CardNotificationWarning extends StatelessWidget {
         color: ColorToken.semiWarning,
         borderRadius: BorderRadius.circular(SizeToken.sm),
       ),
-      child:Row(
+      child: Row(
         spacing: SizeToken.sm,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          IconLargeWarning(
-            icon: leadingIcon,
-            isNarrow: true,
-            isBackgroundColor: true,
-            padding: SizeToken.xs,
-            borderRadius: SizeToken.xs,
+          LabelIcon(
             backgroundColor: ColorToken.warning.withValues(alpha: 0.1),
+            icon: IconLargeWarning(icon: leadingIcon, padding: 0),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,

@@ -41,8 +41,10 @@ class _NotificationPageState extends State<NotificationPage> {
         await notificacaoController.listMe();
       }
     } else {
+      final router = GoRouter.of(context);
+      router.go('/login');
+      await userController.clean();
       await authController.logout();
-      context.go('/login');
     }
   }
 

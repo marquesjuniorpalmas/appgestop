@@ -38,6 +38,8 @@ export 'text/text_label_l6_semi_dark.dart';
 export 'text/text_label_l6_danger.dart';
 export 'text/text_label_l6_info.dart';
 export 'text/text_label_l6_light.dart';
+export 'text/text_label_l6_primary.dart';
+export 'text/text_label_l6_success.dart';
 
 export 'button/button_small_dark.dart';
 export 'button/button_small_info.dart';
@@ -53,7 +55,6 @@ export 'text_button/text_button_icon_info.dart';
 export 'text_button/text_button_icon_large_info.dart';
 export 'text_button/text_button_icon_large_semi_dark.dart';
 
-
 export 'input/input_form.dart';
 export 'input/input_search.dart';
 export 'input/input_copy.dart';
@@ -65,6 +66,8 @@ export 'menu/menu_item.dart';
 
 export 'link/link_see_more.dart';
 
+export 'icon/icon_button_large_primary.dart';
+export 'icon/icon_button_large_secundary.dart';
 export 'icon/icon_button_large_dark.dart';
 export 'icon/icon_button_large_info.dart';
 export 'icon/icon_button_large_light.dart';
@@ -104,6 +107,9 @@ export 'pdf/pdf_preview.dart';
 
 export 'label/label_notification.dart';
 export 'label/label_text_info.dart';
+export 'label/label_text_primary.dart';
+export 'label/label_text_success.dart';
+export 'label/label_icon.dart';
 
 export 'card/quick_shortcuts/quick_shortcuts_card_info.dart';
 export 'card/quick_shortcuts/quick_shortcuts_card_secundary.dart';
@@ -121,3 +127,4 @@ export 'card/notification/card_notification_primary.dart';
 export 'card/menu/card_item_menu_success.dart';
 export 'card/menu/card_item_menu_danger.dart';
 export 'card/menu/card_item_menu_warning.dart';
+export 'card/menu/card_item_menu_primary.dart';

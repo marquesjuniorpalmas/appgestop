@@ -23,13 +23,9 @@ class CardNotificationSuccess extends StatelessWidget {
         spacing: SizeToken.sm,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          IconLargeSuccess(
-            icon: leadingIcon,
-            isNarrow: true,
-            isBackgroundColor: true,
-            padding: SizeToken.xs,
-            borderRadius: SizeToken.xs,
+          LabelIcon(
             backgroundColor: ColorToken.success.withValues(alpha: 0.1),
+            icon: IconLargeSuccess(icon: leadingIcon, padding: 0),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,

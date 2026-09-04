@@ -23,13 +23,9 @@ class CardNotificationDanger extends StatelessWidget {
         spacing: SizeToken.sm,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          IconLargeDanger(
-            icon: leadingIcon,
-            isNarrow: true,
-            isBackgroundColor: true,
-            padding: SizeToken.xs,
-            borderRadius: SizeToken.xs,
+          LabelIcon(
             backgroundColor: ColorToken.danger.withValues(alpha: 0.1),
+            icon: IconLargeDanger(icon: leadingIcon, padding: 0),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,

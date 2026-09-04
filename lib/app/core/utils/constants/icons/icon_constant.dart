@@ -1,16 +1,33 @@
 final class IconConstant {
   static const String add = 'assets/icons/add.svg';
+  static const String accountBalance = 'assets/icons/account_balance.svg';
+  static const String ambulance = 'assets/icons/ambulance.svg';
   static const String arrowDropDownCircle =
       'assets/icons/arrow_drop_down_circle.svg';
   static const String arrowForwardIos = 'assets/icons/arrow_forward_ios.svg';
   static const String arrowLeft = 'assets/icons/arrow_left.svg';
+  static const String badge = 'assets/icons/badge.svg';
   static const String bolt = 'assets/icons/bolt.svg';
+  static const String calendarMonth = 'assets/icons/calendar_month.svg';
   static const String call = 'assets/icons/call.svg';
+  static const String carCrash = 'assets/icons/car_crash.svg';
+  static const String checkbook = 'assets/icons/checkbook.svg';
   static const String close = 'assets/icons/close.svg';
+  static const String confirmationNumber =
+      'assets/icons/confirmation_number.svg';
   static const String delete = 'assets/icons/delete.svg';
+  static const String directionsCar = 'assets/icons/directions_car.svg';
+  static const String directorySync = 'assets/icons/directory_sync.svg';
+  static const String docs = 'assets/icons/docs.svg';
+  static const String domain = 'assets/icons/domain.svg';
+  static const String download = 'assets/icons/download.svg';
+  static const String e911Emergency = 'assets/icons/e911_emergency.svg';
   static const String editDocument = 'assets/icons/edit_document.svg';
   static const String error = 'assets/icons/error.svg';
+  static const String euroSymbol = 'assets/icons/euro_symbol.svg';
   static const String folder = 'assets/icons/folder.svg';
+  static const String grading = 'assets/icons/grading.svg';
+  static const String handshake = 'assets/icons/handshake.svg';
   static const String help = 'assets/icons/help.svg';
   static const String home = 'assets/icons/home.svg';
   static const String idCard = 'assets/icons/id_card.svg';
@@ -24,10 +41,14 @@ final class IconConstant {
       'assets/icons/notifications_active.svg';
   static const String notificationsUnread =
       'assets/icons/notifications_unread.svg';
+  static const String percentDiscount = 'assets/icons/percent_discount.svg';
   static const String person = 'assets/icons/person.svg';
   static const String privacyTip = 'assets/icons/privacy_tip.svg';
   static const String photoCamera = 'assets/icons/photo_camera.svg';
+  static const String photoLibrary = 'assets/icons/photo_library.svg';
   static const String search = 'assets/icons/search.svg';
+  static const String share = 'assets/icons/share.svg';
+  static const String receiptLong = 'assets/icons/receipt_long.svg';
   static const String schedule = 'assets/icons/schedule.svg';
   static const String shieldLocked = 'assets/icons/shield_locked.svg';
   static const String sms = 'assets/icons/sms.svg';
@@ -36,7 +57,6 @@ final class IconConstant {
   static const String visibility = 'assets/icons/visibility_on.svg';
   static const String visibilityOff = 'assets/icons/visibility_off.svg';
   static const String timer = 'assets/icons/timer.svg';
-  static const String timerOff = 'assets/icons/timer_off.svg';
   static const String upload = 'assets/icons/upload.svg';
   static const String uploadFile = 'assets/icons/upload_file.svg';
   static const String user = 'assets/icons/user.svg';

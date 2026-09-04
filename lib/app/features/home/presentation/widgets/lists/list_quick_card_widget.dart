@@ -2,61 +2,82 @@ import 'package:flutter/material.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/presentation/widgets/lists/list_tile_quick_shortcut_card_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
 class ListQuickCardWidget extends StatelessWidget {
-  ListQuickCardWidget({super.key});
-  final List<Widget> _shortcuts = [
-    QuickShortcutsCardInfo(
-      label: 'Meus Dados',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardSuccess(
-      label: 'Carta Verde',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardInfo(
-      label: 'Contratos',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardPrimary(
-      label: 'Declaração Amigável',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardSecundary(label: 'Extratos', icon: IconConstant.user),
-    QuickShortcutsCardSuccess(
-      label: 'Envio de Recibos Verdes e Faturas',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardPrimary(label: 'Financeiro', icon: IconConstant.user),
-    QuickShortcutsCardSecundary(
-      label: 'Participação Acidentes',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardPrimary(
-      label: 'Status meus Documentos',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-    QuickShortcutsCardSuccess(
-      label: 'Envio comprovativo transferência bancária',
-      icon: IconConstant.user,
-      onTap: () {},
-    ),
-  ];
+  const ListQuickCardWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: SizeToken.lg,
+    final List<Widget> shortcuts = [
+      QuickShortcutsCardSecundary(
+        label: TextConstant.extracts,
+        icon: IconConstant.receiptLong,
+        onTap: () => context.push('/document/extract'),
       ),
+      QuickShortcutsCardInfo(
+        label: TextConstant.myData,
+        icon: IconConstant.user,
+        onTap: () {},
+      ),
+      QuickShortcutsCardSuccess(
+        label: TextConstant.greenCard,
+        icon: IconConstant.docs,
+        onTap: () {},
+      ),
+      QuickShortcutsCardSecundary(
+        label: TextConstant.accidentReporting,
+        icon: IconConstant.e911Emergency,
+        onTap: () {},
+      ),
+      QuickShortcutsCardInfo(
+        label: TextConstant.contracts,
+        icon: IconConstant.handshake,
+        onTap: () {},
+      ),
+      QuickShortcutsCardPrimary(
+        label: TextConstant.friendlyDeclaration,
+        icon: IconConstant.carCrash,
+        onTap: () {},
+      ),
+
+      QuickShortcutsCardSuccess(
+        label: TextConstant.shipmentsReceiptsInvoices,
+        icon: IconConstant.uploadFile,
+        onTap: () => context.push('/document/register/green-receipts-invoice'),
+      ),
+      QuickShortcutsCardInfo(
+        label: TextConstant.tvdeCompanyCard,
+        icon: IconConstant.badge,
+        onTap: () {},
+      ),
+
+      QuickShortcutsCardPrimary(
+        label: TextConstant.myDocumentsStatus,
+        icon: IconConstant.grading,
+        onTap: () {},
+      ),
+
+      QuickShortcutsCardSuccess(
+        label: TextConstant.sendingBankTransfer,
+        icon: IconConstant.accountBalance,
+        onTap: () {},
+      ),
+
+      QuickShortcutsCardSecundary(
+        label: TextConstant.tvdeSticker,
+        icon: IconConstant.ambulance,
+        onTap: () {},
+      ),
+      QuickShortcutsCardSuccess(
+        label: TextConstant.changeIBAN,
+        icon: IconConstant.checkbook,
+        onTap: () {},
+      ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: SizeToken.lg),
       child: LayoutBuilder(
         builder: (context, constraints) {
           const double minCardWidth = 90.0;
@@ -68,12 +89,12 @@ class ListQuickCardWidget extends StatelessWidget {
           if (crossAxisCount < 1) crossAxisCount = 1;
 
           List<List<Widget>> rows = [];
-          for (var i = 0; i < _shortcuts.length; i += crossAxisCount) {
+          for (var i = 0; i < shortcuts.length; i += crossAxisCount) {
             rows.add(
-              _shortcuts.sublist(
+              shortcuts.sublist(
                 i,
-                i + crossAxisCount > _shortcuts.length
-                    ? _shortcuts.length
+                i + crossAxisCount > shortcuts.length
+                    ? shortcuts.length
                     : i + crossAxisCount,
               ),
             );
@@ -83,9 +104,12 @@ class ListQuickCardWidget extends StatelessWidget {
             spacing: SizeToken.xs,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TextButtonIconLargeInfo(
-                text: TextConstant.quickShortcut,
-                icon: IconConstant.bolt,
+              Padding(
+                padding: const EdgeInsets.only(bottom: SizeToken.xxs),
+                child: TextButtonIconLargeInfo(
+                  text: TextConstant.quickShortcut,
+                  icon: IconConstant.bolt,
+                ),
               ),
               Column(
                 children: rows.map((rowItems) {
@@ -130,7 +154,10 @@ class ListQuickCardWidget extends StatelessWidget {
                 }).toList(),
               ),
               Padding(
-                padding: const EdgeInsets.only(top: SizeToken.xs),
+                padding: const EdgeInsets.only(
+                  top: SizeToken.sm,
+                  bottom: SizeToken.xs,
+                ),
                 child: ListTileQuickShortcutCardWidget(),
               ),
             ],

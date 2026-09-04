@@ -44,13 +44,13 @@
 	
 	<!-- INÍCIO DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
 	<key>NSCameraUsageDescription</key>
-	<string>O GESTOP utiliza a câmera para anexar documentos importantes aos seus registros de gestão, como fotos de apólices de seguro, documentos pessoais e documentos da sua viatura. Estes dados são protegidos pela LGPD e RGPD. Caso deseje solicitar a remoção ou alteração, utilize o botão de ajuda na tela inicial, no menu lateral ou em 'suporte' nas seções de autenticação do app.</string>
+	<string>O GESTOP utiliza a câmera para anexar e digitalizar documentos importantes aos seus registros de gestão, como fotos de apólices de seguro, documentos pessoais e documentos da sua viatura. Estes dados são protegidos pela LGPD e RGPD. Caso deseje solicitar a remoção ou alteração, utilize o botão de ajuda na tela inicial, no menu lateral ou em 'suporte' nas seções de autenticação do app.</string>
 
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>O GESTOP utiliza a galeria para salvar cópias de documentos de seguro, pessoais e da sua viatura, garantindo seu controle sobre os registros. Estes dados são protegidos pela LGPD e RGPD. Você pode solicitar a remoção ou alteração de seus dados através do botão de ajuda na tela inicial, menu lateral ou na seção de suporte nas telas de autenticação.</string>
+	<string>O GESTOP utiliza a galeria para digitalizar e salvar cópias de documentos de seguro, pessoais e da sua viatura, garantindo seu controle sobre os registros. Estes dados são protegidos pela LGPD e RGPD. Você pode solicitar a remoção ou alteração de seus dados através do botão de ajuda na tela inicial, menu lateral ou na seção de suporte nas telas de autenticação.</string>
 
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>O GESTOP acessa sua galeria para que você possa selecionar e anexar documentos como apólices de seguro, documentos pessoais e da sua viatura ao sistema. Seus dados são protegidos pela LGPD e RGPD e você pode pedir a remoção ou alteração via botão de ajuda na tela inicial, menu lateral ou suporte nas seções de autenticação.</string>
+	<string>O GESTOP acessa sua galeria para que você possa selecionar, digitalizar e anexar documentos como apólices de seguro, documentos pessoais e da sua viatura ao sistema. Seus dados são protegidos pela LGPD e RGPD e você pode pedir a remoção ou alteração via botão de ajuda na tela inicial, menu lateral ou suporte nas seções de autenticação.</string>
     <!-- FIM DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
 
 	<key>OneSignal_app_groups_key</key>

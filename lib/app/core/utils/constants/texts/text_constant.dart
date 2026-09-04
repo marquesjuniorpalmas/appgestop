@@ -2,6 +2,7 @@ final class TextConstant {
   static String appName = 'Gestop';
 
   static String openCamera = 'Abrir Câmera';
+  static String openLibrary = 'Abrir Galeria';
 
   static String registerAccount = 'Registrar Conta';
 
@@ -39,12 +40,22 @@ final class TextConstant {
 
   static String categoryDocumentoType = 'Categoria do documento';
 
+  static String company = 'Empresa';
+
   static String documentData = 'Dados do documento';
   static String myNotifications = 'Minhas notificações';
+
+  static String myExtracts = 'Meus Extratos';
+
   static String emptyNofification = 'Notificações não encontradas!';
+
+  static String emptyExtracts = 'Extratos não encontradas!';
 
   static String fillOutFormWithFile =
       'Preencha as informações abaixo e envie a foto ou arquivo.';
+
+  static String fillOutFormWithFileRead =
+      'Envie uma foto/arquivo abaixo para ser lido.';
 
   static String accessYourAccount = 'Acesse sua conta para continuar';
 
@@ -65,6 +76,7 @@ final class TextConstant {
   static String logout = 'Sair';
 
   static String select = 'Selecione...';
+  static String selectCompany = 'Selecionar empresa...';
 
   static String fileFieldTitle = 'Foto / Arquivo do documento';
   static String fileSelected = 'Arquivo selecionado: ';
@@ -88,6 +100,13 @@ final class TextConstant {
 
   static String sucessRegisterDocumentTitle(String documentName) =>
       "Documento '$documentName' enviado com Sucesso!";
+
+  static String sucessRegisterReceiptsInvoiceTitle =
+      "Recibo/Fatura Enviado com Sucesso!";
+
+  static String sucessRegisterReceiptsInvoiceMessage =
+      "O Recibo/Fatura foi enviado com Sucesso!";
+
   static String sucessRegisterDocumentMessage(String documentName) =>
       "O documento '$documentName' foi enviado com Sucesso!";
 
@@ -127,6 +146,9 @@ final class TextConstant {
   static String errorVerifyEmail =
       'Houve um erro ao verificar o código! Tente novamente.';
 
+  static String errorSystemUnitListMessage = 
+      'Houve um erro ao listar as empresas! Tente novamente.';
+
   static String errorResetPassword =
       'Houve um erro ao atualizar a senha! Tente novamente.';
 
@@ -134,10 +156,19 @@ final class TextConstant {
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
 
   static String errorPersonDocumentSaveMessage =
-      'Houve um erro ao savar o documento! Tente novamente.';
+      'Houve um erro ao salvar o documento! Tente novamente.';
+
+  static String errorReceiptsInvoiceSaveMessage =
+      'Houve um erro ao salvar o Recibo/Fatura! Tente novamente.';
 
   static String errorNofticationListMessage =
       'Houve um erro ao listar as notificações! Tente novamente.';
+
+  static String errorExtractListMessage =
+      'Houve um erro ao listar os extratos! Tente novamente.';
+
+  static String errorLoadingFileMessage =
+      'Houve um erro ao carregar o arquivo! Tente novamente.';
 
   static String errorDocumentTypeListMessage =
       'Houve um erro ao listar os tipos de documentos! Tente novamente.';
@@ -218,6 +249,10 @@ final class TextConstant {
   static String amountDocs(int amount) =>
       amount == 1 ? "$amount documento" : "$amount documentos";
 
+  static String codeSettlementValue(int code) => "Código Acerto: #$code";
+
+  static String dateValue(String date) => "Data: $date";
+
   static String sendAt(String? date) =>
       (date != null || date != '') ? "Enviado em $date" : "Ainda não enviado";
 
@@ -275,5 +310,51 @@ final class TextConstant {
   static String deleteMyAccountDescription =
       'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
 
+  static String citizenCard = "Cartão de Cidadão";
+  static String driverLicense = "Carta de Condução";
+  static String tvdeCertificate = "Certificado TVDE";
+  static String criminalRecord = "Registo Criminal";
+  static String proofAddress = "Comprovativo de Morada";
+  static String greenReceipt = "Recibo Verde";
 
+  static String dav = "Documento Único Automóvel / DAV";
+  static String declarationMovement = "Declaração de Circulação";
+  static String letterAssignment = "Carta de Cedência";
+  static String photographOdometer = "Fotografia do Conta-Quilómetros";
+  static String insurance = "Seguro";
+  static String inspection = "Inspeção";
+
+  static String validDocument = "Documento válido";
+  static String documentUnderReview = "Documento em análise";
+  static String missingDocument = "Documento em falta";
+  static String needsUpdating = "Necessita de atualização";
+
+  static String extracts = "Extratos";
+  static String myData = "Meus Dados";
+  static String greenCard = "Carta Verde";
+  static String accidentReporting = "Participação Acidentes";
+  static String contracts = "Contratos";
+  static String friendlyDeclaration = "Declaração Amigável";
+  static String shipmentsReceiptsInvoices = "Envio de Recibos Verdes e Faturas";
+  static String myDocumentsStatus = "Status meus Documentos";
+  static String tvdeCompanyCard = "Cartão TVDE empresa";
+  static String changeIBAN = "Alterar IBAN";
+  static String tvdeSticker = "Distico TVDE";
+  static String sendingBankTransfer =
+      "Envio comprovativo transferência bancária";
+  static String sendingGreenReceiptsInvoices = "Enviar recibos verdes/faturas";
+
+  static String date = "Data";
+  static String taxpayer = "Contribuinte";
+  static String number = "Número";
+  static String value = "Valor";
+  static String ivaPorcent = "IVA (%)";
+  static String iva = "IVA";
+  static String nif = "N.I.F";
+
+  static String readingDocument = 'Lendo o documento...';
+
+  static String activateNotificationTitle = 'Ative as notificações para usar o app';
+  static String activateNotificationMessage = 'É necessário ativar as notificações para receber alertas importantes.';
+  static String enableNotifications = 'Ativar Notificações';
 }

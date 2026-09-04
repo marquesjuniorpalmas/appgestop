@@ -48,12 +48,18 @@ class WellcomeWithMenuWidget extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.only(top: SizeToken.sm, bottom: SizeToken.xs  ),
+          padding: const EdgeInsets.only(
+            top: SizeToken.lg,
+            bottom: SizeToken.xs,
+          ),
           child: DividerDefault(),
         ),
         ListQuickCardWidget(),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: SizeToken.md),
+          padding: const EdgeInsets.only(
+            top: SizeToken.md,
+            bottom: SizeToken.lg,
+          ),
           child: DividerDefault(),
         ),
         ContentDefault(
@@ -64,7 +70,7 @@ class WellcomeWithMenuWidget extends StatelessWidget {
             isSuccessful: true,
           ),
         ),
-        SizedBox(height: SizeToken.lg),
+        SizedBox(height: 120),
       ],
     );
   }

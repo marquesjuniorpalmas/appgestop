@@ -23,13 +23,9 @@ class CardNotificationPrimary extends StatelessWidget {
         spacing: SizeToken.sm,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          IconLargePrimary(
-            icon: leadingIcon,
-            isNarrow: true,
-            isBackgroundColor: true,
-            padding: SizeToken.xs,
-            borderRadius: SizeToken.xs,
+          LabelIcon(
             backgroundColor: ColorToken.primary.withValues(alpha: 0.1),
+            icon: IconLargePrimary(icon: leadingIcon, padding: 0),
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.start,

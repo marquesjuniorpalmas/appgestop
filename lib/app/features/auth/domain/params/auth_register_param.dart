@@ -11,6 +11,7 @@ class AuthRegisterParam extends Equatable {
   final EmailValueObject email;
   final PasswordValueObject password;
   final PhoneValueObject? telemovel;
+  final int systemUnitId;
 
   const AuthRegisterParam({
     required this.name,
@@ -18,8 +19,9 @@ class AuthRegisterParam extends Equatable {
     required this.email,
     required this.password,
     this.telemovel,
+    required this.systemUnitId,
   });
 
   @override
-  List<Object?> get props => [name, surname, email, password, telemovel];
+  List<Object?> get props => [name, surname, email, password, telemovel, systemUnitId];
 }

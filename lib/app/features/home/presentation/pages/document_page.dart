@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/domain/enums/document_status_enum.dart';
-import 'package:gestop/app/features/home/presentation/widgets/status_document/icon_status_document_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_personal_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_vehicle_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/label/label_group_status_icon_text_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
@@ -115,7 +116,7 @@ class _DocumentPageState extends State<DocumentPage> {
                               child: CardNotificationPrimary(
                                 title: '1',
                                 subtitle: TextConstant.expiredCount(1),
-                                leadingIcon: IconConstant.timerOff,
+                                leadingIcon: IconConstant.directorySync,
                               ),
                             ),
                           ],
@@ -138,61 +139,50 @@ class _DocumentPageState extends State<DocumentPage> {
                 ),
                 child: DividerDefault(),
               ),
-              ContentDefault(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      spacing: SizeToken.sm,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        TextButtonIconLargeInfo(
-                          text: TextConstant.personalDocuments,
-                          icon: IconConstant.person,
-                        ),
-                        Expanded(
-                          child: LabelTextInfo(
-                            text: TextConstant.countDocuments(12),
-                          ),
-                        ),
-                      ],
-                    ),
-                    CardItemMenuSuccess(
-                      title: 'Comprovativo de morada',
-                      subtitle: TextConstant.sendAt('10/11/2025'),
-                      leadingIcon: IconConstant.idCard,
-                      trailingIcon: IconConstant.arrowForwardIos,
-                      status: IconStatusDocumentWidget(documentStatusEnum: DocumentStatusEnum.VALIDADO),
-                    ),
-                    CardItemMenuWarning(
-                      title: 'Comprovativo de morada',
-                      subtitle: TextConstant.sendAt('10/11/2025'),
-                      leadingIcon: IconConstant.idCard,
-                      trailingIcon: IconConstant.arrowForwardIos,
-                      status: IconStatusDocumentWidget(documentStatusEnum: DocumentStatusEnum.EM_ANALISE),
-                    ),
-                    CardItemMenuDanger(
-                      title: 'Comprovativo de morada',
-                      subtitle: TextConstant.sendAt('10/11/2025'),
-                      leadingIcon: IconConstant.idCard,
-                      trailingIcon: IconConstant.arrowForwardIos,
-                      status: IconStatusDocumentWidget(documentStatusEnum: DocumentStatusEnum.PENDENTE),
-                    ),
-                  ],
+              CardGroupPersonalDocumentsWidget(),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.lg,
+                  bottom: SizeToken.xs,
                 ),
+                child: DividerDefault(),
               ),
-              SizedBox(
-                height: SizeToken.lg,
-              )
+              CardGroupVehicleDocumentsWidget(),
+              Padding(
+                padding: const EdgeInsets.only(
+                  top: SizeToken.lg,
+                  bottom: SizeToken.lg,
+                ),
+                child: DividerDefault(),
+              ),
+              LabelGroupStatusIconTextWidget(),
+              SizedBox(height: 120),
             ],
           ),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => context.push('/document/register'),
-        child: IconSuperLargeLight(icon: IconConstant.add),
+      floatingActionButton: SizedBox(
+        width: 100,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: SizeToken.xxs,
+          children: [
+            FloatingActionButton(
+              onPressed: () => context.push('/document/register'),
+              elevation: 1,
+              focusColor: ColorToken.dark.withValues(alpha: 0.25),
+              shape: const CircleBorder(),
+              child: IconSuperLargeLight(icon: IconConstant.add),
+            ),
+            TextLabelL6Dark(
+              text: TextConstant.sendDocuments,
+              isCenter: true,
+              dropShadow: true,
+              dropShadowColor: ColorToken.neutral,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -21,7 +21,7 @@ class ErrorHandler {
         return RestException(
           message: isLogin
               ? (customMessage ?? TextConstant.errorServerMessage)
-              : TextConstant.errorSessionLoginMessage,
+              : null,
           statusCode: statusCode,
         );
 

@@ -12,6 +12,7 @@ class TextDefault extends StatelessWidget {
   final TextDecoration? decoration;
   final Color? decorationColor;
   final double? decorationThickness;
+  final Color? dropShadowColor;
 
   const TextDefault({
     super.key,
@@ -24,6 +25,7 @@ class TextDefault extends StatelessWidget {
     this.decoration,
     this.decorationColor,
     this.decorationThickness,
+    this.dropShadowColor,
   });
 
   @override
@@ -34,11 +36,11 @@ class TextDefault extends StatelessWidget {
       overflow: overflow ? TextOverflow.ellipsis : null,
       style: (dropShadow
               ? textStyle.copyWith(
-                  shadows: const [
+                  shadows: [
                     Shadow(
-                      offset: Offset(0, 0),
+                      offset: const Offset(0, 0),
                       blurRadius: 50,
-                      color: ColorToken.dark,
+                      color: dropShadowColor ?? ColorToken.dark,
                     ),
                   ],
                 )

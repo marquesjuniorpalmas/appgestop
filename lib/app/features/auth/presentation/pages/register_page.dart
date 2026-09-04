@@ -12,6 +12,7 @@ import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/core/value_objects/password_value_object.dart';
 import 'package:gestop/app/core/value_objects/phone_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_register_param.dart';
+import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
 import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_register_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -33,9 +34,19 @@ class _RegisterPageState extends State<RegisterPage> {
   final phoneEC = TextEditingController();
   final passwordEC = TextEditingController();
   final passwordConfirmationEC = TextEditingController();
+  final systemUnitIdEC = TextEditingController();
+
   String internationalPhone = '';
 
   final formKey = GlobalKey<FormState>();
+  final systemUnitController = Injector.get<SystemUnitController>();
+
+  @override
+  void initState() {
+    super.initState();
+    systemUnitController.listAll();
+    systemUnitController.clean();
+  }
 
   @override
   void dispose() {
@@ -46,6 +57,7 @@ class _RegisterPageState extends State<RegisterPage> {
     passwordEC.dispose();
     passwordConfirmationEC.dispose();
     internationalPhone = '';
+    systemUnitController.clean();
     super.dispose();
   }
 
@@ -103,12 +115,12 @@ class _RegisterPageState extends State<RegisterPage> {
                               isLoading: authController.isLoading,
                               text: TextConstant.registerMe,
                               onPressed: () async {
-                                debugPrint('Telemóvel: $internationalPhone');
-                                debugPrint(
-                                  'Form valid: ${formKey.currentState?.validate()}',
-                                );
+                                final selectedUnitId =
+                                    systemUnitController.systemUnit?.id;
+
                                 if ((formKey.currentState?.validate() ??
-                                    false)) {
+                                        false) &&
+                                    selectedUnitId != null) {
                                   final data = AuthRegisterParam(
                                     name: nameEC.text,
                                     surname: surnameEC.text,
@@ -120,6 +132,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     password: PasswordValueObject(
                                       passwordEC.text,
                                     ),
+                                    systemUnitId: selectedUnitId,
                                   );
                                   try {
                                     await authController.register(data);

@@ -9,6 +9,8 @@ class TextLabelL6Dark extends StatelessWidget {
   final Color? color;
   final bool isCenter;
   final bool dropShadow;
+  final TextAlign? textAlign;
+  final Color? dropShadowColor;
 
   const TextLabelL6Dark({
     super.key,
@@ -18,6 +20,8 @@ class TextLabelL6Dark extends StatelessWidget {
     this.color,
     this.isCenter = false,
     this.dropShadow = false,
+    this.textAlign,
+    this.dropShadowColor,
   });
 
   @override
@@ -29,6 +33,7 @@ class TextLabelL6Dark extends StatelessWidget {
       maxLines: maxLines,
       dropShadow: dropShadow,
       textAlign: isCenter ? TextAlign.center : null,
+      dropShadowColor: dropShadowColor,
     );
   }
 }

@@ -40,10 +40,25 @@ class _HomePageState extends State<HomePage> {
       if (userController.user == null) {
         await userController.details();
       }
-      await notificacaoController.listMe();
+      await userController.syncPlayerIdByNotification();
+      if (userController.hasPlayerId) {
+        await notificacaoController.listMe();
+      }
     } else {
+      final router = GoRouter.of(context);
+      router.go('/login');
+      await userController.clean();
       await authController.logout();
-      context.go('/login');
+      if (mounted) {
+        context.go('/login');
+      }
+    }
+  }
+
+  Future<void> activateNotifications() async {
+    await userController.syncPlayerIdByNotification();
+    if (userController.hasPlayerId) {
+      await notificacaoController.listMe();
     }
   }
 
@@ -73,6 +88,7 @@ class _HomePageState extends State<HomePage> {
                 },
               ),
             ),
+            centerTitle: false,
             title: Padding(
               padding: const EdgeInsets.symmetric(horizontal: SizeToken.sm),
               child: InkWell(
@@ -81,12 +97,15 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
             actions: [
-              Row(
-                spacing: SizeToken.sm,
-                children: [
-                  Observer(
-                    builder: (context) {
-                      return IconButtonLargeDark(
+              Observer(
+                builder: (context) {
+                  if (!userController.hasPlayerId) {
+                    return const SizedBox.shrink();
+                  }
+                  return Row(
+                    spacing: SizeToken.sm,
+                    children: [
+                      IconButtonLargeDark(
                         number: notificacaoController.lengthNotChecked,
                         onTap: () {
                           context.push('/notification');
@@ -94,16 +113,16 @@ class _HomePageState extends State<HomePage> {
                         icon: notificacaoController.lengthNotChecked > 0
                             ? IconConstant.notificationsActive
                             : IconConstant.notifications,
-                      );
-                    },
-                  ),
-                  IconButtonLargeDark(
-                    onTap: () {
-                      context.push('/document');
-                    },
-                    icon: IconConstant.add,
-                  ),
-                ],
+                      ),
+                      IconButtonLargeDark(
+                        onTap: () {
+                          context.push('/document');
+                        },
+                        icon: IconConstant.add,
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
@@ -132,8 +151,10 @@ class _HomePageState extends State<HomePage> {
               }
             },
             logoutOnPressed: () async {
+              final router = GoRouter.of(context);
+              router.go('/login');
+              await userController.clean();
               await authController.logout();
-              context.go('/login');
             },
             nameUser: userController.user?.name ?? '?',
             wellcome: userController.isLoading
@@ -177,7 +198,7 @@ class _HomePageState extends State<HomePage> {
                         }
                       },
                     );
-                  }
+                  },
                 ),
               );
             },
@@ -198,19 +219,83 @@ class _HomePageState extends State<HomePage> {
           );
         },
       ),
-      body: RefreshIndicator(
-        onRefresh: () async => await init(),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: constraints.maxHeight),
-                child: Center(child: WellcomeWithMenuWidget()),
+      body: Observer(
+        builder: (context) {
+          if (!userController.hasPlayerId) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(SizeToken.lg),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    IconLargeLigth(
+                      icon: IconConstant.notificationsActive,
+                      isBackgroundColor: true,
+                    ),
+                    const SizedBox(height: SizeToken.md),
+                    TextLabelL1Dark(
+                      text: TextConstant.activateNotificationTitle,
+                    ),
+                    const SizedBox(height: SizeToken.sm),
+                    TextBodyB1SemiDark(
+                      text: TextConstant.activateNotificationMessage,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: SizeToken.lg),
+                    ButtonSmallDark(text: TextConstant.enableNotifications),
+                  ],
+                ),
               ),
             );
-          },
-        ),
+          }
+          return RefreshIndicator(
+            onRefresh: () async => await init(),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: Center(child: WellcomeWithMenuWidget()),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+      floatingActionButton: Observer(
+        builder: (context) {
+          if (!userController.hasPlayerId) {
+            return const SizedBox.shrink();
+          }
+          return SizedBox(
+            width: 100,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              spacing: SizeToken.xxs,
+              children: [
+                FloatingActionButton(
+                  onPressed: () => context.push('/document/register'),
+                  elevation: 1,
+                  focusColor: ColorToken.dark.withValues(alpha: 0.25),
+                  shape: const CircleBorder(),
+                  child: IconSuperLargeLight(icon: IconConstant.add),
+                ),
+                TextLabelL6Dark(
+                  text: TextConstant.sendDocuments,
+                  isCenter: true,
+                  dropShadow: true,
+                  dropShadowColor: ColorToken.neutral,
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

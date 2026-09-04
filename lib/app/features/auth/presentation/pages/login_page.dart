@@ -10,6 +10,7 @@ import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/value_objects/email_value_object.dart';
 import 'package:gestop/app/features/auth/domain/params/auth_login_param.dart';
+import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
 import 'package:gestop/app/features/auth/presentation/widgets/forms/auth_login_form_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -32,6 +33,7 @@ class _LoginPageState extends State<LoginPage> {
   final passwordEC = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
+  final systemUnitController = Injector.get<SystemUnitController>();
 
   @override
   void initState() {
@@ -50,12 +52,15 @@ class _LoginPageState extends State<LoginPage> {
     } else {
       context.go('/login');
     }
+    systemUnitController.listAll();
+    systemUnitController.clean();
   }
 
   @override
   void dispose() {
     emailEC.dispose();
     passwordEC.dispose();
+    systemUnitController.clean();
     super.dispose();
   }
 
@@ -106,15 +111,21 @@ class _LoginPageState extends State<LoginPage> {
                               return SizedBox(
                                 width: double.infinity,
                                 child: ButtonSmallDark(
-                                  isLoading: authController.isLoading,
+                                  isLoading: (authController.isLoading || userController.isLoading),
                                   text: TextConstant.loggin,
                                   onPressed: () async {
-                                    if (formKey.currentState?.validate() ??
-                                        false) {
+                                    final selectedUnitId =
+                                        systemUnitController.systemUnit;
+
+                                    if ((formKey.currentState?.validate() ??
+                                            false) &&
+                                        selectedUnitId != null) {
                                       final data = AuthLoginParam(
                                         email: EmailValueObject(emailEC.text),
                                         password: passwordEC.text,
+                                        systemUnitId: selectedUnitId.id,
                                       );
+
                                       try {
                                         await authController.login(data);
                                       } finally {

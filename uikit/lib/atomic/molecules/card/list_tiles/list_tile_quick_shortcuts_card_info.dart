@@ -31,7 +31,7 @@ class ListTileQuickShortcutsCardInfo extends StatelessWidget {
             child: ListTile(
       minVerticalPadding: 0,
       contentPadding: EdgeInsets.zero,
-      title: TextLabelL4Info(text: title),
+      title: TextLabelL4Dark(text: title),
       subtitle: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

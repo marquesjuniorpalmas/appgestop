@@ -34,6 +34,7 @@ void main() {
         input = AuthLoginParam(
           email: EmailValueObject('test@email.com'),
           password: '123456',
+          systemUnitId: 2
         );
       });
 
@@ -221,7 +222,6 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 401);
-        expect(error.message, TextConstant.errorSessionLoginMessage);
       });
 
       test('deve retornar Failure com status 403', () async {
@@ -366,6 +366,7 @@ void main() {
         email: EmailValueObject('test@email.com'),
         telemovel: PhoneValueObject('+351917086042'),
         password: PasswordValueObject('123456'),
+        systemUnitId: 2
       );
 
       inputWithoutPhone = AuthRegisterParam(
@@ -374,6 +375,7 @@ void main() {
         email: EmailValueObject('test@email.com'),
         telemovel: null,
         password: PasswordValueObject('123456'),
+        systemUnitId: 2
       );
     });
 
@@ -427,7 +429,6 @@ void main() {
       final error = result.exceptionOrNull() as RestException;
 
       expect(error.statusCode, 401);
-      expect(error.message, TextConstant.errorSessionLoginMessage);
 
       verify(() => clientService.post(any(), input.toMap())).called(1);
     });

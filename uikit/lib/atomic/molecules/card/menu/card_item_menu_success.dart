@@ -8,7 +8,6 @@ class CardItemMenuSuccess extends StatelessWidget {
   final String leadingIcon;
   final String trailingIcon;
   final Widget status;
-  final void Function()? onTap;
 
   const CardItemMenuSuccess({
     super.key,
@@ -17,58 +16,53 @@ class CardItemMenuSuccess extends StatelessWidget {
     required this.leadingIcon,
     required this.trailingIcon,
     required this.status,
-    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: SizeToken.sm,
-              children: [
-                IconLargeSuccess(
-                  icon: leadingIcon,
-                  isNarrow: true,
-                  isBackgroundColor: true,
-                  padding: SizeToken.xs,
-                  borderRadius: SizeToken.xs,
-                  backgroundColor: ColorToken.semiSuccess,
-                ),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TextLabelL4Dark(
-                        text: title,
-                      ),
-                      TextBodyB2SemiDark(
-                        text: subtitle,
-                      ),
-                    ],
-                  ),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: SizeToken.sm,
+            children: [
+              LabelIcon(
+                backgroundColor: ColorToken.semiSuccess,
+                icon: IconLargeSuccess(icon: leadingIcon, padding: 0),
+              ),
+              Expanded(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    status,
-                    IconMediumSemiDark(icon: trailingIcon, padding: SizeToken.sm,),
+                    TextLabelL4Dark(
+                      text: title,
+                    ),
+                    TextBodyB2SemiDark(
+                      text: subtitle,
+                    ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  status,
+                  IconMediumSemiDark(
+                    icon: trailingIcon,
+                    padding: SizeToken.sm,
+                  ),
+                ],
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
