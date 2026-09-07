@@ -143,6 +143,9 @@ final class TextConstant {
   static String errorForgotPassword =
       'Houve um erro ao enviar o código neste e-mail! Tente novamente.';
 
+    static String errorPersonDocumentListMessage =
+      'Houve um erro ao listar os documentos! Tente novamente.';
+
   static String errorVerifyEmail =
       'Houve um erro ao verificar o código! Tente novamente.';
 
@@ -154,6 +157,9 @@ final class TextConstant {
 
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
+  
+  static String errorDocumentDetailMessage =
+      'Houve um erro ao detalhar o documento! Tente novamente.';
 
   static String errorPersonDocumentSaveMessage =
       'Houve um erro ao salvar o documento! Tente novamente.';

@@ -5,32 +5,42 @@ void main() {
   group('PessoaDocumentoModel', () {
     group('fromJson', () {
       test(
-        'deve criar PessoaDocumentoModel corretamente quando json for válido',
+        'deve criar PessoaDocumentoModel corretamente quando json for completo e válido',
         () {
           final json = {
-            'id': 1,
-            'pessoa_id': 10,
+            'id': 705,
+            'pessoa_id': 10646,
             'tipo_documentos_id': 5,
-            'caminho': '/storage/documentos/documento.pdf',
-            'observacao': 'Documento enviado',
+            'tipo_documento_nome': 'Condutor-anexo cartão tvde',
+            'caminho': 'app/output/2/condutor/10646/doc.pdf',
+            'status': 'Iniciado - Aguardando Parceiro',
+            'status_id': '1',
+            'observacao': 'Qualquer Coisa',
           };
 
           final result = PessoaDocumentoModel.fromJson(json);
 
-          expect(result.id, 1);
-          expect(result.pessoaId, 10);
-          expect(result.caminho, '/storage/documentos/documento.pdf');
-          expect(result.observacao, 'Documento enviado');
+          expect(result.id, 705);
+          expect(result.pessoaId, 10646);
+          expect(result.tipoDocumentosId, 5);
+          expect(result.tipoDocumentoNome, 'Condutor-anexo cartão tvde');
+          expect(result.caminho, 'app/output/2/condutor/10646/doc.pdf');
+          expect(result.status, 'Iniciado - Aguardando Parceiro');
+          expect(result.statusId, '1');
+          expect(result.observacao, 'Qualquer Coisa');
         },
       );
 
-      test('deve criar PessoaDocumentoModel com observacao nula', () {
+      test('deve criar PessoaDocumentoModel com campos opcionais nulos', () {
         final json = {
           'id': 1,
           'pessoa_id': 10,
-
           'caminho': '/storage/documentos/documento.pdf',
           'observacao': null,
+          'tipo_documentos_id': null,
+          'tipo_documento_nome': null,
+          'status': null,
+          'status_id': null,
         };
 
         final result = PessoaDocumentoModel.fromJson(json);
@@ -39,13 +49,16 @@ void main() {
         expect(result.pessoaId, 10);
         expect(result.caminho, '/storage/documentos/documento.pdf');
         expect(result.observacao, isNull);
+        expect(result.tipoDocumentosId, isNull);
+        expect(result.tipoDocumentoNome, isNull);
+        expect(result.status, isNull);
+        expect(result.statusId, isNull);
       });
 
       test('deve lançar TypeError quando id for String', () {
         final json = {
           'id': '1',
           'pessoa_id': 10,
-          'tipo_documentos_id': 5,
           'caminho': '/storage/documentos/documento.pdf',
           'observacao': 'Teste',
         };
@@ -60,7 +73,6 @@ void main() {
         final json = {
           'id': 1,
           'pessoa_id': '10',
-          'tipo_documentos_id': 5,
           'caminho': '/storage/documentos/documento.pdf',
           'observacao': 'Teste',
         };
@@ -75,7 +87,6 @@ void main() {
         final json = {
           'id': 1,
           'pessoa_id': 10,
-          'tipo_documentos_id': 5,
           'caminho': 123,
           'observacao': 'Teste',
         };
@@ -88,39 +99,51 @@ void main() {
     });
 
     group('toJson', () {
-      test('deve converter PessoaDocumentoModel para Map<String, dynamic>', () {
+      test('deve converter PessoaDocumentoModel completo para Map<String, dynamic>', () {
         const model = PessoaDocumentoModel(
-          id: 1,
-          pessoaId: 10,
-          caminho: '/storage/documentos/documento.pdf',
-          observacao: 'Documento enviado',
+          id: 705,
+          pessoaId: 10646,
+          tipoDocumentosId: 5,
+          tipoDocumentoNome: 'Condutor-anexo cartão tvde',
+          caminho: 'app/output/2/condutor/10646/doc.pdf',
+          status: 'Iniciado - Aguardando Parceiro',
+          statusId: '1',
+          observacao: 'Qualquer Coisa',
         );
 
         final result = model.toJson();
 
         expect(result, {
-          'id': 1,
-          'pessoa_id': 10,
-          'caminho': '/storage/documentos/documento.pdf',
-          'observacao': 'Documento enviado',
+          'id': 705,
+          'pessoa_id': 10646,
+          'caminho': 'app/output/2/condutor/10646/doc.pdf',
+          'observacao': 'Qualquer Coisa',
+          'tipo_documentos_id': 5,
+          'tipo_documento_nome': 'Condutor-anexo cartão tvde',
+          'status': 'Iniciado - Aguardando Parceiro',
+          'status_id': '1',
         });
       });
 
-      test(
-        'deve converter PessoaDocumentoModel para Map com observacao nula',
-        () {
-          const model = PessoaDocumentoModel(
-            id: 1,
-            pessoaId: 10,
-            caminho: '/storage/documentos/documento.pdf',
-            observacao: null,
-          );
+      test('deve converter PessoaDocumentoModel com campos opcionais nulos para Map', () {
+        const model = PessoaDocumentoModel(
+          id: 1,
+          pessoaId: 10,
+          caminho: '/storage/documentos/documento.pdf',
+          observacao: null,
+        );
 
-          final result = model.toJson();
+        final result = model.toJson();
 
-          expect(result['observacao'], isNull);
-        },
-      );
+        expect(result['id'], 1);
+        expect(result['pessoa_id'], 10);
+        expect(result['caminho'], '/storage/documentos/documento.pdf');
+        expect(result['observacao'], isNull);
+        expect(result['tipo_documentos_id'], isNull);
+        expect(result['tipo_documento_nome'], isNull);
+        expect(result['status'], isNull);
+        expect(result['status_id'], isNull);
+      });
     });
   });
 }

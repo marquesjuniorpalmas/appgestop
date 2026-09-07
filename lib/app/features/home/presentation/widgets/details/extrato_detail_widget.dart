@@ -77,8 +77,8 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                           final bytes = extratoAcertoController.pdfFile;
                           if (bytes != null && bytes.isNotEmpty) {
                             await shareService.downloadPdf(
-                              bytes: bytes,
-                              fileName: 'extrato_${widget.param.codigo}',
+                              bytes,
+                              'extrato_${widget.param.codigo}',
                             );
                           }
                         },
@@ -89,8 +89,8 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                           final bytes = extratoAcertoController.pdfFile;
                           if (bytes != null && bytes.isNotEmpty) {
                             await shareService.sharePdf(
-                              bytes: bytes,
-                              fileName: 'extrato_${widget.param.codigo}',
+                              bytes,
+                              'extrato_${widget.param.codigo}',
                             );
                           }
                         },

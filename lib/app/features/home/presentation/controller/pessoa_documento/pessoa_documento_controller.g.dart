@@ -23,12 +23,21 @@ mixin _$PessoaDocumentoController on PessoaDocumentoControllerBase, Store {
     () => super.isServerError,
     name: 'PessoaDocumentoControllerBase.isServerError',
   )).value;
+  Computed<List<PessoaDocumentoEntity>?>? _$personDocumentsComputed;
+
+  @override
+  List<PessoaDocumentoEntity>? get personDocuments =>
+      (_$personDocumentsComputed ??= Computed<List<PessoaDocumentoEntity>?>(
+        () => super.personDocuments,
+        name: 'PessoaDocumentoControllerBase.personDocuments',
+      )).value;
 
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
-isServerError: ${isServerError}
+isServerError: ${isServerError},
+personDocuments: ${personDocuments}
     ''';
   }
 }

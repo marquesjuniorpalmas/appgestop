@@ -6,11 +6,13 @@ import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/document_status_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/extract_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/home_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/notification_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/tvde_card_document_page.dart';
 import 'package:go_router/go_router.dart';
 
 sealed class AppRoutes {
@@ -65,6 +67,14 @@ sealed class AppRoutes {
         GoRoute(
         path: '/document/extract',
         builder: (context, state) => const ExtractPage(),
+      ),
+          GoRoute(
+        path: '/document/status',
+        builder: (context, state) => const DocumentStatusPage(),
+      ),
+      GoRoute(
+        path: '/document/tvde-card',
+        builder: (context, state) => const TvdeCardDocumentPage(),
       ),
     ],
   );

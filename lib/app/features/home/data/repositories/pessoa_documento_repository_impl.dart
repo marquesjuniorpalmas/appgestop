@@ -18,7 +18,7 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
   PessoaDocumentoRepositoryImpl({required this.clientService});
 
   @override
-  AsyncResult<PessoaDocumentoEntity> registerMe(
+  AsyncResult<Unit> registerMe(
     PessoaDocumentoRegisterParam param,
   ) async {
     try {
@@ -30,22 +30,42 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
         ),
       });
 
-      final Response response = await clientService.post(
+      await clientService.post(
         "${ApiBackend.personDocument}/registrar-me",
         formData,
         requiresAuth: true,
         contentType: 'multipart/form-data',
       );
 
-      final PessoaDocumentoModel pessoaDocumento =
-          PessoaDocumentoModel.fromJson(response.data['data']);
-
-      return Success(pessoaDocumento);
+      return Success(unit);
     } on DioException catch (e) {
       return Failure(
         ErrorHandler.handleDioException(
           e,
           TextConstant.errorPersonDocumentSaveMessage,
+        ),
+      );
+    }
+  }
+
+  @override
+  AsyncResult<List<PessoaDocumentoEntity>> listMe() async {
+    try {
+      final Response response = await clientService.get(
+        "${ApiBackend.personDocument}/listar-me",
+        requiresAuth: true,
+      );
+
+      final List<PessoaDocumentoModel> pessoaDocumentos = (response.data['data'] as List)
+          .map((e) => PessoaDocumentoModel.fromJson(e))
+          .toList();
+
+      return Success(pessoaDocumentos);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorPersonDocumentListMessage,
         ),
       );
     }
