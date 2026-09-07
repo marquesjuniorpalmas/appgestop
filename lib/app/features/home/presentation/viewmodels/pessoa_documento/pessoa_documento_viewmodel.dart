@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
 import 'package:mobx/mobx.dart';
 
@@ -26,6 +27,9 @@ abstract class PessoaDocumentoViewmodelBase with Store {
   @observable
   bool serverError = false;
 
+  @observable
+  List<PessoaDocumentoEntity>? personDocuments;
+
   @action
   Future<void> registerMe(PessoaDocumentoRegisterParam data) async {
     isLoading = true;
@@ -39,6 +43,28 @@ abstract class PessoaDocumentoViewmodelBase with Store {
           TextConstant.sucessRegisterDocumentTitle(data.tipoDocumento),
           TextConstant.sucessRegisterDocumentMessage(data.tipoDocumento),
         );
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> listMe() async {
+    isLoading = true;
+
+    final result = await pessoaDocumentoRepository.listMe();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        personDocuments = success;
       },
       (failure) {
         serverError = true;

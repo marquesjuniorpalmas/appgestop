@@ -23,6 +23,29 @@ void main() {
   late PessoaDocumentoViewmodel viewmodel;
   late PessoaDocumentoRegisterParam param;
 
+  final tPessoaDocumentos = [
+    const PessoaDocumentoEntity(
+      id: 705,
+      pessoaId: 10646,
+      tipoDocumentosId: 5,
+      tipoDocumentoNome: 'Condutor-anexo cartão tvde',
+      caminho: 'app/output/2/condutor/10646/doc1.pdf',
+      status: 'Iniciado - Aguardando Parceiro',
+      statusId: '1',
+      observacao: 'Qualquer Coisa',
+    ),
+    const PessoaDocumentoEntity(
+      id: 701,
+      pessoaId: 10646,
+      tipoDocumentosId: 7,
+      tipoDocumentoNome: 'Viatura-carta cedência',
+      caminho: 'app/output/2/condutor/10646/doc2.pdf',
+      status: 'Iniciado - Aguardando Parceiro',
+      statusId: '1',
+      observacao: null,
+    ),
+  ];
+
   setUp(() {
     repositoryMock = PessoaDocumentoRepositoryMock();
     messageMock = ResultMessageServiceMock();
@@ -42,19 +65,12 @@ void main() {
   group('PessoaDocumentoViewmodel', () {
     group('registerMe', () {
       test(
-        'deve cadastrar documento com sucesso',
+        'deve cadastrar documento com sucesso retornando Unit',
         () async {
-          final documento = PessoaDocumentoEntity(
-            id: 1,
-            pessoaId: 10,
-            caminho: '/storage/documentos/teste.pdf',
-            observacao: 'Documento teste',
-          );
-
           when(
             () => repositoryMock.registerMe(param),
           ).thenAnswer(
-            (_) async => Success(documento),
+            (_) async => Success(unit),
           );
 
           when(
@@ -171,6 +187,123 @@ void main() {
           ).thenReturn(null);
 
           await viewmodel.registerMe(param);
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+        },
+      );
+    });
+
+    group('listMe', () {
+      test(
+        'deve buscar e carregar lista de documentos com sucesso',
+        () async {
+          when(
+            () => repositoryMock.listMe(),
+          ).thenAnswer(
+            (_) async => Success(tPessoaDocumentos),
+          );
+
+          await viewmodel.listMe();
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.personDocuments, equals(tPessoaDocumentos));
+
+          verify(
+            () => repositoryMock.listMe(),
+          ).called(1);
+
+          verifyNever(
+            () => messageMock.showMessageError(any()),
+          );
+        },
+      );
+
+      test(
+        'deve exibir erro customizado ao falhar na listagem com RestException 400/422',
+        () async {
+          when(
+            () => repositoryMock.listMe(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: TextConstant.errorPersonDocumentListMessage,
+                statusCode: 400,
+              ),
+            ),
+          );
+
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenReturn(null);
+
+          await viewmodel.listMe();
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.errorPersonDocumentListMessage,
+            ),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve exibir mensagem genérica de servidor quando listMe retornar erro 500',
+        () async {
+          when(
+            () => repositoryMock.listMe(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: 'Erro no servidor',
+                statusCode: 500,
+              ),
+            ),
+          );
+
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenReturn(null);
+
+          await viewmodel.listMe();
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.serverError,
+            ),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve exibir erro inesperado quando listMe falhar com exceção não mapeada',
+        () async {
+          when(
+            () => repositoryMock.listMe(),
+          ).thenAnswer(
+            (_) async => Failure(
+              Exception(),
+            ),
+          );
+
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenReturn(null);
+
+          await viewmodel.listMe();
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);

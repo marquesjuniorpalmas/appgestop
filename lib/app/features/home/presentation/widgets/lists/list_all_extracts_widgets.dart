@@ -45,7 +45,7 @@ Widget build(BuildContext context) {
           final item = extracts[index];
           return Column(
             children: [
-              const DividerDefault(),
+              const DividerDefault(height: 0,),
               InkWell(
                 onTap: () => Navigator.push(
                   context,
@@ -55,7 +55,7 @@ Widget build(BuildContext context) {
                 ),
                 child: ContentDefault(
                   child: ListTile(
-                    contentPadding: EdgeInsets.zero,
+                      contentPadding: EdgeInsets.symmetric(vertical: SizeToken.xs),
                     title: TextLabelL4Dark(
                       text: TextConstant.codeSettlementValue(item.codigo),
                     ),
@@ -77,7 +77,7 @@ Widget build(BuildContext context) {
                       onTap: () {},
                       icon: IconConstant.receiptLong,
                     ),
-                    trailing: IconMediumSemiDark(
+                    trailing: IconMediumDark(
                       icon: IconConstant.arrowForwardIos,
                     ),
                   ),

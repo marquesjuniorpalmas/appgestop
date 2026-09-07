@@ -27,6 +27,7 @@ import 'package:gestop/app/features/home/data/repositories/conta_repository_impl
 import 'package:gestop/app/features/home/data/repositories/extrato_acerto_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/notificacao_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/pessoa_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/recibos_enviados_repository_impl.dart';
 import 'package:gestop/app/features/auth/data/repositories/system_unit_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
@@ -36,6 +37,7 @@ import 'package:gestop/app/features/home/domain/repository/conta_repository.dart
 import 'package:gestop/app/features/home/domain/repository/extrato_acerto_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/notificacao_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/pessoa_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/recibos_enviados_repository.dart';
 import 'package:gestop/app/features/auth/domain/repositories/system_unit_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/tipo_documento_repository.dart';
@@ -44,6 +46,7 @@ import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.d
 import 'package:gestop/app/features/home/presentation/controller/acerto/extrato/extrato_acerto_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/recibos_enviados/recibos_enviados_controller.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
@@ -52,6 +55,7 @@ import 'package:gestop/app/features/home/presentation/viewmodels/acerto/extrato/
 import 'package:gestop/app/features/home/presentation/viewmodels/categoria_tipo_documento/categoria_tipo_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/conta/conta_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/notificacao/notificacao_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/pessoa/pessoa_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/recibos_enviados/recibos_enviados_viewmodels.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/system_unit/system_unit_viewmodel.dart';
@@ -110,8 +114,12 @@ class AppBindings extends ApplicationBindings {
       (i) => ExtratoAcertoRepositoryImpl(clientService: i()),
     ),
 
-     Bind.lazySingleton<SystemUnitRepository>(
+    Bind.lazySingleton<SystemUnitRepository>(
       (i) => SystemUnitRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.lazySingleton<PessoaRepository>(
+      (i) => PessoaRepositoryImpl(clientService: i()),
     ),
 
     Bind.singleton(
@@ -180,11 +188,15 @@ class AppBindings extends ApplicationBindings {
       ),
     ),
 
-     Bind.lazySingleton(
+    Bind.lazySingleton(
       (i) => SystemUnitViewmodel(
         systemUnitRepository: i(),
         resultMessageService: i(),
       ),
+    ),
+
+    Bind.lazySingleton(
+      (i) => PessoaViewmodel(pessoaRepository: i(), resultMessageService: i()),
     ),
 
     Bind.lazySingleton<NotificationService>((i) => NotificationServiceImpl()),
@@ -219,15 +231,17 @@ class AppBindings extends ApplicationBindings {
       (i) => RecibosEnviadosController(recibosEnviadosViewmodels: i()),
     ),
 
-     Bind.lazySingleton(
-      (i) => SystemUnitController(systemUnitViewmodel: i()),
-    ),
+    Bind.lazySingleton((i) => SystemUnitController(systemUnitViewmodel: i())),
 
     Bind.lazySingleton(
       (i) => ExtratoAcertoController(extratoAcertoViewmodel: i()),
     ),
 
-    Bind.lazySingleton<ShareService>((i) => ShareServiceImpl()),
+    Bind.lazySingleton((i) => PessoaController(pessoaViewmodel: i())),
+
+    Bind.lazySingleton<ShareService>(
+      (i) => ShareServiceImpl(clientService: i()),
+    ),
 
     Bind.lazySingleton((i) => LocalUploadController()),
     Bind.lazySingleton((i) => SelectInputController()),

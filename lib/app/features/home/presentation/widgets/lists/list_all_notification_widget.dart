@@ -42,7 +42,7 @@ class ListAllNotificationWidget extends StatelessWidget {
 
             return Column(
               children: [
-                const DividerDefault(),
+                const DividerDefault(height: 0,),
                 InkWell(
                   onTap: item.checked == 'N'
                       ? () async {
@@ -56,7 +56,7 @@ class ListAllNotificationWidget extends StatelessWidget {
                             : null,
                   child: ContentDefault(
                     child: ListTile(
-                      contentPadding: EdgeInsets.zero,
+                      contentPadding: EdgeInsets.symmetric(vertical: SizeToken.xs),
                       title: TextLabelL4Dark(text: item.subject),
                       subtitle: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
