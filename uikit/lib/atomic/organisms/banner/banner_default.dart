@@ -16,16 +16,16 @@ class BannerDefault extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: SizedBox(
-        height: 330,
-        width: 300,
+        height: 360,
+        width: 320,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SvgPicture.asset(
               image,
-              width: 300,
-              height: 300,
+              width: 360,
+              height: 320,
             ),
             if (text != null)
               TextLabelL2Dark(

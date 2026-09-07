@@ -1,4 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
 import 'package:mobx/mobx.dart';
 
@@ -11,9 +12,7 @@ class PessoaDocumentoController = PessoaDocumentoControllerBase
 
 abstract class PessoaDocumentoControllerBase with Store {
   final PessoaDocumentoViewmodel pessoaDocumentoViewmodel;
-  PessoaDocumentoControllerBase({
-    required this.pessoaDocumentoViewmodel,
-  });
+  PessoaDocumentoControllerBase({required this.pessoaDocumentoViewmodel});
 
   @computed
   bool get isLoading => pessoaDocumentoViewmodel.isLoading;
@@ -21,7 +20,15 @@ abstract class PessoaDocumentoControllerBase with Store {
   @computed
   bool get isServerError => pessoaDocumentoViewmodel.serverError;
 
+  @computed
+  List<PessoaDocumentoEntity>? get personDocuments =>
+      pessoaDocumentoViewmodel.personDocuments;
+
   Future<void> registerMe(PessoaDocumentoRegisterParam params) async {
     await pessoaDocumentoViewmodel.registerMe(params);
+  }
+
+  Future<void> listMe() async {
+    await pessoaDocumentoViewmodel.listMe();
   }
 }

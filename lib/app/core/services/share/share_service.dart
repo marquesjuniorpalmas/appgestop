@@ -1,9 +1,8 @@
 import 'dart:typed_data';
 
 abstract interface class ShareService {
-  Future<void> sharePdf({required Uint8List bytes, required String fileName});
-  Future<void> downloadPdf({
-    required Uint8List bytes,
-    required String fileName,
-  });
+  Future<void> sharePdf(Uint8List bytes, String fileName);
+  Future<void> downloadPdf(Uint8List bytes, String fileName);
+  Future<void> shareFileFromUrl(String url);
+  Future<void> downloadFileFromUrl(String url);
 }

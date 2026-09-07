@@ -50,13 +50,13 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardInfo(
         label: TextConstant.tvdeCompanyCard,
         icon: IconConstant.badge,
-        onTap: () {},
+        onTap: () => context.push('/document/tvde-card'),
       ),
 
       QuickShortcutsCardPrimary(
         label: TextConstant.myDocumentsStatus,
         icon: IconConstant.grading,
-        onTap: () {},
+        onTap: () => context.push('/document/status'),
       ),
 
       QuickShortcutsCardSuccess(
