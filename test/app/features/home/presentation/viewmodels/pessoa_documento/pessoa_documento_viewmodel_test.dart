@@ -31,7 +31,7 @@ void main() {
       tipoDocumentoNome: 'Condutor-anexo cartão tvde',
       caminho: 'app/output/2/condutor/10646/doc1.pdf',
       status: 'Iniciado - Aguardando Parceiro',
-      statusId: '1',
+      statusId: 1,
       observacao: 'Qualquer Coisa',
     ),
     const PessoaDocumentoEntity(
@@ -41,7 +41,7 @@ void main() {
       tipoDocumentoNome: 'Viatura-carta cedência',
       caminho: 'app/output/2/condutor/10646/doc2.pdf',
       status: 'Iniciado - Aguardando Parceiro',
-      statusId: '1',
+      statusId: 1,
       observacao: null,
     ),
   ];
@@ -304,6 +304,92 @@ void main() {
           ).thenReturn(null);
 
           await viewmodel.listMe();
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+        },
+      );
+    });
+
+    group('listMeActived', () {
+      test(
+        'deve buscar e carregar lista de documentos ativos com sucesso',
+        () async {
+          when(
+            () => repositoryMock.listMeActived(),
+          ).thenAnswer(
+            (_) async => Success(tPessoaDocumentos),
+          );
+
+          await viewmodel.listMeActived();
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.personDocumentsActived, equals(tPessoaDocumentos));
+
+          verify(
+            () => repositoryMock.listMeActived(),
+          ).called(1);
+
+          verifyNever(
+            () => messageMock.showMessageError(any()),
+          );
+        },
+      );
+
+      test(
+        'deve exibir erro customizado ao falhar na listagem de ativos com RestException',
+        () async {
+          when(
+            () => repositoryMock.listMeActived(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: TextConstant.errorPersonDocumentListMessage,
+                statusCode: 422,
+              ),
+            ),
+          );
+
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenReturn(null);
+
+          await viewmodel.listMeActived();
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.errorPersonDocumentListMessage,
+            ),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve exibir erro inesperado quando listMeActived falhar com exceção não mapeada',
+        () async {
+          when(
+            () => repositoryMock.listMeActived(),
+          ).thenAnswer(
+            (_) async => Failure(
+              Exception(),
+            ),
+          );
+
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenReturn(null);
+
+          await viewmodel.listMeActived();
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);

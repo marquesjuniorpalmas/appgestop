@@ -30,4 +30,36 @@ class PessoaRepositoryImpl implements PessoaRepository {
       );
     }
   }
+
+  @override
+  AsyncResult<PessoaEntity> showGeneralInformation() async{
+    try {
+      final Response response = await clientService.get(
+        '${ApiBackend.person}/general-information',
+        requiresAuth: true,
+      );
+      final PessoaModel person = PessoaModel.fromJson(response.data['data']);
+      return Success(person);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(e, TextConstant.errorDataDetailMessagem),
+      );
+    }
+  }
+
+  @override
+  AsyncResult<PessoaEntity> showGestaoFrota() async{
+     try {
+      final Response response = await clientService.get(
+        '${ApiBackend.person}/gestao-frota',
+        requiresAuth: true,
+      );
+      final PessoaModel person = PessoaModel.fromJson(response.data['data']);
+      return Success(person);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(e, TextConstant.errorDataDetailMessagem),
+      );
+    }
+  }
 }

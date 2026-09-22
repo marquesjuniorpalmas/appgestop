@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:uikit/uikit.dart';
@@ -30,6 +29,7 @@ class SelectDefault extends StatelessWidget {
   final double? borderRadius;
   final bool allSent;
   final List<DropdownMenuItem<dynamic>>? items;
+  final bool isLoading; 
 
   const SelectDefault({
     super.key,
@@ -59,6 +59,7 @@ class SelectDefault extends StatelessWidget {
     this.borderRadius,
     this.allSent = false,
     this.items,
+    this.isLoading = false, 
   });
 
   @override
@@ -70,155 +71,177 @@ class SelectDefault extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              decoration: BoxDecoration(
-                borderRadius:
-                    BorderRadius.circular(borderRadius ?? SizeToken.lg),
-                boxShadow: hasShadowInput
-                    ? [
-                        BoxShadow(
-                          color: ColorToken.dark.withValues(alpha: 0.25),
-                          offset: const Offset(0, 0),
-                          blurRadius: 0.1,
-                          spreadRadius: 0,
-                        ),
-                      ]
-                    : [],
-              ),
-              child: DropdownButtonFormField<dynamic>(
-                initialValue: field.value,
-                validator: (_) => null,
-                style: Style.b1(color: ColorToken.dark),
-                isExpanded: true,
-                items: items,
-                selectedItemBuilder: (context) {
-                  return items?.map((item) {
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            item.value.toString(),
-                            softWrap: true,
-                            maxLines: 3,
-                            overflow: TextOverflow.visible,
-                            style: Style.b1(color: ColorToken.dark),
-                          ),
-                        );
-                      }).toList() ??
-                      [];
-                },
-                onChanged: enable
-                    ? (value) {
-                        field.didChange(value);
-                        onChanged(value);
-                      }
-                    : null,
-                decoration: InputDecoration(
-                  
-                  filled: true,
-                  fillColor: ColorToken.neutral,
-                  contentPadding: const EdgeInsets.all(SizeToken.sm),
-                  isDense: true,
-                  prefixText: prefix,
-                  prefixStyle: Style.b1(color: ColorToken.dark),
-                  prefixIconConstraints: const BoxConstraints(
-                    minWidth: 0,
-                    minHeight: 0,
-                  ),
-                  suffixIconConstraints: const BoxConstraints(
-                    minWidth: 0,
-                    minHeight: 0,
-                  ),
-                  suffixIcon: Padding(
-                    padding: EdgeInsets.only(
-                      right: sufixIcon != null ? SizeToken.sm : SizeToken.md,
-                      left: sufixIcon != null ? 0 : SizeToken.xxs,
+            Stack(
+              alignment: Alignment.centerRight,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      borderRadius ?? SizeToken.lg,
                     ),
-                    child: sufixIcon != null
-                        ? isTextActive
-                            ? IconLargeDark(
-                                onTap: sufixOnTap,
-                                icon: sufixIcon!,
-                                isNarrow: true,
-                              )
-                            : IconLargeSemiDark(
-                                onTap: sufixOnTap,
-                                icon: sufixIcon!,
-                                padding: SizeToken.sm,
-                              )
-                        : const SizedBox.shrink(),
+                    boxShadow: hasShadowInput
+                        ? [
+                            BoxShadow(
+                              color: ColorToken.dark.withValues(alpha: 0.25),
+                              offset: const Offset(0, 0),
+                              blurRadius: 0.1,
+                              spreadRadius: 0,
+                            ),
+                          ]
+                        : [],
                   ),
-                  prefixIcon: isTextActive
-                      ? const Padding(
-                          padding: EdgeInsets.only(
-                            right: SizeToken.sm,
-                          ),
-                        )
-                      : Padding(
-                          padding: EdgeInsets.only(
-                            right: paddingLeftPrefix ?? 0,
-                            left: prefixIcon != null
-                                ? SizeToken.lg
-                                : SizeToken.sm,
-                          ),
-                          child: (prefixIcon != null && allSent == false)
-                              ? IconLargeSemiDark(
-                                  icon: prefixIcon!,
-                                  padding: 3,
-                                )
-                              : (prefixIcon != null && allSent == true)
-                                  ? IconLargeSuccess(
+                  child: DropdownButtonFormField<dynamic>(
+                    initialValue: field.value,
+                    validator: (_) => null,
+                    style: Style.b1(color: ColorToken.dark),
+                    isExpanded: true,
+                    items: items,
+                    selectedItemBuilder: (context) {
+                      return items?.map((item) {
+                            return Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                item.value.toString(),
+                                softWrap: true,
+                                maxLines: 3,
+                                overflow: TextOverflow.visible,
+                                style: Style.b1(color: ColorToken.dark),
+                              ),
+                            );
+                          }).toList() ??
+                          [];
+                    },
+                    onChanged: (enable && !isLoading)
+                        ? (value) {
+                            field.didChange(value);
+                            onChanged(value);
+                          }
+                        : null,
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: ColorToken.neutral,
+                      contentPadding: const EdgeInsets.all(SizeToken.sm),
+                      isDense: true,
+                      prefixText: prefix,
+                      prefixStyle: Style.b1(color: ColorToken.dark),
+                      prefixIconConstraints: const BoxConstraints(
+                        minWidth: 0,
+                        minHeight: 0,
+                      ),
+                      suffixIconConstraints: const BoxConstraints(
+                        minWidth: 0,
+                        minHeight: 0,
+                      ),
+                      suffixIcon: isLoading
+                          ? const SizedBox(width: SizeToken.xl)
+                          : Padding(
+                              padding: EdgeInsets.only(
+                                right: sufixIcon != null
+                                    ? SizeToken.sm
+                                    : SizeToken.md,
+                                left: sufixIcon != null ? 0 : SizeToken.xxs,
+                              ),
+                              child: sufixIcon != null
+                                  ? isTextActive
+                                      ? IconLargeDark(
+                                          onTap: sufixOnTap,
+                                          icon: sufixIcon!,
+                                          isNarrow: true,
+                                        )
+                                      : IconLargeSemiDark(
+                                          onTap: sufixOnTap,
+                                          icon: sufixIcon!,
+                                          padding: SizeToken.sm,
+                                        )
+                                  : const SizedBox.shrink(),
+                            ),
+                      prefixIcon: isTextActive
+                          ? const Padding(
+                              padding: EdgeInsets.only(
+                                right: SizeToken.sm,
+                              ),
+                            )
+                          : Padding(
+                              padding: EdgeInsets.only(
+                                right: paddingLeftPrefix ?? 0,
+                                left: prefixIcon != null
+                                    ? SizeToken.lg
+                                    : SizeToken.sm,
+                              ),
+                              child: (prefixIcon != null && allSent == false)
+                                  ? IconLargeSemiDark(
                                       icon: prefixIcon!,
                                       padding: 3,
                                     )
-                                  : const SizedBox.shrink(),
+                                  : (prefixIcon != null && allSent == true)
+                                      ? IconLargeSuccess(
+                                          icon: prefixIcon!,
+                                          padding: 3,
+                                        )
+                                      : const SizedBox.shrink(),
+                            ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(
+                          borderRadius ?? SizeToken.lg,
                         ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      borderRadius ?? SizeToken.lg,
+                        borderSide: BorderSide.none,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(
+                          borderRadius ?? SizeToken.lg,
+                        ),
+                        borderSide: BorderSide.none,
+                      ),
+                      disabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(
+                          borderRadius ?? SizeToken.lg,
+                        ),
+                        borderSide: BorderSide.none,
+                      ),
+                      errorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(
+                          borderRadius ?? SizeToken.lg,
+                        ),
+                        borderSide: const BorderSide(
+                          color: ColorToken.danger,
+                          width: 1,
+                        ),
+                      ),
+                      focusedErrorBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(
+                          borderRadius ?? SizeToken.lg,
+                        ),
+                        borderSide: const BorderSide(
+                          color: ColorToken.danger,
+                          width: 1,
+                        ),
+                      ),
+                      errorStyle: const TextStyle(
+                        height: 0,
+                        fontSize: 0,
+                      ),
+                      hintText: hintText,
+                      hintStyle: Style.b1(
+                        color: isTextActive
+                            ? ColorToken.dark
+                            : ColorToken.semiDark,
+                      ),
                     ),
-                    borderSide: BorderSide.none,
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      borderRadius ?? SizeToken.lg,
-                    ),
-                    borderSide: BorderSide.none,
-                  ),
-                  disabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      borderRadius ?? SizeToken.lg,
-                    ),
-                    borderSide: BorderSide.none,
-                  ),
-                  errorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      borderRadius ?? SizeToken.lg,
-                    ),
-                    borderSide: const BorderSide(
-                      color: ColorToken.danger,
-                      width: 1,
-                    ),
-                  ),
-                  focusedErrorBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(
-                      borderRadius ?? SizeToken.lg,
-                    ),
-                    borderSide: const BorderSide(
-                      color: ColorToken.danger,
-                      width: 1,
-                    ),
-                  ),
-                  errorStyle: const TextStyle(
-                    height: 0,
-                    fontSize: 0,
-                  ),
-                  hintText: hintText,
-                  hintStyle: Style.b1(
-                    color: isTextActive ? ColorToken.dark : ColorToken.semiDark,
-                  ),
-                
                 ),
-              ),
+                if (isLoading)
+                  const Positioned(
+                    right: SizeToken.sm,
+                    child: SizedBox(
+                      width: SizeToken.md,
+                      height: SizeToken.md,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: ColorToken.dark,
+                      ),
+                    ),
+                  ),
+              ],
             ),
             if (field.hasError)
               Padding(

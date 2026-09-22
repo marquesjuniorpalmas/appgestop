@@ -24,11 +24,19 @@ abstract class PessoaDocumentoControllerBase with Store {
   List<PessoaDocumentoEntity>? get personDocuments =>
       pessoaDocumentoViewmodel.personDocuments;
 
+  @computed
+  List<PessoaDocumentoEntity>? get personDocumentsActived =>
+      pessoaDocumentoViewmodel.personDocumentsActived;
+
   Future<void> registerMe(PessoaDocumentoRegisterParam params) async {
     await pessoaDocumentoViewmodel.registerMe(params);
   }
 
   Future<void> listMe() async {
     await pessoaDocumentoViewmodel.listMe();
+  }
+
+  Future<void> listMeActived() async {
+    await pessoaDocumentoViewmodel.listMeActived();
   }
 }

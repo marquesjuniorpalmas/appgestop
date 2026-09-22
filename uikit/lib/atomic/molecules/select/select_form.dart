@@ -25,6 +25,7 @@ class SelectForm extends StatelessWidget {
   final bool allSent;
   final List<DropdownMenuItem<dynamic>>? items;
   final void Function(dynamic value) onChanged;
+  final bool isLoading;
 
   const SelectForm({
     super.key,
@@ -49,6 +50,7 @@ class SelectForm extends StatelessWidget {
     this.allSent = false,
     this.items,
     required this.onChanged,
+    this.isLoading = false,
   });
 
   @override
@@ -83,6 +85,7 @@ class SelectForm extends StatelessWidget {
           hasShadowInput: hasShadowInput,
           allSent: allSent,
           items: items,
+          isLoading: isLoading,
         ),
       ],
     );

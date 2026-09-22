@@ -119,4 +119,12 @@ abstract class LocalUploadControllerBase with Store {
     isPdf = false;
     isClicked = false;
   }
+
+  @action
+  Future<void> clearCache() async {
+    if (file != null && await file!.exists()) {
+      await file!.delete();
+    }
+    removeMedia();
+  }
 }

@@ -11,7 +11,6 @@ import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
-import 'package:validatorless/validatorless.dart';
 
 class ContaRegisterForm extends StatelessWidget {
   final GlobalKey<FormState> formKey;
@@ -52,9 +51,10 @@ class ContaRegisterForm extends StatelessWidget {
       String formattedDate = '';
       if (param.invoiceDate != null && param.invoiceDate!.isNotEmpty) {
         try {
+
           DateTime parsedDate = DateTime.parse(param.invoiceDate!);
           formattedDate = DateFormat(
-            'dd/MM/yy \'às\' HH:mm:ss',
+            'dd/MM/yyyy \'às\' HH:mm:ss',
           ).format(parsedDate);
         } catch (e) {
           formattedDate = param.invoiceDate!;
@@ -163,9 +163,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.confirmationNumber,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
                     ),
                     InputForm(
                       labelText: TextConstant.documentType,
@@ -175,9 +172,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.receiptLong,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
                     ),
                     InputForm(
                       labelText: TextConstant.date,
@@ -187,9 +181,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.calendarMonth,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
                     ),
                     InputForm(
                       labelText: TextConstant.value,
@@ -199,9 +190,7 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.euroSymbol,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
+
                     ),
                     InputForm(
                       labelText: TextConstant.ivaPorcent,
@@ -211,9 +200,7 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.percentDiscount,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
+                  
                     ),
                     InputForm(
                       labelText: TextConstant.iva,
@@ -223,9 +210,7 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.euroSymbol,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
+                    
                     ),
                     InputForm(
                       labelText: TextConstant.taxpayer,
@@ -235,9 +220,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.person,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
                     ),
                     InputForm(
                       labelText: TextConstant.nif,
@@ -247,9 +229,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.domain,
-                      validator: Validatorless.multiple([
-                        Validatorless.required(TextConstant.fieldError),
-                      ]),
                     ),
                   ],
                 );

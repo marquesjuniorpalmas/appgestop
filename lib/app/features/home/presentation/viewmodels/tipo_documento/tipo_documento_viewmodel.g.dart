@@ -81,6 +81,24 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
     });
   }
 
+  late final _$generalDocumentTypeAtom = Atom(
+    name: 'TipoDocumentoViewmodelBase.generalDocumentType',
+    context: context,
+  );
+
+  @override
+  TipoDocumentoGeralEntity? get generalDocumentType {
+    _$generalDocumentTypeAtom.reportRead();
+    return super.generalDocumentType;
+  }
+
+  @override
+  set generalDocumentType(TipoDocumentoGeralEntity? value) {
+    _$generalDocumentTypeAtom.reportWrite(value, super.generalDocumentType, () {
+      super.generalDocumentType = value;
+    });
+  }
+
   late final _$listAllActiveByCategoryAsyncAction = AsyncAction(
     'TipoDocumentoViewmodelBase.listAllActiveByCategory',
     context: context,
@@ -90,6 +108,18 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
   Future<void> listAllActiveByCategory(String param) {
     return _$listAllActiveByCategoryAsyncAction.run(
       () => super.listAllActiveByCategory(param),
+    );
+  }
+
+  late final _$generalInformationsAsyncAction = AsyncAction(
+    'TipoDocumentoViewmodelBase.generalInformations',
+    context: context,
+  );
+
+  @override
+  Future<void> generalInformations() {
+    return _$generalInformationsAsyncAction.run(
+      () => super.generalInformations(),
     );
   }
 
@@ -115,7 +145,8 @@ mixin _$TipoDocumentoViewmodel on TipoDocumentoViewmodelBase, Store {
 isLoading: ${isLoading},
 serverError: ${serverError},
 searched: ${searched},
-documentTypes: ${documentTypes}
+documentTypes: ${documentTypes},
+generalDocumentType: ${generalDocumentType}
     ''';
   }
 }

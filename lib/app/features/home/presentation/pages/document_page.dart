@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_personal_documents_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_vehicle_documents_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/label/label_group_status_icon_text_widget.dart';
@@ -16,13 +19,20 @@ class DocumentPage extends StatefulWidget {
 }
 
 class _DocumentPageState extends State<DocumentPage> {
+  final tipoDocumentoController = Injector.get<TipoDocumentoController>();
+  final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
+
   @override
   void initState() {
     super.initState();
     init();
   }
 
-  Future<void> init() async {}
+  Future<void> init() async {
+    await tipoDocumentoController.generalInformations();
+    if (!mounted) return;
+    await pessoaDocumentoController.listMeActived();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,61 +83,91 @@ class _DocumentPageState extends State<DocumentPage> {
                     child: DividerDefault(),
                   ),
                   ContentDefault(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: SizeToken.xs,
-                      children: [
-                        TextButtonIconLargeSemiDark(
-                          text: TextConstant.completeDocumentation,
-                          icon: IconConstant.info,
-                          isRightIcon: true,
-                          messageTootip: TextConstant.completeDocumentation,
-                        ),
-                        Row(
+                    child: Observer(
+                      builder: (context) {
+                        final generalDoc =
+                            tipoDocumentoController.generalDocumentType;
+                        final total = generalDoc?.total ?? 0;
+                        final validated = generalDoc?.validated ?? 0;
+                        final underReview = generalDoc?.underReview ?? 0;
+                        final expired = generalDoc?.expired ?? 0;
+                        final sent = generalDoc?.sent ?? 0;
+                        final pending = generalDoc?.pending ?? 0;
+                    
+                        final percentCalculated =
+                            generalDoc != null && generalDoc.sent > 0
+                            ? (sent / total).clamp(0.0, 1.0)
+                            : 0.0;
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           spacing: SizeToken.xs,
                           children: [
-                            Expanded(
-                              child: CardNotificationSuccess(
-                                title: '1',
-                                subtitle: TextConstant.validatedCount(1),
-                                leadingIcon: IconConstant.success,
-                              ),
+                            TextButtonIconLargeSemiDark(
+                              text: TextConstant.completeDocumentation,
+                              icon: IconConstant.info,
+                              isRightIcon: true,
+                              messageTootip:
+                                  TextConstant.completeDocumentationInfo,
+                              durationTootip: 90,
                             ),
-                            Expanded(
-                              child: CardNotificationWarning(
-                                title: '1',
-                                subtitle: TextConstant.underReview,
-                                leadingIcon: IconConstant.schedule,
+                            Row(
+                              spacing: SizeToken.xs,
+                              children: [
+                                Expanded(
+                                  child: CardNotificationSuccess(
+                                    title: generalDoc != null
+                                        ? validated.toString()
+                                        : "...",
+                                    subtitle: TextConstant.validatedCount(1),
+                                    leadingIcon: IconConstant.success,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: CardNotificationWarning(
+                                    title: generalDoc != null
+                                        ? underReview.toString()
+                                        : "...",
+                                    subtitle: TextConstant.underReview,
+                                    leadingIcon: IconConstant.schedule,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Row(
+                              spacing: SizeToken.xs,
+                              children: [
+                                Expanded(
+                                  child: CardNotificationDanger(
+                                    title: generalDoc != null
+                                        ? pending.toString()
+                                        : "...",
+                                    subtitle: TextConstant.pendingCount(1),
+                                    leadingIcon: IconConstant.error,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: CardNotificationPrimary(
+                                    title: generalDoc != null
+                                        ? expired.toString()
+                                        : "...",
+                                    subtitle: TextConstant.expiredCount(1),
+                                    leadingIcon: IconConstant.directorySync,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: SizeToken.xs),
+                            PercentIndicatorLinear(
+                              percent: percentCalculated,
+                              title: TextConstant.overallProgress,
+                              legend: TextConstant.numberCompletedDocuments(
+                                sent,
+                                total,
                               ),
                             ),
                           ],
-                        ),
-                        Row(
-                          spacing: SizeToken.xs,
-                          children: [
-                            Expanded(
-                              child: CardNotificationDanger(
-                                title: '1',
-                                subtitle: TextConstant.pendingCount(1),
-                                leadingIcon: IconConstant.error,
-                              ),
-                            ),
-                            Expanded(
-                              child: CardNotificationPrimary(
-                                title: '1',
-                                subtitle: TextConstant.expiredCount(1),
-                                leadingIcon: IconConstant.directorySync,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: SizeToken.xs),
-                        PercentIndicatorLinear(
-                          percent: (8 / 11),
-                          title: TextConstant.overallProgress,
-                          legend: TextConstant.numberCompletedDocuments(8, 11),
-                        ),
-                      ],
+                        );
+                      },
                     ),
                   ),
                 ],
@@ -156,32 +196,9 @@ class _DocumentPageState extends State<DocumentPage> {
                 child: DividerDefault(),
               ),
               LabelGroupStatusIconTextWidget(),
-              SizedBox(height: 120),
+              SizedBox(height: SizeToken.lg),
             ],
           ),
-        ),
-      ),
-      floatingActionButton: SizedBox(
-        width: 100,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          spacing: SizeToken.xxs,
-          children: [
-            FloatingActionButton(
-              onPressed: () => context.push('/document/register'),
-              elevation: 1,
-              focusColor: ColorToken.dark.withValues(alpha: 0.25),
-              shape: const CircleBorder(),
-              child: IconSuperLargeLight(icon: IconConstant.add),
-            ),
-            TextLabelL6Dark(
-              text: TextConstant.sendDocuments,
-              isCenter: true,
-              dropShadow: true,
-              dropShadowColor: ColorToken.neutral,
-            ),
-          ],
         ),
       ),
     );

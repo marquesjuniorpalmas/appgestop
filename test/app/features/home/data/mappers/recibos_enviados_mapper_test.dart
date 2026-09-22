@@ -27,6 +27,7 @@ void main() {
           tipo: 'Fatura',
           contribuinte: '123456789',
           qrcode: 'https://exemplo.com/qrcode/123456',
+          camposFaltantes: 'nenhum',
         );
 
         final resultMap = param.toMap();
@@ -41,12 +42,13 @@ void main() {
           'tipo': 'Fatura',
           'contribuinte': '123456789',
           'qrcode': 'https://exemplo.com/qrcode/123456',
+          'campos_faltantes': 'nenhum',
         });
       },
     );
 
     test(
-      'deve manter qrcode como null no Map quando o campo opcional não for informado',
+      'deve manter qrcode e campos_faltantes como null no Map quando os campos opcionais não forem informados',
       () {
         final param = RecibosEnviadosRegisterParam(
           documento: fileMock,
@@ -57,11 +59,13 @@ void main() {
           tipo: 'Recibo',
           contribuinte: '987654321',
           qrcode: null,
+          camposFaltantes: null,
         );
 
         final resultMap = param.toMap();
 
         expect(resultMap['qrcode'], isNull);
+        expect(resultMap['campos_faltantes'], isNull);
         expect(resultMap['documento'], equals(fileMock));
       },
     );
@@ -78,6 +82,7 @@ void main() {
           tipo: 'Recibo',
           contribuinte: '987654321',
           qrcode: 'qrcode_string',
+          camposFaltantes: 'nenhum',
         );
 
         final resultMap = param.toMap();
@@ -93,6 +98,7 @@ void main() {
             'tipo',
             'contribuinte',
             'qrcode',
+            'campos_faltantes',
           ]),
         );
       },

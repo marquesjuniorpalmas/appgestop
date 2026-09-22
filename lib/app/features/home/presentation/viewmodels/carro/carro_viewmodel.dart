@@ -1,0 +1,56 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:gestop/app/core/exceptions/rest_exception.dart';
+import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
+import 'package:gestop/app/features/home/domain/repository/carro_repository.dart';
+import 'package:mobx/mobx.dart';
+
+import 'package:gestop/app/core/services/messages/result_message_service.dart';
+
+part 'carro_viewmodel.g.dart';
+
+class CarroViewmodel = CarroViewmodelBase with _$CarroViewmodel;
+
+abstract class CarroViewmodelBase with Store {
+  final ResultMessageService resultMessageService;
+  final CarroRepository carroRepository;
+  CarroViewmodelBase({
+    required this.resultMessageService,
+    required this.carroRepository,
+  });
+
+  @observable
+  bool isLoading = false;
+
+  @observable
+  bool serverError = false;
+
+  @observable
+  CarroEntity? car;
+
+  @action
+  Future<void> showCartaVerde() async {
+    isLoading = true;
+
+    final result = await carroRepository.showCartaVerde();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        car = success;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  clean() {
+    car = null;
+  }
+}

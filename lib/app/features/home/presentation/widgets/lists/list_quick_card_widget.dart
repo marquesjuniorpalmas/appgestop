@@ -19,12 +19,12 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardInfo(
         label: TextConstant.myData,
         icon: IconConstant.user,
-        onTap: () {},
+        onTap: () => context.push('/me'),
       ),
       QuickShortcutsCardSuccess(
         label: TextConstant.greenCard,
         icon: IconConstant.docs,
-        onTap: () {},
+        onTap: () => context.push('/document/green-card'),
       ),
       QuickShortcutsCardSecundary(
         label: TextConstant.accidentReporting,
@@ -68,7 +68,7 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardSecundary(
         label: TextConstant.tvdeSticker,
         icon: IconConstant.ambulance,
-        onTap: () {},
+        onTap: () => context.push('/document/distico-tvde'),
       ),
       QuickShortcutsCardSuccess(
         label: TextConstant.changeIBAN,

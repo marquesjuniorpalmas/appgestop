@@ -3,4 +3,6 @@ import 'package:result_dart/result_dart.dart';
 
 abstract interface class PessoaRepository {
   AsyncResult<PessoaEntity> showTvdeCard();
+  AsyncResult<PessoaEntity> showGeneralInformation();
+  AsyncResult<PessoaEntity> showGestaoFrota();
 }

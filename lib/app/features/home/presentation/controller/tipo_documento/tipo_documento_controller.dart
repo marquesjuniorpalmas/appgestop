@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:gestop/app/features/home/domain/entities/tipo_documento_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/tipo_documento_geral_entity.dart';
 import 'package:mobx/mobx.dart';
 
 import 'package:gestop/app/features/home/presentation/viewmodels/tipo_documento/tipo_documento_viewmodel.dart';
@@ -26,9 +27,18 @@ abstract class TipoDocumentoControllerBase with Store {
   List<TipoDocumentoEntity>? get documentTypes =>
       tipoDocumentoViewmodel.documentTypes;
 
+  @computed
+  TipoDocumentoGeralEntity? get generalDocumentType =>
+      tipoDocumentoViewmodel.generalDocumentType;
+
   @action
   Future<void> listAllActiveByCategory(String param) async {
     await tipoDocumentoViewmodel.listAllActiveByCategory(param);
+  }
+
+  @action
+  Future<void> generalInformations() async {
+    await tipoDocumentoViewmodel.generalInformations();
   }
 
   @action

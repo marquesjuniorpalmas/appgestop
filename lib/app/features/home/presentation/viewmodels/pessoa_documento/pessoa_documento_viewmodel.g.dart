@@ -63,6 +63,28 @@ mixin _$PessoaDocumentoViewmodel on PessoaDocumentoViewmodelBase, Store {
     });
   }
 
+  late final _$personDocumentsActivedAtom = Atom(
+    name: 'PessoaDocumentoViewmodelBase.personDocumentsActived',
+    context: context,
+  );
+
+  @override
+  List<PessoaDocumentoEntity>? get personDocumentsActived {
+    _$personDocumentsActivedAtom.reportRead();
+    return super.personDocumentsActived;
+  }
+
+  @override
+  set personDocumentsActived(List<PessoaDocumentoEntity>? value) {
+    _$personDocumentsActivedAtom.reportWrite(
+      value,
+      super.personDocumentsActived,
+      () {
+        super.personDocumentsActived = value;
+      },
+    );
+  }
+
   late final _$registerMeAsyncAction = AsyncAction(
     'PessoaDocumentoViewmodelBase.registerMe',
     context: context,
@@ -83,12 +105,23 @@ mixin _$PessoaDocumentoViewmodel on PessoaDocumentoViewmodelBase, Store {
     return _$listMeAsyncAction.run(() => super.listMe());
   }
 
+  late final _$listMeActivedAsyncAction = AsyncAction(
+    'PessoaDocumentoViewmodelBase.listMeActived',
+    context: context,
+  );
+
+  @override
+  Future<void> listMeActived() {
+    return _$listMeActivedAsyncAction.run(() => super.listMeActived());
+  }
+
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 serverError: ${serverError},
-personDocuments: ${personDocuments}
+personDocuments: ${personDocuments},
+personDocumentsActived: ${personDocumentsActived}
     ''';
   }
 }

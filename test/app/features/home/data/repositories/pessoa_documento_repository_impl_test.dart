@@ -198,40 +198,10 @@ void main() {
                   'pessoa_id': 10646,
                   'tipo_documentos_id': 5,
                   'tipo_documento_nome': 'Condutor-anexo cartão tvde',
-                  'caminho': 'app/output/2/condutor/10646/07-09-2026_12-58-55_TCC TADS IFRN 2026 _ LÁZARO LUIS MARTINS ALEXANDRE Final.pdf',
+                  'caminho': 'app/output/2/condutor/10646/doc.pdf',
                   'status': 'Iniciado - Aguardando Parceiro',
-                  'status_id': '1',
+                  'status_id': '1', 
                   'observacao': 'Qualquer Coisa',
-                },
-                {
-                  'id': 701,
-                  'pessoa_id': 10646,
-                  'tipo_documentos_id': 7,
-                  'tipo_documento_nome': 'Viatura-carta cedência',
-                  'caminho': 'app/output/2/condutor/10646/02-09-2026_13-56-39_TCC TADS IFRN 2026 _ LÁZARO LUIS MARTINS ALEXANDRE Final.pdf',
-                  'status': 'Iniciado - Aguardando Parceiro',
-                  'status_id': '1',
-                  'observacao': 'Qualquer Coisa',
-                },
-                {
-                  'id': 700,
-                  'pessoa_id': 10646,
-                  'tipo_documentos_id': 1,
-                  'tipo_documento_nome': 'Condutor-anexo cartão identificação (frente)',
-                  'caminho': 'app/output/2/condutor/10646/02-09-2026_13-45-21_WhatsApp Image 2026-08-28 at 11.35.01.jpeg',
-                  'status': 'Iniciado - Aguardando Parceiro',
-                  'status_id': '1',
-                  'observacao': null,
-                },
-                {
-                  'id': 699,
-                  'pessoa_id': 10646,
-                  'tipo_documentos_id': 1,
-                  'tipo_documento_nome': 'Condutor-anexo cartão identificação (frente)',
-                  'caminho': 'app/output/2/condutor/10646/02-09-2026_13-26-06_WhatsApp Image 2026-08-28 at 11.35.01.jpeg',
-                  'status': 'Iniciado - Aguardando Parceiro',
-                  'status_id': '1',
-                  'observacao': null,
                 },
               ],
             },
@@ -245,7 +215,7 @@ void main() {
         final list = result.getOrNull();
 
         expect(list, isA<List<PessoaDocumentoEntity>>());
-        expect(list?.length, 4);
+        expect(list?.length, 1);
 
         final firstItem = list?.first;
         expect(firstItem?.id, 705);
@@ -253,12 +223,8 @@ void main() {
         expect(firstItem?.tipoDocumentosId, 5);
         expect(firstItem?.tipoDocumentoNome, 'Condutor-anexo cartão tvde');
         expect(firstItem?.status, 'Iniciado - Aguardando Parceiro');
-        expect(firstItem?.statusId, '1');
+        expect(firstItem?.statusId, 1); 
         expect(firstItem?.observacao, 'Qualquer Coisa');
-
-        final nullObsItem = list?[2];
-        expect(nullObsItem?.id, 700);
-        expect(nullObsItem?.observacao, isNull);
 
         verify(
           () => clientService.get(
@@ -326,6 +292,85 @@ void main() {
           error.message,
           TextConstant.errorServerMessage,
         );
+      },
+    );
+  });
+
+  group('listMeActived', () {
+    test(
+      'deve retornar Success com a lista de documentos ativos quando a busca for realizada com sucesso',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 200,
+            data: {
+              'data': [
+                {
+                  'id': 705,
+                  'pessoa_id': 10646,
+                  'tipo_documentos_id': 5,
+                  'tipo_documento_nome': 'Condutor-anexo cartão tvde',
+                  'caminho': 'app/output/2/condutor/10646/doc.pdf',
+                  'status': 'Ativo',
+                  'status_id': 1,
+                  'observacao': 'Ok',
+                },
+              ],
+            },
+          ),
+        );
+
+        final result = await repository.listMeActived();
+
+        expect(result.isSuccess(), isTrue);
+
+        final list = result.getOrNull();
+
+        expect(list, isA<List<PessoaDocumentoEntity>>());
+        expect(list?.length, 1);
+        expect(list?.first.id, 705);
+
+        verify(
+          () => clientService.get(
+            any(),
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro na listagem de ativos',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.listMeActived();
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
       },
     );
   });

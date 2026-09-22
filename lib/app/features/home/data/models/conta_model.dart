@@ -7,10 +7,11 @@ class ContaModel extends ContaReadIaParam {
     super.totalValue,
     super.vatAmount,
     super.vatRate,
-    required super.issuerTaxId,
-    required super.customerTaxId,
+    super.issuerTaxId,
+    super.customerTaxId,
     super.tipo,
     super.qrcode,
+    super.camposNaoLidos
   });
   factory ContaModel.fromJson(Map<String, dynamic> json) {
     return ContaModel(
@@ -23,6 +24,7 @@ class ContaModel extends ContaReadIaParam {
       vatRate: json['vat_rate'] as String?,
       tipo: json['tipo'] as String?,
       qrcode: json['qrcode'] as String?,
+      camposNaoLidos: json['campos_nao_lidos'] as String?,
     );
   }
 
@@ -37,6 +39,7 @@ class ContaModel extends ContaReadIaParam {
       'vat_rate': vatRate,
       'tipo': tipo,
       'qrcode': qrcode,
+      'campos_nao_lidos': camposNaoLidos,
     };
   }
 }

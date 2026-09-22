@@ -57,21 +57,28 @@ Widget build(BuildContext context) {
                   child: ListTile(
                       contentPadding: EdgeInsets.symmetric(vertical: SizeToken.xs),
                     title: TextLabelL4Dark(
-                      text: TextConstant.codeSettlementValue(item.codigo),
+                      text: "ID: #${item.id}",
                     ),
-                    subtitle: Padding(
-                      padding: const EdgeInsets.only(top: SizeToken.xxs),
-                      child: Row(
-                        spacing: SizeToken.xxs,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          LabelTextPrimary(
-                            text: TextConstant.dateValue(item.dataacerto),
+                    subtitle: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        TextLabelL6Dark(text: TextConstant.codeSettlementValue(item.codigo),),
+                        Padding(
+                          padding: const EdgeInsets.only(top: SizeToken.xxs),
+                          child: Row(
+                            spacing: SizeToken.xxs,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              LabelTextPrimary(
+                                text: TextConstant.dateValue(item.dataacerto),
+                              ),
+                              LabelTextSuccess(text: item.situacao),
+                            ],
                           ),
-                          LabelTextSuccess(text: item.situacao),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                     leading: IconButtonLargeSecundary(
                       onTap: () {},
