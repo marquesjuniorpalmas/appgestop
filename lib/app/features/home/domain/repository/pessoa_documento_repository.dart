@@ -3,6 +3,7 @@ import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_d
 import 'package:result_dart/result_dart.dart';
 
 abstract interface class PessoaDocumentoRepository {
-    AsyncResult<Unit> registerMe(PessoaDocumentoRegisterParam param);
-    AsyncResult<List<PessoaDocumentoEntity>> listMe();
+  AsyncResult<Unit> registerMe(PessoaDocumentoRegisterParam param);
+  AsyncResult<List<PessoaDocumentoEntity>> listMe();
+  AsyncResult<List<PessoaDocumentoEntity>> listMeActived();
 }

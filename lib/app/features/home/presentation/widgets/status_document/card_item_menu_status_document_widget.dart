@@ -26,20 +26,20 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (documentStatusEnum) {
-      case DocumentStatusEnum.PENDENTE:
+      case DocumentStatusEnum.VALIDADO:
         return InkWell(
           borderRadius: borderRadiusOnTap,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(SizeToken.sm),
-            child: CardItemMenuDanger(
+            child: CardItemMenuSuccess(
               title: title,
-              subtitle: TextConstant.sendAt(null),
+              subtitle: TextConstant.sendAt(subtitle),
               leadingIcon: leadingIcon,
               trailingIcon: IconConstant.arrowForwardIos,
               status: LabelIcon(
-                backgroundColor: ColorToken.semiDanger,
-                icon: IconLargeDanger(icon: IconConstant.error, padding: 0),
+                backgroundColor: ColorToken.semiSuccess,
+                icon: IconLargeSuccess(icon: IconConstant.success, padding: 0),
               ),
             ),
           ),
@@ -89,14 +89,15 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(SizeToken.sm),
-            child: CardItemMenuSuccess(
+            child: CardItemMenuDanger(
+              isPeding: true,
               title: title,
-              subtitle: TextConstant.sendAt(subtitle),
+              subtitle: TextConstant.notYetSend,
               leadingIcon: leadingIcon,
               trailingIcon: IconConstant.arrowForwardIos,
               status: LabelIcon(
-                backgroundColor: ColorToken.semiSuccess,
-                icon: IconLargeSuccess(icon: IconConstant.success, padding: 0),
+                backgroundColor: ColorToken.semiDanger,
+                icon: IconLargeDanger(icon: IconConstant.error, padding: 0),
               ),
             ),
           ),

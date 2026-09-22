@@ -63,6 +63,24 @@ mixin _$PessoaViewmodel on PessoaViewmodelBase, Store {
     });
   }
 
+  late final _$fleetPersonAtom = Atom(
+    name: 'PessoaViewmodelBase.fleetPerson',
+    context: context,
+  );
+
+  @override
+  PessoaEntity? get fleetPerson {
+    _$fleetPersonAtom.reportRead();
+    return super.fleetPerson;
+  }
+
+  @override
+  set fleetPerson(PessoaEntity? value) {
+    _$fleetPersonAtom.reportWrite(value, super.fleetPerson, () {
+      super.fleetPerson = value;
+    });
+  }
+
   late final _$showTvdeCardAsyncAction = AsyncAction(
     'PessoaViewmodelBase.showTvdeCard',
     context: context,
@@ -71,6 +89,28 @@ mixin _$PessoaViewmodel on PessoaViewmodelBase, Store {
   @override
   Future<void> showTvdeCard() {
     return _$showTvdeCardAsyncAction.run(() => super.showTvdeCard());
+  }
+
+  late final _$showGeneralInformationAsyncAction = AsyncAction(
+    'PessoaViewmodelBase.showGeneralInformation',
+    context: context,
+  );
+
+  @override
+  Future<void> showGeneralInformation() {
+    return _$showGeneralInformationAsyncAction.run(
+      () => super.showGeneralInformation(),
+    );
+  }
+
+  late final _$showGestaoFrotaAsyncAction = AsyncAction(
+    'PessoaViewmodelBase.showGestaoFrota',
+    context: context,
+  );
+
+  @override
+  Future<void> showGestaoFrota() {
+    return _$showGestaoFrotaAsyncAction.run(() => super.showGestaoFrota());
   }
 
   late final _$PessoaViewmodelBaseActionController = ActionController(
@@ -95,7 +135,8 @@ mixin _$PessoaViewmodel on PessoaViewmodelBase, Store {
     return '''
 isLoading: ${isLoading},
 serverError: ${serverError},
-person: ${person}
+person: ${person},
+fleetPerson: ${fleetPerson}
     ''';
   }
 }

@@ -50,6 +50,7 @@ class ForgotPasswordFormWidget extends StatelessWidget {
                 controller: TextEditingController(
                   text: selectedUnit?.name ?? '',
                 ),
+                isLoading: systemUnitController.isLoading,
                 value: selectedUnit,
                 prefixIcon: IconConstant.arrowDropDownCircle,
                 errorShadow: false,

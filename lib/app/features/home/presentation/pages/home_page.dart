@@ -9,6 +9,7 @@ import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/utils/extensions/extension_text.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/wellcome/wellcome_with_menu_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -27,6 +28,7 @@ class _HomePageState extends State<HomePage> {
   final GlobalKey<ScaffoldState> drawerKey = GlobalKey<ScaffoldState>();
   final notificacaoController = Injector.get<NotificacaoController>();
   final userController = Injector.get<UserController>();
+  final tipoDocumetoController = Injector.get<TipoDocumentoController>();
 
   @override
   void initState() {
@@ -53,6 +55,7 @@ class _HomePageState extends State<HomePage> {
         context.go('/login');
       }
     }
+    await tipoDocumetoController.generalInformations();
   }
 
   Future<void> activateNotifications() async {
@@ -280,7 +283,7 @@ class _HomePageState extends State<HomePage> {
               spacing: SizeToken.xxs,
               children: [
                 FloatingActionButton(
-                  onPressed: () => context.push('/document/register'),
+                  onPressed: () => context.push('/document'),
                   elevation: 1,
                   focusColor: ColorToken.dark.withValues(alpha: 0.25),
                   shape: const CircleBorder(),

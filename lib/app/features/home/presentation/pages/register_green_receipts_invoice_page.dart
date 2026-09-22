@@ -53,7 +53,7 @@ class _RegisterGreenReceiptsInvoicePageState
     customerTaxIdEC.clear();
     contaController.clear();
     documentTypeEC.clear();
-    localUploadController.removeMedia();
+    localUploadController.clearCache();
   }
 
   @override
@@ -162,33 +162,39 @@ class _RegisterGreenReceiptsInvoicePageState
                                                       documento:
                                                           localUploadController
                                                               .file!,
-                                                      valor: double.parse(
+                                                      valor: contaController
+                                                            .contaReadIaParam?.totalValue != null? double.parse(
                                                         contaController
-                                                            .contaReadIaParam!
-                                                            .totalValue!,
-                                                      ),
+                                                            .contaReadIaParam!.totalValue!,
+                                                      ): null,
                                                       descricao: contaController
-                                                          .contaReadIaParam!
-                                                          .invoiceNumber!,
+                                                          .contaReadIaParam
+                                                          ?.invoiceNumber,
                                                       dateCreated:
                                                           contaController
-                                                              .contaReadIaParam!
-                                                              .invoiceDate!,
-                                                      iva: double.parse(
+                                                              .contaReadIaParam
+                                                              ?.invoiceDate,
+                                                      iva: contaController
+                                                              .contaReadIaParam
+                                                              ?.invoiceDate != null? double.parse(
                                                         contaController
                                                             .contaReadIaParam!
                                                             .vatAmount!,
-                                                      ),
+                                                      ): null,
                                                       tipo: contaController
-                                                          .contaReadIaParam!
-                                                          .tipo!,
+                                                          .contaReadIaParam
+                                                          ?.tipo,
                                                       contribuinte:
                                                           contaController
-                                                              .contaReadIaParam!
-                                                              .issuerTaxId!,
+                                                              .contaReadIaParam
+                                                              ?.issuerTaxId,
                                                       qrcode: contaController
                                                           .contaReadIaParam
                                                           ?.qrcode,
+                                                      camposFaltantes:
+                                                          contaController
+                                                              .contaReadIaParam
+                                                              ?.camposNaoLidos,
                                                     );
 
                                                 try {

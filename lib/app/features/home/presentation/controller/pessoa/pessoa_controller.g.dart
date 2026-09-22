@@ -30,13 +30,22 @@ mixin _$PessoaController on PessoaControllerBase, Store {
     () => super.person,
     name: 'PessoaControllerBase.person',
   )).value;
+  Computed<PessoaEntity?>? _$fleetPersonComputed;
+
+  @override
+  PessoaEntity? get fleetPerson =>
+      (_$fleetPersonComputed ??= Computed<PessoaEntity?>(
+        () => super.fleetPerson,
+        name: 'PessoaControllerBase.fleetPerson',
+      )).value;
 
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 isServerError: ${isServerError},
-person: ${person}
+person: ${person},
+fleetPerson: ${fleetPerson}
     ''';
   }
 }

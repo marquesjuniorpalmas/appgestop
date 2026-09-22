@@ -42,6 +42,10 @@ final class TextConstant {
 
   static String company = 'Empresa';
 
+  static String bankDetails = 'Dados Bancários';
+
+  static String fleetManagement = 'Gestão de Frotas';
+
   static String documentData = 'Dados do documento';
   static String myNotifications = 'Minhas notificações';
 
@@ -49,10 +53,18 @@ final class TextConstant {
 
   static String emptyNofification = 'Notificações não encontradas!';
 
+  static String emptyCard = 'Cartões não encontrados!';
+
   static String emptyExtracts = 'Extratos não encontradas!';
+
+  static String emptyGreenCard = 'Carta ver não encontrada!';
+
+  static String emptyTvdeCard = 'Cartão TVDE não encontrado!';
 
   static String fillOutFormWithFile =
       'Preencha as informações abaixo e envie a foto ou arquivo.';
+
+  static String generalInformation = "Informações Gerais";
 
   static String fillOutFormWithFileRead =
       'Envie uma foto/arquivo abaixo para ser lido.';
@@ -74,6 +86,7 @@ final class TextConstant {
   static String weAreHappyToSeeYou = 'É sempre um prazer te ver por aqui.';
 
   static String logout = 'Sair';
+  static String dataNotFound = 'Dados não encontrados';
 
   static String select = 'Selecione...';
   static String selectCompany = 'Selecionar empresa...';
@@ -143,29 +156,35 @@ final class TextConstant {
   static String errorForgotPassword =
       'Houve um erro ao enviar o código neste e-mail! Tente novamente.';
 
-    static String errorPersonDocumentListMessage =
+  static String errorPersonDocumentListMessage =
       'Houve um erro ao listar os documentos! Tente novamente.';
 
   static String errorVerifyEmail =
       'Houve um erro ao verificar o código! Tente novamente.';
 
-  static String errorSystemUnitListMessage = 
+  static String errorSystemUnitListMessage =
       'Houve um erro ao listar as empresas! Tente novamente.';
 
   static String errorResetPassword =
       'Houve um erro ao atualizar a senha! Tente novamente.';
 
+  static String errorDataDetailMessagem =
+      'Houve um erro ao detalhar os dados! Tente novamente.';
+
   static String errorUserDetailMessage =
       'Houve um erro ao buscar detalhes do usuário! Tente novamente.';
-  
+
   static String errorDocumentDetailMessage =
       'Houve um erro ao detalhar o documento! Tente novamente.';
+
+  static String errorDocumentFleetCardListMessage =
+      'Houve um erro ao listar os cartões frotas! Tente novamente.';
 
   static String errorPersonDocumentSaveMessage =
       'Houve um erro ao salvar o documento! Tente novamente.';
 
   static String errorReceiptsInvoiceSaveMessage =
-      'Houve um erro ao salvar o Recibo/Fatura! Tente novamente.';
+      'Você já possui este recibo/fatura! Tente novamente.';
 
   static String errorNofticationListMessage =
       'Houve um erro ao listar as notificações! Tente novamente.';
@@ -178,6 +197,9 @@ final class TextConstant {
 
   static String errorDocumentTypeListMessage =
       'Houve um erro ao listar os tipos de documentos! Tente novamente.';
+
+  static String errorDocumentTypeGeneralInforamtionsMessage =
+      'Houve um erro ao detelhar dados de documentos! Tente novamente.';
 
   static String errorCategoryDocumentTypeListMessage =
       'Houve um erro ao listar as categorias de documentos! Tente novamente.';
@@ -218,7 +240,18 @@ final class TextConstant {
 
   static String serverError = 'O sistema está fora do ar!';
 
+  static String getManagerName(String name) => 'Administradora: $name';
+  static String getCardName(String name) => 'Cartão: $name';
+  static String getValidity(String validity) => 'Validade: $validity';
+  static String getPin(String pin) => 'PIN: $pin';
+  static String getFleet(String fleet) => 'Frota: $fleet';
+  static String getSituation(String fleet) => 'Situação: $fleet';
+
+  static String unavailable = "Indisponível";
   static String fieldError = "Campo obrigatório!";
+  static String fieldErrorNumberSendAgain =
+      "Campo obrigatório! Carregue novamente o arquivo com uma imagem mais legível.";
+
   static String emailFieldError = "O campo deve ser um e-mail válido!";
   static String phoneFieldError = "O campo deve ser um telefone válido!";
   static String passwordOrCodeFiledMinCaractersError =
@@ -242,13 +275,21 @@ final class TextConstant {
   static String name = 'Nome';
   static String surname = 'Sobrenome';
   static String phone = 'Telemóvel (Opcional)';
+  static String phoneOnly = 'Telemóvel';
+
   static String email = 'E-mail';
   static String password = 'Senha';
+
+  static String wait = 'Aguarde';
   static String passwordConfirmation = 'Confirmar senha';
 
   static String privacyPolicy = 'Política de privacidade';
 
   static String completeDocumentation = 'Documentação completa';
+
+  static String completeDocumentationInfo =
+      'Acompanhe o status e a conformidade dos documentos do motorista e da viatura.\n\n • Validado: documentos aprovados.\n • Aguardando: documentos enviados que estão em análise.\n • Pendente: documentos obrigatórios ainda não enviados.\n • Expirados: documentos que venceram e precisam de renovação.\n\nO progresso geral reflete a porcentagem total de documentos válidos necessários para liberação.';
+
   static String vehicleDocuments = 'Documentação da viatura';
   static String personalDocuments = 'Documentos pessoais';
 
@@ -260,7 +301,9 @@ final class TextConstant {
   static String dateValue(String date) => "Data: $date";
 
   static String sendAt(String? date) =>
-      (date != null || date != '') ? "Enviado em $date" : "Ainda não enviado";
+      (date != null && date.trim().isNotEmpty) ? "Enviado em $date" : "Data de envio indisponível";
+
+  static String notYetSend = "Ainda não enviado";
 
   static String validatedCount(int value) =>
       value == 1 ? "Validado" : "Validados";
@@ -316,19 +359,22 @@ final class TextConstant {
   static String deleteMyAccountDescription =
       'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
 
-  static String citizenCard = "Cartão de Cidadão";
+  static String idCard = "Cartão de Identifição";
   static String driverLicense = "Carta de Condução";
   static String tvdeCertificate = "Certificado TVDE";
   static String criminalRecord = "Registo Criminal";
   static String proofAddress = "Comprovativo de Morada";
-  static String greenReceipt = "Recibo Verde";
-
-  static String dav = "Documento Único Automóvel / DAV";
+  static String proofUber =
+      'Print da Conta "Uber" (Mostrar: Nome, E-mail e Telemóvel)';
+  static String proofBolt =
+      'Print da Conta "Bolt" (Mostrar: Nome, E-mail e Telemóvel)';
+  static String proofIban = "Comprovativo IBAN";
+  static String dav = "DUA / DAV";
   static String declarationMovement = "Declaração de Circulação";
   static String letterAssignment = "Carta de Cedência";
   static String photographOdometer = "Fotografia do Conta-Quilómetros";
   static String insurance = "Seguro";
-  static String inspection = "Inspeção";
+  static String inspection = "Inspeção TVDE";
 
   static String validDocument = "Documento válido";
   static String documentUnderReview = "Documento em análise";
@@ -345,6 +391,20 @@ final class TextConstant {
   static String myDocumentsStatus = "Status meus Documentos";
   static String tvdeCompanyCard = "Cartão TVDE empresa";
   static String changeIBAN = "Alterar IBAN";
+  static String iban = "IBAN";
+  static String mbWay = "MB Way";
+  static String recipient = "Beneficiário";
+  static String fleetManager = "Gestor de Frota";
+  static String percentage = "Porcentagem";
+  static String manager = "Gestor";
+  static String paymentSplit = "Split de Pagamento";
+  static String type = "Tipo";
+  static String favored = "Favorecido";
+  static String administrator = "Administradora";
+  static String card = "Cartão";
+  static String validity = "Validade";
+  static String pin = "PIN";
+  static String fleet = "Frota";
   static String tvdeSticker = "Distico TVDE";
   static String sendingBankTransfer =
       "Envio comprovativo transferência bancária";
@@ -360,7 +420,9 @@ final class TextConstant {
 
   static String readingDocument = 'Lendo o documento...';
 
-  static String activateNotificationTitle = 'Ative as notificações para usar o app';
-  static String activateNotificationMessage = 'É necessário ativar as notificações para receber alertas importantes.';
+  static String activateNotificationTitle =
+      'Ative as notificações para usar o app';
+  static String activateNotificationMessage =
+      'É necessário ativar as notificações para receber alertas importantes.';
   static String enableNotifications = 'Ativar Notificações';
 }

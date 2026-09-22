@@ -5,11 +5,13 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
     required super.id,
     required super.pessoaId,
     required super.caminho,
-    required super.observacao,
+    super.observacao,
     super.statusId,
     super.tipoDocumentosId,
     super.tipoDocumentoNome,
     super.status,
+    super.statusDocumento,
+    super.dataEnviado,
   });
 
   factory PessoaDocumentoModel.fromJson(Map<String, dynamic> json) {
@@ -21,9 +23,18 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
       tipoDocumentosId: json['tipo_documentos_id'] as int?,
       tipoDocumentoNome: json['tipo_documento_nome'] as String?,
       status: json['status'] as String?,
-      statusId: json['status_id'] as String?,
+      statusId: _parseInt(json['status_id']),
+      statusDocumento: json['status_documento'] as String?,
+      dataEnviado: json['data_enviado'] as String?,
     );
   }
+
+  static int? _parseInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is String) return int.tryParse(value);
+  return null;
+}
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
@@ -35,6 +46,8 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
       'tipo_documento_nome': tipoDocumentoNome,
       'status': status,
       'status_id': statusId,
+      'status_documento': statusDocumento,
+      'data_enviado': dataEnviado,
     };
   }
 }

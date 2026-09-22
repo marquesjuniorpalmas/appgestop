@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/core/controllers/url_files/url_files_controller.dart';
 import 'package:gestop/app/core/services/share/share_service.dart';
-import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_controller.dart';
+import 'package:uikit/uikit.dart';
 import 'package:go_router/go_router.dart';
 import 'package:internet_file/internet_file.dart';
 import 'package:pdfx/pdfx.dart';
-import 'package:uikit/uikit.dart';
 
 class TvdeCardDocumentPage extends StatefulWidget {
   const TvdeCardDocumentPage({super.key});
@@ -22,6 +22,7 @@ class TvdeCardDocumentPage extends StatefulWidget {
 class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
   final pessoaController = Injector.get<PessoaController>();
   final shareController = Injector.get<ShareService>();
+  final urlFilesController = Injector.get<UrlFilesController>();
 
   @override
   void initState() {
@@ -32,6 +33,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
   @override
   void dispose() {
     pessoaController.clean();
+    urlFilesController.reset();
     super.dispose();
   }
 
@@ -51,7 +53,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
 
             final cartaoPath = pessoaController.person?.cartaoTvdeImagem;
             final url = (cartaoPath != null && cartaoPath.isNotEmpty)
-                ? "${ApiBackend.baseWebApp}/$cartaoPath"
+                ? "${urlFilesController.currentUrl}/$cartaoPath"
                 : "";
             final isPdfFile = _isPdf(url);
 
@@ -106,9 +108,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(top: SizeToken.md),
-                  child: const DividerDefault(),
+                const Padding(
+                  padding: EdgeInsets.only(top: SizeToken.md),
+                  child: DividerDefault(),
                 ),
                 Expanded(
                   child: _buildBody(isLoading, isServerError, url, isPdfFile),
@@ -145,6 +147,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
         ),
       );
     }
+
     if (url.isEmpty) {
       return Padding(
         padding: const EdgeInsets.all(SizeToken.md),
@@ -153,7 +156,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
             fit: BoxFit.scaleDown,
             child: BannerDefault(
               image: ImageConstant.empty,
-              text: TextConstant.errorLoadingFileMessage,
+              text: TextConstant.emptyTvdeCard,
             ),
           ),
         ),
@@ -162,6 +165,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
 
     if (isPdfFile) {
       return PdfViewPinch(
+        key: ValueKey(url),
         controller: PdfControllerPinch(
           document: PdfDocument.openData(InternetFile.get(url)),
         ),
@@ -169,7 +173,49 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
           options: const DefaultBuilderOptions(),
           documentLoaderBuilder: (_) =>
               const Center(child: CircularProgressIndicator()),
-          errorBuilder: (_, __) => Padding(
+          errorBuilder: (_, __) {
+            if (!urlFilesController.isUsingFallback) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                urlFilesController.tryFallbackUrl();
+              });
+              return const Center(child: CircularProgressIndicator());
+            }
+
+            return Padding(
+              padding: const EdgeInsets.all(SizeToken.md),
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: BannerDefault(
+                    image: ImageConstant.serverError,
+                    text: TextConstant.serverError,
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      );
+    }
+
+    return InteractiveViewer(
+      child: Image.network(
+        url,
+        key: ValueKey(url),
+        fit: BoxFit.contain,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return const Center(child: CircularProgressIndicator());
+        },
+        errorBuilder: (_, __, ___) {
+          if (!urlFilesController.isUsingFallback) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              urlFilesController.tryFallbackUrl();
+            });
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          return Padding(
             padding: const EdgeInsets.all(SizeToken.md),
             child: Center(
               child: FittedBox(
@@ -180,94 +226,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                 ),
               ),
             ),
-          ),
-        ),
-      );
-    }
-
-    return InteractiveViewer(
-      child: Image.network(
-        url,
-        fit: BoxFit.contain,
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) return child;
-          return const Center(child: CircularProgressIndicator());
+          );
         },
-        errorBuilder: (_, __, ___) => Padding(
-          padding: const EdgeInsets.all(SizeToken.md),
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: BannerDefault(
-                image: ImageConstant.serverError,
-                text: TextConstant.serverError,
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }
-  // Widget _buildBody({
-  //   required bool isLoading,
-  //   required bool isServerError,
-  //   required String url,
-  //   required bool isPdfFile,
-  // }) {
-  //   if (isLoading) {
-  //     return const Center(child: CircularProgressIndicator());
-  //   }
-
-  //   if (isServerError) {
-  //     return Padding(
-  //       padding: const EdgeInsets.all(SizeToken.md),
-  //       child: Center(
-  //         child: FittedBox(
-  //           fit: BoxFit.scaleDown,
-  //           child: BannerDefault(
-  //             image: ImageConstant.serverError,
-  //             text: TextConstant.serverError,
-  //           ),
-  //         ),
-  //       ),
-  //     );
-  //   }
-
-  //   if (url.isEmpty || isPdfFile) {
-  //     return Padding(
-  //       padding: const EdgeInsets.all(SizeToken.md),
-  //       child: Center(
-  //         child: FittedBox(
-  //           fit: BoxFit.scaleDown,
-  //           child: BannerDefault(
-  //             image: ImageConstant.empty,
-  //             text: TextConstant.errorLoadingFileMessage,
-  //           ),
-  //         ),
-  //       ),
-  //     );
-  //   }
-
-  //   return InteractiveViewer(
-  //     child: Image.network(
-  //       url,
-  //       fit: BoxFit.contain,
-  //       loadingBuilder: (context, child, loadingProgress) {
-  //         if (loadingProgress == null) return child;
-  //         return const Center(child: CircularProgressIndicator());
-  //       },
-  //       errorBuilder: (_, __, ___) => Padding(
-  //         padding: const EdgeInsets.all(SizeToken.md),
-  //         child: Center(
-  //           child: FittedBox(
-  //             fit: BoxFit.scaleDown,
-  //             child: BannerDefault(
-  //               image: ImageConstant.serverError,
-  //               text: TextConstant.serverError,
-  //             ),
-  //           ),
-  //         ),
-  //       ),
-  //     ),
-  //   );
 }

@@ -19,9 +19,10 @@ class ContaRepositoryImpl implements ContaRepository {
   @override
   AsyncResult<ContaReadIaParam> readDocsIa(File param) async {
     try {
+      final bytes = await param.readAsBytes();
       final FormData formData = FormData.fromMap({
         'documento': MultipartFile.fromBytes(
-          await param.readAsBytes(),
+          bytes,
           filename: param.path.split('/').last,
         ),
       });

@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/features/home/domain/entities/tipo_documento_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/tipo_documento_geral_entity.dart';
 import 'package:mobx/mobx.dart';
 
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
@@ -31,10 +32,14 @@ abstract class TipoDocumentoViewmodelBase with Store {
   @observable
   List<TipoDocumentoEntity>? documentTypes;
 
+  @observable
+  TipoDocumentoGeralEntity? generalDocumentType;
+
   @action
   void clear() {
     searched = false;
     documentTypes = null;
+    generalDocumentType = null;
   }
 
   @action
@@ -54,6 +59,28 @@ abstract class TipoDocumentoViewmodelBase with Store {
       (failure) {
         serverError = true;
         searched = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> generalInformations() async {
+    isLoading = true;
+
+    final result = await tipoDocumentoRepository.generalInformations();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        generalDocumentType = success;
+      },
+      (failure) {
+        serverError = true;
         resultMessageService.showMessageError(
           RestException.getErrorMessage(failure),
         );

@@ -59,7 +59,7 @@ class ListTileQuickShortcutsCardStatus extends StatelessWidget {
                   icon: leadingIcon,
                   isBackgroundColor: true,
                 )
-              : IconSuperLargeWarning(
+              : IconSuperLargeDanger(
                   icon: leadingIcon,
                   isBackgroundColor: true,
                 ),

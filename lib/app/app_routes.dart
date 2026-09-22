@@ -5,12 +5,15 @@ import 'package:gestop/app/features/auth/presentation/pages/register_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/distico_tvde_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_status_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/extract_page.dart';
-import 'package:gestop/app/features/home/presentation/pages/register_document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/green_card_document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/my_data_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/home_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/notification_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/register_filter_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/tvde_card_document_page.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +51,8 @@ sealed class AppRoutes {
         },
       ),
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
+      GoRoute(path: '/me', builder: (context, state) => const MyDataPage()),
+
       GoRoute(
         path: '/notification',
         builder: (context, state) => const NotificationPage(),
@@ -56,25 +61,52 @@ sealed class AppRoutes {
         path: '/document',
         builder: (context, state) => const DocumentPage(),
       ),
+      // GoRoute(
+      //   path: '/document/register',
+      //   builder: (context, state) => const RegisterDocumentPage(),
+      // ),
       GoRoute(
-        path: '/document/register',
-        builder: (context, state) => const RegisterDocumentPage(),
+        path: '/document/register/filter',
+        builder: (context, state) {
+          final extraData = state.extra as Map<String, dynamic>? ?? {};
+
+          final expectedIds =
+              (extraData['expectedIds'] as List<dynamic>?)
+                  ?.map((e) => e as int)
+                  .toList() ??
+              [];
+
+          final insurance = extraData['insurance'] as bool? ?? false;
+
+          return RegisterFilterDocumentPage(
+            expectedIds: expectedIds,
+            insurance: insurance,
+          );
+        },
       ),
       GoRoute(
         path: '/document/register/green-receipts-invoice',
         builder: (context, state) => const RegisterGreenReceiptsInvoicePage(),
       ),
-        GoRoute(
+      GoRoute(
         path: '/document/extract',
         builder: (context, state) => const ExtractPage(),
       ),
-          GoRoute(
+      GoRoute(
         path: '/document/status',
         builder: (context, state) => const DocumentStatusPage(),
       ),
       GoRoute(
         path: '/document/tvde-card',
         builder: (context, state) => const TvdeCardDocumentPage(),
+      ),
+      GoRoute(
+        path: '/document/green-card',
+        builder: (context, state) => const GreenCardDocumentPage(),
+      ),
+      GoRoute(
+        path: '/document/distico-tvde',
+        builder: (context, state) => const DisticoTvdeDocumentPage(),
       ),
     ],
   );

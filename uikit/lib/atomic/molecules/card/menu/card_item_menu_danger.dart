@@ -8,6 +8,7 @@ class CardItemMenuDanger extends StatelessWidget {
   final String leadingIcon;
   final String trailingIcon;
   final Widget status;
+  final bool isPeding;
 
   const CardItemMenuDanger({
     super.key,
@@ -16,6 +17,7 @@ class CardItemMenuDanger extends StatelessWidget {
     required this.leadingIcon,
     required this.trailingIcon,
     required this.status,
+    this.isPeding = false,
   });
 
   @override
@@ -42,7 +44,7 @@ class CardItemMenuDanger extends StatelessWidget {
                     TextLabelL4Dark(
                       text: title,
                     ),
-                    TextBodyB2SemiDark(
+                    isPeding? TextBodyB2Danger(text: subtitle): TextBodyB2SemiDark(
                       text: subtitle,
                     ),
                   ],

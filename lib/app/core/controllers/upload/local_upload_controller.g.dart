@@ -103,6 +103,16 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
     );
   }
 
+  late final _$clearCacheAsyncAction = AsyncAction(
+    'LocalUploadControllerBase.clearCache',
+    context: context,
+  );
+
+  @override
+  Future<void> clearCache() {
+    return _$clearCacheAsyncAction.run(() => super.clearCache());
+  }
+
   late final _$LocalUploadControllerBaseActionController = ActionController(
     name: 'LocalUploadControllerBase',
     context: context,

@@ -5,12 +5,15 @@ import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/utils/extensions/extension_text.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/lists/list_quick_card_widget.dart';
+import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
 class WellcomeWithMenuWidget extends StatelessWidget {
   WellcomeWithMenuWidget({super.key});
   final userController = Injector.get<UserController>();
+  final tipoDocumetoController = Injector.get<TipoDocumentoController>();
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +65,40 @@ class WellcomeWithMenuWidget extends StatelessWidget {
           ),
           child: DividerDefault(),
         ),
-        ContentDefault(
-          child: ListTileQuickShortcutsCardStatus(
-            title: TextConstant.youHaveNotPendingTitle,
-            subtitle: TextConstant.pendingDescription,
-            leadingIcon: IconConstant.verifieldUser,
-            isSuccessful: true,
-          ),
+        Observer(
+          builder: (context) {
+            if (tipoDocumetoController.isLoading) {
+              return const SizedBox(
+                height: 60,
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            if (tipoDocumetoController.isServerError ||
+                tipoDocumetoController.generalDocumentType == null) {
+              return const SizedBox.shrink();
+            }
+            if (tipoDocumetoController.generalDocumentType!.pending < 1 &&
+                tipoDocumetoController.generalDocumentType!.expired < 1) {
+              return ContentDefault(
+                child: ListTileQuickShortcutsCardStatus(
+                  onTap: () => context.push('/document'),
+                  title: TextConstant.youHaveNotPendingTitle,
+                  subtitle: TextConstant.pendingDescription,
+                  leadingIcon: IconConstant.verifieldUser,
+                  isSuccessful: true,
+                ),
+              );
+            }
+            return ContentDefault(
+              child: ListTileQuickShortcutsCardStatus(
+                onTap: () => context.push('/document'),
+                title: TextConstant.youHavePendingTitle,
+                subtitle: TextConstant.pendingDescription,
+                leadingIcon: IconConstant.privacyTip,
+                isSuccessful: false,
+              ),
+            );
+          },
         ),
         SizedBox(height: 120),
       ],
