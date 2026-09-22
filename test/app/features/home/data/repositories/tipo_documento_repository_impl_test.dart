@@ -5,6 +5,7 @@ import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
+import 'package:gestop/app/features/home/domain/entities/tipo_documento_geral_entity.dart';
 import 'package:mocktail/mocktail.dart';
 
 class ClientServiceMock extends Mock implements ClientService {}
@@ -248,6 +249,114 @@ void main() {
             requiresAuth: true,
           ),
         ).called(1);
+      },
+    );
+  });
+
+  group('generalInformations', () {
+    test(
+      'deve retornar Success quando obter informações gerais dos tipos de documentos com sucesso',
+      () async {
+        when(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-me',
+            requiresAuth: true,
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            data: {
+              'data': {
+                'total': 19,
+                'sent': 4,
+                'validated': 0,
+                'under_review': 4,
+                'expired': 0,
+                'pending': 15,
+                'has_morada': false,
+                'has_carro': false,
+              },
+            },
+          ),
+        );
+
+        final result = await repository.generalInformations();
+
+        expect(result.isSuccess(), isTrue);
+
+        final entity = result.getOrNull();
+
+        expect(entity, isNotNull);
+        expect(entity, isA<TipoDocumentoGeralEntity>());
+        expect(entity?.total, 19);
+        expect(entity?.sent, 4);
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-me',
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro 401 em generalInformations',
+      () async {
+        when(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-me',
+            requiresAuth: true,
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 401,
+            ),
+          ),
+        );
+
+        final result = await repository.generalInformations();
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 401);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro 500 em generalInformations',
+      () async {
+        when(
+          () => clientService.get(
+            '${ApiBackend.documentType}/listar-me',
+            requiresAuth: true,
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.generalInformations();
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 500);
+        expect(
+          error.message,
+          TextConstant.errorServerMessage,
+        );
       },
     );
   });

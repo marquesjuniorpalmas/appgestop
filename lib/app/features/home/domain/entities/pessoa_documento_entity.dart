@@ -8,8 +8,10 @@ class PessoaDocumentoEntity extends Equatable {
   final int? tipoDocumentosId;
   final String? tipoDocumentoNome;
   final String? status;
-  final String? statusId;
+  final int? statusId;
   final String? observacao;
+  final String? statusDocumento;
+  final String? dataEnviado;
   const PessoaDocumentoEntity({
     required this.id,
     required this.pessoaId,
@@ -19,6 +21,8 @@ class PessoaDocumentoEntity extends Equatable {
     this.status,
     this.statusId,
     this.observacao,
+    this.statusDocumento,
+    this.dataEnviado,
   });
 
   @override
@@ -31,5 +35,7 @@ class PessoaDocumentoEntity extends Equatable {
     status,
     statusId,
     observacao,
+    statusDocumento, 
+    dataEnviado
   ];
 }

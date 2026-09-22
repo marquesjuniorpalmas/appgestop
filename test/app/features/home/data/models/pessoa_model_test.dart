@@ -1,54 +1,108 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/models/pessoa_model.dart';
 
 void main() {
   group('PessoaModel', () {
     group('fromJson', () {
       test(
-        'deve criar PessoaModel corretamente quando json contiver cartao_tvde_imagem válido',
+        'deve criar PessoaModel corretamente quando todos os campos estiverem preenchidos',
         () {
           final json = {
+            'id': 1,
+            'nome': 'João',
+            'sobrenome': 'Silva',
+            'telemovel': '912345678',
+            'email': 'joao@email.com',
             'cartao_tvde_imagem': 'app/output/2/condutor/10646/cartao.png',
+            'gestor': 'Gestor A',
+            'gestor_frota': 'Frota A',
+            'porcentagem': '50%',
+            'split_favorecido': 'Banco',
+            'split_pagamento': 'Pix',
+            'split_tipo': 'Parcial',
+            'split_valor': '100',
           };
 
           final result = PessoaModel.fromJson(json);
 
-          expect(
-            result.cartaoTvdeImagem,
-            'app/output/2/condutor/10646/cartao.png',
-          );
+          expect(result.id, 1);
+          expect(result.nome, 'João');
+          expect(result.sobrenome, 'Silva');
+          expect(result.telemovel, '912345678');
+          expect(result.email, 'joao@email.com');
+          expect(result.cartaoTvdeImagem, 'app/output/2/condutor/10646/cartao.png');
+          expect(result.gestor, 'Gestor A');
+          expect(result.gestorFrota, 'Frota A');
+          expect(result.porcentagem, '50%');
+          expect(result.splitFavorecido, 'Banco');
+          expect(result.splitPagamento, 'Pix');
+          expect(result.splitTipo, 'Parcial');
+          expect(result.splitValor, '100');
         },
       );
 
       test(
-        'deve criar PessoaModel corretamente quando cartao_tvde_imagem for nulo',
+        'deve aplicar TextConstant.unavailable quando campos opcionais de texto forem nulos no json',
         () {
-          final json = {
+          final json = <String, dynamic>{
+            'id': null,
+            'nome': null,
+            'sobrenome': null,
+            'telemovel': null,
+            'email': null,
             'cartao_tvde_imagem': null,
+            'gestor': null,
+            'gestor_frota': null,
+            'porcentagem': null,
+            'split_favorecido': null,
+            'split_pagamento': null,
+            'split_tipo': null,
+            'split_valor': null,
           };
 
           final result = PessoaModel.fromJson(json);
 
+          expect(result.id, isNull);
+          expect(result.nome, isNull);
+          expect(result.sobrenome, isNull);
+          expect(result.telemovel, isNull);
+          expect(result.email, isNull);
           expect(result.cartaoTvdeImagem, isNull);
+          expect(result.gestor, TextConstant.unavailable);
+          expect(result.gestorFrota, TextConstant.unavailable);
+          expect(result.porcentagem, TextConstant.unavailable);
+          expect(result.splitFavorecido, TextConstant.unavailable);
+          expect(result.splitPagamento, TextConstant.unavailable);
+          expect(result.splitTipo, TextConstant.unavailable);
+          expect(result.splitValor, TextConstant.unavailable);
         },
       );
 
       test(
-        'deve criar PessoaModel corretamente quando o json estiver vazio',
+        'deve aplicar TextConstant.unavailable quando campos opcionais de texto estiverem ausentes no json',
         () {
           final json = <String, dynamic>{};
 
           final result = PessoaModel.fromJson(json);
 
-          expect(result.cartaoTvdeImagem, isNull);
+          expect(result.id, isNull);
+          expect(result.nome, isNull);
+          expect(result.gestor, TextConstant.unavailable);
+          expect(result.gestorFrota, TextConstant.unavailable);
+          expect(result.porcentagem, TextConstant.unavailable);
+          expect(result.splitFavorecido, TextConstant.unavailable);
+          expect(result.splitPagamento, TextConstant.unavailable);
+          expect(result.splitTipo, TextConstant.unavailable);
+          expect(result.splitValor, TextConstant.unavailable);
         },
       );
 
       test(
-        'deve lançar TypeError quando cartao_tvde_imagem não for String',
+        'deve lançar TypeError quando o tipo de um campo for incompatível (ex: id como String)',
         () {
           final json = {
-            'cartao_tvde_imagem': 12345,
+            'id': '123', // Esperado int?
           };
 
           expect(
@@ -61,29 +115,40 @@ void main() {
 
     group('toJson', () {
       test(
-        'deve converter PessoaModel com cartaoTvdeImagem preenchido para Map<String, dynamic>',
+        'deve converter PessoaModel para Map<String, dynamic> corretamente',
         () {
           const model = PessoaModel(
+            id: 1,
+            nome: 'João',
+            sobrenome: 'Silva',
+            telemovel: '912345678',
+            email: 'joao@email.com',
             cartaoTvdeImagem: 'app/output/2/condutor/10646/cartao.png',
+            gestor: 'Gestor A',
+            gestorFrota: 'Frota A',
+            porcentagem: '50%',
+            splitFavorecido: 'Banco',
+            splitPagamento: 'Pix',
+            splitTipo: 'Parcial',
+            splitValor: '100',
           );
 
           final result = model.toJson();
 
           expect(result, {
+            'id': 1,
+            'nome': 'João',
+            'sobrenome': 'Silva',
+            'telemovel': '912345678',
+            'email': 'joao@email.com',
             'cartao_tvde_imagem': 'app/output/2/condutor/10646/cartao.png',
-          });
-        },
-      );
-
-      test(
-        'deve converter PessoaModel com cartaoTvdeImagem nulo para Map<String, dynamic>',
-        () {
-          const model = PessoaModel(cartaoTvdeImagem: null);
-
-          final result = model.toJson();
-
-          expect(result, {
-            'cartao_tvde_imagem': isNull,
+            'gestor': 'Gestor A',
+            'gestor_frota': 'Frota A',
+            'porcentagem': '50%',
+            'split_favorecido': 'Banco',
+            'split_pagamento': 'Pix',
+            'split_tipo': 'Parcial',
+            'split_valor': '100',
           });
         },
       );

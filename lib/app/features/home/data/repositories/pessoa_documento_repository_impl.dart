@@ -18,10 +18,9 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
   PessoaDocumentoRepositoryImpl({required this.clientService});
 
   @override
-  AsyncResult<Unit> registerMe(
-    PessoaDocumentoRegisterParam param,
-  ) async {
+  AsyncResult<Unit> registerMe(PessoaDocumentoRegisterParam param) async {
     try {
+
       final FormData formData = FormData.fromMap({
         ...param.toMap(),
         'documento': MultipartFile.fromBytes(
@@ -56,9 +55,34 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
         requiresAuth: true,
       );
 
-      final List<PessoaDocumentoModel> pessoaDocumentos = (response.data['data'] as List)
-          .map((e) => PessoaDocumentoModel.fromJson(e))
-          .toList();
+      final List<PessoaDocumentoModel> pessoaDocumentos =
+          (response.data['data'] as List)
+              .map((e) => PessoaDocumentoModel.fromJson(e))
+              .toList();
+
+      return Success(pessoaDocumentos);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorPersonDocumentListMessage,
+        ),
+      );
+    }
+  }
+
+  @override
+  AsyncResult<List<PessoaDocumentoEntity>> listMeActived() async {
+    try {
+      final Response response = await clientService.get(
+        "${ApiBackend.personDocument}/listar-ativos",
+        requiresAuth: true,
+      );
+
+      final List<PessoaDocumentoModel> pessoaDocumentos =
+          (response.data['data'] as List)
+              .map((e) => PessoaDocumentoModel.fromJson(e))
+              .toList();
 
       return Success(pessoaDocumentos);
     } on DioException catch (e) {

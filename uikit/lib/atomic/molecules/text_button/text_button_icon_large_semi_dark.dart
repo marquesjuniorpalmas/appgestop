@@ -8,13 +8,15 @@ class TextButtonIconLargeSemiDark extends StatelessWidget {
   final bool isRightIcon;
   final String? messageTootip;
   final void Function()? onPressed;
+  final int? durationTootip;
   const TextButtonIconLargeSemiDark({
     super.key,
     required this.text,
     required this.icon,
     this.isRightIcon = false,
-    this.onPressed,
     this.messageTootip,
+    this.onPressed,
+    this.durationTootip,
   });
 
   @override
@@ -27,11 +29,11 @@ class TextButtonIconLargeSemiDark extends StatelessWidget {
       ),
       label: TextLabelL1Dark(text: text),
       icon: IconLargeSemiDark(
-        
         icon: icon,
         isBackgroundColor: false,
         padding: 0,
         messageTootip: messageTootip,
+        durationTootip: durationTootip,
       ),
     );
   }

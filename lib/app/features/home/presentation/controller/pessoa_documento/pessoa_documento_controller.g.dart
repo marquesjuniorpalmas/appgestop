@@ -31,13 +31,24 @@ mixin _$PessoaDocumentoController on PessoaDocumentoControllerBase, Store {
         () => super.personDocuments,
         name: 'PessoaDocumentoControllerBase.personDocuments',
       )).value;
+  Computed<List<PessoaDocumentoEntity>?>? _$personDocumentsActivedComputed;
+
+  @override
+  List<PessoaDocumentoEntity>? get personDocumentsActived =>
+      (_$personDocumentsActivedComputed ??=
+              Computed<List<PessoaDocumentoEntity>?>(
+                () => super.personDocumentsActived,
+                name: 'PessoaDocumentoControllerBase.personDocumentsActived',
+              ))
+          .value;
 
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 isServerError: ${isServerError},
-personDocuments: ${personDocuments}
+personDocuments: ${personDocuments},
+personDocumentsActived: ${personDocumentsActived}
     ''';
   }
 }

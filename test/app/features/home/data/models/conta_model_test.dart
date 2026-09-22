@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gestop/app/features/home/data/models/conta_model.dart'; // Ajuste o import do model conforme a estrutura do projeto
+import 'package:gestop/app/features/home/data/models/conta_model.dart';
 import 'package:gestop/app/features/home/domain/params/conta/conta_read_ia_param.dart';
 
 void main() {
@@ -14,6 +14,7 @@ void main() {
       'vat_rate': '23.0',
       'tipo': 'Fatura',
       'qrcode': 'https://exemplo.com/qrcode/123456',
+      'campos_nao_lidos': 'nenhum',
     };
 
     const tContaModel = ContaModel(
@@ -26,6 +27,7 @@ void main() {
       vatRate: '23.0',
       tipo: 'Fatura',
       qrcode: 'https://exemplo.com/qrcode/123456',
+      camposNaoLidos: 'nenhum',
     );
 
     test('deve ser uma subclasse de ContaReadIaParam', () {
@@ -48,6 +50,7 @@ void main() {
           expect(result.vatRate, '23.0');
           expect(result.tipo, 'Fatura');
           expect(result.qrcode, 'https://exemplo.com/qrcode/123456');
+          expect(result.camposNaoLidos, 'nenhum');
         },
       );
 
@@ -64,6 +67,7 @@ void main() {
             'vat_rate': null,
             'tipo': null,
             'qrcode': null,
+            'campos_nao_lidos': null,
           };
 
           final result = ContaModel.fromJson(jsonWithNulls);
@@ -78,6 +82,7 @@ void main() {
           expect(result.vatRate, isNull);
           expect(result.tipo, isNull);
           expect(result.qrcode, isNull);
+          expect(result.camposNaoLidos, isNull);
         },
       );
 
@@ -98,6 +103,7 @@ void main() {
           expect(result.vatRate, isNull);
           expect(result.tipo, isNull);
           expect(result.qrcode, isNull);
+          expect(result.camposNaoLidos, isNull);
         },
       );
     });
@@ -131,6 +137,7 @@ void main() {
             'vat_rate': null,
             'tipo': null,
             'qrcode': null,
+            'campos_nao_lidos': null,
           });
         },
       );
@@ -150,6 +157,7 @@ void main() {
             'vat_rate',
             'tipo',
             'qrcode',
+            'campos_nao_lidos',
           ]),
         );
       });

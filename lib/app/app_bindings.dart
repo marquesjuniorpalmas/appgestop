@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
+import 'package:gestop/app/core/controllers/url_files/url_files_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/services/client/client_service_impl.dart';
@@ -22,6 +23,9 @@ import 'package:gestop/app/features/auth/domain/repositories/password_reset_repo
 import 'package:gestop/app/features/auth/presentation/controllers/reset_password/reset_password_controller.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/auth/auth_viewmodel.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/password_reset/password_reset_viewmodel.dart';
+import 'package:gestop/app/features/home/data/repositories/bancario_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/carro_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/cartao_frota_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/categoria_tipo_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/conta_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/extrato_acerto_repository_impl.dart';
@@ -32,6 +36,9 @@ import 'package:gestop/app/features/home/data/repositories/recibos_enviados_repo
 import 'package:gestop/app/features/auth/data/repositories/system_unit_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
+import 'package:gestop/app/features/home/domain/repository/bancario_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/carro_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/cartao_frota_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/categoria_tipo_documento_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/conta_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/extrato_acerto_repository.dart';
@@ -44,6 +51,9 @@ import 'package:gestop/app/features/home/domain/repository/tipo_documento_reposi
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/acerto/extrato/extrato_acerto_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/bancario/bancario_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/carro/carro_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/cartao_frota/cartao_frota_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_controller.dart';
@@ -52,6 +62,9 @@ import 'package:gestop/app/features/home/presentation/controller/recibos_enviado
 import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/acerto/extrato/extrato_acerto_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/bancario/bancario_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/carro/carro_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/cartao_frota/cartao_frota_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/categoria_tipo_documento/categoria_tipo_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/conta/conta_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/notificacao/notificacao_viewmodel.dart';
@@ -120,6 +133,18 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton<PessoaRepository>(
       (i) => PessoaRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.singleton<CarroRepository>(
+      (i) => CarroRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.singleton<BancarioRepository>(
+      (i) => BancarioRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.lazySingleton<CartaoFrotaRepository>(
+      (i) => CartaoFrotaRepositoryImpl(clientService: i()),
     ),
 
     Bind.singleton(
@@ -196,7 +221,22 @@ class AppBindings extends ApplicationBindings {
     ),
 
     Bind.lazySingleton(
+      (i) => CartaoFrotaViewmodel(
+        cartaoFrotaRepository: i(),
+        resultMessageService: i(),
+      ),
+    ),
+
+    Bind.lazySingleton(
       (i) => PessoaViewmodel(pessoaRepository: i(), resultMessageService: i()),
+    ),
+    Bind.lazySingleton(
+      (i) => CarroViewmodel(carroRepository: i(), resultMessageService: i()),
+    ),
+
+    Bind.lazySingleton(
+      (i) =>
+          BancarioViewmodel(bancarioRepository: i(), resultMessageService: i()),
     ),
 
     Bind.lazySingleton<NotificationService>((i) => NotificationServiceImpl()),
@@ -239,11 +279,19 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton((i) => PessoaController(pessoaViewmodel: i())),
 
+    Bind.lazySingleton((i) => BancarioController(bancarioViewmodel: i())),
+
+    Bind.lazySingleton((i) => CartaoFrotaController(cartaoFrotaViewmodel: i())),
+
     Bind.lazySingleton<ShareService>(
       (i) => ShareServiceImpl(clientService: i()),
     ),
 
+    Bind.lazySingleton((i) => CarroController(carroViewmodel: i())),
+
     Bind.lazySingleton((i) => LocalUploadController()),
     Bind.lazySingleton((i) => SelectInputController()),
+
+    Bind.lazySingleton((i) => UrlFilesController()),
   ];
 }

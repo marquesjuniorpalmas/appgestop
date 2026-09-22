@@ -67,6 +67,7 @@ class AuthLoginFormWidget extends StatelessWidget {
               final selectedUnit = systemUnitController.systemUnit;
 
               return SelectForm(
+                isLoading: systemUnitController.isLoading,
                 controller: TextEditingController(
                   text: selectedUnit?.name ?? '',
                 ),

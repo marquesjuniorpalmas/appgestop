@@ -38,6 +38,14 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
         () => super.documentTypes,
         name: 'TipoDocumentoControllerBase.documentTypes',
       )).value;
+  Computed<TipoDocumentoGeralEntity?>? _$generalDocumentTypeComputed;
+
+  @override
+  TipoDocumentoGeralEntity? get generalDocumentType =>
+      (_$generalDocumentTypeComputed ??= Computed<TipoDocumentoGeralEntity?>(
+        () => super.generalDocumentType,
+        name: 'TipoDocumentoControllerBase.generalDocumentType',
+      )).value;
 
   late final _$listAllActiveByCategoryAsyncAction = AsyncAction(
     'TipoDocumentoControllerBase.listAllActiveByCategory',
@@ -48,6 +56,18 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
   Future<void> listAllActiveByCategory(String param) {
     return _$listAllActiveByCategoryAsyncAction.run(
       () => super.listAllActiveByCategory(param),
+    );
+  }
+
+  late final _$generalInformationsAsyncAction = AsyncAction(
+    'TipoDocumentoControllerBase.generalInformations',
+    context: context,
+  );
+
+  @override
+  Future<void> generalInformations() {
+    return _$generalInformationsAsyncAction.run(
+      () => super.generalInformations(),
     );
   }
 
@@ -73,7 +93,8 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
 isLoading: ${isLoading},
 isServerError: ${isServerError},
 searched: ${searched},
-documentTypes: ${documentTypes}
+documentTypes: ${documentTypes},
+generalDocumentType: ${generalDocumentType}
     ''';
   }
 }

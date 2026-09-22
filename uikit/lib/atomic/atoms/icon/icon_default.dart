@@ -6,6 +6,7 @@ import 'package:uikit/tokens/token.dart';
 class IconDefault extends StatelessWidget {
   final String icon;
   final String? messageTootip;
+  final int? durationTootip;
   final double height;
   final Color colorIcon;
   final double padding;
@@ -18,6 +19,7 @@ class IconDefault extends StatelessWidget {
     super.key,
     required this.icon,
     this.messageTootip,
+    this.durationTootip,
     required this.height,
     required this.colorIcon,
     this.padding = SizeToken.sm,
@@ -54,6 +56,7 @@ class IconDefault extends StatelessWidget {
       return Tooltip(
         message: messageTootip!,
         triggerMode: TooltipTriggerMode.tap,
+        showDuration: Duration(seconds: durationTootip ?? 5),
         child: iconWidget,
       );
     }

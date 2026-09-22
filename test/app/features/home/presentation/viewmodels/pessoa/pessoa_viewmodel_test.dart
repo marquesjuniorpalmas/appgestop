@@ -89,56 +89,123 @@ void main() {
           ).called(1);
         },
       );
+    });
+
+    group('showGeneralInformation', () {
+      test(
+        'deve obter informações gerais da pessoa com sucesso',
+        () async {
+          const person = PessoaEntity(nome: 'Lázaro Martins');
+
+          when(
+            () => repositoryMock.showGeneralInformation(),
+          ).thenAnswer(
+            (_) async => const Success(person),
+          );
+
+          await viewmodel.showGeneralInformation();
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.person, equals(person));
+
+          verify(() => repositoryMock.showGeneralInformation()).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
+        },
+      );
 
       test(
-        'deve exibir erro inesperado quando showTvdeCard falhar com exceção genérica',
+        'deve exibir erro quando showGeneralInformation falhar',
         () async {
           when(
-            () => repositoryMock.showTvdeCard(),
+            () => repositoryMock.showGeneralInformation(),
           ).thenAnswer(
             (_) async => Failure(
-              Exception(),
+              RestException(
+                message: 'O sistema está fora do ar!',
+                statusCode: 500,
+              ),
             ),
           );
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
 
-          await viewmodel.showTvdeCard();
+          await viewmodel.showGeneralInformation();
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
 
           verify(
-            () => messageMock.showMessageError(
-              TextConstant.unexpectedError,
-            ),
+            () => messageMock.showMessageError('O sistema está fora do ar!'),
           ).called(1);
+        },
+      );
+    });
+
+    group('showGestaoFrota', () {
+      test(
+        'deve obter dados de gestão de frota com sucesso',
+        () async {
+          const fleetPerson = PessoaEntity(nome: 'Frota Gestão');
+
+          when(
+            () => repositoryMock.showGestaoFrota(),
+          ).thenAnswer(
+            (_) async => const Success(fleetPerson),
+          );
+
+          await viewmodel.showGestaoFrota();
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.fleetPerson, equals(fleetPerson));
+
+          verify(() => repositoryMock.showGestaoFrota()).called(1);
+          // showGestaoFrota não exibe mensagem de erro na UI pelo código atual
+          verifyNever(() => messageMock.showMessageError(any()));
+        },
+      );
+
+      test(
+        'deve definir serverError como true quando showGestaoFrota falhar sem disparar mensagem',
+        () async {
+          when(
+            () => repositoryMock.showGestaoFrota(),
+          ).thenAnswer(
+            (_) async => Failure(Exception()),
+          );
+
+          await viewmodel.showGestaoFrota();
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+          expect(viewmodel.fleetPerson, isNull);
+
+          verifyNever(() => messageMock.showMessageError(any()));
         },
       );
     });
 
     group('clean', () {
       test(
-        'deve limpar os dados do person definindo-o como nulo',
+        'deve limpar os dados de person e fleetPerson definindo-os como nulos',
         () async {
-          const person = PessoaEntity(
-            cartaoTvdeImagem: 'app/output/2/condutor/10646/tvde_card.png',
-          );
+          const person = PessoaEntity(cartaoTvdeImagem: 'path');
+          const fleetPerson = PessoaEntity(nome: 'Frota');
 
-          when(
-            () => repositoryMock.showTvdeCard(),
-          ).thenAnswer(
-            (_) async => const Success(person),
-          );
+          when(() => repositoryMock.showTvdeCard()).thenAnswer((_) async => const Success(person));
+          when(() => repositoryMock.showGestaoFrota()).thenAnswer((_) async => const Success(fleetPerson));
 
           await viewmodel.showTvdeCard();
+          await viewmodel.showGestaoFrota();
+          
           expect(viewmodel.person, isNotNull);
+          expect(viewmodel.fleetPerson, isNotNull);
 
           viewmodel.clean();
 
           expect(viewmodel.person, isNull);
+          expect(viewmodel.fleetPerson, isNull);
         },
       );
     });

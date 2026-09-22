@@ -30,6 +30,9 @@ abstract class PessoaDocumentoViewmodelBase with Store {
   @observable
   List<PessoaDocumentoEntity>? personDocuments;
 
+  @observable
+  List<PessoaDocumentoEntity>? personDocumentsActived;
+
   @action
   Future<void> registerMe(PessoaDocumentoRegisterParam data) async {
     isLoading = true;
@@ -65,6 +68,28 @@ abstract class PessoaDocumentoViewmodelBase with Store {
       (success) {
         serverError = false;
         personDocuments = success;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> listMeActived() async {
+    isLoading = true;
+
+    final result = await pessoaDocumentoRepository.listMeActived();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        personDocumentsActived = success;
       },
       (failure) {
         serverError = true;

@@ -162,6 +162,7 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
                 controller: TextEditingController(
                   text: selectedUnit?.name ?? '',
                 ),
+                isLoading: systemUnitController.isLoading,
                 value: selectedUnit,
                 prefixIcon: IconConstant.arrowDropDownCircle,
                 errorShadow: false,

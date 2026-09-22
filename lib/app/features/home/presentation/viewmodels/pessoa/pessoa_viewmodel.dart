@@ -1,5 +1,3 @@
-
-
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_entity.dart';
@@ -10,7 +8,7 @@ part 'pessoa_viewmodel.g.dart';
 class PessoaViewmodel = PessoaViewmodelBase with _$PessoaViewmodel;
 
 abstract class PessoaViewmodelBase with Store {
-final ResultMessageService resultMessageService;
+  final ResultMessageService resultMessageService;
   final PessoaRepository pessoaRepository;
   PessoaViewmodelBase({
     required this.resultMessageService,
@@ -25,6 +23,9 @@ final ResultMessageService resultMessageService;
 
   @observable
   PessoaEntity? person;
+
+  @observable
+  PessoaEntity? fleetPerson;
 
   @action
   Future<void> showTvdeCard() async {
@@ -49,7 +50,49 @@ final ResultMessageService resultMessageService;
   }
 
   @action
+  Future<void> showGeneralInformation() async {
+    isLoading = true;
+
+    final result = await pessoaRepository.showGeneralInformation();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        person = success;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> showGestaoFrota() async {
+    isLoading = true;
+
+    final result = await pessoaRepository.showGestaoFrota();
+
+    result.fold(
+      (success) {
+        serverError = false;
+        fleetPerson = success;
+      },
+      (failure) {
+        serverError = true;
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
   clean() {
     person = null;
+    fleetPerson = null;
   }
 }

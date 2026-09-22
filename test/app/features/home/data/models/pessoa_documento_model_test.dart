@@ -14,7 +14,9 @@ void main() {
             'tipo_documento_nome': 'Condutor-anexo cartão tvde',
             'caminho': 'app/output/2/condutor/10646/doc.pdf',
             'status': 'Iniciado - Aguardando Parceiro',
-            'status_id': '1',
+            'status_id': 1, // Testando como int
+            'status_documento': 'Pendente',
+            'data_enviado': '2026-06-06 10:00:00',
             'observacao': 'Qualquer Coisa',
           };
 
@@ -26,8 +28,26 @@ void main() {
           expect(result.tipoDocumentoNome, 'Condutor-anexo cartão tvde');
           expect(result.caminho, 'app/output/2/condutor/10646/doc.pdf');
           expect(result.status, 'Iniciado - Aguardando Parceiro');
-          expect(result.statusId, '1');
+          expect(result.statusId, 1); // Corrigido para int (retorno do _parseInt)
+          expect(result.statusDocumento, 'Pendente');
+          expect(result.dataEnviado, '2026-06-06 10:00:00');
           expect(result.observacao, 'Qualquer Coisa');
+        },
+      );
+
+      test(
+        'deve converter status_id corretamente quando vier como String (via _parseInt)',
+        () {
+          final json = {
+            'id': 705,
+            'pessoa_id': 10646,
+            'caminho': 'app/output/2/condutor/10646/doc.pdf',
+            'status_id': '2', // String que deve virar int
+          };
+
+          final result = PessoaDocumentoModel.fromJson(json);
+
+          expect(result.statusId, 2);
         },
       );
 
@@ -41,6 +61,8 @@ void main() {
           'tipo_documento_nome': null,
           'status': null,
           'status_id': null,
+          'status_documento': null,
+          'data_enviado': null,
         };
 
         final result = PessoaDocumentoModel.fromJson(json);
@@ -53,6 +75,8 @@ void main() {
         expect(result.tipoDocumentoNome, isNull);
         expect(result.status, isNull);
         expect(result.statusId, isNull);
+        expect(result.statusDocumento, isNull);
+        expect(result.dataEnviado, isNull);
       });
 
       test('deve lançar TypeError quando id for String', () {
@@ -107,7 +131,9 @@ void main() {
           tipoDocumentoNome: 'Condutor-anexo cartão tvde',
           caminho: 'app/output/2/condutor/10646/doc.pdf',
           status: 'Iniciado - Aguardando Parceiro',
-          statusId: '1',
+          statusId: 1,
+          statusDocumento: 'Pendente',
+          dataEnviado: '2026-06-06 10:00:00',
           observacao: 'Qualquer Coisa',
         );
 
@@ -121,7 +147,9 @@ void main() {
           'tipo_documentos_id': 5,
           'tipo_documento_nome': 'Condutor-anexo cartão tvde',
           'status': 'Iniciado - Aguardando Parceiro',
-          'status_id': '1',
+          'status_id': 1, 
+          'status_documento': 'Pendente',
+          'data_enviado': '2026-06-06 10:00:00',
         });
       });
 
@@ -143,6 +171,8 @@ void main() {
         expect(result['tipo_documento_nome'], isNull);
         expect(result['status'], isNull);
         expect(result['status_id'], isNull);
+        expect(result['status_documento'], isNull);
+        expect(result['data_enviado'], isNull);
       });
     });
   });

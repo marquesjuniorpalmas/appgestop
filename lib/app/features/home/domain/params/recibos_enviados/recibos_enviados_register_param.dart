@@ -5,22 +5,25 @@ import 'package:equatable/equatable.dart';
 
 class RecibosEnviadosRegisterParam extends Equatable {
   final File documento;
-  final double valor;
-  final String descricao;
-  final String dateCreated;
-  final double iva;
-  final String tipo;
-  final String contribuinte;
+  final double? valor;
+  final String? descricao;
+  final String? dateCreated;
+  final double? iva;
+  final String? tipo;
+  final String? contribuinte;
   final String? qrcode;
-  const RecibosEnviadosRegisterParam({
+  final String? camposFaltantes;
+
+  const RecibosEnviadosRegisterParam( {
     required this.documento,
-    required this.valor,
-    required this.descricao,
-    required this.dateCreated,
-    required this.iva,
-    required this.tipo,
-    required this.contribuinte,
+    this.valor,
+    this.descricao,
+    this.dateCreated,
+    this.iva,
+    this.tipo,
+    this.contribuinte,
     this.qrcode,
+    this.camposFaltantes,
   });
 
   @override
@@ -33,5 +36,6 @@ class RecibosEnviadosRegisterParam extends Equatable {
     tipo,
     contribuinte,
     qrcode,
+    camposFaltantes,
   ];
 }

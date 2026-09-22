@@ -9,6 +9,7 @@ extension RecibosEnviadosMapper on RecibosEnviadosRegisterParam {
     'iva': iva,
     'tipo': tipo,
     'contribuinte': contribuinte,
-    'qrcode': qrcode
+    'qrcode': qrcode,
+    'campos_faltantes': camposFaltantes,
   };
 }

@@ -12,6 +12,7 @@ class ContaReadIaParam extends Equatable {
   final String? customerTaxId;
   final String? tipo;
   final String? qrcode;
+  final String? camposNaoLidos;
 
   const ContaReadIaParam({
     this.invoiceDate,
@@ -23,6 +24,7 @@ class ContaReadIaParam extends Equatable {
     this.customerTaxId,
     this.tipo,
     this.qrcode,
+    this.camposNaoLidos
   });
 
   @override
@@ -34,7 +36,8 @@ class ContaReadIaParam extends Equatable {
     vatRate,
     issuerTaxId,
     customerTaxId,
-    tipo, 
-    qrcode
+    tipo,
+    qrcode,
+    camposNaoLidos
   ];
 }

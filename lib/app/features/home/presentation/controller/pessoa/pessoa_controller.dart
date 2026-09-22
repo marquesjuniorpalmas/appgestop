@@ -21,8 +21,19 @@ abstract class PessoaControllerBase with Store {
   @computed
   PessoaEntity? get person => pessoaViewmodel.person;
 
+  @computed
+  PessoaEntity? get fleetPerson => pessoaViewmodel.fleetPerson;
+
   Future<void> showTvdeCard() async {
     await pessoaViewmodel.showTvdeCard();
+  }
+
+  Future<void> showGeneralInformation() async {
+    await pessoaViewmodel.showGeneralInformation();
+  }
+
+  Future<void> showGestaoFrota() async {
+    await pessoaViewmodel.showGestaoFrota();
   }
 
   clean() {
