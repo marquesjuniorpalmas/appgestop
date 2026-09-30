@@ -63,6 +63,42 @@ mixin _$ExtratoAcertoViewmodel on ExtratoAcertoViewmodelBase, Store {
     });
   }
 
+  late final _$currentPageAtom = Atom(
+    name: 'ExtratoAcertoViewmodelBase.currentPage',
+    context: context,
+  );
+
+  @override
+  int get currentPage {
+    _$currentPageAtom.reportRead();
+    return super.currentPage;
+  }
+
+  @override
+  set currentPage(int value) {
+    _$currentPageAtom.reportWrite(value, super.currentPage, () {
+      super.currentPage = value;
+    });
+  }
+
+  late final _$totalPagesAtom = Atom(
+    name: 'ExtratoAcertoViewmodelBase.totalPages',
+    context: context,
+  );
+
+  @override
+  int get totalPages {
+    _$totalPagesAtom.reportRead();
+    return super.totalPages;
+  }
+
+  @override
+  set totalPages(int value) {
+    _$totalPagesAtom.reportWrite(value, super.totalPages, () {
+      super.totalPages = value;
+    });
+  }
+
   late final _$pdfFileAtom = Atom(
     name: 'ExtratoAcertoViewmodelBase.pdfFile',
     context: context,
@@ -87,8 +123,8 @@ mixin _$ExtratoAcertoViewmodel on ExtratoAcertoViewmodelBase, Store {
   );
 
   @override
-  Future<void> listMe() {
-    return _$listMeAsyncAction.run(() => super.listMe());
+  Future<void> listMe({int page = 1}) {
+    return _$listMeAsyncAction.run(() => super.listMe(page: page));
   }
 
   late final _$getPdfByAcertoIdAsyncAction = AsyncAction(
@@ -125,6 +161,8 @@ mixin _$ExtratoAcertoViewmodel on ExtratoAcertoViewmodelBase, Store {
 isLoading: ${isLoading},
 serverError: ${serverError},
 extratos: ${extratos},
+currentPage: ${currentPage},
+totalPages: ${totalPages},
 pdfFile: ${pdfFile}
     ''';
   }

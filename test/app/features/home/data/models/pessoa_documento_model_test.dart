@@ -14,7 +14,7 @@ void main() {
             'tipo_documento_nome': 'Condutor-anexo cartão tvde',
             'caminho': 'app/output/2/condutor/10646/doc.pdf',
             'status': 'Iniciado - Aguardando Parceiro',
-            'status_id': 1, // Testando como int
+            'status_id': 1, 
             'status_documento': 'Pendente',
             'data_enviado': '2026-06-06 10:00:00',
             'observacao': 'Qualquer Coisa',

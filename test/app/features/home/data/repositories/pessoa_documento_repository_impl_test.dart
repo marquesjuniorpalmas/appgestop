@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/data/models/pessoa_documento_geral_model.dart';
 import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_geral_entity.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
@@ -180,7 +182,7 @@ void main() {
 
   group('listMe', () {
     test(
-      'deve retornar Success com a lista de PessoaDocumentoEntity quando a busca for realizada com sucesso',
+      'deve retornar Success com PessoaDocumentoGeralEntity quando a busca for realizada com sucesso',
       () async {
         when(
           () => clientService.get(
@@ -200,10 +202,16 @@ void main() {
                   'tipo_documento_nome': 'Condutor-anexo cartão tvde',
                   'caminho': 'app/output/2/condutor/10646/doc.pdf',
                   'status': 'Iniciado - Aguardando Parceiro',
-                  'status_id': '1', 
+                  'status_id': '1',
                   'observacao': 'Qualquer Coisa',
                 },
               ],
+              'pagination': {
+                'current_page': 1,
+                'per_page': 10,
+                'total_items': 1,
+                'total_pages': 1,
+              },
             },
           ),
         );
@@ -212,19 +220,21 @@ void main() {
 
         expect(result.isSuccess(), isTrue);
 
-        final list = result.getOrNull();
+        final resposta = result.getOrNull();
 
-        expect(list, isA<List<PessoaDocumentoEntity>>());
-        expect(list?.length, 1);
+        expect(resposta, isA<PessoaDocumentoGeralEntity>());
+        expect(resposta, isA<PessoaDocumentoGeralModel>());
+        expect(resposta?.data.length, 1);
 
-        final firstItem = list?.first;
+        final firstItem = resposta?.data.first;
         expect(firstItem?.id, 705);
         expect(firstItem?.pessoaId, 10646);
         expect(firstItem?.tipoDocumentosId, 5);
         expect(firstItem?.tipoDocumentoNome, 'Condutor-anexo cartão tvde');
         expect(firstItem?.status, 'Iniciado - Aguardando Parceiro');
-        expect(firstItem?.statusId, 1); 
+        expect(firstItem?.statusId, 1);
         expect(firstItem?.observacao, 'Qualquer Coisa');
+        expect(resposta?.pagination?.currentPage, 1);
 
         verify(
           () => clientService.get(

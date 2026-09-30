@@ -17,6 +17,7 @@ final class ColorToken {
   static const Color semiSecundary = Color(0xfff1ebfd);
   static const Color warning = Color(0xfff9aa12);
   static const Color semiWarning = Color(0xfffef7e7);
+  static const Color transparent = Colors.transparent;
 
   static String colorToHex(Color color) {
     return '#${color.toARGB32().toRadixString(16).padLeft(6, '0').toUpperCase().substring(2)}';

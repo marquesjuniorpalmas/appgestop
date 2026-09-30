@@ -8,6 +8,7 @@ final class ApiBackend {
   static final String categoryDocumentType =
       "$baseUrl/categoria-tipo-documento";
   static final String car = "$baseUrl/carro";
+  static final String contract = "$baseUrl/contrato";
   static final String documentType = "$baseUrl/tipo-documento";
   static final String financialAccount = "$baseUrl/conta";
   static final String fleetCard = "$baseUrl/cartao-frota";

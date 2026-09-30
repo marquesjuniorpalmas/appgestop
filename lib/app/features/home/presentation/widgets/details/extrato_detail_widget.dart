@@ -56,17 +56,19 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                 spacing: SizeToken.xs,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      IconButtonLargeDark(
-                        onTap: () {
-                          context.pop();
-                        },
-                        icon: IconConstant.arrowLeft,
-                      ),
-                      const SizedBox(width: SizeToken.sm),
-                      TextHeadlineH2(text: '#${widget.param.codigo}'),
-                    ],
+                  Expanded(
+                    child: Row(
+                      children: [
+                        IconButtonLargeDark(
+                          onTap: () {
+                            context.pop();
+                          },
+                          icon: IconConstant.arrowLeft,
+                        ),
+                        const SizedBox(width: SizeToken.sm),
+                        Expanded(child: TextHeadlineH2(text: '#${widget.param.id}')),
+                      ],
+                    ),
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -90,7 +92,7 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                           if (bytes != null && bytes.isNotEmpty) {
                             await shareService.sharePdf(
                               bytes,
-                              'extrato_${widget.param.codigo}',
+                              'extrato_${widget.param.id}',
                             );
                           }
                         },

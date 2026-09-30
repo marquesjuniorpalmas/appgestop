@@ -41,6 +41,60 @@ mixin _$PessoaDocumentoController on PessoaDocumentoControllerBase, Store {
                 name: 'PessoaDocumentoControllerBase.personDocumentsActived',
               ))
           .value;
+  Computed<int>? _$currentPageComputed;
+
+  @override
+  int get currentPage => (_$currentPageComputed ??= Computed<int>(
+    () => super.currentPage,
+    name: 'PessoaDocumentoControllerBase.currentPage',
+  )).value;
+  Computed<int>? _$totalPagesComputed;
+
+  @override
+  int get totalPages => (_$totalPagesComputed ??= Computed<int>(
+    () => super.totalPages,
+    name: 'PessoaDocumentoControllerBase.totalPages',
+  )).value;
+
+  late final _$registerMeAsyncAction = AsyncAction(
+    'PessoaDocumentoControllerBase.registerMe',
+    context: context,
+  );
+
+  @override
+  Future<void> registerMe(PessoaDocumentoRegisterParam params) {
+    return _$registerMeAsyncAction.run(() => super.registerMe(params));
+  }
+
+  late final _$listMeAsyncAction = AsyncAction(
+    'PessoaDocumentoControllerBase.listMe',
+    context: context,
+  );
+
+  @override
+  Future<void> listMe({int page = 1}) {
+    return _$listMeAsyncAction.run(() => super.listMe(page: page));
+  }
+
+  late final _$changePageAsyncAction = AsyncAction(
+    'PessoaDocumentoControllerBase.changePage',
+    context: context,
+  );
+
+  @override
+  Future<void> changePage(int page) {
+    return _$changePageAsyncAction.run(() => super.changePage(page));
+  }
+
+  late final _$listMeActivedAsyncAction = AsyncAction(
+    'PessoaDocumentoControllerBase.listMeActived',
+    context: context,
+  );
+
+  @override
+  Future<void> listMeActived() {
+    return _$listMeActivedAsyncAction.run(() => super.listMeActived());
+  }
 
   @override
   String toString() {
@@ -48,7 +102,9 @@ mixin _$PessoaDocumentoController on PessoaDocumentoControllerBase, Store {
 isLoading: ${isLoading},
 isServerError: ${isServerError},
 personDocuments: ${personDocuments},
-personDocumentsActived: ${personDocumentsActived}
+personDocumentsActived: ${personDocumentsActived},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

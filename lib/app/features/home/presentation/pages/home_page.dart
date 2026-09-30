@@ -185,7 +185,9 @@ class _HomePageState extends State<HomePage> {
                   builder: (context) {
                     return ModalSheet(
                       title: TextConstant.deleteMyAccountTitle,
-                      description: TextConstant.deleteMyAccountDescription,
+                      description: TextBodyB1SemiDark(
+                        text: TextConstant.deleteMyAccountDescription,
+                      ),
                       isLoading: authController.isLoading,
                       cancelText: TextConstant.cancel,
                       continueText: TextConstant.confirm,

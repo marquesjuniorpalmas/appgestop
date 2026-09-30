@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/entities/paginacao_entity.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_geral_entity.dart';
 import 'package:gestop/app/features/home/domain/params/pessoa_documento/pessoa_documento_register_param.dart';
 import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repository.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
@@ -16,6 +18,11 @@ class PessoaDocumentoRepositoryMock extends Mock
 
 class ResultMessageServiceMock extends Mock
     implements ResultMessageService {}
+
+class PessoaDocumentoGeralEntityMock extends Mock
+    implements PessoaDocumentoGeralEntity {}
+
+class PaginacaoEntityMock extends Mock implements PaginacaoEntity {}
 
 void main() {
   late PessoaDocumentoRepositoryMock repositoryMock;
@@ -201,23 +208,38 @@ void main() {
     });
 
     group('listMe', () {
+      late PessoaDocumentoGeralEntityMock tGeralEntityMock;
+      late PaginacaoEntityMock tPaginacaoMock;
+
+      setUp(() {
+        tGeralEntityMock = PessoaDocumentoGeralEntityMock();
+        tPaginacaoMock = PaginacaoEntityMock();
+
+        when(() => tGeralEntityMock.data).thenReturn(tPessoaDocumentos);
+        when(() => tGeralEntityMock.pagination).thenReturn(tPaginacaoMock);
+        when(() => tPaginacaoMock.currentPage).thenReturn(2);
+        when(() => tPaginacaoMock.totalPages).thenReturn(4);
+      });
+
       test(
-        'deve buscar e carregar lista de documentos com sucesso',
+        'deve buscar e carregar lista de documentos, currentPage e totalPages com sucesso',
         () async {
           when(
-            () => repositoryMock.listMe(),
+            () => repositoryMock.listMe(page: any(named: 'page')),
           ).thenAnswer(
-            (_) async => Success(tPessoaDocumentos),
+            (_) async => Success(tGeralEntityMock),
           );
 
-          await viewmodel.listMe();
+          await viewmodel.listMe(page: 2);
 
           expect(viewmodel.serverError, false);
           expect(viewmodel.isLoading, false);
           expect(viewmodel.personDocuments, equals(tPessoaDocumentos));
+          expect(viewmodel.currentPage, equals(2));
+          expect(viewmodel.totalPages, equals(4));
 
           verify(
-            () => repositoryMock.listMe(),
+            () => repositoryMock.listMe(page: 2),
           ).called(1);
 
           verifyNever(
@@ -227,10 +249,30 @@ void main() {
       );
 
       test(
+        'deve usar valores padrao para currentPage e totalPages quando pagination for nulo',
+        () async {
+          when(() => tGeralEntityMock.pagination).thenReturn(null);
+
+          when(
+            () => repositoryMock.listMe(page: any(named: 'page')),
+          ).thenAnswer(
+            (_) async => Success(tGeralEntityMock),
+          );
+
+          await viewmodel.listMe(page: 3);
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.personDocuments, equals(tPessoaDocumentos));
+          expect(viewmodel.currentPage, equals(3));
+          expect(viewmodel.totalPages, equals(1));
+        },
+      );
+
+      test(
         'deve exibir erro customizado ao falhar na listagem com RestException 400/422',
         () async {
           when(
-            () => repositoryMock.listMe(),
+            () => repositoryMock.listMe(page: any(named: 'page')),
           ).thenAnswer(
             (_) async => Failure(
               RestException(
@@ -244,7 +286,7 @@ void main() {
             () => messageMock.showMessageError(any()),
           ).thenReturn(null);
 
-          await viewmodel.listMe();
+          await viewmodel.listMe(page: 1);
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
@@ -261,7 +303,7 @@ void main() {
         'deve exibir mensagem genérica de servidor quando listMe retornar erro 500',
         () async {
           when(
-            () => repositoryMock.listMe(),
+            () => repositoryMock.listMe(page: any(named: 'page')),
           ).thenAnswer(
             (_) async => Failure(
               RestException(
@@ -275,7 +317,7 @@ void main() {
             () => messageMock.showMessageError(any()),
           ).thenReturn(null);
 
-          await viewmodel.listMe();
+          await viewmodel.listMe(page: 1);
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
@@ -292,7 +334,7 @@ void main() {
         'deve exibir erro inesperado quando listMe falhar com exceção não mapeada',
         () async {
           when(
-            () => repositoryMock.listMe(),
+            () => repositoryMock.listMe(page: any(named: 'page')),
           ).thenAnswer(
             (_) async => Failure(
               Exception(),
@@ -303,7 +345,7 @@ void main() {
             () => messageMock.showMessageError(any()),
           ).thenReturn(null);
 
-          await viewmodel.listMe();
+          await viewmodel.listMe(page: 1);
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);

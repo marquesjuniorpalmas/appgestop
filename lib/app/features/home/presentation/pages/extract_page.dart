@@ -61,7 +61,7 @@ class _ExtractPageState extends State<ExtractPage> {
               ),
             ),
             SliverFillRemaining(
-              hasScrollBody: false,
+              hasScrollBody: true,
               child: ListAllExtractsWidgets(),
             ),
           ],
