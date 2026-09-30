@@ -49,13 +49,18 @@ final class TextConstant {
   static String documentData = 'Dados do documento';
   static String myNotifications = 'Minhas notificações';
 
+  static String shortly = 'Em Breve';
+
   static String myExtracts = 'Meus Extratos';
+  static String myContracts = 'Meus Contratos';
 
   static String emptyNofification = 'Notificações não encontradas!';
 
   static String emptyCard = 'Cartões não encontrados!';
 
   static String emptyExtracts = 'Extratos não encontradas!';
+
+  static String emptyContracts = 'Contratos não encontradas!';
 
   static String emptyGreenCard = 'Carta ver não encontrada!';
 
@@ -108,6 +113,11 @@ final class TextConstant {
 
   static String sucessRegisterAccountMessage = 'Agora você pode fazer login.';
 
+  static String sucessSignatureContractTitle = 'Contrato Assinado com Sucesso!';
+
+  static String sucessSignatureContractMessage =
+      "O contrato foi assinado com sucesso!";
+
   static String sucessLoggingAccountTitle = 'Bem-vindo ao GesTop!';
   static String send = 'Enviar';
 
@@ -147,6 +157,8 @@ final class TextConstant {
   static String errorTitle = 'Erro!';
 
   static String unexpectedError = 'Erro inesperado!';
+
+  static String toSing = "Assinar";
 
   static String errorLoginMessage =
       'E-mail ou senha incorretos! Tente novamente.';
@@ -192,6 +204,12 @@ final class TextConstant {
   static String errorExtractListMessage =
       'Houve um erro ao listar os extratos! Tente novamente.';
 
+  static String errorContractListMessage =
+      'Houve um erro ao listar contratos! Tente novamente.';
+
+  static String errorContractSignatureMessage =
+      'Houve um erro ao assinar o contrato! Tente novamente.';
+
   static String errorLoadingFileMessage =
       'Houve um erro ao carregar o arquivo! Tente novamente.';
 
@@ -227,8 +245,16 @@ final class TextConstant {
 
   static String confirm = 'Confirmar';
   static String verify = 'Verificar';
+  static String clean = 'Limpar';
 
   static String cancel = 'Cancelar';
+
+  static String drawYourSignature = 'Desenhe a sua assinatura';
+
+  static String confirmSignatureTitle =
+      'Tem certeza que desesja assinar este contrato?';
+  static String confirmSignatureMessage =
+      'Ao confirmar, o contrato será assinado!\nEsta ação não poderá ser desfeita.';
 
   static String camera = 'Câmera';
   static String files = 'Arquivos';
@@ -293,6 +319,10 @@ final class TextConstant {
   static String vehicleDocuments = 'Documentação da viatura';
   static String personalDocuments = 'Documentos pessoais';
 
+  static String signContract = 'Assinar o contrato';
+
+  static String noticeContractDeclarationInspection = "Atenção: Imprima e assine este documento para realizar a inspeção da viatura.\nLeve também o Cartão TVDE da empresa, disponível aqui no GESTOP.";
+
   static String amountDocs(int amount) =>
       amount == 1 ? "$amount documento" : "$amount documentos";
 
@@ -300,8 +330,15 @@ final class TextConstant {
 
   static String dateValue(String date) => "Data: $date";
 
-  static String sendAt(String? date) =>
-      (date != null && date.trim().isNotEmpty) ? "Enviado em $date" : "Data de envio indisponível";
+  static String dateSignatureValue(String date) => "Assinatura: $date";
+
+  static String dateStartValue(String date) => "Início: $date";
+
+  static String dateEndValue(String date) => "Final: $date";
+
+  static String sendAt(String? date) => (date != null && date.trim().isNotEmpty)
+      ? "Enviado em $date"
+      : "Data de envio indisponível";
 
   static String notYetSend = "Ainda não enviado";
 
@@ -384,12 +421,12 @@ final class TextConstant {
   static String extracts = "Extratos";
   static String myData = "Meus Dados";
   static String greenCard = "Carta Verde";
-  static String accidentReporting = "Participação Acidentes";
+  static String accidentReporting = "Participação de Acidentes";
   static String contracts = "Contratos";
   static String friendlyDeclaration = "Declaração Amigável";
   static String shipmentsReceiptsInvoices = "Envio de Recibos Verdes e Faturas";
-  static String myDocumentsStatus = "Status meus Documentos";
-  static String tvdeCompanyCard = "Cartão TVDE empresa";
+  static String statusSendDocuments = "Status e Envio de Documentos";
+  static String tvdeCompanyCard = "Cartão TVDE da empresa";
   static String changeIBAN = "Alterar IBAN";
   static String iban = "IBAN";
   static String mbWay = "MB Way";
@@ -405,9 +442,9 @@ final class TextConstant {
   static String validity = "Validade";
   static String pin = "PIN";
   static String fleet = "Frota";
-  static String tvdeSticker = "Distico TVDE";
+  static String tvdeSticker = "Dístico TVDE";
   static String sendingBankTransfer =
-      "Envio comprovativo transferência bancária";
+      "Envio comprovativo de transferência bancária";
   static String sendingGreenReceiptsInvoices = "Enviar recibos verdes/faturas";
 
   static String date = "Data";
@@ -424,5 +461,8 @@ final class TextConstant {
       'Ative as notificações para usar o app';
   static String activateNotificationMessage =
       'É necessário ativar as notificações para receber alertas importantes.';
+
+  static String shortlyMessage =
+      'Fique atento as nossas próximas atualizações ;)';
   static String enableNotifications = 'Ativar Notificações';
 }

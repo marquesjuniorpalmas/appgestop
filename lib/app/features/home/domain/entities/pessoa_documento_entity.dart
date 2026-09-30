@@ -35,7 +35,7 @@ class PessoaDocumentoEntity extends Equatable {
     status,
     statusId,
     observacao,
-    statusDocumento, 
-    dataEnviado
+    statusDocumento,
+    dataEnviado,
   ];
 }

@@ -50,7 +50,7 @@ class _DocumentStatusPageState extends State<DocumentStatusPage> {
                             icon: IconConstant.arrowLeft,
                           ),
                           const SizedBox(width: SizeToken.sm),
-                          TextHeadlineH2(text: TextConstant.myDocumentsStatus),
+                          TextHeadlineH2(text: TextConstant.statusSendDocuments),
                         ],
                       ),
                     ],

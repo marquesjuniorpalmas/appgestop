@@ -39,6 +39,7 @@ final class IconConstant {
   static const String help = 'assets/icons/help.svg';
   static const String home = 'assets/icons/home.svg';
   static const String homeSolid = 'assets/icons/home_solid.svg';
+  static const String hourglassTop = 'assets/icons/hourglass_top.svg';
   static const String idCard = 'assets/icons/id_card.svg';
   static const String idCardSolid = 'assets/icons/id_card_solid.svg';
   static const String info = 'assets/icons/info.svg';
@@ -47,6 +48,7 @@ final class IconConstant {
   static const String logout = 'assets/icons/logout.svg';
   static const String mail = 'assets/icons/mail.svg';
   static const String menu = 'assets/icons/menu.svg';
+  static const String mop = 'assets/icons/mop.svg';
   static const String notifications = 'assets/icons/notifications.svg';
   static const String notificationsActive =
       'assets/icons/notifications_active.svg';
@@ -64,6 +66,7 @@ final class IconConstant {
   static const String schedule = 'assets/icons/schedule.svg';
   static const String shieldLocked = 'assets/icons/shield_locked.svg';
   static const String sms = 'assets/icons/sms.svg';
+  static const String stylusNote = 'assets/icons/stylus_note.svg';
   static const String success = 'assets/icons/success.svg';
   static const String verifieldUser = 'assets/icons/verified_user.svg';
   static const String verifieldUserSolid =

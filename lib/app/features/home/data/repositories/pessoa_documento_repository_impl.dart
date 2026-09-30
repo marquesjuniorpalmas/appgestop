@@ -3,7 +3,9 @@ import 'package:dio/dio.dart';
 import 'package:gestop/app/core/errors/error_handler.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/data/models/pessoa_documento_geral_model.dart';
 import 'package:gestop/app/features/home/data/models/pessoa_documento_model.dart';
+import 'package:gestop/app/features/home/domain/entities/pessoa_documento_geral_entity.dart';
 import 'package:result_dart/result_dart.dart';
 
 import 'package:gestop/app/core/services/client/client_service.dart';
@@ -48,19 +50,19 @@ class PessoaDocumentoRepositoryImpl implements PessoaDocumentoRepository {
   }
 
   @override
-  AsyncResult<List<PessoaDocumentoEntity>> listMe() async {
+  AsyncResult<PessoaDocumentoGeralEntity> listMe({int page = 1}) async {
     try {
       final Response response = await clientService.get(
-        "${ApiBackend.personDocument}/listar-me",
+        "${ApiBackend.personDocument}/listar-me?page=$page",
+        
         requiresAuth: true,
       );
 
-      final List<PessoaDocumentoModel> pessoaDocumentos =
-          (response.data['data'] as List)
-              .map((e) => PessoaDocumentoModel.fromJson(e))
-              .toList();
+      final resposta = PessoaDocumentoGeralModel.fromJson(
+        response.data as Map<String, dynamic>,
+      );
 
-      return Success(pessoaDocumentos);
+      return Success(resposta);
     } on DioException catch (e) {
       return Failure(
         ErrorHandler.handleDioException(

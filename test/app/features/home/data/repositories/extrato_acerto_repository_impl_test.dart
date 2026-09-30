@@ -5,9 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/data/models/extrato_acerto_geral_model.dart';
 import 'package:gestop/app/features/home/data/models/extrato_acerto_model.dart';
 import 'package:gestop/app/features/home/data/repositories/extrato_acerto_repository_impl.dart';
-import 'package:gestop/app/features/home/domain/entities/extrato_acerto_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/extrato_acerto_geral_entity.dart';
 import 'package:gestop/app/features/home/domain/repository/extrato_acerto_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -24,7 +25,7 @@ void main() {
 
   group('ExtratoAcertoRepositoryImpl', () {
     group('listMe', () {
-      final tExtratoAcertoListJson = {
+      final tExtratoAcertoGeralJson = {
         'data': [
           {
             'id': 1,
@@ -40,11 +41,17 @@ void main() {
             'situacao': 'Pendente',
             'situacao_id': 1,
           },
-        ]
+        ],
+        'pagination': {
+          'current_page': 1,
+          'per_page': 10,
+          'total_items': 2,
+          'total_pages': 1,
+        },
       };
 
       test(
-        'deve retornar Success<List<ExtratoAcertoEntity>> quando a listagem for realizada com sucesso',
+        'deve retornar Success<ExtratoAcertoGeralEntity> quando a listagem for realizada com sucesso',
         () async {
           when(
             () => clientServiceMock.get(
@@ -54,7 +61,7 @@ void main() {
           ).thenAnswer(
             (_) async => Response(
               requestOptions: RequestOptions(path: ''),
-              data: tExtratoAcertoListJson,
+              data: tExtratoAcertoGeralJson,
             ),
           );
 
@@ -62,12 +69,14 @@ void main() {
 
           expect(result.isSuccess(), isTrue);
 
-          final list = result.getOrNull();
-          expect(list, isA<List<ExtratoAcertoEntity>>());
-          expect(list?.length, 2);
-          expect(list?.first, isA<ExtratoAcertoModel>());
-          expect(list?.first.id, 1);
-          expect(list?.first.situacao, 'Aprovado');
+          final resposta = result.getOrNull();
+          expect(resposta, isA<ExtratoAcertoGeralEntity>());
+          expect(resposta, isA<ExtratoAcertoGeralModel>());
+          expect(resposta?.data.length, 2);
+          expect(resposta?.data.first, isA<ExtratoAcertoModel>());
+          expect(resposta?.data.first.id, 1);
+          expect(resposta?.data.first.situacao, 'Aprovado');
+          expect(resposta?.pagination?.currentPage, 1);
 
           verify(
             () => clientServiceMock.get(
@@ -79,7 +88,7 @@ void main() {
       );
 
       test(
-        'deve retornar Success com lista vazia quando a API retornar data como lista vazia',
+        'deve retornar Success com lista data vazia e pagination nula quando a API retornar json sem data e pagination',
         () async {
           when(
             () => clientServiceMock.get(
@@ -89,7 +98,7 @@ void main() {
           ).thenAnswer(
             (_) async => Response(
               requestOptions: RequestOptions(path: ''),
-              data: {'data': []},
+              data: <String, dynamic>{},
             ),
           );
 
@@ -97,8 +106,9 @@ void main() {
 
           expect(result.isSuccess(), isTrue);
 
-          final list = result.getOrNull();
-          expect(list, isEmpty);
+          final resposta = result.getOrNull();
+          expect(resposta?.data, isEmpty);
+          expect(resposta?.pagination, isNull);
 
           verify(
             () => clientServiceMock.get(
@@ -242,7 +252,7 @@ void main() {
 
     group('getPdfByAcertoId', () {
       const tAcertoId = 1;
-      final tPdfBytes = [37, 80, 68, 70]; // Header em bytes de um PDF (%PDF)
+      final tPdfBytes = [37, 80, 68, 70]; 
 
       test(
         'deve retornar Success<Uint8List> com os bytes do PDF quando obtido com sucesso',

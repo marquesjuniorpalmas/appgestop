@@ -69,11 +69,6 @@ class ListAllCartaoFrotaWidget extends StatelessWidget {
                               item.administradora.toString(),
                             ),
                           ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [],
-                          ),
                           TextBodyB2Dark(
                             text:
                                 "${TextConstant.getPin(item.pin.toString())} | ${TextConstant.getFleet(item.frota.toString())}",

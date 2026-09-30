@@ -27,18 +27,26 @@ abstract class ExtratoAcertoViewmodelBase with Store {
   List<ExtratoAcertoEntity>? extratos;
 
   @observable
+  int currentPage = 1;
+
+  @observable
+  int totalPages = 1;
+
+  @observable
   Uint8List? pdfFile;
 
   @action
-  Future<void> listMe() async {
+  Future<void> listMe({int page = 1}) async {
     isLoading = true;
 
-    final result = await extratoAcertoRepository.listMe();
+    final result = await extratoAcertoRepository.listMe(page: page);
 
     result.fold(
       (success) {
         serverError = false;
-        extratos = success;
+        extratos = success.data;
+        currentPage = success.pagination?.currentPage ?? page;
+        totalPages = success.pagination?.totalPages ?? 1;
       },
       (failure) {
         serverError = true;

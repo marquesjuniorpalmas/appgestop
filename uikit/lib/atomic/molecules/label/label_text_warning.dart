@@ -16,7 +16,7 @@ class LabelTextWarning extends StatelessWidget {
     return LabelDefault(
         horizontalPadding: horizontalPadding,
         borderRadius: SizeToken.xxs,
-        text: TextLabelL6Light(text: text),
+        text: TextLabelL6Warning(text: text),
         color: ColorToken.semiWarning);
   }
 }

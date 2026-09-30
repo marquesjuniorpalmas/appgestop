@@ -33,6 +33,12 @@ abstract class PessoaDocumentoViewmodelBase with Store {
   @observable
   List<PessoaDocumentoEntity>? personDocumentsActived;
 
+  @observable
+  int currentPage = 1;
+
+  @observable
+  int totalPages = 1;
+
   @action
   Future<void> registerMe(PessoaDocumentoRegisterParam data) async {
     isLoading = true;
@@ -59,15 +65,17 @@ abstract class PessoaDocumentoViewmodelBase with Store {
   }
 
   @action
-  Future<void> listMe() async {
+  Future<void> listMe({int page = 1}) async {
     isLoading = true;
 
-    final result = await pessoaDocumentoRepository.listMe();
+    final result = await pessoaDocumentoRepository.listMe(page: page);
 
     result.fold(
       (success) {
         serverError = false;
-        personDocuments = success;
+        personDocuments = success.data;
+        currentPage = success.pagination?.currentPage ?? page;
+        totalPages = success.pagination?.totalPages ?? 1;
       },
       (failure) {
         serverError = true;

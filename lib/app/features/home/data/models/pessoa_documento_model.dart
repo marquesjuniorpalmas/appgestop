@@ -26,15 +26,16 @@ class PessoaDocumentoModel extends PessoaDocumentoEntity {
       statusId: _parseInt(json['status_id']),
       statusDocumento: json['status_documento'] as String?,
       dataEnviado: json['data_enviado'] as String?,
+    
     );
   }
 
   static int? _parseInt(dynamic value) {
-  if (value == null) return null;
-  if (value is int) return value;
-  if (value is String) return int.tryParse(value);
-  return null;
-}
+    if (value == null) return null;
+    if (value is int) return value;
+    if (value is String) return int.tryParse(value);
+    return null;
+  }
 
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
