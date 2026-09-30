@@ -28,7 +28,6 @@ class LabelDefault extends StatelessWidget {
           color: color,
           borderRadius: BorderRadius.circular(borderRadius ?? SizeToken.md),
         ),
-        alignment: Alignment.center,
         child: text);
   }
 }

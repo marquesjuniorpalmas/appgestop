@@ -38,6 +38,20 @@ mixin _$ExtratoAcertoController on ExtratoAcertoControllerBase, Store {
     () => super.pdfFile,
     name: 'ExtratoAcertoControllerBase.pdfFile',
   )).value;
+  Computed<int>? _$currentPageComputed;
+
+  @override
+  int get currentPage => (_$currentPageComputed ??= Computed<int>(
+    () => super.currentPage,
+    name: 'ExtratoAcertoControllerBase.currentPage',
+  )).value;
+  Computed<int>? _$totalPagesComputed;
+
+  @override
+  int get totalPages => (_$totalPagesComputed ??= Computed<int>(
+    () => super.totalPages,
+    name: 'ExtratoAcertoControllerBase.totalPages',
+  )).value;
 
   late final _$listAllMeAsyncAction = AsyncAction(
     'ExtratoAcertoControllerBase.listAllMe',
@@ -45,8 +59,18 @@ mixin _$ExtratoAcertoController on ExtratoAcertoControllerBase, Store {
   );
 
   @override
-  Future<void> listAllMe() {
-    return _$listAllMeAsyncAction.run(() => super.listAllMe());
+  Future<void> listAllMe({int page = 1}) {
+    return _$listAllMeAsyncAction.run(() => super.listAllMe(page: page));
+  }
+
+  late final _$changePageAsyncAction = AsyncAction(
+    'ExtratoAcertoControllerBase.changePage',
+    context: context,
+  );
+
+  @override
+  Future<void> changePage(int page) {
+    return _$changePageAsyncAction.run(() => super.changePage(page));
   }
 
   late final _$getPdfByAcertoIdAsyncAction = AsyncAction(
@@ -77,7 +101,9 @@ mixin _$ExtratoAcertoController on ExtratoAcertoControllerBase, Store {
 isLoading: ${isLoading},
 isServerError: ${isServerError},
 extratos: ${extratos},
-pdfFile: ${pdfFile}
+pdfFile: ${pdfFile},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

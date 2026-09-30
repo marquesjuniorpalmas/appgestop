@@ -6,11 +6,13 @@ import 'package:uikit/uikit.dart';
 class ModalSheet extends StatelessWidget {
   final String? iconBack;
   final String? title;
-  final String? description;
+  final Widget? description;
+  final String? iconCancel;
   final String? cancelText;
   final String? continueText;
   final String? iconBannerLeft;
   final String? iconBannerRigth;
+  final bool progressIsDark;
   final bool isLoading;
   final void Function()? continueOnTap;
   final void Function()? cancelOnTap;
@@ -20,13 +22,15 @@ class ModalSheet extends StatelessWidget {
     this.iconBack,
     this.title,
     this.description,
+    this.iconCancel,
     this.cancelText,
     this.continueText,
+    this.iconBannerLeft,
+    this.iconBannerRigth,
+    this.progressIsDark = false,
     this.isLoading = false,
     this.continueOnTap,
     this.cancelOnTap,
-    this.iconBannerLeft,
-    this.iconBannerRigth,
   });
 
   @override
@@ -66,9 +70,7 @@ class ModalSheet extends StatelessWidget {
                           bottom: SizeToken.lg,
                           left: SizeToken.md,
                           right: SizeToken.md),
-                      child: TextBodyB1SemiDark(
-                        text: description.toString(),
-                      )),
+                      child: description),
               ],
             ),
             if (iconBannerLeft != null && iconBannerRigth != null)
@@ -98,6 +100,7 @@ class ModalSheet extends StatelessWidget {
                 children: [
                   Expanded(
                     child: ButtonCancel(
+                      icon: iconCancel,
                       text: cancelText.toString(),
                       onPressed: cancelOnTap,
                     ),
@@ -110,6 +113,7 @@ class ModalSheet extends StatelessWidget {
                       text: continueText.toString(),
                       onPressed: continueOnTap,
                       isLoading: isLoading,
+                      isDark: progressIsDark,
                     ),
                   ),
                 ],

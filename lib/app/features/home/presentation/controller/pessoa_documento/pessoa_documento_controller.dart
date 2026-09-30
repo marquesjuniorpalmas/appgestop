@@ -28,14 +28,26 @@ abstract class PessoaDocumentoControllerBase with Store {
   List<PessoaDocumentoEntity>? get personDocumentsActived =>
       pessoaDocumentoViewmodel.personDocumentsActived;
 
+  @computed
+  int get currentPage => pessoaDocumentoViewmodel.currentPage;
+
+  @computed
+  int get totalPages => pessoaDocumentoViewmodel.totalPages;
+
+  @action
   Future<void> registerMe(PessoaDocumentoRegisterParam params) async {
     await pessoaDocumentoViewmodel.registerMe(params);
   }
 
-  Future<void> listMe() async {
-    await pessoaDocumentoViewmodel.listMe();
+  @action
+  Future<void> listMe({int page = 1}) async {
+    await pessoaDocumentoViewmodel.listMe(page: page);
   }
-
+  @action
+  Future<void> changePage(int page) async {
+    await listMe(page: page);
+  }
+  @action
   Future<void> listMeActived() async {
     await pessoaDocumentoViewmodel.listMeActived();
   }

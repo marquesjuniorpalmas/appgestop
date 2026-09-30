@@ -2,6 +2,7 @@ import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/select_input/select_input_controller.dart';
+import 'package:gestop/app/core/controllers/signature/signature_upload_controller.dart';
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/controllers/url_files/url_files_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
@@ -28,6 +29,7 @@ import 'package:gestop/app/features/home/data/repositories/carro_repository_impl
 import 'package:gestop/app/features/home/data/repositories/cartao_frota_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/categoria_tipo_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/conta_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/contrato_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/extrato_acerto_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/notificacao_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repository_impl.dart';
@@ -41,6 +43,7 @@ import 'package:gestop/app/features/home/domain/repository/carro_repository.dart
 import 'package:gestop/app/features/home/domain/repository/cartao_frota_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/categoria_tipo_documento_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/conta_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/contrato_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/extrato_acerto_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/notificacao_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repository.dart';
@@ -56,6 +59,7 @@ import 'package:gestop/app/features/home/presentation/controller/carro/carro_con
 import 'package:gestop/app/features/home/presentation/controller/cartao_frota/cartao_frota_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/contrato/contrato_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/recibos_enviados/recibos_enviados_controller.dart';
@@ -67,6 +71,7 @@ import 'package:gestop/app/features/home/presentation/viewmodels/carro/carro_vie
 import 'package:gestop/app/features/home/presentation/viewmodels/cartao_frota/cartao_frota_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/categoria_tipo_documento/categoria_tipo_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/conta/conta_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/contrato/contrato_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/notificacao/notificacao_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa/pessoa_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
@@ -145,6 +150,10 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton<CartaoFrotaRepository>(
       (i) => CartaoFrotaRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.lazySingleton<ContratoRepository>(
+      (i) => ContratoRepositoryImpl(clientService: i()),
     ),
 
     Bind.singleton(
@@ -239,6 +248,11 @@ class AppBindings extends ApplicationBindings {
           BancarioViewmodel(bancarioRepository: i(), resultMessageService: i()),
     ),
 
+    Bind.lazySingleton(
+      (i) =>
+          ContratoViewmodel(contratoRepository: i(), resultMessageService: i()),
+    ),
+
     Bind.lazySingleton<NotificationService>((i) => NotificationServiceImpl()),
 
     Bind.singleton((i) => AuthController(authViewmodel: i())),
@@ -283,6 +297,8 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton((i) => CartaoFrotaController(cartaoFrotaViewmodel: i())),
 
+    Bind.lazySingleton((i) => ContratoController(contratoViewmodel: i())),
+
     Bind.lazySingleton<ShareService>(
       (i) => ShareServiceImpl(clientService: i()),
     ),
@@ -293,5 +309,7 @@ class AppBindings extends ApplicationBindings {
     Bind.lazySingleton((i) => SelectInputController()),
 
     Bind.lazySingleton((i) => UrlFilesController()),
+
+    Bind.lazySingleton((i) => SignatureUploadController()),
   ];
 }

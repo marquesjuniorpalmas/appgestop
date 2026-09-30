@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/features/home/domain/entities/extrato_acerto_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/extrato_acerto_geral_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/paginacao_entity.dart';
 import 'package:gestop/app/features/home/domain/repository/extrato_acerto_repository.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/acerto/extrato/extrato_acerto_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,6 +17,11 @@ class ExtratoAcertoRepositoryMock extends Mock
 class ResultMessageServiceMock extends Mock implements ResultMessageService {}
 
 class ExtratoAcertoEntityMock extends Mock implements ExtratoAcertoEntity {}
+
+class ExtratoAcertoGeralEntityMock extends Mock
+    implements ExtratoAcertoGeralEntity {}
+
+class PaginacaoEntityMock extends Mock implements PaginacaoEntity {}
 
 void main() {
   late ExtratoAcertoRepositoryMock extratoAcertoRepositoryMock;
@@ -34,14 +41,26 @@ void main() {
   group('ExtratoAcertoViewmodel', () {
     group('listMe', () {
       final tExtratosList = [ExtratoAcertoEntityMock()];
+      late ExtratoAcertoGeralEntityMock tGeralEntity;
+      late PaginacaoEntityMock tPaginacao;
+
+      setUp(() {
+        tGeralEntity = ExtratoAcertoGeralEntityMock();
+        tPaginacao = PaginacaoEntityMock();
+
+        when(() => tGeralEntity.data).thenReturn(tExtratosList);
+        when(() => tGeralEntity.pagination).thenReturn(tPaginacao);
+        when(() => tPaginacao.currentPage).thenReturn(2);
+        when(() => tPaginacao.totalPages).thenReturn(5);
+      });
 
       test(
-        'deve atualizar extratos, definir serverError como false e desligar isLoading ao listar com sucesso',
+        'deve atualizar extratos, currentPage, totalPages, definir serverError como false e desligar isLoading ao listar com sucesso',
         () async {
-          when(() => extratoAcertoRepositoryMock.listMe())
-              .thenAnswer((_) async => Success(tExtratosList));
+          when(() => extratoAcertoRepositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Success(tGeralEntity));
 
-          final future = viewmodel.listMe();
+          final future = viewmodel.listMe(page: 2);
 
           expect(viewmodel.isLoading, isTrue);
 
@@ -50,9 +69,26 @@ void main() {
           expect(viewmodel.isLoading, isFalse);
           expect(viewmodel.serverError, isFalse);
           expect(viewmodel.extratos, equals(tExtratosList));
+          expect(viewmodel.currentPage, equals(2));
+          expect(viewmodel.totalPages, equals(5));
 
-          verify(() => extratoAcertoRepositoryMock.listMe()).called(1);
+          verify(() => extratoAcertoRepositoryMock.listMe(page: 2)).called(1);
           verifyNever(() => resultMessageServiceMock.showMessageError(any()));
+        },
+      );
+
+      test(
+        'deve usar valores padrao para currentPage e totalPages quando pagination for nulo no resultado',
+        () async {
+          when(() => tGeralEntity.pagination).thenReturn(null);
+          when(() => extratoAcertoRepositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Success(tGeralEntity));
+
+          await viewmodel.listMe(page: 3);
+
+          expect(viewmodel.currentPage, equals(3));
+          expect(viewmodel.totalPages, equals(1));
+          expect(viewmodel.extratos, equals(tExtratosList));
         },
       );
 
@@ -64,13 +100,13 @@ void main() {
             statusCode: 400,
           );
 
-          when(() => extratoAcertoRepositoryMock.listMe())
+          when(() => extratoAcertoRepositoryMock.listMe(page: any(named: 'page')))
               .thenAnswer((_) async => Failure(tException));
 
           when(() => resultMessageServiceMock.showMessageError(any()))
               .thenAnswer((_) async {});
 
-          final future = viewmodel.listMe();
+          final future = viewmodel.listMe(page: 1);
 
           expect(viewmodel.isLoading, isTrue);
 
@@ -80,7 +116,7 @@ void main() {
           expect(viewmodel.serverError, isTrue);
           expect(viewmodel.extratos, isNull);
 
-          verify(() => extratoAcertoRepositoryMock.listMe()).called(1);
+          verify(() => extratoAcertoRepositoryMock.listMe(page: 1)).called(1);
           verify(
             () => resultMessageServiceMock.showMessageError(
               RestException.getErrorMessage(tException),

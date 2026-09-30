@@ -5,8 +5,8 @@ import 'package:gestop/app/core/errors/error_handler.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/data/models/extrato_acerto_model.dart';
-import 'package:gestop/app/features/home/domain/entities/extrato_acerto_entity.dart';
+import 'package:gestop/app/features/home/data/models/extrato_acerto_geral_model.dart';
+import 'package:gestop/app/features/home/domain/entities/extrato_acerto_geral_entity.dart';
 import 'package:result_dart/result_dart.dart';
 
 import '../../domain/repository/extrato_acerto_repository.dart';
@@ -16,21 +16,17 @@ class ExtratoAcertoRepositoryImpl implements ExtratoAcertoRepository {
   ExtratoAcertoRepositoryImpl({required this.clientService});
 
   @override
-  AsyncResult<List<ExtratoAcertoEntity>> listMe() async {
+  AsyncResult<ExtratoAcertoGeralEntity> listMe({int page = 1}) async {
     try {
       final Response response = await clientService.get(
-        "${ApiBackend.hits}/extratos",
+        "${ApiBackend.hits}/extratos?page=$page",
         requiresAuth: true,
       );
-      final List<dynamic> result = response.data['data'];
-
+      final resposta = ExtratoAcertoGeralModel.fromJson(
+        response.data as Map<String, dynamic>,
+      );
       return Success(
-        result
-            .map(
-              (item) =>
-                  ExtratoAcertoModel.fromJson(item as Map<String, dynamic>),
-            )
-            .toList(),
+        resposta
       );
     } on DioException catch (e) {
       return Failure(
@@ -46,11 +42,11 @@ class ExtratoAcertoRepositoryImpl implements ExtratoAcertoRepository {
   AsyncResult<Uint8List> getPdfByAcertoId(int param) async {
     try {
       final Response response = await clientService.get(
-        "${ApiBackend.hits}/$param/pdf",
+        "${ApiBackend.hits}/pdf/$param",
         requiresAuth: true,
-        responseType: ResponseType.bytes
+        responseType: ResponseType.bytes,
       );
-      
+
       final result = Uint8List.fromList(response.data);
       return Success(result);
     } on DioException catch (e) {

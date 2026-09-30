@@ -85,6 +85,42 @@ mixin _$PessoaDocumentoViewmodel on PessoaDocumentoViewmodelBase, Store {
     );
   }
 
+  late final _$currentPageAtom = Atom(
+    name: 'PessoaDocumentoViewmodelBase.currentPage',
+    context: context,
+  );
+
+  @override
+  int get currentPage {
+    _$currentPageAtom.reportRead();
+    return super.currentPage;
+  }
+
+  @override
+  set currentPage(int value) {
+    _$currentPageAtom.reportWrite(value, super.currentPage, () {
+      super.currentPage = value;
+    });
+  }
+
+  late final _$totalPagesAtom = Atom(
+    name: 'PessoaDocumentoViewmodelBase.totalPages',
+    context: context,
+  );
+
+  @override
+  int get totalPages {
+    _$totalPagesAtom.reportRead();
+    return super.totalPages;
+  }
+
+  @override
+  set totalPages(int value) {
+    _$totalPagesAtom.reportWrite(value, super.totalPages, () {
+      super.totalPages = value;
+    });
+  }
+
   late final _$registerMeAsyncAction = AsyncAction(
     'PessoaDocumentoViewmodelBase.registerMe',
     context: context,
@@ -101,8 +137,8 @@ mixin _$PessoaDocumentoViewmodel on PessoaDocumentoViewmodelBase, Store {
   );
 
   @override
-  Future<void> listMe() {
-    return _$listMeAsyncAction.run(() => super.listMe());
+  Future<void> listMe({int page = 1}) {
+    return _$listMeAsyncAction.run(() => super.listMe(page: page));
   }
 
   late final _$listMeActivedAsyncAction = AsyncAction(
@@ -121,7 +157,9 @@ mixin _$PessoaDocumentoViewmodel on PessoaDocumentoViewmodelBase, Store {
 isLoading: ${isLoading},
 serverError: ${serverError},
 personDocuments: ${personDocuments},
-personDocumentsActived: ${personDocumentsActived}
+personDocumentsActived: ${personDocumentsActived},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

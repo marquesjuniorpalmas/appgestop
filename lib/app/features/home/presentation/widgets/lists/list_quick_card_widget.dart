@@ -29,17 +29,17 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardSecundary(
         label: TextConstant.accidentReporting,
         icon: IconConstant.e911Emergency,
-        onTap: () {},
+        onTap: () => context.push('/shortly'),
       ),
       QuickShortcutsCardInfo(
         label: TextConstant.contracts,
         icon: IconConstant.handshake,
-        onTap: () {},
+        onTap: () => context.push('/document/contract'),
       ),
       QuickShortcutsCardPrimary(
         label: TextConstant.friendlyDeclaration,
         icon: IconConstant.carCrash,
-        onTap: () {},
+        onTap: () => context.push('/shortly'),
       ),
 
       QuickShortcutsCardSuccess(
@@ -54,15 +54,15 @@ class ListQuickCardWidget extends StatelessWidget {
       ),
 
       QuickShortcutsCardPrimary(
-        label: TextConstant.myDocumentsStatus,
+        label: TextConstant.statusSendDocuments,
         icon: IconConstant.grading,
-        onTap: () => context.push('/document/status'),
+        onTap: () => context.push('/document'),
       ),
 
       QuickShortcutsCardSuccess(
         label: TextConstant.sendingBankTransfer,
         icon: IconConstant.accountBalance,
-        onTap: () {},
+        onTap: () => context.push('/shortly'),
       ),
 
       QuickShortcutsCardSecundary(
@@ -73,7 +73,7 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardSuccess(
         label: TextConstant.changeIBAN,
         icon: IconConstant.checkbook,
-        onTap: () {},
+        onTap: () => context.push('/shortly'),
       ),
     ];
     return Padding(

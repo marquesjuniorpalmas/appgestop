@@ -6,18 +6,27 @@ class ButtonSmallDark extends StatelessWidget {
   final String text;
   final bool isLoading;
   final bool isActive;
+  final String? icon;
   final void Function()? onPressed;
   const ButtonSmallDark({
     super.key,
     required this.text,
     this.isLoading = false,
     this.isActive = true,
+    this.icon,
     this.onPressed,
   });
 
   @override
   Widget build(BuildContext context) {
     return ButtonDefault(
+      icon: icon != null
+          ? IconLargeLigth(
+              icon: icon!,
+              isBackgroundColor: false,
+              padding: 0,
+            )
+          : null,
       borderRadius: SizeToken.md,
       padding: const EdgeInsets.symmetric(
           horizontal: SizeToken.lg, vertical: SizeToken.sm),

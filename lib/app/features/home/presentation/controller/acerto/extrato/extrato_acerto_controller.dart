@@ -27,9 +27,20 @@ abstract class ExtratoAcertoControllerBase with Store {
   @computed
   Uint8List? get pdfFile => extratoAcertoViewmodel.pdfFile;
 
+  @computed
+  int get currentPage => extratoAcertoViewmodel.currentPage;
+
+  @computed
+  int get totalPages => extratoAcertoViewmodel.totalPages;
+
   @action
-  Future<void> listAllMe() async {
-    await extratoAcertoViewmodel.listMe();
+  Future<void> listAllMe({int page = 1}) async {
+    await extratoAcertoViewmodel.listMe(page: page);
+  }
+  
+  @action
+  Future<void> changePage(int page) async {
+    await listAllMe(page: page);
   }
 
   @action
