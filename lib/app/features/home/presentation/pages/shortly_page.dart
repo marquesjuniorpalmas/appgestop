@@ -69,7 +69,7 @@ class ShortlyPage extends StatelessWidget {
                                 '${TextConstant.helpHere}${TextConstant.clickHere}',
                             onPressed: () async {
                               const String urlOriginal =
-                                  'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                                  'https://wa.me/+5511953488526?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
                               if (Platform.isIOS) {
                                 final Uri iosUri = Uri.parse(
                                   Uri.encodeFull(urlOriginal),
