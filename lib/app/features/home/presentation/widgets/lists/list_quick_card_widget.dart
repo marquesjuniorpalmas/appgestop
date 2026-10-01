@@ -39,7 +39,7 @@ class ListQuickCardWidget extends StatelessWidget {
       QuickShortcutsCardPrimary(
         label: TextConstant.friendlyDeclaration,
         icon: IconConstant.carCrash,
-        onTap: () => context.push('/shortly'),
+        onTap: () => context.push('/document/friendly-declaration'),
       ),
 
       QuickShortcutsCardSuccess(

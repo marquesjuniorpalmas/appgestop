@@ -125,10 +125,9 @@ class _RegisterPageState extends State<RegisterPage> {
                                     name: nameEC.text,
                                     surname: surnameEC.text,
                                     email: EmailValueObject(emailEC.text),
-                                    telemovel:
-                                        internationalPhone.trim().isNotEmpty
-                                        ? PhoneValueObject(internationalPhone)
-                                        : null,
+                                    telemovel: PhoneValueObject(
+                                      internationalPhone,
+                                    ),
                                     password: PasswordValueObject(
                                       passwordEC.text,
                                     ),

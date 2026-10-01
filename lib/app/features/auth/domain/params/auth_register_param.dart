@@ -10,7 +10,7 @@ class AuthRegisterParam extends Equatable {
   final String surname;
   final EmailValueObject email;
   final PasswordValueObject password;
-  final PhoneValueObject? telemovel;
+  final PhoneValueObject telemovel;
   final int systemUnitId;
 
   const AuthRegisterParam({
@@ -18,7 +18,7 @@ class AuthRegisterParam extends Equatable {
     required this.surname,
     required this.email,
     required this.password,
-    this.telemovel,
+    required this.telemovel,
     required this.systemUnitId,
   });
 

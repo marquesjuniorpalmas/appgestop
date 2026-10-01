@@ -410,7 +410,7 @@ final class TextConstant {
   static String declarationMovement = "Declaração de Circulação";
   static String letterAssignment = "Carta de Cedência";
   static String photographOdometer = "Fotografia do Conta-Quilómetros";
-  static String insurance = "Seguro";
+  static String vehiclePhotos = "Fotos Viatura";
   static String inspection = "Inspeção TVDE";
 
   static String validDocument = "Documento válido";
