@@ -56,7 +56,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
 
         final seguro = _obterStatusEData(
           documentosEnviados: docsEnviados,
-          idsEsperados: [14, 15, 17, 23],
+          idsEsperados: [14, 15, 17, 23, 27],
         );
 
         return ContentDefault(
@@ -180,7 +180,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                     const DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
                       documentStatusEnum: seguro.status,
-                      title: TextConstant.insurance,
+                      title: TextConstant.vehiclePhotos,
                       subtitle: seguro.dataEnviado ?? '...',
                       leadingIcon: IconConstant.verifieldUserSolid,
                       onTap: () {
@@ -189,7 +189,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                           context.push(
                             '/document/register/filter',
                             extra: {
-                              'expectedIds': [14, 15, 17, 23],
+                              'expectedIds': [14, 15, 17, 23, 27],
                               'insurance': true,
                             },
                           );
