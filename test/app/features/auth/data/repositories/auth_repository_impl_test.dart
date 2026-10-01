@@ -373,7 +373,7 @@ void main() {
         name: 'Lázaro Alexandre',
         surname: 'Alexandre',
         email: EmailValueObject('test@email.com'),
-        telemovel: null,
+        telemovel: PhoneValueObject('+351917086042'),
         password: PasswordValueObject('123456'),
         systemUnitId: 2
       );

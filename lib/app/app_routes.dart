@@ -6,6 +6,7 @@ import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/contract_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/declaracao_amigavel_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/distico_tvde_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/document_status_page.dart';
@@ -90,7 +91,7 @@ sealed class AppRoutes {
         path: '/document/extract',
         builder: (context, state) => const ExtractPage(),
       ),
-        GoRoute(
+      GoRoute(
         path: '/document/contract',
         builder: (context, state) => const ContractPage(),
       ),
@@ -109,6 +110,10 @@ sealed class AppRoutes {
       GoRoute(
         path: '/document/distico-tvde',
         builder: (context, state) => const DisticoTvdeDocumentPage(),
+      ),
+      GoRoute(
+        path: '/document/friendly-declaration',
+        builder: (context, state) => const DeclaracaoAmigavelPage(),
       ),
       GoRoute(
         path: '/shortly',

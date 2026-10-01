@@ -98,7 +98,10 @@ class _AuthRegisterFormWidgetState extends State<AuthRegisterFormWidget> {
                 },
                 countries: ['PT', 'BR'],
                 controller: widget.phoneEC,
-                hintText: TextConstant.phone,
+                hintText: TextConstant.phoneOnly,
+                validator: Validatorless.multiple([
+                  Validatorless.required(TextConstant.fieldError),
+                ]),
               );
             },
           ),

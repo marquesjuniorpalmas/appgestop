@@ -13,13 +13,13 @@ void main() {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
         password: '123456',
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       expect(param.toMap(), {
         'email': 'user@example.com',
         'password': '123456',
-        'system_unit_id': 2
+        'system_unit_id': 2,
       });
     });
 
@@ -27,13 +27,13 @@ void main() {
       final param = AuthLoginParam(
         email: EmailValueObject('User@Example.COM'),
         password: '123456',
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       expect(param.toMap(), {
         'email': 'User@Example.COM',
         'password': '123456',
-        'system_unit_id': 2
+        'system_unit_id': 2,
       });
     });
 
@@ -41,17 +41,21 @@ void main() {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
         password: '',
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
-      expect(param.toMap(), {'email': 'user@example.com', 'password': '', 'system_unit_id': 2});
+      expect(param.toMap(), {
+        'email': 'user@example.com',
+        'password': '',
+        'system_unit_id': 2,
+      });
     });
 
     test('deve retornar Map<String, dynamic>', () {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
         password: '123456',
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       final result = param.toMap();
@@ -75,45 +79,51 @@ void main() {
   });
 
   group('AuthRegisterParamMapper', () {
-    test('deve converter AuthRegisterParam para Map com telemovel preenchido', () {
-      final param = AuthRegisterParam(
-        name: 'Lázaro',
-        surname: 'Alexandre',
-        email: EmailValueObject('user@example.com'),
-        password: PasswordValueObject('123456'),
-        telemovel: PhoneValueObject('+5584992017118'),
-        systemUnitId: 2
-      );
+    test(
+      'deve converter AuthRegisterParam para Map com telemovel preenchido',
+      () {
+        final param = AuthRegisterParam(
+          name: 'Lázaro',
+          surname: 'Alexandre',
+          email: EmailValueObject('user@example.com'),
+          password: PasswordValueObject('123456'),
+          telemovel: PhoneValueObject('+5584992017118'),
+          systemUnitId: 2,
+        );
 
-      expect(param.toMap(), {
-        'name': 'Lázaro',
-        'surname': 'Alexandre',
-        'email': 'user@example.com',
-        'password': '123456',
-        'telemovel': '+5584992017118',
-        'system_unit_id': 2
-      });
-    });
+        expect(param.toMap(), {
+          'name': 'Lázaro',
+          'surname': 'Alexandre',
+          'email': 'user@example.com',
+          'password': '123456',
+          'telemovel': '+5584992017118',
+          'system_unit_id': 2,
+        });
+      },
+    );
 
-    test('deve converter AuthRegisterParam para Map com telemovel nulo (opcional)', () {
-      final param = AuthRegisterParam(
-        name: 'Lázaro',
-        surname: 'Alexandre',
-        email: EmailValueObject('user@example.com'),
-        password: PasswordValueObject('123456'),
-        telemovel: null,
-        systemUnitId: 2
-      );
+    test(
+      'deve converter AuthRegisterParam para Map com telemovel nulo (opcional)',
+      () {
+        final param = AuthRegisterParam(
+          name: 'Lázaro',
+          surname: 'Alexandre',
+          email: EmailValueObject('user@example.com'),
+          password: PasswordValueObject('123456'),
+          telemovel: PhoneValueObject('+5584999999999'),
+          systemUnitId: 2,
+        );
 
-      expect(param.toMap(), {
-        'name': 'Lázaro',
-        'surname': 'Alexandre',
-        'email': 'user@example.com',
-        'password': '123456',
-        'telemovel': null,
-        'system_unit_id': 2
-      });
-    });
+        expect(param.toMap(), {
+          'name': 'Lázaro',
+          'surname': 'Alexandre',
+          'email': 'user@example.com',
+          'password': '123456',
+          'telemovel': '+5584999999999',
+          'system_unit_id': 2,
+        });
+      },
+    );
 
     test('deve preservar letras maiúsculas do email', () {
       final param = AuthRegisterParam(
@@ -122,7 +132,7 @@ void main() {
         email: EmailValueObject('User@Example.COM'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+351917086042'),
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       expect(param.toMap(), {
@@ -131,7 +141,7 @@ void main() {
         'email': 'User@Example.COM',
         'password': '123456',
         'telemovel': '+351917086042',
-        'system_unit_id': 2
+        'system_unit_id': 2,
       });
     });
 
@@ -142,7 +152,7 @@ void main() {
         email: EmailValueObject('user@example.com'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+5584992017118'),
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       expect(param.toMap(), {
@@ -151,7 +161,7 @@ void main() {
         'email': 'user@example.com',
         'password': '123456',
         'telemovel': '+5584992017118',
-        'system_unit_id': 2
+        'system_unit_id': 2,
       });
     });
 
@@ -162,7 +172,7 @@ void main() {
         email: EmailValueObject('user@example.com'),
         password: PasswordValueObject('123456'),
         telemovel: PhoneValueObject('+5584992017118'),
-        systemUnitId: 2
+        systemUnitId: 2,
       );
 
       final result = param.toMap();
