@@ -7,13 +7,15 @@ class AuthLoginParam extends Equatable {
   final EmailValueObject email;
   final String password;
   final int systemUnitId;
+  final String? so;
 
   const AuthLoginParam({
     required this.email,
     required this.password,
     required this.systemUnitId,
+    this.so,
   });
 
   @override
-  List<Object?> get props => [email, password, systemUnitId];
+  List<Object?> get props => [email, password, systemUnitId, so];
 }

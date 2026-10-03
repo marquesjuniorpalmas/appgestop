@@ -3,6 +3,8 @@ import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/entities/notificacao_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/notificacao_geral_entity.dart';
+import 'package:gestop/app/features/home/domain/entities/paginacao_entity.dart';
 import 'package:gestop/app/features/home/domain/repository/notificacao_repository.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/notificacao/notificacao_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
@@ -13,6 +15,13 @@ class NotificacaoRepositoryMock extends Mock
 
 class ResultMessageServiceMock extends Mock
     implements ResultMessageService {}
+
+class NotificacaoEntityMock extends Mock implements NotificacaoEntity {}
+
+class NotificacaoGeralEntityMock extends Mock
+    implements NotificacaoGeralEntity {}
+
+class PaginacaoEntityMock extends Mock implements PaginacaoEntity {}
 
 void main() {
   late NotificacaoRepositoryMock repositoryMock;
@@ -31,93 +40,105 @@ void main() {
 
   group('NotificacaoViewmodel', () {
     group('listMe', () {
+      final tNotificacoesList = [NotificacaoEntityMock()];
+      late NotificacaoGeralEntityMock tGeralEntityMock;
+      late PaginacaoEntityMock tPaginacaoMock;
+
+      setUp(() {
+        tGeralEntityMock = NotificacaoGeralEntityMock();
+        tPaginacaoMock = PaginacaoEntityMock();
+
+        when(() => tGeralEntityMock.data).thenReturn(tNotificacoesList);
+        when(() => tGeralEntityMock.pagination).thenReturn(tPaginacaoMock);
+        when(() => tPaginacaoMock.currentPage).thenReturn(1);
+        when(() => tPaginacaoMock.totalPages).thenReturn(3);
+      });
+
       test(
-        'deve listar notificações com sucesso',
+        'deve atualizar notifications, currentPage, totalPages, definir serverError como false e desligar isLoading ao listar com sucesso',
         () async {
-          final notifications = [
-            const NotificacaoEntity(
-              id: 1,
-              subject: 'Título',
-              message: 'Mensagem',
-              dtMessage: '14:50 15/06/2026',
-              actionUrl: '/rota',
-              checked: 'N',
-            ),
-          ];
+          when(() => repositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Success(tGeralEntityMock));
 
-          when(
-            () => repositoryMock.listMe(),
-          ).thenAnswer(
-            (_) async => Success(notifications),
-          );
+          final future = viewmodel.listMe(page: 1);
 
-          await viewmodel.listMe();
+          expect(viewmodel.isLoading, isTrue);
 
-          expect(viewmodel.serverError, false);
-          expect(viewmodel.isLoading, false);
-          expect(viewmodel.notifications, isNotNull);
-          expect(viewmodel.notifications!.length, 1);
+          await future;
 
-          verify(
-            () => repositoryMock.listMe(),
-          ).called(1);
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.notifications, equals(tNotificacoesList));
+          expect(viewmodel.currentPage, equals(1));
+          expect(viewmodel.totalPages, equals(3));
 
-          verifyNever(
-            () => messageMock.showMessageError(any()),
-          );
+          verify(() => repositoryMock.listMe(page: 1)).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
         },
       );
 
       test(
-        'deve exibir erro quando listMe retornar RestException',
+        'deve usar valores padrao para currentPage e totalPages quando pagination for nulo no resultado',
         () async {
-          when(
-            () => repositoryMock.listMe(),
-          ).thenAnswer(
-            (_) async => Failure(
-              RestException(
-                message: TextConstant.errorNofticationListMessage,
-                statusCode: 422,
-              ),
-            ),
+          when(() => tGeralEntityMock.pagination).thenReturn(null);
+          when(() => repositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Success(tGeralEntityMock));
+
+          await viewmodel.listMe(page: 2);
+
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.notifications, equals(tNotificacoesList));
+          expect(viewmodel.currentPage, equals(2));
+          expect(viewmodel.totalPages, equals(1));
+        },
+      );
+
+      test(
+        'deve definir serverError como true, exibir mensagem de erro e desligar isLoading em caso de falha com RestException',
+        () async {
+          final tException = RestException(
+            message: 'Erro ao carregar notificações',
+            statusCode: 400,
           );
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => repositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Failure(tException));
 
-          await viewmodel.listMe();
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          final future = viewmodel.listMe(page: 1);
 
+          expect(viewmodel.isLoading, isTrue);
+
+          await future;
+
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.notifications, isNull);
+
+          verify(() => repositoryMock.listMe(page: 1)).called(1);
           verify(
             () => messageMock.showMessageError(
-              TextConstant.errorNofticationListMessage,
+              RestException.getErrorMessage(tException),
             ),
           ).called(1);
         },
       );
 
       test(
-        'deve exibir erro inesperado quando listMe falhar',
+        'deve exibir erro inesperado quando listMe falhar com excecao nao mapeada',
         () async {
-          when(
-            () => repositoryMock.listMe(),
-          ).thenAnswer(
-            (_) async => Failure(
-              Exception(),
-            ),
-          );
+          when(() => repositoryMock.listMe(page: any(named: 'page')))
+              .thenAnswer((_) async => Failure(Exception()));
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          await viewmodel.listMe();
+          await viewmodel.listMe(page: 1);
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
           verify(
             () => messageMock.showMessageError(
@@ -129,89 +150,85 @@ void main() {
     });
 
     group('markAsRead', () {
+      const tNotificationId = 1;
+
       test(
-        'deve marcar notificação como lida com sucesso',
+        'deve atualizar notificacao especifica para lida (checked = Y), definir serverError como false e desligar isLoading com sucesso',
         () async {
-          const notification = NotificacaoEntity(
-            id: 1,
+          const notificationInitial = NotificacaoEntity(
+            id: tNotificationId,
             subject: 'Título',
             message: 'Mensagem',
             dtMessage: '14:50 15/06/2026',
             actionUrl: '/rota',
-            checked: 'Y',
+            checked: 'N',
           );
 
-          when(
-            () => repositoryMock.markAsRead(1),
-          ).thenAnswer(
-            (_) async => Success(notification),
-          );
+          viewmodel.notifications = [notificationInitial];
 
-          await viewmodel.markAsRead(1);
+          when(() => repositoryMock.markAsRead(tNotificationId))
+              .thenAnswer((_) async => const Success(notificationInitial));
 
-          expect(viewmodel.serverError, false);
-          expect(viewmodel.isLoading, false);
+          final future = viewmodel.markAsRead(tNotificationId);
 
-          verify(
-            () => repositoryMock.markAsRead(1),
-          ).called(1);
+          expect(viewmodel.isLoading, isTrue);
 
-          verifyNever(
-            () => messageMock.showMessageError(any()),
-          );
+          await future;
+
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.notifications?.first.checked, equals('Y'));
+
+          verify(() => repositoryMock.markAsRead(tNotificationId)).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
         },
       );
 
       test(
-        'deve exibir erro quando markAsRead retornar RestException',
+        'deve definir serverError como true, exibir mensagem de erro e desligar isLoading em caso de falha com RestException',
         () async {
-          when(
-            () => repositoryMock.markAsRead(1),
-          ).thenAnswer(
-            (_) async => Failure(
-              RestException(
-                message: TextConstant.errorNofticationUpdateMessage,
-                statusCode: 422,
-              ),
-            ),
+          final tException = RestException(
+            message: 'Erro ao marcar notificação como lida',
+            statusCode: 422,
           );
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => repositoryMock.markAsRead(tNotificationId))
+              .thenAnswer((_) async => Failure(tException));
 
-          await viewmodel.markAsRead(1);
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          final future = viewmodel.markAsRead(tNotificationId);
 
+          expect(viewmodel.isLoading, isTrue);
+
+          await future;
+
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isTrue);
+
+          verify(() => repositoryMock.markAsRead(tNotificationId)).called(1);
           verify(
             () => messageMock.showMessageError(
-              TextConstant.errorNofticationUpdateMessage,
+              RestException.getErrorMessage(tException),
             ),
           ).called(1);
         },
       );
 
       test(
-        'deve exibir erro inesperado quando markAsRead falhar',
+        'deve exibir erro inesperado quando markAsRead falhar com excecao nao mapeada',
         () async {
-          when(
-            () => repositoryMock.markAsRead(1),
-          ).thenAnswer(
-            (_) async => Failure(
-              Exception(),
-            ),
-          );
+          when(() => repositoryMock.markAsRead(tNotificationId))
+              .thenAnswer((_) async => Failure(Exception()));
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          await viewmodel.markAsRead(1);
+          await viewmodel.markAsRead(tNotificationId);
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
           verify(
             () => messageMock.showMessageError(
@@ -223,93 +240,88 @@ void main() {
     });
 
     group('markAllAsRead', () {
+      final tNotificacoesList = [NotificacaoEntityMock()];
+      late NotificacaoGeralEntityMock tGeralEntityMock;
+      late PaginacaoEntityMock tPaginacaoMock;
+
+      setUp(() {
+        tGeralEntityMock = NotificacaoGeralEntityMock();
+        tPaginacaoMock = PaginacaoEntityMock();
+
+        when(() => tGeralEntityMock.data).thenReturn(tNotificacoesList);
+        when(() => tGeralEntityMock.pagination).thenReturn(tPaginacaoMock);
+        when(() => tPaginacaoMock.currentPage).thenReturn(1);
+        when(() => tPaginacaoMock.totalPages).thenReturn(1);
+      });
+
       test(
-        'deve marcar todas notificações como lidas com sucesso',
+        'deve atualizar notifications, currentPage, totalPages, definir serverError como false e desligar isLoading ao marcar todas como lidas com sucesso',
         () async {
-          final notifications = [
-            const NotificacaoEntity(
-              id: 1,
-              subject: 'Título',
-              message: 'Mensagem',
-              dtMessage: '14:50 15/06/2026',
-              actionUrl: '/rota',
-              checked: 'Y',
-            ),
-          ];
+          when(() => repositoryMock.markAllAsRead(page: any(named: 'page')))
+              .thenAnswer((_) async => Success(tGeralEntityMock));
 
-          when(
-            () => repositoryMock.markAllAsRead(),
-          ).thenAnswer(
-            (_) async => Success(notifications),
-          );
+          final future = viewmodel.markAllAsRead(page: 1);
 
-          await viewmodel.markAllAsRead();
+          expect(viewmodel.isLoading, isTrue);
 
-          expect(viewmodel.serverError, false);
-          expect(viewmodel.isLoading, false);
-          expect(viewmodel.notifications, isNotNull);
-          expect(viewmodel.notifications!.length, 1);
+          await future;
 
-          verify(
-            () => repositoryMock.markAllAsRead(),
-          ).called(1);
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.notifications, equals(tNotificacoesList));
+          expect(viewmodel.currentPage, equals(1));
+          expect(viewmodel.totalPages, equals(1));
 
-          verifyNever(
-            () => messageMock.showMessageError(any()),
-          );
+          verify(() => repositoryMock.markAllAsRead(page: 1)).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
         },
       );
 
       test(
-        'deve exibir erro quando markAllAsRead retornar RestException',
+        'deve definir serverError como true, exibir mensagem de erro e desligar isLoading em caso de falha com RestException',
         () async {
-          when(
-            () => repositoryMock.markAllAsRead(),
-          ).thenAnswer(
-            (_) async => Failure(
-              RestException(
-                message: TextConstant.errorNofticationUpdateMessage,
-                statusCode: 422,
-              ),
-            ),
+          final tException = RestException(
+            message: 'Erro ao marcar todas notificações como lidas',
+            statusCode: 400,
           );
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => repositoryMock.markAllAsRead(page: any(named: 'page')))
+              .thenAnswer((_) async => Failure(tException));
 
-          await viewmodel.markAllAsRead();
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          final future = viewmodel.markAllAsRead(page: 1);
 
+          expect(viewmodel.isLoading, isTrue);
+
+          await future;
+
+          expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isTrue);
+
+          verify(() => repositoryMock.markAllAsRead(page: 1)).called(1);
           verify(
             () => messageMock.showMessageError(
-              TextConstant.errorNofticationUpdateMessage,
+              RestException.getErrorMessage(tException),
             ),
           ).called(1);
         },
       );
 
       test(
-        'deve exibir erro inesperado quando markAllAsRead falhar',
+        'deve exibir erro inesperado quando markAllAsRead falhar com excecao nao mapeada',
         () async {
-          when(
-            () => repositoryMock.markAllAsRead(),
-          ).thenAnswer(
-            (_) async => Failure(
-              Exception(),
-            ),
-          );
+          when(() => repositoryMock.markAllAsRead(page: any(named: 'page')))
+              .thenAnswer((_) async => Failure(Exception()));
 
-          when(
-            () => messageMock.showMessageError(any()),
-          ).thenReturn(null);
+          when(() => messageMock.showMessageError(any()))
+              .thenAnswer((_) async {});
 
-          await viewmodel.markAllAsRead();
+          await viewmodel.markAllAsRead(page: 1);
 
-          expect(viewmodel.serverError, true);
-          expect(viewmodel.isLoading, false);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
           verify(
             () => messageMock.showMessageError(

@@ -6,13 +6,16 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
+import 'package:gestop/app/core/services/upgrader_version/upgrader_version_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/utils/extensions/extension_text.dart';
+import 'package:gestop/app/core/utils/platforms/platform_app.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/wellcome/wellcome_with_menu_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -29,6 +32,7 @@ class _HomePageState extends State<HomePage> {
   final notificacaoController = Injector.get<NotificacaoController>();
   final userController = Injector.get<UserController>();
   final tipoDocumetoController = Injector.get<TipoDocumentoController>();
+  final upgradeVersionService = Injector.get<UpgraderVersionService>();
 
   @override
   void initState() {
@@ -56,6 +60,10 @@ class _HomePageState extends State<HomePage> {
       }
     }
     await tipoDocumetoController.generalInformations();
+    await upgradeVersionService.checkVersion();
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   Future<void> activateNotifications() async {
@@ -67,240 +75,244 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      key: drawerKey,
-      extendBodyBehindAppBar: false,
-      backgroundColor: ColorToken.light,
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            SizeToken.lg - 3.5,
-            SizeToken.sm,
-            SizeToken.lg,
-            0,
-          ),
-          child: AppBar(
-            leading: Padding(
-              padding: const EdgeInsets.all(3.5),
-              child: IconButtonLargeDark(
-                key: const Key('drawerButton'),
-                icon: IconConstant.menu,
-                onTap: () {
-                  drawerKey.currentState?.openDrawer();
-                },
-              ),
+    final isApple = PlatformApp.isApplePlatform(context);
+    return UpgradeAlert(
+      dialogStyle: isApple
+          ? UpgradeDialogStyle.cupertino
+          : UpgradeDialogStyle.material,
+      upgrader: upgradeVersionService.upgrader,
+      child: Scaffold(
+        key: drawerKey,
+        extendBodyBehindAppBar: false,
+        backgroundColor: ColorToken.light,
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(80),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              SizeToken.lg - 3.5,
+              SizeToken.sm,
+              SizeToken.lg,
+              0,
             ),
-            centerTitle: false,
-            title: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: SizeToken.sm),
-              child: InkWell(
-                onTap: () async => {context.go('/home'), await init()},
-                child: TextHeadlineH1Info(text: TextConstant.appName),
+            child: AppBar(
+              leading: Padding(
+                padding: const EdgeInsets.all(3.5),
+                child: IconButtonLargeDark(
+                  key: const Key('drawerButton'),
+                  icon: IconConstant.menu,
+                  onTap: () {
+                    drawerKey.currentState?.openDrawer();
+                  },
+                ),
               ),
-            ),
-            actions: [
-              Observer(
-                builder: (context) {
-                  if (!userController.hasPlayerId) {
-                    return const SizedBox.shrink();
-                  }
-                  return Row(
-                    spacing: SizeToken.sm,
-                    children: [
-                      IconButtonLargeDark(
-                        number: notificacaoController.lengthNotChecked,
-                        onTap: () {
-                          context.push('/notification');
-                        },
-                        icon: notificacaoController.lengthNotChecked > 0
-                            ? IconConstant.notificationsActive
-                            : IconConstant.notifications,
-                      ),
-                      IconButtonLargeDark(
-                        onTap: () {
-                          context.push('/document');
-                        },
-                        icon: IconConstant.add,
-                      ),
-                    ],
-                  );
-                },
+              centerTitle: false,
+              title: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: SizeToken.sm),
+                child: InkWell(
+                  onTap: () async => {context.go('/home'), await init()},
+                  child: TextHeadlineH1Info(text: TextConstant.appName),
+                ),
               ),
-            ],
-          ),
-        ),
-      ),
-      drawer: Observer(
-        builder: (context) {
-          return DrawerMenu(
-            isLoading: userController.isLoading,
-            menuOnPressed: () => context.pop(),
-            firstOnPressed: () => {context.go('/home'), context.pop()},
-            secoundOnPressed: () {
-              context.push('/document');
-            },
-            thirdOnPressed: () {
-              context.push('/notification');
-            },
-            fourthOnPressed: () async {
-              const String urlOriginal =
-                  'https://wa.me/+5511953488526?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-            },
-            logoutOnPressed: () async {
-              final router = GoRouter.of(context);
-              router.go('/login');
-              await userController.clean();
-              await authController.logout();
-            },
-            nameUser: userController.user?.name ?? '?',
-            wellcome: userController.isLoading
-                ? TextConstant.loading
-                : userController.user?.name != null
-                ? TextConstant.wellcomeUser(
-                    userController.user!.name.split(' ').first.capitalize(),
-                  )
-                : TextConstant.goLoging,
-            firstText: TextConstant.home,
-            secoundText: TextConstant.sendDocuments,
-            thirdText: TextConstant.myNotifications,
-            fourthText: TextConstant.help,
-            logoutText: TextConstant.logout,
-            firstIcon: IconConstant.home,
-            secoundIcon: IconConstant.editDocument,
-            thirdIcon: IconConstant.notifications,
-            fourthIcon: IconConstant.help,
-            logoutIcon: IconConstant.logout,
-            logo: TextConstant.appName,
-            deleteAccountOnPressed: () {
-              showModalBottomSheet(
-                context: context,
-                builder: (context) => Observer(
+              actions: [
+                Observer(
                   builder: (context) {
-                    return ModalSheet(
-                      title: TextConstant.deleteMyAccountTitle,
-                      description: TextBodyB1SemiDark(
-                        text: TextConstant.deleteMyAccountDescription,
-                      ),
-                      isLoading: authController.isLoading,
-                      cancelText: TextConstant.cancel,
-                      continueText: TextConstant.confirm,
-                      cancelOnTap: () {
-                        context.pop();
-                      },
-                      continueOnTap: () async {
-                        try {
-                          await authController.deleteAccount();
-                          context.go('/login');
-                        } catch (e) {
-                          context.pop();
-                        }
-                      },
+                    return Row(
+                      spacing: SizeToken.sm,
+                      children: [
+                        IconButtonLargeDark(
+                          number: notificacaoController.lengthNotChecked,
+                          onTap: () {
+                            context.push('/notification');
+                          },
+                          icon: notificacaoController.lengthNotChecked > 0
+                              ? IconConstant.notificationsActive
+                              : IconConstant.notifications,
+                        ),
+                        IconButtonLargeDark(
+                          onTap: () {
+                            context.push('/document');
+                          },
+                          icon: IconConstant.add,
+                        ),
+                      ],
                     );
                   },
                 ),
-              );
-            },
-            deleteAccountText: TextConstant.deleteMyAccount,
-            deleteAccountIcon: IconConstant.delete,
-            privacyPolicyOnPressed: () async {
-              const String urlOriginal =
-                  'https://app.gestop.pt/app/out/politicaprivacidade.html';
-              if (Platform.isIOS) {
-                final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
-                await launchUrl(iosUri, mode: LaunchMode.externalApplication);
-              } else {
-                await launchUrlString(urlOriginal);
-              }
-            },
-            privacyPolicyText: TextConstant.privacyPolicy,
-            privacyPolicyIcon: IconConstant.shieldLocked,
-          );
-        },
-      ),
-      body: Observer(
-        builder: (context) {
-          if (!userController.hasPlayerId) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(SizeToken.lg),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    IconLargeLigth(
-                      icon: IconConstant.notificationsActive,
-                      isBackgroundColor: true,
-                    ),
-                    const SizedBox(height: SizeToken.md),
-                    TextLabelL1Dark(
-                      text: TextConstant.activateNotificationTitle,
-                    ),
-                    const SizedBox(height: SizeToken.sm),
-                    TextBodyB1SemiDark(
-                      text: TextConstant.activateNotificationMessage,
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: SizeToken.lg),
-                    ButtonSmallDark(text: TextConstant.enableNotifications),
-                  ],
-                ),
-              ),
-            );
-          }
-          return RefreshIndicator(
-            onRefresh: () async => await init(),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: Center(child: WellcomeWithMenuWidget()),
+              ],
+            ),
+          ),
+        ),
+        drawer: Observer(
+          builder: (context) {
+            return DrawerMenu(
+              isLoading: userController.isLoading,
+              menuOnPressed: () => context.pop(),
+              firstOnPressed: () => {context.go('/home'), context.pop()},
+              secoundOnPressed: () {
+                context.push('/document');
+              },
+              thirdOnPressed: () {
+                context.push('/notification');
+              },
+              fourthOnPressed: () async {
+                const String urlOriginal =
+                    'https://wa.me/+5511953488526?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                if (Platform.isIOS) {
+                  final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                  await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                } else {
+                  await launchUrlString(urlOriginal);
+                }
+              },
+              logoutOnPressed: () async {
+                final router = GoRouter.of(context);
+                router.go('/login');
+                await userController.clean();
+                await authController.logout();
+              },
+              nameUser: userController.user?.name ?? '?',
+              wellcome: userController.isLoading
+                  ? TextConstant.loading
+                  : userController.user?.name != null
+                  ? TextConstant.wellcomeUser(
+                      userController.user!.name.split(' ').first.capitalize(),
+                    )
+                  : TextConstant.goLoging,
+              firstText: TextConstant.home,
+              secoundText: TextConstant.sendDocuments,
+              thirdText: TextConstant.myNotifications,
+              fourthText: TextConstant.help,
+              logoutText: TextConstant.logout,
+              firstIcon: IconConstant.home,
+              secoundIcon: IconConstant.editDocument,
+              thirdIcon: IconConstant.notifications,
+              fourthIcon: IconConstant.help,
+              logoutIcon: IconConstant.logout,
+              logo: TextConstant.appName,
+              deleteAccountOnPressed: () {
+                showModalBottomSheet(
+                  context: context,
+                  builder: (context) => Observer(
+                    builder: (context) {
+                      return ModalSheet(
+                        title: TextConstant.deleteMyAccountTitle,
+                        description: TextBodyB1SemiDark(
+                          text: TextConstant.deleteMyAccountDescription,
+                        ),
+                        isLoading: authController.isLoading,
+                        cancelText: TextConstant.cancel,
+                        continueText: TextConstant.confirm,
+                        cancelOnTap: () {
+                          context.pop();
+                        },
+                        continueOnTap: () async {
+                          try {
+                            await authController.deleteAccount();
+                            context.go('/login');
+                          } catch (e) {
+                            context.pop();
+                          }
+                        },
+                      );
+                    },
                   ),
                 );
               },
-            ),
-          );
-        },
-      ),
-      floatingActionButton: Observer(
-        builder: (context) {
-          if (!userController.hasPlayerId) {
-            return const SizedBox.shrink();
-          }
-          return SizedBox(
-            width: 100,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              spacing: SizeToken.xxs,
-              children: [
-                FloatingActionButton(
-                  onPressed: () => context.push('/document'),
-                  elevation: 1,
-                  focusColor: ColorToken.dark.withValues(alpha: 0.25),
-                  shape: const CircleBorder(),
-                  child: IconSuperLargeLight(icon: IconConstant.add),
+              deleteAccountText: TextConstant.deleteMyAccount,
+              deleteAccountIcon: IconConstant.delete,
+              privacyPolicyOnPressed: () async {
+                const String urlOriginal =
+                    'https://app.gestop.pt/app/out/politicaprivacidade.html';
+                if (Platform.isIOS) {
+                  final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
+                  await launchUrl(iosUri, mode: LaunchMode.externalApplication);
+                } else {
+                  await launchUrlString(urlOriginal);
+                }
+              },
+              privacyPolicyText: TextConstant.privacyPolicy,
+              privacyPolicyIcon: IconConstant.shieldLocked,
+            );
+          },
+        ),
+        body: Observer(
+          builder: (context) {
+            if (!userController.hasPlayerId) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(SizeToken.lg),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      IconLargeLigth(
+                        icon: IconConstant.notificationsActive,
+                        isBackgroundColor: true,
+                      ),
+                      const SizedBox(height: SizeToken.md),
+                      TextLabelL1Dark(
+                        text: TextConstant.activateNotificationTitle,
+                      ),
+                      const SizedBox(height: SizeToken.sm),
+                      TextBodyB1SemiDark(
+                        text: TextConstant.activateNotificationMessage,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: SizeToken.lg),
+                      ButtonSmallDark(text: TextConstant.enableNotifications),
+                    ],
+                  ),
                 ),
-                TextLabelL6Dark(
-                  text: TextConstant.sendDocuments,
-                  isCenter: true,
-                  dropShadow: true,
-                  dropShadowColor: ColorToken.neutral,
-                ),
-              ],
-            ),
-          );
-        },
+              );
+            }
+            return RefreshIndicator(
+              onRefresh: () async => await init(),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: Center(child: WellcomeWithMenuWidget()),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+        floatingActionButton: Observer(
+          builder: (context) {
+            if (!userController.hasPlayerId) {
+              return const SizedBox.shrink();
+            }
+            return SizedBox(
+              width: 100,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: SizeToken.xxs,
+                children: [
+                  FloatingActionButton(
+                    onPressed: () => context.push('/document'),
+                    elevation: 1,
+                    focusColor: ColorToken.dark.withValues(alpha: 0.25),
+                    shape: const CircleBorder(),
+                    child: IconSuperLargeLight(icon: IconConstant.add),
+                  ),
+                  TextLabelL6Dark(
+                    text: TextConstant.sendDocuments,
+                    isCenter: true,
+                    dropShadow: true,
+                    dropShadowColor: ColorToken.neutral,
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

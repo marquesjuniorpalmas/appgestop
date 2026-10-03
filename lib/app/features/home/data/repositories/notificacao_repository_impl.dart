@@ -3,7 +3,9 @@ import 'package:dio/dio.dart';
 import 'package:gestop/app/core/errors/error_handler.dart';
 import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/data/models/notificacao_geral_model.dart';
 import 'package:gestop/app/features/home/data/models/notificacao_model.dart';
+import 'package:gestop/app/features/home/domain/entities/notificacao_geral_entity.dart';
 import 'package:result_dart/result_dart.dart';
 
 import 'package:gestop/app/core/services/client/client_service.dart';
@@ -15,20 +17,18 @@ class NotificacaoRepositoryImpl implements NotificacaoRepository {
   final ClientService clientService;
   NotificacaoRepositoryImpl({required this.clientService});
   @override
-  AsyncResult<List<NotificacaoEntity>> listMe() async {
+  AsyncResult<NotificacaoGeralEntity> listMe({int page = 1}) async {
     try {
       final Response response = await clientService.get(
-        "${ApiBackend.notification}/listar-me",
+        "${ApiBackend.notification}/listar-me?page=$page",
         requiresAuth: true,
       );
-      final List<dynamic> result = response.data['data'];
+       final resposta = NotificacaoGeralModel.fromJson(
+        response.data as Map<String, dynamic>,
+      );
 
       return Success(
-        result
-            .map(
-              (item) => NotificacaoModel.fromJson(item as Map<String, dynamic>),
-            )
-            .toList(),
+        resposta
       );
     } on DioException catch (e) {
       return Failure(
@@ -41,20 +41,18 @@ class NotificacaoRepositoryImpl implements NotificacaoRepository {
   }
 
   @override
-  AsyncResult<List<NotificacaoEntity>> markAllAsRead() async {
+  AsyncResult<NotificacaoGeralEntity> markAllAsRead({int page = 1}) async {
     try {
       final Response response = await clientService.patch(
-        '${ApiBackend.notification}/marcar-todas-lidas/',
+        '${ApiBackend.notification}/marcar-todas-lidas?page=$page',
         null,
         requiresAuth: true,
       );
-      final List<dynamic> result = response.data['data'];
+      final resposta = NotificacaoGeralModel.fromJson(
+        response.data as Map<String, dynamic>,
+      );
       return Success(
-        result
-            .map(
-              (item) => NotificacaoModel.fromJson(item as Map<String, dynamic>),
-            )
-            .toList(),
+        resposta
       );
     } on DioException catch (e) {
       return Failure(

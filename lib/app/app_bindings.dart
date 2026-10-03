@@ -16,6 +16,8 @@ import 'package:gestop/app/core/services/notification/notification_service.dart'
 import 'package:gestop/app/core/services/notification/notification_service_impl.dart';
 import 'package:gestop/app/core/services/share/share_service.dart';
 import 'package:gestop/app/core/services/share/share_service_impl.dart';
+import 'package:gestop/app/core/services/upgrader_version/upgrader_version_service.dart';
+import 'package:gestop/app/core/services/upgrader_version/upgrader_version_service_impl.dart';
 import 'package:gestop/app/core/utils/navigator/navigator_global.dart';
 import 'package:gestop/app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:gestop/app/features/auth/data/repositories/password_reset_repository_impl.dart';
@@ -91,6 +93,8 @@ class AppBindings extends ApplicationBindings {
           ResultMessageServiceImpl(navigatorKey: NavigatorGlobal.navigatorKey),
     ),
     Bind.singleton<ClientService>((i) => ClientServiceImpl(i())),
+
+    Bind.singleton<UpgraderVersionService>((i) => UpgraderVersionServiceImpl()),
 
     Bind.singleton<AuthRepository>(
       (i) => AuthRepositoryImpl(clientService: i()),

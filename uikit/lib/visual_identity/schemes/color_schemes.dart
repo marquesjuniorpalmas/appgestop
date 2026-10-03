@@ -11,5 +11,5 @@ const colorScheme = ColorScheme(
   error: ColorToken.danger,
   onError: ColorToken.danger,
   surface: ColorToken.light,
-  onSurface: ColorToken.semiDark,
+  onSurface: ColorToken.dark,
 );

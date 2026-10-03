@@ -34,9 +34,15 @@ abstract class NotificacaoControllerBase with Store {
     return list.where((n) => n.checked == 'N').length;
   }
 
+  @computed
+  int get currentPage => notificacaoViewmodel.currentPage;
+
+  @computed
+  int get totalPages => notificacaoViewmodel.totalPages;
+
   @action
-  Future<void> listMe() async {
-    await notificacaoViewmodel.listMe();
+  Future<void> listMe({int page = 1}) async {
+    await notificacaoViewmodel.listMe(page: page);
   }
 
   @action
@@ -45,7 +51,12 @@ abstract class NotificacaoControllerBase with Store {
   }
 
   @action
-  Future<void> markAllAsRead() async {
-    await notificacaoViewmodel.markAllAsRead();
+  Future<void> markAllAsRead({int page = 1}) async {
+    await notificacaoViewmodel.markAllAsRead(page: page);
+  }
+
+  @action
+  Future<void> changePage(int page) async {
+    await listMe(page: page);
   }
 }
