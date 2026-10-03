@@ -28,16 +28,24 @@ abstract class NotificacaoViewmodelBase with Store {
   @observable
   List<NotificacaoEntity>? notifications;
 
+  @observable
+  int currentPage = 1;
+
+  @observable
+  int totalPages = 1;
+
   @action
-  Future<void> listMe() async {
+  Future<void> listMe({int page = 1}) async {
     isLoading = true;
 
-    final result = await notificacaoRepository.listMe();
+    final result = await notificacaoRepository.listMe(page: page);
 
     result.fold(
       (success) {
         serverError = false;
-        notifications = success;
+        notifications = success.data;
+        currentPage = success.pagination?.currentPage ?? page;
+        totalPages = success.pagination?.totalPages ?? 1;
       },
       (failure) {
         serverError = true;
@@ -79,15 +87,17 @@ abstract class NotificacaoViewmodelBase with Store {
   }
 
   @action
-  Future<void> markAllAsRead() async {
+  Future<void> markAllAsRead({int page = 1}) async {
     isLoading = true;
 
-    final result = await notificacaoRepository.markAllAsRead();
+    final result = await notificacaoRepository.markAllAsRead(page: page);
 
     result.fold(
       (success) {
         serverError = false;
-        notifications = success;
+        notifications = success.data;
+        currentPage = success.pagination?.currentPage ?? page;
+        totalPages = success.pagination?.totalPages ?? 1;
       },
       (failure) {
         serverError = true;

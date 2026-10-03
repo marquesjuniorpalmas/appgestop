@@ -45,6 +45,20 @@ mixin _$NotificacaoController on NotificacaoControllerBase, Store {
     () => super.lengthNotChecked,
     name: 'NotificacaoControllerBase.lengthNotChecked',
   )).value;
+  Computed<int>? _$currentPageComputed;
+
+  @override
+  int get currentPage => (_$currentPageComputed ??= Computed<int>(
+    () => super.currentPage,
+    name: 'NotificacaoControllerBase.currentPage',
+  )).value;
+  Computed<int>? _$totalPagesComputed;
+
+  @override
+  int get totalPages => (_$totalPagesComputed ??= Computed<int>(
+    () => super.totalPages,
+    name: 'NotificacaoControllerBase.totalPages',
+  )).value;
 
   late final _$listMeAsyncAction = AsyncAction(
     'NotificacaoControllerBase.listMe',
@@ -52,8 +66,8 @@ mixin _$NotificacaoController on NotificacaoControllerBase, Store {
   );
 
   @override
-  Future<void> listMe() {
-    return _$listMeAsyncAction.run(() => super.listMe());
+  Future<void> listMe({int page = 1}) {
+    return _$listMeAsyncAction.run(() => super.listMe(page: page));
   }
 
   late final _$markAsReadAsyncAction = AsyncAction(
@@ -72,8 +86,20 @@ mixin _$NotificacaoController on NotificacaoControllerBase, Store {
   );
 
   @override
-  Future<void> markAllAsRead() {
-    return _$markAllAsReadAsyncAction.run(() => super.markAllAsRead());
+  Future<void> markAllAsRead({int page = 1}) {
+    return _$markAllAsReadAsyncAction.run(
+      () => super.markAllAsRead(page: page),
+    );
+  }
+
+  late final _$changePageAsyncAction = AsyncAction(
+    'NotificacaoControllerBase.changePage',
+    context: context,
+  );
+
+  @override
+  Future<void> changePage(int page) {
+    return _$changePageAsyncAction.run(() => super.changePage(page));
   }
 
   @override
@@ -83,7 +109,9 @@ isLoading: ${isLoading},
 isServerError: ${isServerError},
 notifications: ${notifications},
 length: ${length},
-lengthNotChecked: ${lengthNotChecked}
+lengthNotChecked: ${lengthNotChecked},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

@@ -9,17 +9,35 @@ import 'package:gestop/app/features/auth/domain/params/auth_token_param.dart';
 
 void main() {
   group('AuthLoginParamMapper', () {
-    test('deve converter AuthLoginParam para Map', () {
+    test('deve converter AuthLoginParam para Map com sistema operacional', () {
       final param = AuthLoginParam(
         email: EmailValueObject('user@example.com'),
         password: '123456',
         systemUnitId: 2,
+        so: 'Android',
       );
 
       expect(param.toMap(), {
         'email': 'user@example.com',
         'password': '123456',
         'system_unit_id': 2,
+        'so': 'Android',
+      });
+    });
+
+    test('deve converter AuthLoginParam para Map quando so for nulo', () {
+      final param = AuthLoginParam(
+        email: EmailValueObject('user@example.com'),
+        password: '123456',
+        systemUnitId: 2,
+        so: null,
+      );
+
+      expect(param.toMap(), {
+        'email': 'user@example.com',
+        'password': '123456',
+        'system_unit_id': 2,
+        'so': null,
       });
     });
 
@@ -28,12 +46,14 @@ void main() {
         email: EmailValueObject('User@Example.COM'),
         password: '123456',
         systemUnitId: 2,
+        so: 'iOS',
       );
 
       expect(param.toMap(), {
         'email': 'User@Example.COM',
         'password': '123456',
         'system_unit_id': 2,
+        'so': 'iOS',
       });
     });
 
@@ -42,12 +62,14 @@ void main() {
         email: EmailValueObject('user@example.com'),
         password: '',
         systemUnitId: 2,
+        so: 'Android',
       );
 
       expect(param.toMap(), {
         'email': 'user@example.com',
         'password': '',
         'system_unit_id': 2,
+        'so': 'Android',
       });
     });
 
@@ -56,6 +78,7 @@ void main() {
         email: EmailValueObject('user@example.com'),
         password: '123456',
         systemUnitId: 2,
+        so: 'Android',
       );
 
       final result = param.toMap();

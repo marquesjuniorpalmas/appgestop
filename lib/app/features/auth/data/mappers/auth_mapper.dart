@@ -7,6 +7,7 @@ extension AuthLoginParamMapper on AuthLoginParam {
     'email': email.value,
     'password': password,
     'system_unit_id': systemUnitId,
+    'so': so,
   };
 }
 
