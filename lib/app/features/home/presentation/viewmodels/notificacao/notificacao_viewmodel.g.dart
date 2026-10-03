@@ -63,14 +63,50 @@ mixin _$NotificacaoViewmodel on NotificacaoViewmodelBase, Store {
     });
   }
 
+  late final _$currentPageAtom = Atom(
+    name: 'NotificacaoViewmodelBase.currentPage',
+    context: context,
+  );
+
+  @override
+  int get currentPage {
+    _$currentPageAtom.reportRead();
+    return super.currentPage;
+  }
+
+  @override
+  set currentPage(int value) {
+    _$currentPageAtom.reportWrite(value, super.currentPage, () {
+      super.currentPage = value;
+    });
+  }
+
+  late final _$totalPagesAtom = Atom(
+    name: 'NotificacaoViewmodelBase.totalPages',
+    context: context,
+  );
+
+  @override
+  int get totalPages {
+    _$totalPagesAtom.reportRead();
+    return super.totalPages;
+  }
+
+  @override
+  set totalPages(int value) {
+    _$totalPagesAtom.reportWrite(value, super.totalPages, () {
+      super.totalPages = value;
+    });
+  }
+
   late final _$listMeAsyncAction = AsyncAction(
     'NotificacaoViewmodelBase.listMe',
     context: context,
   );
 
   @override
-  Future<void> listMe() {
-    return _$listMeAsyncAction.run(() => super.listMe());
+  Future<void> listMe({int page = 1}) {
+    return _$listMeAsyncAction.run(() => super.listMe(page: page));
   }
 
   late final _$markAsReadAsyncAction = AsyncAction(
@@ -89,8 +125,10 @@ mixin _$NotificacaoViewmodel on NotificacaoViewmodelBase, Store {
   );
 
   @override
-  Future<void> markAllAsRead() {
-    return _$markAllAsReadAsyncAction.run(() => super.markAllAsRead());
+  Future<void> markAllAsRead({int page = 1}) {
+    return _$markAllAsReadAsyncAction.run(
+      () => super.markAllAsRead(page: page),
+    );
   }
 
   @override
@@ -98,7 +136,9 @@ mixin _$NotificacaoViewmodel on NotificacaoViewmodelBase, Store {
     return '''
 isLoading: ${isLoading},
 serverError: ${serverError},
-notifications: ${notifications}
+notifications: ${notifications},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

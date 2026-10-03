@@ -4,6 +4,7 @@ import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/repositories/notificacao_repository_impl.dart';
+import 'package:gestop/app/features/home/domain/entities/notificacao_geral_entity.dart';
 import 'package:mocktail/mocktail.dart';
 
 class ClientServiceMock extends Mock implements ClientService {}
@@ -22,7 +23,7 @@ void main() {
 
   group('listMe', () {
     test(
-      'deve retornar Success quando listar notificações com sucesso',
+      'deve retornar Success com NotificacaoGeralEntity quando listar notificações com sucesso',
       () async {
         when(
           () => clientService.get(
@@ -43,6 +44,12 @@ void main() {
                   'checked': 'N',
                 },
               ],
+              'pagination': {
+                'current_page': 1,
+                'per_page': 10,
+                'total_items': 1,
+                'total_pages': 1,
+              },
             },
           ),
         );
@@ -51,16 +58,18 @@ void main() {
 
         expect(result.isSuccess(), isTrue);
 
-        final list = result.getOrNull();
+        final entity = result.getOrNull();
 
-        expect(list, isNotNull);
-        expect(list!.length, 1);
-        expect(list.first.id, 1);
-        expect(list.first.subject, 'Título');
-        expect(list.first.message, 'Mensagem');
-        expect(list.first.dtMessage, '14:50 15/06/2026');
-        expect(list.first.actionUrl, '/rota');
-        expect(list.first.checked, 'N');
+        expect(entity, isA<NotificacaoGeralEntity>());
+        expect(entity, isNotNull);
+        expect(entity!.data.length, 1);
+        expect(entity.data.first.id, 1);
+        expect(entity.data.first.subject, 'Título');
+        expect(entity.data.first.message, 'Mensagem');
+        expect(entity.data.first.dtMessage, '14:50 15/06/2026');
+        expect(entity.data.first.actionUrl, '/rota');
+        expect(entity.data.first.checked, 'N');
+        expect(entity.pagination?.currentPage, 1);
 
         verify(
           () => clientService.get(
@@ -166,7 +175,7 @@ void main() {
 
   group('markAllAsRead', () {
     test(
-      'deve retornar Success quando marcar todas notificações como lidas',
+      'deve retornar Success com NotificacaoGeralEntity quando marcar todas notificações como lidas',
       () async {
         when(
           () => clientService.patch(
@@ -196,12 +205,13 @@ void main() {
 
         expect(result.isSuccess(), isTrue);
 
-        final list = result.getOrNull();
+        final entity = result.getOrNull();
 
-        expect(list, isNotNull);
-        expect(list!.length, 1);
-        expect(list.first.id, 1);
-        expect(list.first.checked, 'Y');
+        expect(entity, isA<NotificacaoGeralEntity>());
+        expect(entity, isNotNull);
+        expect(entity!.data.length, 1);
+        expect(entity.data.first.id, 1);
+        expect(entity.data.first.checked, 'Y');
 
         verify(
           () => clientService.patch(

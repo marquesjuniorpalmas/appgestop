@@ -1,100 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>CFBundleDevelopmentRegion</key>
-	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<key>CFBundleDisplayName</key>
-	<string>GESTOP</string>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleIdentifier</key>
-	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
-	<key>CFBundleInfoDictionaryVersion</key>
-	<string>6.0</string>
-	<key>CFBundleName</key>
-	<string>GESTOP</string>
-	<key>CFBundlePackageType</key>
-	<string>APPL</string>
-	<key>CFBundleShortVersionString</key>
-	<string>$(FLUTTER_BUILD_NAME)</string>
-	<key>CFBundleSignature</key>
-	<string>????</string>
-	<key>CFBundleVersion</key>
-	<string>$(FLUTTER_BUILD_NUMBER)</string>
-	<!-- ADICIONE ABAIXO -->
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-    <!-- FIM DA ADIÇÃO -->
-	<key>LSApplicationQueriesSchemes</key>
-	<array>
-		<string>whatsapp</string>
-		<string>https</string>
-		<string>http</string>
-	</array>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
-	<key>NSAppTransportSecurity</key>
 	<dict>
-		<key>NSAllowsArbitraryLoads</key>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
-	</dict>
-	
-	<!-- INÍCIO DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
-	<key>NSCameraUsageDescription</key>
-	<string>O GESTOP utiliza a câmera para anexar e digitalizar documentos importantes aos seus registros de gestão, como fotos de apólices de seguro, documentos pessoais e documentos da sua viatura. Estes dados são protegidos pela LGPD e RGPD. Caso deseje solicitar a remoção ou alteração, utilize o botão de ajuda na tela inicial, no menu lateral ou em 'suporte' nas seções de autenticação do app.</string>
-
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>O GESTOP utiliza a galeria para digitalizar e salvar cópias de documentos de seguro, pessoais e da sua viatura, garantindo seu controle sobre os registros. Estes dados são protegidos pela LGPD e RGPD. Você pode solicitar a remoção ou alteração de seus dados através do botão de ajuda na tela inicial, menu lateral ou na seção de suporte nas telas de autenticação.</string>
-
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>O GESTOP acessa sua galeria para que você possa selecionar, digitalizar e anexar documentos como apólices de seguro, documentos pessoais e da sua viatura ao sistema. Seus dados são protegidos pela LGPD e RGPD e você pode pedir a remoção ou alteração via botão de ajuda na tela inicial, menu lateral ou suporte nas seções de autenticação.</string>
-    <!-- FIM DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
-
-	<key>OneSignal_app_groups_key</key>
-	<string>group.br.com.conceptsconsultoria.gestop</string>
-	<key>UIApplicationSceneManifest</key>
-	<dict>
-		<key>UIApplicationSupportsMultipleScenes</key>
+		<key>CFBundleDevelopmentRegion</key>
+		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleDisplayName</key>
+		<string>GESTOP</string>
+		<key>CFBundleExecutable</key>
+		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIdentifier</key>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<key>CFBundleInfoDictionaryVersion</key>
+		<string>6.0</string>
+		<key>CFBundleName</key>
+		<string>GESTOP</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>$(FLUTTER_BUILD_NAME)</string>
+		<key>CFBundleSignature</key>
+		<string>????</string>
+		<key>CFBundleVersion</key>
+		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<!-- ADICIONE ABAIXO -->
+		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>
-		<key>UISceneConfigurations</key>
+		<!-- FIM DA ADIÇÃO -->
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>whatsapp</string>
+			<string>https</string>
+			<string>http</string>
+		</array>
+		<key>LSRequiresIPhoneOS</key>
+		<true/>
+		<key>NSAppTransportSecurity</key>
 		<dict>
-			<key>UIWindowSceneSessionRoleApplication</key>
-			<array>
-				<dict>
-					<key>UISceneClassName</key>
-					<string>UIWindowScene</string>
-					<key>UISceneConfigurationName</key>
-					<string>flutter</string>
-					<key>UISceneDelegateClassName</key>
-					<string>FlutterSceneDelegate</string>
-					<key>UISceneStoryboardFile</key>
-					<string>Main</string>
-				</dict>
-			</array>
+			<key>NSAllowsArbitraryLoads</key>
+			<true/>
 		</dict>
+		<!-- INÍCIO DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
+		<key>NSCameraUsageDescription</key>
+		<string>O GESTOP utiliza a câmera para anexar e digitalizar documentos importantes aos seus registros de gestão, como fotos de apólices de seguro, documentos pessoais e documentos da sua viatura. Estes dados são protegidos pela LGPD e RGPD. Caso deseje solicitar a remoção ou alteração, utilize o botão de ajuda na tela inicial, no menu lateral ou em 'suporte' nas seções de autenticação do app.</string>
+		<key>NSPhotoLibraryAddUsageDescription</key>
+		<string>O GESTOP utiliza a galeria para digitalizar e salvar cópias de documentos de seguro, pessoais e da sua viatura, garantindo seu controle sobre os registros. Estes dados são protegidos pela LGPD e RGPD. Você pode solicitar a remoção ou alteração de seus dados através do botão de ajuda na tela inicial, menu lateral ou na seção de suporte nas telas de autenticação.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>O GESTOP acessa sua galeria para que você possa selecionar, digitalizar e anexar documentos como apólices de seguro, documentos pessoais e da sua viatura ao sistema. Seus dados são protegidos pela LGPD e RGPD e você pode pedir a remoção ou alteração via botão de ajuda na tela inicial, menu lateral ou suporte nas seções de autenticação.</string>
+		<!-- FIM DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
+		<key>OneSignal_app_groups_key</key>
+		<string>group.br.com.conceptsconsultoria.gestop</string>
+		<key>UIApplicationSceneManifest</key>
+		<dict>
+			<key>UIApplicationSupportsMultipleScenes</key>
+			<false/>
+			<key>UISceneConfigurations</key>
+			<dict>
+				<key>UIWindowSceneSessionRoleApplication</key>
+				<array>
+					<dict>
+						<key>UISceneClassName</key>
+						<string>UIWindowScene</string>
+						<key>UISceneConfigurationName</key>
+						<string>flutter</string>
+						<key>UISceneDelegateClassName</key>
+						<string>FlutterSceneDelegate</string>
+						<key>UISceneStoryboardFile</key>
+						<string>Main</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>remote-notification</string>
+		</array>
+		<key>UILaunchStoryboardName</key>
+		<string>LaunchScreen</string>
+		<key>UIMainStoryboardFile</key>
+		<string>Main</string>
+		<key>UIStatusBarHidden</key>
+		<true/>
+		<key>UISupportedInterfaceOrientations</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<key>UIViewControllerBasedStatusBarAppearance</key>
+		<false/>
 	</dict>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>remote-notification</string>
-	</array>
-	<key>UILaunchStoryboardName</key>
-	<string>LaunchScreen</string>
-	<key>UIMainStoryboardFile</key>
-	<string>Main</string>
-	<key>UIStatusBarHidden</key>
-	<true/>
-	<key>UISupportedInterfaceOrientations</key>
-	<array>
-		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
-	</array>
-	<key>UIViewControllerBasedStatusBarAppearance</key>
-	<false/>
-</dict>
 </plist>
