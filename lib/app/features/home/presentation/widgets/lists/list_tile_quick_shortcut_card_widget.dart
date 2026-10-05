@@ -24,9 +24,10 @@ class ListTileQuickShortcutCardWidget extends StatelessWidget {
           onTap: () => context.push('/document'),
         ),
         ListTileQuickShortcutsCardInfo(
+          isSuccess: true,
           title: TextConstant.help,
           subtitle: TextConstant.helpDescription,
-          leadingIcon: IconConstant.help,
+          leadingIcon: IconConstant.whatsapp,
           trailingIcon: IconConstant.arrowForwardIos,
           onTap: () async {
             const String urlOriginal =

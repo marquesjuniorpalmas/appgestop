@@ -115,7 +115,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                           '/verify-opt',
                                           extra: {
                                             'email': emailEC.text,
-                                            'unit': selectedUnitId,
+                                            'unit': selectedUnitId.id,
                                           },
                                         );
                                       }
@@ -162,9 +162,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               extendedIconLabelSpacing: 2,
               backgroundColor: ColorToken.neutral,
               label: TextLabelL6Info(text: TextConstant.suport),
-              icon: IconMediumInfo(
+              icon: IconMediumSuccess(
                 isBackgroundColor: false,
-                icon: IconConstant.help,
+                icon: IconConstant.whatsapp,
                 padding: SizeToken.xxs,
               ),
             ),
