@@ -77,4 +77,5 @@ final class IconConstant {
   static const String upload = 'assets/icons/upload.svg';
   static const String uploadFile = 'assets/icons/upload_file.svg';
   static const String user = 'assets/icons/user.svg';
+  static const String whatsapp = 'assets/icons/whatsapp.svg';
 }

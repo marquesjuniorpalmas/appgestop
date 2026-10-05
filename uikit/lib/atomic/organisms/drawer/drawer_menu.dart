@@ -175,6 +175,7 @@ class _DrawerMenuState extends State<DrawerMenu> {
                               ),
                               const DividerDefault(),
                               MenuItem(
+                                isSuccess: true,
                                 text: widget.fourthText,
                                 icon: widget.fourthIcon,
                                 onPressed: widget.fourthOnPressed,

@@ -186,7 +186,7 @@ class _HomePageState extends State<HomePage> {
               firstIcon: IconConstant.home,
               secoundIcon: IconConstant.editDocument,
               thirdIcon: IconConstant.notifications,
-              fourthIcon: IconConstant.help,
+              fourthIcon: IconConstant.whatsapp,
               logoutIcon: IconConstant.logout,
               logo: TextConstant.appName,
               deleteAccountOnPressed: () {

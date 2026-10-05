@@ -216,9 +216,9 @@ class _LoginPageState extends State<LoginPage> {
                 extendedIconLabelSpacing: 2,
                 backgroundColor: ColorToken.neutral,
                 label: TextLabelL6Info(text: TextConstant.suport),
-                icon: IconMediumInfo(
+                icon: IconMediumSuccess(
                   isBackgroundColor: false,
-                  icon: IconConstant.help,
+                  icon: IconConstant.whatsapp,
                   padding: SizeToken.xxs,
                 ),
               ),
