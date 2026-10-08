@@ -10,23 +10,24 @@ class InputCopy extends StatelessWidget {
   const InputCopy({
     super.key,
     required this.hintText,
-    this.sufixIcon, 
+    this.sufixIcon,
     this.sufixOnTap,
   });
 
-   @override
-   Widget build(BuildContext context) {
-       return Column(
+  @override
+  Widget build(BuildContext context) {
+    return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         InputDefault(
+          borderRadius: SizeToken.sm,
           onTap: sufixOnTap,
           sufixOnTap: sufixOnTap,
           sufixIcon: sufixIcon,
-          paddingLeftSufix: SizeToken.md,
           hintText: hintText,
           isTextActive: true,
+          
         ),
       ],
     );

@@ -30,7 +30,7 @@ class ButtonBanner extends StatelessWidget {
             isBackgroundColor: true,
             backgroundColor: ColorToken.neutral.withValues(alpha: 0.3),
           ),
-          TextLabelL2Light(text: text),
+          TextLabelL2Light(text: text, textAlign: TextAlign.center,),
         ],
       ),
     );

@@ -148,6 +148,8 @@ class _MyDataPageState extends State<MyDataPage> {
                               spacing: SizeToken.xs,
                               children: [
                                 Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     TextLabelL4Dark(
                                       text: "${TextConstant.name}:",
@@ -165,7 +167,8 @@ class _MyDataPageState extends State<MyDataPage> {
                                       text: "${TextConstant.surname}:",
                                     ),
                                     TextBodyB1SemiDark(
-                                      text: person.sobrenome ??
+                                      text:
+                                          person.sobrenome ??
                                           TextConstant.unavailable,
                                     ),
                                   ],
@@ -322,198 +325,9 @@ class _MyDataPageState extends State<MyDataPage> {
                           text: TextConstant.fleetManagement,
                           icon: IconConstant.directionsCar,
                         ),
-                        Observer(
-                          builder: (context) {
-                            if (pessoaController.isLoading) {
-                              return const Center(
-                                child: CircularProgressIndicator(),
-                              );
-                            }
-
-                            if (pessoaController.isServerError) {
-                              return Padding(
-                                padding: const EdgeInsets.all(SizeToken.md),
-                                child: Center(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: BannerDefault(
-                                      image: ImageConstant.serverError,
-                                      text: TextConstant.serverError,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-                            final fleetPerson = pessoaController.fleetPerson;
-                            if (fleetPerson == null) {
-                              return Padding(
-                                padding: const EdgeInsets.all(SizeToken.md),
-                                child: Center(
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: BannerDefault(
-                                      image: ImageConstant.empty,
-                                      text: TextConstant.dataNotFound,
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }
-                            return Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              spacing: SizeToken.xs,
-                              children: [
-                                // Row(
-                                //   mainAxisAlignment:
-                                //       MainAxisAlignment.spaceBetween,
-                                //   spacing: SizeToken.sm,
-                                //   children: [
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(
-                                //             text:
-                                //                 "${TextConstant.fleetManager}:",
-                                //           ),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.gestorFrota
-                                //                 .toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(
-                                //             text: "${TextConstant.manager}:",
-                                //           ),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.gestor.toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
-                                // Row(
-                                //   mainAxisAlignment:
-                                //       MainAxisAlignment.spaceBetween,
-                                //   spacing: SizeToken.sm,
-                                //   children: [
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(
-                                //             text:
-                                //                 "${TextConstant.paymentSplit}:",
-                                //           ),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.splitPagamento
-                                //                 .toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(
-                                //             text: "${TextConstant.percentage}:",
-                                //           ),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.porcentagem
-                                //                 .toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
-
-                                // Row(
-                                //   mainAxisAlignment:
-                                //       MainAxisAlignment.spaceBetween,
-                                //   spacing: SizeToken.sm,
-                                //   children: [
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(
-                                //             text: "${TextConstant.type}:",
-                                //           ),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.splitTipo
-                                //                 .toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //     Expanded(
-                                //       child: Column(
-                                //         mainAxisAlignment:
-                                //             MainAxisAlignment.start,
-                                //         crossAxisAlignment:
-                                //             CrossAxisAlignment.start,
-                                //         children: [
-                                //           TextLabelL4Dark(text: "€ / %:"),
-                                //           TextBodyB1SemiDark(
-                                //             text: fleetPerson.splitValor
-                                //                 .toString(),
-                                //           ),
-                                //         ],
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
-
-                                // Column(
-                                //   mainAxisAlignment: MainAxisAlignment.start,
-                                //   crossAxisAlignment: CrossAxisAlignment.start,
-                                //   children: [
-                                //     TextLabelL4Dark(
-                                //       text: "${TextConstant.favored}:",
-                                //     ),
-                                //     TextBodyB1SemiDark(
-                                //       text: fleetPerson.splitFavorecido
-                                //           .toString(),
-                                //     ),
-                                //   ],
-                                // ),
-                              ],
-                            );
-                          },
-                        ),
                       ],
                     ),
                   ),
-
-                  // Padding(
-                  //   padding: const EdgeInsets.only(top: SizeToken.lg),
-                  //   child: ListAllCartaoFrotaWidget(),
-                  // ),
                   ListAllCartaoFrotaWidget(),
                 ],
               ),

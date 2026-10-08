@@ -103,6 +103,18 @@ mixin _$LocalUploadController on LocalUploadControllerBase, Store {
     );
   }
 
+  late final _$pickImageFromGalleryAsyncAction = AsyncAction(
+    'LocalUploadControllerBase.pickImageFromGallery',
+    context: context,
+  );
+
+  @override
+  Future<void> pickImageFromGallery() {
+    return _$pickImageFromGalleryAsyncAction.run(
+      () => super.pickImageFromGallery(),
+    );
+  }
+
   late final _$clearCacheAsyncAction = AsyncAction(
     'LocalUploadControllerBase.clearCache',
     context: context,

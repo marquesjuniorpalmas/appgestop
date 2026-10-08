@@ -5,6 +5,7 @@ import 'package:gestop/app/features/auth/presentation/pages/register_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/cartao_tvde_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/contract_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/declaracao_amigavel_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/distico_tvde_document_page.dart';
@@ -100,7 +101,7 @@ sealed class AppRoutes {
         builder: (context, state) => const DocumentStatusPage(),
       ),
       GoRoute(
-        path: '/document/tvde-card',
+        path: '/document/company-fleet',
         builder: (context, state) => const TvdeCardDocumentPage(),
       ),
       GoRoute(
@@ -114,6 +115,10 @@ sealed class AppRoutes {
       GoRoute(
         path: '/document/friendly-declaration',
         builder: (context, state) => const DeclaracaoAmigavelPage(),
+      ),
+      GoRoute(
+        path: '/document/tvde-card',
+        builder: (context, state) => const CartaoTvdePage(),
       ),
       GoRoute(
         path: '/shortly',

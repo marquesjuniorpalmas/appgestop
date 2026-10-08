@@ -19,6 +19,7 @@ final class IconConstant {
   static const String close = 'assets/icons/close.svg';
   static const String confirmationNumber =
       'assets/icons/confirmation_number.svg';
+  static const String contentCopy = 'assets/icons/content_copy.svg';
   static const String delete = 'assets/icons/delete.svg';
   static const String directionsCar = 'assets/icons/directions_car.svg';
   static const String directorySync = 'assets/icons/directory_sync.svg';
@@ -44,6 +45,7 @@ final class IconConstant {
   static const String idCardSolid = 'assets/icons/id_card_solid.svg';
   static const String info = 'assets/icons/info.svg';
   static const String localTaxi = 'assets/icons/local_taxi.svg';
+  static const String locationOnSolid = 'assets/icons/location_on_solid.svg';
   static const String lock = 'assets/icons/lock.svg';
   static const String logout = 'assets/icons/logout.svg';
   static const String mail = 'assets/icons/mail.svg';
@@ -65,6 +67,8 @@ final class IconConstant {
   static const String receiptLong = 'assets/icons/receipt_long.svg';
   static const String schedule = 'assets/icons/schedule.svg';
   static const String shieldLocked = 'assets/icons/shield_locked.svg';
+  static const String shieldLockedSolid =
+      'assets/icons/shield_locked_solid.svg';
   static const String sms = 'assets/icons/sms.svg';
   static const String stylusNote = 'assets/icons/stylus_note.svg';
   static const String success = 'assets/icons/success.svg';

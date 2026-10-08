@@ -23,6 +23,7 @@ class ContaRegisterForm extends StatelessWidget {
   final TextEditingController issuerTaxIdEC;
   final TextEditingController customerTaxIdEC;
   final TextEditingController documentTypeEC;
+  final TextEditingController observationEC;
 
   final Future<void> Function() clearForm;
 
@@ -36,8 +37,9 @@ class ContaRegisterForm extends StatelessWidget {
     required this.vatRateEC,
     required this.issuerTaxIdEC,
     required this.customerTaxIdEC,
-    required this.clearForm,
     required this.documentTypeEC,
+    required this.observationEC,
+    required this.clearForm,
   });
 
   final localUploadController = Injector.get<LocalUploadController>();
@@ -51,7 +53,6 @@ class ContaRegisterForm extends StatelessWidget {
       String formattedDate = '';
       if (param.invoiceDate != null && param.invoiceDate!.isNotEmpty) {
         try {
-
           DateTime parsedDate = DateTime.parse(param.invoiceDate!);
           formattedDate = DateFormat(
             'dd/MM/yyyy \'às\' HH:mm:ss',
@@ -96,14 +97,24 @@ class ContaRegisterForm extends StatelessWidget {
                       context: context,
                       builder: (context) => ModalSheet(
                         cancelText: TextConstant.openCamera,
+                        alternativeText: TextConstant.openLibrary,
                         continueText: TextConstant.openFiles,
                         iconBannerLeft: IconConstant.photoCamera,
+                        iconBannerCenter: IconConstant.photoLibrary,
                         iconBannerRigth: IconConstant.folder,
                         cancelOnTap: () async {
                           await clearForm();
                           await localUploadController.pickImageFromCamera(
                             isScanner: true,
                           );
+                          context.pop();
+                          if (localUploadController.fileName != null) {
+                            await autoReadWrite();
+                          }
+                        },
+                        alternativeOnTap: () async {
+                          await clearForm();
+                          await localUploadController.pickImageFromGallery();
                           context.pop();
                           if (localUploadController.fileName != null) {
                             await autoReadWrite();
@@ -190,7 +201,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.euroSymbol,
-
                     ),
                     InputForm(
                       labelText: TextConstant.ivaPorcent,
@@ -200,7 +210,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.percentDiscount,
-                  
                     ),
                     InputForm(
                       labelText: TextConstant.iva,
@@ -210,7 +219,6 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.euroSymbol,
-                    
                     ),
                     InputForm(
                       labelText: TextConstant.taxpayer,
@@ -229,6 +237,13 @@ class ContaRegisterForm extends StatelessWidget {
                       maxLines: 1,
                       enable: false,
                       prefixIcon: IconConstant.domain,
+                    ),
+                    InputForm(
+                      labelText: TextConstant.observationFieldTitle,
+                      hintText: TextConstant.observationFieldAccountDescription,
+                      controller: observationEC,
+                      textInputAction: TextInputAction.done,
+                      maxLines: 5,
                     ),
                   ],
                 );
