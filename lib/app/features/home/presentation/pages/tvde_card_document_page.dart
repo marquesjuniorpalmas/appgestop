@@ -118,9 +118,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                               ),
                             ),
                             title: CardItemIndividualWidget(
-                              title: TextConstant.iban,
-                              subtitle: TextConstant.accessAboutCompany(TextConstant.iban),
-                              leadingIcon: IconConstant.accountBalanceSolid,
+                              title: TextConstant.companyData,
+                              subtitle: TextConstant.accessDataCompany,
+                              leadingIcon: IconConstant.domain,
                               isTrailing: false,
                             ),
                             children: [
@@ -135,82 +135,204 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: SizeToken.md,
                                   children: [
-                                    Observer(
-                                      builder: (context) {
-                                        return InputCopy(
-                                          hintText: TextConstant.ibanCurrent,
-                                          sufixIcon: IconConstant.contentCopy,
-                                          sufixOnTap: () async {
-                                            await shareService.copyTextLink(
-                                              TextConstant.ibanCurrent,
-                                            );
-                                          },
-                                        );
-                                      },
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      spacing: SizeToken.xs,
+                                      children: [
+                                        TextLabelL4Dark(
+                                          text: TextConstant.companyName,
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Observer(
+                                              builder: (context) {
+                                                return InputCopy(
+                                                  hintText: TextConstant
+                                                      .companyNameCurrent,
+                                                  sufixIcon:
+                                                      IconConstant.contentCopy,
+                                                  sufixOnTap: () async {
+                                                    await shareService.copyTextLink(
+                                                      TextConstant
+                                                          .companyNameCurrent,
+                                                      TextConstant.successCopiedTitle(
+                                                        TextConstant
+                                                            .companyName,
+                                                      ),
+                                                      TextConstant.successCopiedMessage(
+                                                        TextConstant.companyName
+                                                            .toLowerCase(),
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: SizeToken.xxs,
+                                          ),
+                                          child: TextLabelL6SemiDark(
+                                            text: TextConstant
+                                                .clickFieldCompanyNameAbove,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(
-                                        left: SizeToken.xxs,
-                                      ),
-                                      child: TextLabelL6SemiDark(
-                                        text: TextConstant.clickFieldIbanAbove,
-                                      ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      spacing: SizeToken.xs,
+                                      children: [
+                                        TextLabelL4Dark(
+                                          text: TextConstant.iban,
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Observer(
+                                              builder: (context) {
+                                                return InputCopy(
+                                                  hintText:
+                                                      TextConstant.ibanCurrent,
+                                                  sufixIcon:
+                                                      IconConstant.contentCopy,
+                                                  sufixOnTap: () async {
+                                                    await shareService.copyTextLink(
+                                                      TextConstant.ibanCurrent,
+                                                      TextConstant.successCopiedTitle(
+                                                        TextConstant.iban,
+                                                      ),
+                                                      TextConstant.successCopiedMessage(
+                                                        TextConstant.iban,
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: SizeToken.xxs,
+                                          ),
+                                          child: TextLabelL6SemiDark(
+                                            text: TextConstant
+                                                .clickFieldIbanAbove,
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsetsGeometry.symmetric(
-                          horizontal: SizeToken.lg,
-                        ),
-                        child: Container(
-                          width: double.infinity,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(
-                                color: ColorToken.dark.withValues(alpha: 0.25),
-                                width: 0.3,
-                              ),
-                              left: BorderSide(
-                                color: ColorToken.dark.withValues(alpha: 0.25),
-                                width: 0.3,
-                              ),
-                              right: BorderSide(
-                                color: ColorToken.dark.withValues(alpha: 0.25),
-                                width: 0.3,
-                              ),
-                            ),
-                          ),
-                          child: ExpansionTile(
-                            shape: Border(),
-                            tilePadding: EdgeInsets.only(right: SizeToken.xs),
-                            title: CardItemIndividualWidget(
-                              title: TextConstant.household,
-                              subtitle: TextConstant.accessAboutCompany(TextConstant.household.toLowerCase(), isMale: false),
-                              leadingIcon: IconConstant.locationOnSolid,
-                              isTrailing: false,
-                            ),
-                            children: [
-                              const DividerDefault(thickness: 0.2, height: 1),
 
-                              Padding(
-                                padding: EdgeInsetsGeometry.only(
-                                  bottom: SizeToken.lg,
-                                  left: SizeToken.md,
-                                  right: SizeToken.md,
-                                  top: SizeToken.md,
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    TextBodyB1Dark(
-                                      text: TextConstant.addressApp,
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      spacing: SizeToken.xs,
+                                      children: [
+                                        TextLabelL4Dark(
+                                          text: TextConstant.companyTaxpayer,
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Observer(
+                                              builder: (context) {
+                                                return InputCopy(
+                                                  hintText: TextConstant
+                                                      .companyTaxpayerCurrent,
+                                                  sufixIcon:
+                                                      IconConstant.contentCopy,
+                                                  sufixOnTap: () async {
+                                                    await shareService.copyTextLink(
+                                                      TextConstant
+                                                          .companyTaxpayerCurrent,
+                                                      TextConstant.successCopiedTitle(
+                                                        TextConstant
+                                                            .companyTaxpayer,
+                                                      ),
+                                                      TextConstant.successCopiedMessage(
+                                                        TextConstant
+                                                            .companyTaxpayer
+                                                            .toLowerCase(),
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: SizeToken.xxs,
+                                          ),
+                                          child: TextLabelL6SemiDark(
+                                            text: TextConstant
+                                                .clickFieldCompanyTaxpayerAbove,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      spacing: SizeToken.xs,
+                                      children: [
+                                        TextLabelL4Dark(
+                                          text: TextConstant.household,
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Observer(
+                                              builder: (context) {
+                                                return InputCopy(
+                                                  maxLines: 5,
+                                                  hintText:
+                                                      TextConstant.addressApp,
+                                                  sufixIcon:
+                                                      IconConstant.contentCopy,
+                                                  sufixOnTap: () async {
+                                                    await shareService.copyTextLink(
+                                                      TextConstant.addressApp,
+                                                      TextConstant.successCopiedTitle(
+                                                        TextConstant.household,
+                                                        isMale: false,
+                                                      ),
+                                                      TextConstant.successCopiedMessage(
+                                                        TextConstant.household
+                                                            .toLowerCase(),
+                                                        isMale: false,
+                                                      ),
+                                                    );
+                                                  },
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            left: SizeToken.xxs,
+                                          ),
+                                          child: TextLabelL6SemiDark(
+                                            text: TextConstant
+                                                .clickFieldHouseholdAbove,
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
@@ -320,7 +442,10 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                             tilePadding: EdgeInsets.only(right: SizeToken.xs),
                             title: CardItemIndividualWidget(
                               title: TextConstant.slotTable,
-                              subtitle: TextConstant.accessAboutCompany(TextConstant.slotTable, isMale: false),
+                              subtitle: TextConstant.accessAboutCompany(
+                                TextConstant.slotTable,
+                                isMale: false,
+                              ),
                               leadingIcon: IconConstant.euroSymbol,
                               isTrailing: false,
                             ),
@@ -629,7 +754,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                             tilePadding: EdgeInsets.only(right: SizeToken.xs),
                             title: CardItemIndividualWidget(
                               title: TextConstant.aboutFleetCard,
-                              subtitle: TextConstant.accessInformationAbout(TextConstant.fleetCard),
+                              subtitle: TextConstant.accessInformationAbout(
+                                TextConstant.fleetCard,
+                              ),
                               leadingIcon: IconConstant.badgeSolid,
                               isTrailing: false,
                             ),
@@ -793,8 +920,8 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                               bottomRight: Radius.circular(SizeToken.sm),
                             ),
                             border: Border.all(
-                             color: ColorToken.dark.withValues(alpha: 0.25),
-                                width: 0.3,
+                              color: ColorToken.dark.withValues(alpha: 0.25),
+                              width: 0.3,
                             ),
                           ),
                           child: ExpansionTile(
@@ -813,7 +940,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                             ),
                             title: CardItemIndividualWidget(
                               title: TextConstant.aboutInsurance,
-                              subtitle: TextConstant.accessInformationAbout(TextConstant.insurance),
+                              subtitle: TextConstant.accessInformationAbout(
+                                TextConstant.insurance,
+                              ),
                               leadingIcon: IconConstant.shieldLockedSolid,
                               isTrailing: false,
                             ),

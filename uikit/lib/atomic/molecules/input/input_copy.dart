@@ -6,11 +6,13 @@ import '../../../uikit.dart';
 class InputCopy extends StatelessWidget {
   final String hintText;
   final String? sufixIcon;
+  final int? maxLines;
   final void Function()? sufixOnTap;
   const InputCopy({
     super.key,
     required this.hintText,
     this.sufixIcon,
+    this.maxLines,
     this.sufixOnTap,
   });
 
@@ -27,7 +29,7 @@ class InputCopy extends StatelessWidget {
           sufixIcon: sufixIcon,
           hintText: hintText,
           isTextActive: true,
-          
+          maxLines: maxLines ?? 1,
         ),
       ],
     );
