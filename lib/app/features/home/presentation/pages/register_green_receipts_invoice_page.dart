@@ -33,6 +33,7 @@ class _RegisterGreenReceiptsInvoicePageState
   final issuerTaxIdEC = TextEditingController();
   final customerTaxIdEC = TextEditingController();
   final documentTypeEC = TextEditingController();
+  final observationEC = TextEditingController();
 
   final contaController = Injector.get<ContaController>();
   final recibosEnviadosController = Injector.get<RecibosEnviadosController>();
@@ -53,6 +54,7 @@ class _RegisterGreenReceiptsInvoicePageState
     customerTaxIdEC.clear();
     contaController.clear();
     documentTypeEC.clear();
+    observationEC.clear();
     localUploadController.clearCache();
   }
 
@@ -125,6 +127,7 @@ class _RegisterGreenReceiptsInvoicePageState
                                     Observer(
                                       builder: (context) {
                                         return ContaRegisterForm(
+                                          observationEC: observationEC,
                                           documentTypeEC: documentTypeEC,
                                           formKey: formKey,
                                           invoiceDateEC: invoiceDateEC,
@@ -157,45 +160,64 @@ class _RegisterGreenReceiptsInvoicePageState
                                                   (contaController
                                                           .contaReadIaParam !=
                                                       null)) {
-                                                final data =
-                                                    RecibosEnviadosRegisterParam(
-                                                      documento:
-                                                          localUploadController
-                                                              .file!,
-                                                      valor: contaController
-                                                            .contaReadIaParam?.totalValue != null? double.parse(
-                                                        contaController
-                                                            .contaReadIaParam!.totalValue!,
-                                                      ): null,
-                                                      descricao: contaController
+                                                String? camposFaltantes;
+
+                                                if (observationEC
+                                                    .text
+                                                    .isNotEmpty) {
+                                                  camposFaltantes =
+                                                      "${contaController.contaReadIaParam?.camposNaoLidos} | OBSERVAÇÃO DO MOTORISTA: ${observationEC.text}";
+                                                } else {
+                                                  camposFaltantes =
+                                                      contaController
                                                           .contaReadIaParam
-                                                          ?.invoiceNumber,
-                                                      dateCreated:
+                                                          ?.camposNaoLidos;
+                                                }
+
+                                                final data = RecibosEnviadosRegisterParam(
+                                                  documento:
+                                                      localUploadController
+                                                          .file!,
+                                                  valor:
+                                                      contaController
+                                                              .contaReadIaParam
+                                                              ?.totalValue !=
+                                                          null
+                                                      ? double.parse(
                                                           contaController
+                                                              .contaReadIaParam!
+                                                              .totalValue!,
+                                                        )
+                                                      : null,
+                                                  descricao: contaController
+                                                      .contaReadIaParam
+                                                      ?.invoiceNumber,
+                                                  dateCreated: contaController
+                                                      .contaReadIaParam
+                                                      ?.invoiceDate,
+                                                  iva:
+                                                      contaController
                                                               .contaReadIaParam
-                                                              ?.invoiceDate,
-                                                      iva: contaController
-                                                              .contaReadIaParam
-                                                              ?.invoiceDate != null? double.parse(
-                                                        contaController
-                                                            .contaReadIaParam!
-                                                            .vatAmount!,
-                                                      ): null,
-                                                      tipo: contaController
-                                                          .contaReadIaParam
-                                                          ?.tipo,
-                                                      contribuinte:
+                                                              ?.invoiceDate !=
+                                                          null
+                                                      ? double.parse(
                                                           contaController
-                                                              .contaReadIaParam
-                                                              ?.issuerTaxId,
-                                                      qrcode: contaController
-                                                          .contaReadIaParam
-                                                          ?.qrcode,
-                                                      camposFaltantes:
-                                                          contaController
-                                                              .contaReadIaParam
-                                                              ?.camposNaoLidos,
-                                                    );
+                                                              .contaReadIaParam!
+                                                              .vatAmount!,
+                                                        )
+                                                      : null,
+                                                  tipo: contaController
+                                                      .contaReadIaParam
+                                                      ?.tipo,
+                                                  contribuinte: contaController
+                                                      .contaReadIaParam
+                                                      ?.issuerTaxId,
+                                                  qrcode: contaController
+                                                      .contaReadIaParam
+                                                      ?.qrcode,
+                                                  camposFaltantes:
+                                                      camposFaltantes,
+                                                );
 
                                                 try {
                                                   await recibosEnviadosController

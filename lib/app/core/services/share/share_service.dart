@@ -5,4 +5,5 @@ abstract interface class ShareService {
   Future<void> downloadPdf(Uint8List bytes, String fileName);
   Future<void> shareFileFromUrl(String url);
   Future<void> downloadFileFromUrl(String url);
+  Future<void> copyTextLink(String text);
 }

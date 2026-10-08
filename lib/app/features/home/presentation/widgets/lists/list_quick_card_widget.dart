@@ -48,9 +48,9 @@ class ListQuickCardWidget extends StatelessWidget {
         onTap: () => context.push('/document/register/green-receipts-invoice'),
       ),
       QuickShortcutsCardInfo(
-        label: TextConstant.tvdeCompanyCard,
-        icon: IconConstant.badge,
-        onTap: () => context.push('/document/tvde-card'),
+        label: TextConstant.companyFleetDocuments,
+        icon: IconConstant.domain,
+        onTap: () => context.push('/document/company-fleet'),
       ),
 
       QuickShortcutsCardPrimary(
