@@ -129,10 +129,16 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                           builder: (context) => ModalSheet(
                             cancelText: TextConstant.openCamera,
                             continueText: TextConstant.openFiles,
+                            alternativeText: TextConstant.openLibrary,
                             iconBannerLeft: IconConstant.photoCamera,
                             iconBannerRigth: IconConstant.folder,
+                            iconBannerCenter: IconConstant.photoLibrary,
                             cancelOnTap: () {
                               uploadController.pickImageFromCamera();
+                              context.pop();
+                            },
+                            alternativeOnTap: () {
+                              uploadController.pickImageFromGallery();
                               context.pop();
                             },
                             continueOnTap: () {
@@ -175,7 +181,6 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
               );
             },
           ),
-
           InputForm(
             labelText: TextConstant.observationFieldTitle,
             hintText: TextConstant.observationFieldDescription,

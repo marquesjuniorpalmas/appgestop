@@ -26,15 +26,15 @@ class ListTileQuickShortcutsCardStatus extends StatelessWidget {
         padding: const EdgeInsets.symmetric(
             horizontal: SizeToken.md, vertical: SizeToken.md),
         decoration: BoxDecoration(
-          color: ColorToken.light,
+          color: isSuccessful ? ColorToken.semiSuccess : ColorToken.semiDanger,
           borderRadius: BorderRadius.circular(SizeToken.md),
           border: Border.all(
-            color: ColorToken.dark.withValues(alpha: 0.15),
+            color: isSuccessful? ColorToken.success.withValues(alpha: 0.15):ColorToken.danger.withValues(alpha:0.15),
             width: 0.1,
           ),
           boxShadow: [
             BoxShadow(
-              color: ColorToken.dark.withValues(alpha: 0.1),
+              color: isSuccessful? ColorToken.success.withValues(alpha: 1): ColorToken.danger.withValues(alpha: 1),
               blurRadius: 0.5,
               spreadRadius: 0,
               offset: const Offset(0, 0),
@@ -44,24 +44,32 @@ class ListTileQuickShortcutsCardStatus extends StatelessWidget {
         child: ListTile(
           minVerticalPadding: 0,
           contentPadding: EdgeInsets.zero,
-          title: TextLabelL4Dark(text: title),
+          title: isSuccessful
+              ? TextLabelL4Success(text: title)
+              : TextLabelL4Danger(text: title),
           subtitle: Column(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TextBodyB2SemiDark(
-                text: subtitle,
-              ),
+              isSuccessful
+                  ? TextBodyB2Success(
+                      text: subtitle,
+                    )
+                  : TextBodyB2Danger(
+                      text: subtitle,
+                    ),
             ],
           ),
           leading: isSuccessful
               ? IconSuperLargeSuccess(
                   icon: leadingIcon,
                   isBackgroundColor: true,
+                  backgroundColor: ColorToken.success.withValues(alpha: 0.1),
                 )
               : IconSuperLargeDanger(
                   icon: leadingIcon,
                   isBackgroundColor: true,
+                  backgroundColor: ColorToken.danger.withValues(alpha: 0.1),
                 ),
         ),
       ),

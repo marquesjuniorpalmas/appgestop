@@ -89,11 +89,11 @@ class _InputDefaultState extends State<InputDefault> {
                 : [],
           ),
           child: TextFormField(
-            enabled: widget.enable,
+            enabled: true,
             focusNode: widget.focusNode,
             onTap: widget.onTap,
             obscureText: widget.obscureText,
-            readOnly: widget.onTap != null,
+            readOnly: !widget.enable || widget.onTap != null,
             keyboardType: widget.keyBoardType,
             maxLines: widget.maxLines,
             style: Style.b1(
@@ -203,7 +203,7 @@ class _InputDefaultState extends State<InputDefault> {
                     )
                   : Style.b2(color: ColorToken.danger),
               hintText: widget.hintText,
-              hintStyle: Style.b1(color: ColorToken.semiDark),
+              hintStyle: Style.b1(color: widget.isTextActive ? ColorToken.dark: ColorToken.semiDark),
             ),
             onChanged: widget.onChanged,
           ),

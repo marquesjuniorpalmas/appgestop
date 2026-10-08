@@ -1,8 +1,15 @@
 final class TextConstant {
   static String appName = 'Gestop';
+  static String ibanCurrent = 'PT50003300004570238391005';
+  static String addressApp =
+      'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
 
   static String openCamera = 'Abrir Câmera';
   static String openLibrary = 'Abrir Galeria';
+
+  static String accessTvdeCard = 'Acessar Cartão TVDE';
+
+  static String clickAccessTvdeCard = 'Acesse o cartão TVDE da empresa';
 
   static String registerAccount = 'Registrar Conta';
 
@@ -74,6 +81,9 @@ final class TextConstant {
   static String fillOutFormWithFileRead =
       'Envie uma foto/arquivo abaixo para ser lido.';
 
+  static String companyFleetDocumentsDescription =
+      'Consulte documentos e informações da empresa abaixo:';
+
   static String accessYourAccount = 'Acesse sua conta para continuar';
 
   static String inputYourEmailForgotPassword =
@@ -102,6 +112,9 @@ final class TextConstant {
   static String observationFieldTitle = 'Observação (opcional)';
   static String observationFieldDescription =
       'Ex: Documento um pouco apagado, pode tirar outra foto se necessário';
+
+  static String observationFieldAccountDescription =
+      'Ex: O campo número veio com valor errado. Seria este valor: FT ...';
 
   static String search = 'Pesquisar...';
 
@@ -297,6 +310,9 @@ final class TextConstant {
   static String dontHaveAccount = 'Não tem uma conta? ';
 
   static String clickHere = 'Clique aqui';
+  static String clickFieldIbanAbove =
+      'Clique no número do IBAN acima para copiá-lo';
+
   static String goBackRestuareAccess = 'E-mail incorreto? ';
   static String name = 'Nome';
   static String surname = 'Sobrenome';
@@ -321,7 +337,8 @@ final class TextConstant {
 
   static String signContract = 'Assinar o contrato';
 
-  static String noticeContractDeclarationInspection = "Atenção: Imprima e assine este documento para realizar a inspeção da viatura.\nLeve também o Cartão TVDE da empresa, disponível aqui no GESTOP.";
+  static String noticeContractDeclarationInspection =
+      "Atenção: Imprima e assine este documento para realizar a inspeção da viatura.\nLeve também o Cartão TVDE da empresa, disponível aqui no GESTOP.";
 
   static String amountDocs(int amount) =>
       amount == 1 ? "$amount documento" : "$amount documentos";
@@ -465,4 +482,122 @@ final class TextConstant {
   static String shortlyMessage =
       'Fique atento as nossas próximas atualizações ;)';
   static String enableNotifications = 'Ativar Notificações';
+
+  static String companyFleetDocuments = 'Documentos Empresa Frota';
+  static String copyIban = 'Copiar IBAN';
+  static String tvdeCard = 'Cartão TVDE';
+  static String household = 'Morada';
+  static String slotTable = 'Tabela de SLOT';
+  static String aboutInsurance = 'Sobre o seguro';
+  static String aboutFleetCard = 'Sobre o cartão frota';
+   static String fleetCard = 'cartão frota';
+   static String insurance = 'seguro';
+
+  static String accessInformationAbout(String value) =>
+      "Acesse informações sobre o $value";
+  static String accessAboutCompany(String value, {bool isMale = true}) =>
+      "Acesse ${isMale? 'o': 'a'} $value da empresa";
+
+  static String successIbanCopiedTitle = "IBAN Copiado!";
+  static String successIbanCopiedMessage = "IBAN copiado com sucesso!";
+
+  static String fleetCardOperationtTitle = "Como funciona o cartão frota?";
+  static String fleetCardOperationtDescription =
+      "O cartão frota permite ao motorista abastecer de forma prática e organizada, com controlo automático dos gastos.";
+
+  static String usagePeriodTitle = "Período de utilização";
+  static String usagePeriodDescription =
+      "O motorista utiliza o cartão normalmente durante a semana.\n\nTodos os consumos feitos entre segunda-feira às 00:00 até domingo às 23:59 são considerados no ciclo semanal.";
+
+  static String automaticDiscountTitle = "Desconto automático";
+  static String automaticDiscountDescription =
+      "O valor total gasto no cartão frota é descontado automaticamente no pagamento da segunda-feira seguinte.";
+  static String benefitsTitle = "Benefícios";
+
+  static String benefitsDescription =
+      "- Desconto entre 0,03€ e 0,11€ por litro (dependendo do posto/rede).\n- Aproveitamento do IVA feito automaticamente.\n- Não é necessário guardar faturas manualmente.";
+
+  static String controlTransparencyTitle = "Controlo e transparência";
+  static String controlTransparencyDescription =
+      "No extrato semanal é possível verificar:\n\n- Dia e hora do abastecimento.\n- Quantidade abastecida.\n- Valor gasto.";
+
+  static String cardSecurityTitle = "Segurança do cartão";
+  static String cardSecurityDescription =
+      "O cartão é pessoal e individual.\n\nApenas o motorista consegue utilizar, pois o uso é protegido por PIN.";
+
+  static String advantagesTitle = 'Vantagens';
+  static String advantagesDescription =
+      'O cartão frota transforma o combustível/energia em IVA dedutível, reduzindo o imposto final.\n\nQuanto mais o motorista utiliza o cartão frota, menos IVA paga.\n\nExemplo:\n- Ganhos de 500,00 € --> geram 30,00 € de IVA.\n- Gasto de 90,00 € com cartão frota --> gera 16,83 € de crédito de IVA.\n- Resultado: o motorista paga apenas 13,17 € de IVA.';
+
+  static String simpleExplanationSafe =
+      "Explicação simples para entender a diferença entre Seguro Contra Terceiros e Seguro Todos os Riscos";
+
+  static String thirdPartyLiabilyInsuranceTitle = "1. SEGURO CONTRA TERCEIROS";
+
+  static String thirdPartyLiabilyInsuranceDescriptionFirst =
+      "SE VOCÊ CAUSAR O ACIDENTE: o seguro paga o prejuízo do outro carro, mas NÃO paga o conserto do nosso carro.\n\nSe outro motorista bater no nosso carro e a culpa for dele, o seguro dele deverá pagar o prejuízo do nosso carro.\n\nOUTRAS COBERTURAS:\n\n- Assistência em viagem, conforme as condições da apólice.\n- Despesas de tratamento do condutor: até 1.500 €.\n- Despesas de tratamento dos ocupantes: até 1.000 €.\n- Morte ou invalidez permanente: até 10.000 €.\n\nATENÇÃO: não possui carro de substituição. Pneu furado não dá direito a reboque.\n\nVALOR E FORMA DE PAGAMENTO";
+
+  static String monthlyValue = "Valor mensal";
+
+  static String toBegin = "Para começar";
+
+  static String after = "Depois";
+
+  static String afterSafeDescribe(String value) =>
+      "$value € por semana, enquanto permanecer com o seguro";
+
+  static String thirdPartyLiabilyInsuranceDescriptionSecundary =
+      "CANCELAMENTO: o seguro pode ser cancelado a qualquer momento. Porém, os 7 dias seguintes à data do cancelamento não são reembolsáveis.";
+
+  static String allRisksInsuranceTitle =
+      "2. SEGURO TODOS OS RISCOS — DANOS PRÓPRIOS";
+
+  static String allRisksInsuranceDescription =
+      "A principal diferença: mesmo que você seja o culpado pelo acidente, este seguro pode também cobrir o conserto do nosso próprio carro, conforme as condições da apólice.\n\nPRINCIPAIS COBERTURAS";
+
+  static String quickSummary = "RESUMO RÁPIDO";
+
+  static String thirdParties = "TERCEIROS";
+
+  static String youCausedAccidentThirdParties =
+      "Você causou o acidente --> paga o outro carro, mas NÃO o nosso.";
+
+  static String allRisks = "TODOS OS RISCOS";
+
+  static String youCausedAccidentAllRisks =
+      "Você causou o acidente --> pode cobrir o outro e também o nosso carro.";
+
+  static String importantAllRiscks =
+      'IMPORTANTE: “Todos os riscos” não significa que tudo está coberto. Existem franquias, condições e exclusões previstas na apólice.';
+
+  static String coverage = "Cobertura";
+
+  static String franchiseCondition = "Condição / Franquia";
+
+  static String brokenGlass = "Quebra de vidros";
+
+  static String theftRobbery = "Furto ou roubo";
+
+  static String fireLightningExplosion = "Incêndio, raio ou explosão";
+
+  static String naturalPhenomena = "Fenómenos da natureza";
+
+  static String actsVandalism = "Atos de vandalismo";
+
+  static String impactCollisionRollover = "Choque, colisão e capotamento";
+
+  static String upToValue(String value) => "até $value €";
+
+  static String franchiseValue(String value) => "franquia $value%";
+
+  static String franchisePolicyConditionsValue(String value) =>
+      "franquia $value% — conforme as condições da apólice";
+
+  static String perWeekInsurance(String value) =>
+      "$value € por semana, enquanto permanecer com o seguro";
+
+  static String searchSlotValue =
+      "Consulte o valor do slot conforme o intervalo de faturação.";
+  static String billing = "Faturação (€)";
+  static String fromToValue(String from, String to) => "De $from a $to €";
 }

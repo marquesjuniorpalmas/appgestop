@@ -113,6 +113,31 @@ abstract class LocalUploadControllerBase with Store {
   }
 
   @action
+  Future<void> pickImageFromGallery() async {
+    final ImagePicker picker = ImagePicker();
+
+    final XFile? image = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+
+    if (image == null) return;
+
+    final File imageFile = File(image.path);
+    final int fileSizeBytes = await imageFile.length();
+    const int maxSizeFile = 10 * 1024 * 1024; 
+
+    if (fileSizeBytes > maxSizeFile) {
+      isSizeValid = false;
+      return;
+    }
+
+    isSizeValid = true;
+    file = imageFile;
+    isPdf = false;
+  }
+
+  @action
   void removeMedia() {
     file = null;
     isSizeValid = true;

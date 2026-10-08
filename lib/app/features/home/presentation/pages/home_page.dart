@@ -116,23 +116,38 @@ class _HomePageState extends State<HomePage> {
               actions: [
                 Observer(
                   builder: (context) {
+                    final pendingCount =
+                        tipoDocumetoController.generalDocumentType?.pending ??
+                        0;
+                    final notCheckedCount =
+                        notificacaoController.lengthNotChecked;
+
+                    final double rightPadding = pendingCount > 99
+                        ? SizeToken.md
+                        : (pendingCount > 9 ? SizeToken.xs : 0);
+
                     return Row(
+                      mainAxisSize: MainAxisSize.min,
                       spacing: SizeToken.sm,
                       children: [
                         IconButtonLargeDark(
-                          number: notificacaoController.lengthNotChecked,
+                          number: notCheckedCount,
                           onTap: () {
                             context.push('/notification');
                           },
-                          icon: notificacaoController.lengthNotChecked > 0
+                          icon: notCheckedCount > 0
                               ? IconConstant.notificationsActive
                               : IconConstant.notifications,
                         ),
-                        IconButtonLargeDark(
-                          onTap: () {
-                            context.push('/document');
-                          },
-                          icon: IconConstant.add,
+                        Padding(
+                          padding: EdgeInsets.only(right: rightPadding),
+                          child: IconButtonLargeDark(
+                            number: pendingCount,
+                            onTap: () {
+                              context.push('/document');
+                            },
+                            icon: IconConstant.add,
+                          ),
                         ),
                       ],
                     );

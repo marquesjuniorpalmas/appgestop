@@ -9,13 +9,16 @@ class ModalSheet extends StatelessWidget {
   final Widget? description;
   final String? iconCancel;
   final String? cancelText;
+  final String? alternativeText;
   final String? continueText;
   final String? iconBannerLeft;
+  final String? iconBannerCenter;
   final String? iconBannerRigth;
   final bool progressIsDark;
   final bool isLoading;
   final void Function()? continueOnTap;
   final void Function()? cancelOnTap;
+  final void Function()? alternativeOnTap;
 
   const ModalSheet({
     super.key,
@@ -24,13 +27,16 @@ class ModalSheet extends StatelessWidget {
     this.description,
     this.iconCancel,
     this.cancelText,
+    this.alternativeText,
     this.continueText,
     this.iconBannerLeft,
+    this.iconBannerCenter,
     this.iconBannerRigth,
     this.progressIsDark = false,
     this.isLoading = false,
     this.continueOnTap,
     this.cancelOnTap,
+    this.alternativeOnTap,
   });
 
   @override
@@ -73,8 +79,11 @@ class ModalSheet extends StatelessWidget {
                       child: description),
               ],
             ),
-            if (iconBannerLeft != null && iconBannerRigth != null)
+            if (iconBannerLeft != null &&
+                iconBannerCenter != null &&
+                iconBannerRigth != null)
               Row(
+                spacing: SizeToken.sm,
                 children: [
                   Expanded(
                     child: ButtonBanner(
@@ -83,8 +92,12 @@ class ModalSheet extends StatelessWidget {
                       onPressed: cancelOnTap,
                     ),
                   ),
-                  const SizedBox(
-                    width: SizeToken.md,
+                  Expanded(
+                    child: ButtonBanner(
+                      text: alternativeText.toString(),
+                      icon: iconBannerCenter.toString(),
+                      onPressed: alternativeOnTap,
+                    ),
                   ),
                   Expanded(
                     child: ButtonBanner(

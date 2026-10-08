@@ -7,12 +7,14 @@ class IconSuperLargeSuccess extends StatelessWidget {
   final String icon;
   final bool? isBackgroundColor;
   final double? padding;
+  final Color? backgroundColor;
   const IconSuperLargeSuccess({
     super.key,
     this.onTap,
     required this.icon,
     this.isBackgroundColor = false,
     this.padding,
+    this.backgroundColor,
   });
 
   @override
@@ -24,8 +26,9 @@ class IconSuperLargeSuccess extends StatelessWidget {
       height: 32,
       isBackgroundColor: isBackgroundColor,
       colorIcon: ColorToken.success,
-      backgroundColor:
-          isBackgroundColor == true ? ColorToken.semiSuccess : null,
+      backgroundColor: isBackgroundColor == true
+          ? backgroundColor ?? ColorToken.semiSuccess
+          : null,
     );
   }
 }

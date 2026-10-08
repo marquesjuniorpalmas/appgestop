@@ -100,6 +100,24 @@ class WellcomeWithMenuWidget extends StatelessWidget {
             );
           },
         ),
+
+        const Padding(
+          padding: EdgeInsets.only(top: SizeToken.lg, bottom: SizeToken.xs),
+          child: DividerDefault(),
+        ),
+        ContentDefault(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextButtonIconLargeInfo(
+                text: TextConstant.household,
+                icon: IconConstant.locationOnSolid,
+              ),
+              TextBodyB1Dark(text: TextConstant.addressApp),
+            ],
+          ),
+        ),
         SizedBox(height: 120),
       ],
     );

@@ -7,14 +7,16 @@ class TextButtonIconLargeInfo extends StatelessWidget {
   final String icon;
   final bool isRightIcon;
   final String? messageTootip;
+  final TextAlign? textAlign;
   final void Function()? onPressed;
   const TextButtonIconLargeInfo({
     super.key,
     required this.text,
     required this.icon,
     this.isRightIcon = false,
-    this.onPressed,
     this.messageTootip,
+    this.textAlign,
+    this.onPressed,
   });
 
   @override
@@ -25,7 +27,9 @@ class TextButtonIconLargeInfo extends StatelessWidget {
       style: ButtonStyle(
         padding: WidgetStateProperty.all(EdgeInsets.zero),
       ),
-      label: TextLabelL1Dark(text: text),
+      label: TextLabelL1Dark(
+        text: text,
+      ),
       icon: IconLargeInfo(
         icon: icon,
         isBackgroundColor: false,

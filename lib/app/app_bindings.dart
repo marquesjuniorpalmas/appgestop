@@ -304,7 +304,7 @@ class AppBindings extends ApplicationBindings {
     Bind.lazySingleton((i) => ContratoController(contratoViewmodel: i())),
 
     Bind.lazySingleton<ShareService>(
-      (i) => ShareServiceImpl(clientService: i()),
+      (i) => ShareServiceImpl(clientService: i(), resultMessageService: i()),
     ),
 
     Bind.lazySingleton((i) => CarroController(carroViewmodel: i())),

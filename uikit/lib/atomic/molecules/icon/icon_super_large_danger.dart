@@ -7,12 +7,14 @@ class IconSuperLargeDanger extends StatelessWidget {
   final String icon;
   final bool? isBackgroundColor;
   final double? padding;
+  final Color? backgroundColor;
   const IconSuperLargeDanger({
     super.key,
     this.onTap,
     required this.icon,
     this.isBackgroundColor = false,
     this.padding,
+    this.backgroundColor,
   });
 
   @override
@@ -24,8 +26,9 @@ class IconSuperLargeDanger extends StatelessWidget {
       height: 32,
       isBackgroundColor: isBackgroundColor,
       colorIcon: ColorToken.danger,
-      backgroundColor:
-          isBackgroundColor == true ? ColorToken.semiDanger : null,
+      backgroundColor: isBackgroundColor == true
+          ? backgroundColor ?? ColorToken.semiDanger
+          : null,
     );
   }
 }
