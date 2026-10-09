@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
-import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -101,13 +100,13 @@ class ShareServiceImpl implements ShareService {
   }
 
   @override
-  Future<void> copyTextLink(String text) async {
+  Future<void> copyTextLink(String text, String title, String message) async {
     await Clipboard.setData(ClipboardData(text: text));
     final result = await Clipboard.getData('text/plain');
     if (result != null) {
       resultMessageService.showMessageSuccess(
-        TextConstant.successIbanCopiedTitle,
-        TextConstant.successIbanCopiedMessage,
+        title,
+        message,
       );
     }
   }

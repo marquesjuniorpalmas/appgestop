@@ -1,8 +1,26 @@
 final class TextConstant {
   static String appName = 'Gestop';
+  static String companyName = 'Nome da Empresa';
+  static String companyTaxpayer = 'Nº de Contribuinte';
   static String ibanCurrent = 'PT50003300004570238391005';
+  static String companyNameCurrent = 'Prado e Francisco Lda';
+  static String companyTaxpayerCurrent = '517 422 999';
+  static String companyData = 'Dados da empresa';
+
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
+
+  static String clickFieldIbanAbove =
+      'Clique no número do IBAN acima para copiá-lo';
+
+  static String clickFieldCompanyNameAbove =
+      'Clique no nome empresarial acima para copiá-lo';
+
+  static String clickFieldCompanyTaxpayerAbove =
+      'Clique no número do contribuinte acima para copiá-lo';
+
+  static String clickFieldHouseholdAbove =
+      'Clique na morada acima para copiá-la';
 
   static String openCamera = 'Abrir Câmera';
   static String openLibrary = 'Abrir Galeria';
@@ -310,8 +328,6 @@ final class TextConstant {
   static String dontHaveAccount = 'Não tem uma conta? ';
 
   static String clickHere = 'Clique aqui';
-  static String clickFieldIbanAbove =
-      'Clique no número do IBAN acima para copiá-lo';
 
   static String goBackRestuareAccess = 'E-mail incorreto? ';
   static String name = 'Nome';
@@ -490,16 +506,20 @@ final class TextConstant {
   static String slotTable = 'Tabela de SLOT';
   static String aboutInsurance = 'Sobre o seguro';
   static String aboutFleetCard = 'Sobre o cartão frota';
-   static String fleetCard = 'cartão frota';
-   static String insurance = 'seguro';
+  static String fleetCard = 'cartão frota';
+  static String insurance = 'seguro';
 
+  static String accessDataCompany =
+      'Acesse o nome, o IBAN, o nº de contribuinte e a morada da empresa';
   static String accessInformationAbout(String value) =>
       "Acesse informações sobre o $value";
   static String accessAboutCompany(String value, {bool isMale = true}) =>
-      "Acesse ${isMale? 'o': 'a'} $value da empresa";
+      "Acesse ${isMale ? 'o' : 'a'} $value da empresa";
 
-  static String successIbanCopiedTitle = "IBAN Copiado!";
-  static String successIbanCopiedMessage = "IBAN copiado com sucesso!";
+  static String successCopiedTitle(String value, {bool isMale = true}) =>
+      "$value ${isMale ? 'Copiado' : 'Copiada'}!";
+  static String successCopiedMessage(String value, {bool isMale = true}) =>
+      "${isMale ? 'O' : 'A'} $value foi ${isMale ? 'copiado' : 'copiada'} com sucesso.";
 
   static String fleetCardOperationtTitle = "Como funciona o cartão frota?";
   static String fleetCardOperationtDescription =
