@@ -5,7 +5,7 @@ final class TextConstant {
   static String ibanCurrent = 'PT50003300004570238391005';
   static String companyNameCurrent = 'Prado e Francisco Lda';
   static String companyTaxpayerCurrent = '517 422 999';
-  static String companyData = 'Dados da empresa';
+  static String generalInformation = 'Informações Gerais';
 
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
@@ -93,8 +93,6 @@ final class TextConstant {
 
   static String fillOutFormWithFile =
       'Preencha as informações abaixo e envie a foto ou arquivo.';
-
-  static String generalInformation = "Informações Gerais";
 
   static String fillOutFormWithFileRead =
       'Envie uma foto/arquivo abaixo para ser lido.';
