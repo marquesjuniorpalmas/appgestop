@@ -118,7 +118,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                               ),
                             ),
                             title: CardItemIndividualWidget(
-                              title: TextConstant.companyData,
+                              title: TextConstant.generalInformation,
                               subtitle: TextConstant.accessDataCompany,
                               leadingIcon: IconConstant.domain,
                               isTrailing: false,
