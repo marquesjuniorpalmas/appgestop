@@ -31,7 +31,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
 
         final dav = _obterStatusEData(
           documentosEnviados: docsEnviados,
-          idsEsperados: [13],
+          idsEsperados: [13, 28],
         );
 
         final inspencao = _obterStatusEData(
@@ -105,7 +105,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                           context.push(
                             '/document/register/filter',
                             extra: {
-                              'expectedIds': [13],
+                              'expectedIds': [13, 28],
                               'insurance': false,
                             },
                           );
