@@ -38,7 +38,9 @@ class _NotificationPageState extends State<NotificationPage> {
       }
       await userController.syncPlayerIdByNotification();
       if (notificacaoController.notifications == null) {
-        await notificacaoController.listMe();
+        await notificacaoController.listMe(
+          page: notificacaoController.currentPage,
+        );
       }
     } else {
       final router = GoRouter.of(context);
@@ -105,7 +107,11 @@ class _NotificationPageState extends State<NotificationPage> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: SizeToken.lg),
-                    child: ListAllNotificationWidget(),
+                    child: Observer(
+                      builder: (context) {
+                        return ListAllNotificationWidget();
+                      }
+                    ),
                   ),
                   const SizedBox(height: SizeToken.md),
                 ],

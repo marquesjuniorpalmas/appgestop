@@ -7,6 +7,9 @@ final class TextConstant {
   static String companyTaxpayerCurrent = '517 422 999';
   static String generalInformation = 'Informações Gerais';
 
+    static String companyData = 'Dados da Empresa';
+
+
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
 
