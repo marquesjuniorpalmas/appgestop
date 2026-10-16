@@ -90,7 +90,7 @@ class _RegisterGreenReceiptsInvoicePageState
                                       children: [
                                         IconButtonLargeDark(
                                           onTap: () {
-                                            context.pop();
+                                            context.push('/home');
                                           },
                                           icon: IconConstant.arrowLeft,
                                         ),

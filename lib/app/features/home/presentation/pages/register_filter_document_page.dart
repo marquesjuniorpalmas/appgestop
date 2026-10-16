@@ -1,4 +1,4 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+// ignore_for_file: public_member_api_docs, sort_constructors_first, curly_braces_in_flow_control_structures
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -41,6 +41,7 @@ class _RegisterFilterDocumentPageState
   final formKey = GlobalKey<FormState>();
   final documentTypeEC = TextEditingController();
   final observationEC = TextEditingController();
+  final categoriaController = Injector.get<CategoriaTipoDocumentoController>();
 
   @override
   void initState() {
@@ -51,27 +52,12 @@ class _RegisterFilterDocumentPageState
 
   Future<void> init() async {
     await pessoaDocumentoController.listMeActived();
-
-    final enviados = pessoaDocumentoController.personDocumentsActived ?? [];
-    final pendentes = widget.expectedIds.where(
-      (id) => !enviados.any((doc) => doc.tipoDocumentosId == id),
-    );
-
-    if (pendentes.isEmpty) {
-      if (mounted) {
-        context.pop();
-      }
-      return;
-    }
-
-    final categoriaController =
-        Injector.get<CategoriaTipoDocumentoController>();
     await categoriaController.listAllActive();
 
-    if (categoriaController.categoryDocumentTypes != null &&
-        categoriaController.categoryDocumentTypes!.isNotEmpty) {
-      final List<TipoDocumentoEntity> todosTipos = [];
+    final enviados = pessoaDocumentoController.personDocumentsActived ?? [];
+    final List<TipoDocumentoEntity> todosTipos = [];
 
+    if (categoriaController.categoryDocumentTypes != null) {
       for (final cat in categoriaController.categoryDocumentTypes!) {
         final res = await tipoDocumentoController
             .tipoDocumentoViewmodel
@@ -83,13 +69,44 @@ class _RegisterFilterDocumentPageState
           todosTipos.addAll(lista);
         }
       }
+    }
 
-      tipoDocumentoController.tipoDocumentoViewmodel.documentTypes = todosTipos;
+    final tiposFiltradosParaSelect = todosTipos.where((tipo) {
+      if (!widget.expectedIds.contains(tipo.id)) {
+        return false;
+      }
+
+      final documentoEnviado = enviados
+          .where((doc) => doc.tipoDocumentosId == tipo.id)
+          .firstOrNull;
+
+      if (documentoEnviado == null) {
+        return true;
+      }
+
+      if (documentoEnviado.statusDocumento?.trim().toLowerCase() ==
+          'em análise') {
+        return false;
+      }
+
+      return true;
+    }).toList();
+
+    tipoDocumentoController.tipoDocumentoViewmodel.documentTypes =
+        tiposFiltradosParaSelect;
+
+    if (tiposFiltradosParaSelect.isNotEmpty &&
+        selectDocumentController.valueItem == null) {
+      final primeiroNome = tiposFiltradosParaSelect.first.nome;
+      if (primeiroNome.isNotEmpty) {
+        selectDocumentController.selectItem(primeiroNome);
+        documentTypeEC.text = primeiroNome;
+      }
     }
   }
 
   @override
-  void dispose() async{
+  void dispose() async {
     clearForm();
     documentTypeEC.dispose();
     observationEC.dispose();
@@ -125,7 +142,7 @@ class _RegisterFilterDocumentPageState
                         Row(
                           children: [
                             IconButtonLargeDark(
-                              onTap: () => context.pop(),
+                              onTap: () => context.push('/document'),
                               icon: IconConstant.arrowLeft,
                             ),
                             const SizedBox(width: SizeToken.sm),
@@ -163,7 +180,11 @@ class _RegisterFilterDocumentPageState
                                 isLoading: pessoaDocumentoController.isLoading,
                                 text: TextConstant.send,
                                 onPressed: () async {
+                                  if (pessoaDocumentoController.isLoading)
+                                    return;
+
                                   await localUploadController.clicked();
+
                                   if ((formKey.currentState?.validate() ??
                                           false) &&
                                       localUploadController.file != null) {
@@ -172,14 +193,16 @@ class _RegisterFilterDocumentPageState
                                       tipoDocumento: documentTypeEC.text,
                                       documento: localUploadController.file!,
                                     );
-                                    try {
-                                      await pessoaDocumentoController
-                                          .registerMe(data);
-                                    } finally {
-                                      if (!pessoaDocumentoController
-                                          .isLoading) {
-                                        clearForm();
-                                        if (mounted) context.pop();
+
+                                    await pessoaDocumentoController.registerMe(
+                                      data,
+                                    );
+
+                                    if (!pessoaDocumentoController
+                                        .isServerError) {
+                                      clearForm();
+                                      if (mounted) {
+                                        context.push('/document');
                                       }
                                     }
                                   }

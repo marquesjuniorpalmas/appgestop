@@ -67,7 +67,7 @@ class _ContratoDetailWidgetState extends State<ContratoDetailWidget> {
                       children: [
                         IconButtonLargeDark(
                           onTap: () {
-                            context.pop();
+                            context.push('/document/contract');
                           },
                           icon: IconConstant.arrowLeft,
                         ),

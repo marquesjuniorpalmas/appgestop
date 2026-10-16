@@ -46,7 +46,7 @@ class _ExtractPageState extends State<ExtractPage> {
                         return Row(
                           children: [
                             IconButtonLargeDark(
-                              onTap: () => context.go('/home'),
+                              onTap: () => context.push('/home'),
                               icon: IconConstant.arrowLeft,
                             ),
                             const SizedBox(width: SizeToken.sm),

@@ -55,9 +55,18 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                   .toList();
 
               final disponiveisParaEnvio = docsEsperados.where((docEsperado) {
-                return !enviados.any(
-                  (enviado) => enviado.tipoDocumentosId == docEsperado.id,
-                );
+                final documentoEnviado = enviados
+                    .where((doc) => doc.tipoDocumentosId == docEsperado.id)
+                    .firstOrNull;
+
+                if (documentoEnviado == null) {
+                  return true;
+                }
+
+                if (documentoEnviado.statusDocumento?.trim().toLowerCase() == 'em análise') {
+                  return false;
+                }
+                return true;
               }).toList();
 
               final itemsNomes = disponiveisParaEnvio
@@ -65,6 +74,17 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                   .whereType<String>()
                   .toSet()
                   .toList();
+
+              if (selectInputControllerDocumentType.valueItem == null &&
+                  itemsNomes.isNotEmpty) {
+                final primeiroItem = itemsNomes.first;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (selectInputControllerDocumentType.valueItem == null) {
+                    selectInputControllerDocumentType.selectItem(primeiroItem);
+                    documentTypeEC.text = primeiroItem;
+                  }
+                });
+              }
 
               final trimmedDocValue = selectInputControllerDocumentType
                   .valueItem
@@ -77,32 +97,28 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                   ? trimmedDocValue
                   : null;
 
-              return Observer(
-                builder: (context) {
-                  return SelectForm(
-                    isLoading: tipoDocumentoController.isLoading,
-                    prefixIcon: IconConstant.arrowDropDownCircle,
-                    labelText: TextConstant.documentType,
-                    errorShadow: false,
-                    value: currentValue,
-                    hintText: TextConstant.select,
-                    controller: documentTypeEC,
-                    textInputAction: TextInputAction.next,
-                    items: itemsNomes
-                        .map(
-                          (item) => DropdownMenuItem<String>(
-                            value: item,
-                            child: TextBodyB1Dark(text: item),
-                          ),
-                        )
-                        .toList(),
-                    validator: Validatorless.required(TextConstant.fieldError),
-                    onChanged: (value) {
-                      selectInputControllerDocumentType.selectItem(value);
-                      documentTypeEC.text = value ?? '';
-                    },
-                  );
-                }
+              return SelectForm(
+                isLoading: tipoDocumentoController.isLoading,
+                prefixIcon: IconConstant.arrowDropDownCircle,
+                labelText: TextConstant.documentType,
+                errorShadow: false,
+                value: currentValue,
+                hintText: TextConstant.select,
+                controller: documentTypeEC,
+                textInputAction: TextInputAction.next,
+                items: itemsNomes
+                    .map(
+                      (item) => DropdownMenuItem<String>(
+                        value: item,
+                        child: TextBodyB1Dark(text: item),
+                      ),
+                    )
+                    .toList(),
+                validator: Validatorless.required(TextConstant.fieldError),
+                onChanged: (value) {
+                  selectInputControllerDocumentType.selectItem(value);
+                  documentTypeEC.text = value ?? '';
+                },
               );
             },
           ),

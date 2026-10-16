@@ -104,10 +104,13 @@ class ShareServiceImpl implements ShareService {
     await Clipboard.setData(ClipboardData(text: text));
     final result = await Clipboard.getData('text/plain');
     if (result != null) {
-      resultMessageService.showMessageSuccess(
-        title,
-        message,
-      );
+      resultMessageService.showMessageSuccess(title, message);
     }
+  }
+
+  @override
+  Future<void> shareTextLink(String text) async {
+    final params = ShareParams(text: text);
+    await SharePlus.instance.share(params);
   }
 }
