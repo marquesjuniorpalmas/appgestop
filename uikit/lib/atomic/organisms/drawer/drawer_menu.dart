@@ -9,6 +9,7 @@ class DrawerMenu extends StatefulWidget {
   final void Function() secoundOnPressed;
   final void Function() thirdOnPressed;
   final void Function() fourthOnPressed;
+  final void Function() shareAppOnPressed;
   final void Function() privacyPolicyOnPressed;
   final void Function() deleteAccountOnPressed;
   final void Function() logoutOnPressed;
@@ -21,6 +22,7 @@ class DrawerMenu extends StatefulWidget {
   final String privacyPolicyText;
   final String deleteAccountText;
   final String logoutText;
+  final String shareText;
   final String firstIcon;
   final String secoundIcon;
   final String thirdIcon;
@@ -28,6 +30,7 @@ class DrawerMenu extends StatefulWidget {
   final String privacyPolicyIcon;
   final String deleteAccountIcon;
   final String logoutIcon;
+  final String shareIcon;
   final String logo;
   final bool isLoading;
   const DrawerMenu({
@@ -37,6 +40,7 @@ class DrawerMenu extends StatefulWidget {
     required this.secoundOnPressed,
     required this.thirdOnPressed,
     required this.fourthOnPressed,
+    required this.shareAppOnPressed,
     required this.privacyPolicyOnPressed,
     required this.deleteAccountOnPressed,
     required this.logoutOnPressed,
@@ -49,6 +53,7 @@ class DrawerMenu extends StatefulWidget {
     required this.privacyPolicyText,
     required this.deleteAccountText,
     required this.logoutText,
+    required this.shareText,
     required this.firstIcon,
     required this.secoundIcon,
     required this.thirdIcon,
@@ -56,6 +61,7 @@ class DrawerMenu extends StatefulWidget {
     required this.privacyPolicyIcon,
     required this.deleteAccountIcon,
     required this.logoutIcon,
+    required this.shareIcon,
     required this.logo,
     this.isLoading = false,
   });
@@ -185,6 +191,11 @@ class _DrawerMenuState extends State<DrawerMenu> {
                                 icon: widget.privacyPolicyIcon,
                                 onPressed: widget.privacyPolicyOnPressed,
                               ),
+                              MenuItem(
+                                text: widget.shareText,
+                                icon: widget.shareIcon,
+                                onPressed: widget.shareAppOnPressed,
+                              ),
                               const SizedBox(
                                 height: SizeToken.xs,
                               ),
@@ -201,10 +212,11 @@ class _DrawerMenuState extends State<DrawerMenu> {
                       ),
                     ],
                   ),
-                  if (hasScroll) const Padding(
-                    padding:  EdgeInsets.only(top: SizeToken.lg),
-                    child: DividerDefault(),
-                  ),
+                  if (hasScroll)
+                    const Padding(
+                      padding: EdgeInsets.only(top: SizeToken.lg),
+                      child: DividerDefault(),
+                    ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: SizeToken.lg),
                     child: MenuItem(

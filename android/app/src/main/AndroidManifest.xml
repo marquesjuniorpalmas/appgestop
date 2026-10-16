@@ -26,6 +26,20 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+
+            <!-- ========================================== -->
+            <!-- INÍCIO DA CONFIGURAÇÃO DE DEEP LINK (CUSTOM SCHEME) -->
+            <!-- ========================================== -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Permite interceptar URLs iniciadas com gestop:// -->
+                <data android:scheme="gestop" />
+            </intent-filter>
+            <!-- ========================================== -->
+            <!-- FIM DA CONFIGURAÇÃO DE DEEP LINK -->
+            <!-- ========================================== -->
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->

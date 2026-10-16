@@ -71,7 +71,7 @@ class _MyDataPageState extends State<MyDataPage> {
                                   children: [
                                     IconButtonLargeDark(
                                       onTap: () {
-                                        context.pop();
+                                        context.push('/home');
                                       },
                                       icon: IconConstant.arrowLeft,
                                     ),

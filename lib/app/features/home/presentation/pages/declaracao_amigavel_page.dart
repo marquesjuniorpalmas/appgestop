@@ -38,7 +38,7 @@ class DeclaracaoAmigavelPage extends StatelessWidget {
                     child: Row(
                       children: [
                         IconButtonLargeDark(
-                          onTap: () => context.pop(),
+                          onTap: () => context.push('/home'),
                           icon: IconConstant.arrowLeft,
                         ),
                         const SizedBox(width: SizeToken.sm),

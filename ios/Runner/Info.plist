@@ -24,6 +24,27 @@
 		<string>????</string>
 		<key>CFBundleVersion</key>
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
+
+		<!-- ========================================== -->
+        <!-- INÍCIO DA CONFIGURAÇÃO DE DEEP LINK (CUSTOM SCHEME) -->
+        <!-- ========================================== -->
+        <key>CFBundleURLTypes</key>
+        <array>
+            <dict>
+                <key>CFBundleTypeRole</key>
+                <string>Editor</string>
+                <key>CFBundleURLName</key>
+                <string>br.com.conceptsconsultoria.gestop</string>
+                <key>CFBundleURLSchemes</key>
+                <array>
+                    <string>gestop</string>
+                </array>
+            </dict>
+        </array>
+        <!-- ========================================== -->
+        <!-- FIM DA CONFIGURAÇÃO DE DEEP LINK -->
+        <!-- ========================================== -->
+
 		<!-- ADICIONE ABAIXO -->
 		<key>ITSAppUsesNonExemptEncryption</key>
 		<false/>

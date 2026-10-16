@@ -40,12 +40,14 @@ void main() {
             nome: 'CPF',
             ativo: true,
             enviado: true,
+            reenvio: false,
           ),
           const TipoDocumentoEntity(
             id: 2,
             nome: 'RG',
             ativo: true,
             enviado: true,
+            reenvio: true,
           ),
         ];
 
@@ -65,11 +67,13 @@ void main() {
         expect(viewmodel.documentTypes![0].nome, 'CPF');
         expect(viewmodel.documentTypes![0].ativo, true);
         expect(viewmodel.documentTypes![0].enviado, true);
+        expect(viewmodel.documentTypes![0].reenvio, false);
 
         expect(viewmodel.documentTypes![1].id, 2);
         expect(viewmodel.documentTypes![1].nome, 'RG');
         expect(viewmodel.documentTypes![1].ativo, true);
         expect(viewmodel.documentTypes![1].enviado, true);
+        expect(viewmodel.documentTypes![1].reenvio, true);
 
         verify(
           () => repositoryMock.listAllActiveByCategory(category),
@@ -221,6 +225,7 @@ void main() {
               nome: 'CPF',
               ativo: true,
               enviado: true,
+              reenvio: false,
             ),
           ];
           viewmodel.generalDocumentType = const TipoDocumentoGeralEntity(

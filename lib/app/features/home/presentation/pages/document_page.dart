@@ -58,7 +58,7 @@ class _DocumentPageState extends State<DocumentPage> {
                                   children: [
                                     IconButtonLargeDark(
                                       onTap: () {
-                                        context.pop();
+                                        context.push('/home');
                                       },
                                       icon: IconConstant.arrowLeft,
                                     ),
@@ -93,7 +93,7 @@ class _DocumentPageState extends State<DocumentPage> {
                         final expired = generalDoc?.expired ?? 0;
                         final sent = generalDoc?.sent ?? 0;
                         final pending = generalDoc?.pending ?? 0;
-                    
+
                         final percentCalculated =
                             generalDoc != null && generalDoc.sent > 0
                             ? (sent / total).clamp(0.0, 1.0)

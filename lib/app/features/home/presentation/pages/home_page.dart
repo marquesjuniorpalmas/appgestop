@@ -6,6 +6,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
+import 'package:gestop/app/core/services/share/share_service.dart';
 import 'package:gestop/app/core/services/upgrader_version/upgrader_version_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
@@ -33,6 +34,7 @@ class _HomePageState extends State<HomePage> {
   final userController = Injector.get<UserController>();
   final tipoDocumetoController = Injector.get<TipoDocumentoController>();
   final upgradeVersionService = Injector.get<UpgraderVersionService>();
+  final shareService = Injector.get<ShareService>();
 
   @override
   void initState() {
@@ -162,6 +164,11 @@ class _HomePageState extends State<HomePage> {
             return DrawerMenu(
               isLoading: userController.isLoading,
               menuOnPressed: () => context.pop(),
+              shareAppOnPressed: () async => await shareService.shareTextLink(
+                TextConstant.appDownloadsLinks,
+              ),
+              shareIcon: IconConstant.share,
+              shareText: TextConstant.shareApp,
               firstOnPressed: () => {context.go('/home'), context.pop()},
               secoundOnPressed: () {
                 context.push('/document');

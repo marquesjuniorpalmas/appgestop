@@ -6,4 +6,6 @@ abstract interface class ShareService {
   Future<void> shareFileFromUrl(String url);
   Future<void> downloadFileFromUrl(String url);
   Future<void> copyTextLink(String text, String title, String message);
+  Future<void> shareTextLink(String text);
 }
+

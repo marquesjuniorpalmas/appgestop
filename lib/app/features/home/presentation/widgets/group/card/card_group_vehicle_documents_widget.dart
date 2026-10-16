@@ -208,7 +208,8 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       leadingIcon: IconConstant.eyeglasses,
                       onTap: () {
                         if ((inspencao.status == DocumentStatusEnum.PENDENTE) ||
-                            (inspencao.status == DocumentStatusEnum.EXPIRADO)) {
+                            (inspencao.status == DocumentStatusEnum.EXPIRADO)||
+                            (inspencao.status == DocumentStatusEnum.VALIDADO)) {
                           context.push(
                             '/document/register/filter',
                             extra: {
