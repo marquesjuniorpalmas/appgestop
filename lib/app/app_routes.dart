@@ -20,11 +20,35 @@ import 'package:gestop/app/features/home/presentation/pages/register_filter_docu
 import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/shortly_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/tvde_card_document_page.dart';
+import 'package:gestop/app/features/home/presentation/widgets/details/extrato_detail_widget.dart';
 import 'package:go_router/go_router.dart';
 
 sealed class AppRoutes {
+  static String? initialDeepLinkRoute;
+
   static final GoRouter route = GoRouter(
     navigatorKey: NavigatorGlobal.navigatorKey,
+    redirect: (context, state) {
+      String location = state.uri.toString();
+
+      if (location.startsWith('gestop://')) {
+        location = location.replaceFirst('gestop://', '/');
+      }
+
+      if (location.length > 1 && location.endsWith('/')) {
+        location = location.substring(0, location.length - 1);
+      }
+
+      if (location != '/' && location != '/login' && location.isNotEmpty) {
+        initialDeepLinkRoute = location;
+      }
+
+      if (location != state.uri.toString()) {
+        return location;
+      }
+
+      return null;
+    },
     routes: [
       GoRoute(path: '/', builder: (context, state) => const SplashPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
@@ -91,6 +115,13 @@ sealed class AppRoutes {
       GoRoute(
         path: '/document/extract',
         builder: (context, state) => const ExtractPage(),
+      ),
+      GoRoute(
+        path: '/document/extract/detail/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+          return ExtratoDetailWidget(id: id);
+        },
       ),
       GoRoute(
         path: '/document/contract',

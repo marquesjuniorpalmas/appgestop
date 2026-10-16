@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
+import 'package:gestop/app/app_routes.dart';
 import 'package:gestop/app/core/controllers/auth/auth_controller.dart';
 import 'package:gestop/app/core/controllers/user/user_controller.dart';
 import 'package:gestop/app/core/services/local/local_storage_service.dart';
@@ -28,7 +29,7 @@ class _SplashPageState extends State<SplashPage> {
     init();
   }
 
-  Future<void> init() async {
+ Future<void> init() async {
     await authController.load();
 
     if (authController.isTokenValid) {
@@ -36,7 +37,13 @@ class _SplashPageState extends State<SplashPage> {
         await userController.details();
       }
       await userController.syncPlayerIdByNotification();
-      context.go('/home');
+      final String? targetRoute = AppRoutes.initialDeepLinkRoute;
+      AppRoutes.initialDeepLinkRoute = null;
+      if (targetRoute != null && targetRoute != '/') {
+        context.go(targetRoute);
+      } else {
+        context.go('/home');
+      }
     } else {
       context.go('/login');
     }

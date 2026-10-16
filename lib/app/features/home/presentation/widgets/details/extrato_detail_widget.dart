@@ -8,15 +8,14 @@ import 'package:gestop/app/core/services/share/share_service.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/domain/entities/extrato_acerto_entity.dart';
 import 'package:gestop/app/features/home/presentation/controller/acerto/extrato/extrato_acerto_controller.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pdfx/pdfx.dart';
 import 'package:uikit/uikit.dart';
 
 class ExtratoDetailWidget extends StatefulWidget {
-  final ExtratoAcertoEntity param;
-  const ExtratoDetailWidget({super.key, required this.param});
+  final int id;
+  const ExtratoDetailWidget({super.key, required this.id});
 
   @override
   State<ExtratoDetailWidget> createState() => _ExtratoDetailWidgetState();
@@ -30,7 +29,18 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
   @override
   void initState() {
     super.initState();
-    extratoAcertoController.getPdfByAcertoId(widget.param.id);
+    extratoAcertoController.getPdfByAcertoId(widget.id);
+  }
+
+  @override
+  void didUpdateWidget(covariant ExtratoDetailWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.id != widget.id || extratoAcertoController.pdfFile == null) {
+      pdfController?.dispose();
+      pdfController = null;
+      extratoAcertoController.cleanPDF();
+      extratoAcertoController.getPdfByAcertoId(widget.id);
+    }
   }
 
   @override
@@ -61,12 +71,12 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                       children: [
                         IconButtonLargeDark(
                           onTap: () {
-                            context.pop();
+                            context.push('/document/extract');
                           },
                           icon: IconConstant.arrowLeft,
                         ),
                         const SizedBox(width: SizeToken.sm),
-                        Expanded(child: TextHeadlineH2(text: '#${widget.param.id}')),
+                        Expanded(child: TextHeadlineH2(text: '#${widget.id}')),
                       ],
                     ),
                   ),
@@ -80,7 +90,7 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                           if (bytes != null && bytes.isNotEmpty) {
                             await shareService.downloadPdf(
                               bytes,
-                              'extrato_${widget.param.codigo}',
+                              'extrato_${widget.id}',
                             );
                           }
                         },
@@ -92,7 +102,7 @@ class _ExtratoDetailWidgetState extends State<ExtratoDetailWidget> {
                           if (bytes != null && bytes.isNotEmpty) {
                             await shareService.sharePdf(
                               bytes,
-                              'extrato_${widget.param.id}',
+                              'extrato_${widget.id}',
                             );
                           }
                         },

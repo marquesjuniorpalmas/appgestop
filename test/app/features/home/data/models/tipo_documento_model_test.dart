@@ -12,6 +12,7 @@ void main() {
             'nome': 'CPF',
             'ativo': true,
             'enviado': true,
+            'reenvio': false,
           };
 
           final result = TipoDocumentoModel.fromJson(json);
@@ -20,17 +21,19 @@ void main() {
           expect(result.nome, 'CPF');
           expect(result.ativo, true);
           expect(result.enviado, true);
+          expect(result.reenvio, false);
         },
       );
 
       test(
-        'deve criar TipoDocumentoModel com ativo false',
+        'deve criar TipoDocumentoModel com ativo e reenvio false',
         () {
           final json = {
             'id': 2,
             'nome': 'RG',
             'ativo': false,
             'enviado': false,
+            'reenvio': true,
           };
 
           final result = TipoDocumentoModel.fromJson(json);
@@ -39,6 +42,7 @@ void main() {
           expect(result.nome, 'RG');
           expect(result.ativo, false);
           expect(result.enviado, false);
+          expect(result.reenvio, true);
         },
       );
 
@@ -50,6 +54,7 @@ void main() {
             'nome': 'CPF',
             'ativo': true,
             'enviado': true,
+            'reenvio': false,
           };
 
           expect(
@@ -67,6 +72,7 @@ void main() {
             'nome': 123,
             'ativo': true,
             'enviado': true,
+            'reenvio': false,
           };
 
           expect(
@@ -84,6 +90,7 @@ void main() {
             'nome': 'CPF',
             'ativo': 'true',
             'enviado': true,
+            'reenvio': false,
           };
 
           expect(
@@ -101,6 +108,25 @@ void main() {
             'nome': 'CPF',
             'ativo': 1,
             'enviado': true,
+            'reenvio': false,
+          };
+
+          expect(
+            () => TipoDocumentoModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando reenvio for String',
+        () {
+          final json = {
+            'id': 1,
+            'nome': 'CPF',
+            'ativo': true,
+            'enviado': true,
+            'reenvio': 'false',
           };
 
           expect(
@@ -120,6 +146,7 @@ void main() {
             nome: 'CPF',
             ativo: true,
             enviado: true,
+            reenvio: false,
           );
 
           final result = model.toJson();
@@ -131,19 +158,21 @@ void main() {
               'nome': 'CPF',
               'ativo': true,
               'enviado': true,
+              'reenvio': false,
             },
           );
         },
       );
 
       test(
-        'deve converter TipoDocumentoModel com ativo false',
+        'deve converter TipoDocumentoModel com reenvio true',
         () {
           const model = TipoDocumentoModel(
             id: 2,
             nome: 'RG',
             ativo: false,
             enviado: false,
+            reenvio: true,
           );
 
           final result = model.toJson();
@@ -155,6 +184,7 @@ void main() {
               'nome': 'RG',
               'ativo': false,
               'enviado': false,
+              'reenvio': true,
             },
           );
         },

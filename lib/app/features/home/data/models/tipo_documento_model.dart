@@ -6,6 +6,7 @@ class TipoDocumentoModel extends TipoDocumentoEntity {
     required super.nome,
     required super.ativo,
     required super.enviado,
+    required super.reenvio,
   });
   factory TipoDocumentoModel.fromJson(Map<String, dynamic> json) {
     return TipoDocumentoModel(
@@ -13,10 +14,17 @@ class TipoDocumentoModel extends TipoDocumentoEntity {
       nome: json['nome'] as String,
       ativo: json['ativo'] as bool,
       enviado: json['enviado'] as bool,
+      reenvio: json['reenvio'] as bool,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return <String, dynamic>{'id': id, 'nome': nome, 'ativo': ativo, 'enviado': enviado};
+    return <String, dynamic>{
+      'id': id,
+      'nome': nome,
+      'ativo': ativo,
+      'enviado': enviado,
+      'reenvio': reenvio,
+    };
   }
 }

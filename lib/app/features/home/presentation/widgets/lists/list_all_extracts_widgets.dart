@@ -56,7 +56,7 @@ class ListAllExtractsWidgets extends StatelessWidget {
                         onTap: () => Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => ExtratoDetailWidget(param: item),
+                            builder: (context) => ExtratoDetailWidget(id: item.id),
                           ),
                         ),
                         child: ContentDefault(

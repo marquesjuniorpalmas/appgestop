@@ -46,7 +46,7 @@ class _ContractPageState extends State<ContractPage> {
                         return Row(
                           children: [
                             IconButtonLargeDark(
-                              onTap: () => context.go('/home'),
+                              onTap: () => context.push('/home'),
                               icon: IconConstant.arrowLeft,
                             ),
                             const SizedBox(width: SizeToken.sm),

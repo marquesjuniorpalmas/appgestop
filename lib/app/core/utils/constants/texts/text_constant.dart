@@ -7,8 +7,12 @@ final class TextConstant {
   static String companyTaxpayerCurrent = '517 422 999';
   static String generalInformation = 'Informações Gerais';
 
-    static String companyData = 'Dados da Empresa';
+  static String appDownloadsLinks =
+      'Baixe o Gestop pelos links abaixo:\n\nPlay Store (Android): https://play.google.com/store/apps/details?id=br.com.conceptsconsultoria.gestop\n\nApple Store (iOS): https://apps.apple.com/pt/app/gestop/id6790575233';
 
+  static String shareApp = 'Compartilhar app';
+
+  static String companyData = 'Dados da Empresa';
 
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
@@ -457,6 +461,7 @@ final class TextConstant {
   static String greenCard = "Carta Verde";
   static String accidentReporting = "Participação de Acidentes";
   static String contracts = "Contratos";
+  static String contract = "Contrato";
   static String friendlyDeclaration = "Declaração Amigável";
   static String shipmentsReceiptsInvoices = "Envio de Recibos Verdes e Faturas";
   static String statusSendDocuments = "Status e Envio de Documentos";

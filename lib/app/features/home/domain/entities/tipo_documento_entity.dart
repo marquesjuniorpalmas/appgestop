@@ -6,13 +6,15 @@ class TipoDocumentoEntity extends Equatable {
   final String nome;
   final bool ativo;
   final bool enviado;
+  final bool reenvio;
   const TipoDocumentoEntity({
     required this.id,
     required this.nome,
     required this.ativo,
     required this.enviado,
+    required this.reenvio,
   });
 
   @override
-  List<Object?> get props => [id, nome, ativo, enviado];
+  List<Object?> get props => [id, nome, ativo, enviado, reenvio];
 }

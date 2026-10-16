@@ -41,17 +41,25 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                           child: Row(
                             children: [
                               IconButtonLargeDark(
-                                onTap: () => context.pop(),
+                                onTap: () => context.push('/home'),
                                 icon: IconConstant.arrowLeft,
                               ),
                               const SizedBox(width: SizeToken.sm),
                               Expanded(
                                 child: TextHeadlineH2(
-                                  text: TextConstant.companyFleetDocuments,
+                                  text: TextConstant.companyData,
                                 ),
                               ),
                             ],
                           ),
+                        ),
+                        IconButtonLargeDark(
+                          onTap: () async {
+                            await shareService.shareTextLink(
+                              TextConstant.appDownloadsLinks,
+                            );
+                          },
+                          icon: IconConstant.share,
                         ),
                       ],
                     ),
