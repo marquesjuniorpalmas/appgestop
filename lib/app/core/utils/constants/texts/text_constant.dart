@@ -434,7 +434,8 @@ final class TextConstant {
   static String deleteMyAccountDescription =
       'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
 
-  static String idCard = "Cartão de Identifição";
+  static String onlyHasDav = "Apenas se tiver DAV";
+  static String citizenCard = "Cartão Cidadão";
   static String driverLicense = "Carta de Condução";
   static String tvdeCertificate = "Certificado TVDE";
   static String criminalRecord = "Registo Criminal";
