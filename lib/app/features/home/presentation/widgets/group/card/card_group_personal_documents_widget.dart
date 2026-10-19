@@ -106,7 +106,7 @@ class CardGroupPersonalDocumentsWidget extends StatelessWidget {
                         topRight: Radius.circular(SizeToken.sm),
                       ),
                       documentStatusEnum: cartaoCidadao.status,
-                      title: TextConstant.idCard,
+                      title: TextConstant.citizenCard,
                       subtitle: cartaoCidadao.dataEnviado ?? '...',
                       leadingIcon: IconConstant.badgeSolid,
                       onTap: () {

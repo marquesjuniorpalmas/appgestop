@@ -76,7 +76,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       icon: IconConstant.directionsCar,
                     ),
                   ),
-                  LabelTextPrimary(text: TextConstant.countDocuments(9)),
+                  LabelTextPrimary(text: TextConstant.countDocuments(11)),
                 ],
               ),
               Container(
@@ -137,6 +137,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
 
                     const DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
+                      replacePendingSubtitleText: TextConstant.onlyHasDav,
                       documentStatusEnum: declarcaoCirculacaoKm.status,
                       title: TextConstant.declarationMovement,
                       subtitle: declarcaoCirculacaoKm.dataEnviado ?? '...',
