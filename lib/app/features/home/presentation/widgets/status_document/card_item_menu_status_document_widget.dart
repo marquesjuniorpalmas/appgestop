@@ -11,6 +11,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
   final String title;
   final String subtitle;
   final String leadingIcon;
+  final String? replacePendingSubtitleText;
   final Function()? onTap;
   final BorderRadius? borderRadiusOnTap;
   const CardItemMenuStatusDocumentWidget({
@@ -19,6 +20,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.leadingIcon,
+    this.replacePendingSubtitleText,
     this.onTap,
     this.borderRadiusOnTap,
   });
@@ -92,7 +94,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
             child: CardItemMenuDanger(
               isPeding: true,
               title: title,
-              subtitle: TextConstant.notYetSend,
+              subtitle: replacePendingSubtitleText ?? TextConstant.notYetSend,
               leadingIcon: leadingIcon,
               trailingIcon: IconConstant.arrowForwardIos,
               status: LabelIcon(
