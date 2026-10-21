@@ -51,6 +51,7 @@ final class IconConstant {
   static const String mail = 'assets/icons/mail.svg';
   static const String menu = 'assets/icons/menu.svg';
   static const String mop = 'assets/icons/mop.svg';
+  static const String moreVert = 'assets/icons/more_vert.svg';
   static const String notifications = 'assets/icons/notifications.svg';
   static const String notificationsActive =
       'assets/icons/notifications_active.svg';

@@ -457,6 +457,9 @@ final class TextConstant {
   static String missingDocument = "Documento em falta";
   static String needsUpdating = "Necessita de atualização";
 
+
+  static String sendPhotoExtra = "Enviar foto extra";
+
   static String extracts = "Extratos";
   static String myData = "Meus Dados";
   static String greenCard = "Carta Verde";

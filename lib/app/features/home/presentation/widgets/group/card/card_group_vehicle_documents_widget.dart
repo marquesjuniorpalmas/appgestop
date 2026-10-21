@@ -6,6 +6,7 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
 import 'package:gestop/app/features/home/domain/enums/document_status_enum.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/widgets/popup/menu/popup_menu_item_extra_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/status_document/card_item_menu_status_document_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -180,6 +181,21 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
 
                     const DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
+                      trailing: PopupMenuItemExtraWidget(
+                        menuIcon: IconMediumSemiDark(
+                          icon: IconConstant.moreVert,
+                          padding: 0,
+                        ),
+                        firstLabel: TextConstant.sendPhotoExtra,
+                        firstIcon: IconConstant.photoCamera,
+                        firtOnTap: () => context.push(
+                            '/document/register/filter',
+                            extra: {
+                              'expectedIds': [29],
+                              'insurance': true,
+                            },
+                        ),
+                      ),
                       documentStatusEnum: seguro.status,
                       title: TextConstant.vehiclePhotos,
                       subtitle: seguro.dataEnviado ?? '...',
@@ -209,7 +225,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       leadingIcon: IconConstant.eyeglasses,
                       onTap: () {
                         if ((inspencao.status == DocumentStatusEnum.PENDENTE) ||
-                            (inspencao.status == DocumentStatusEnum.EXPIRADO)||
+                            (inspencao.status == DocumentStatusEnum.EXPIRADO) ||
                             (inspencao.status == DocumentStatusEnum.VALIDADO)) {
                           context.push(
                             '/document/register/filter',
