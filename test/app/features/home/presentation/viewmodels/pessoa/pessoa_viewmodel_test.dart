@@ -161,7 +161,6 @@ void main() {
           expect(viewmodel.fleetPerson, equals(fleetPerson));
 
           verify(() => repositoryMock.showGestaoFrota()).called(1);
-          // showGestaoFrota não exibe mensagem de erro na UI pelo código atual
           verifyNever(() => messageMock.showMessageError(any()));
         },
       );
@@ -182,6 +181,61 @@ void main() {
           expect(viewmodel.fleetPerson, isNull);
 
           verifyNever(() => messageMock.showMessageError(any()));
+        },
+      );
+    });
+
+    group('updatePersonType', () {
+      test(
+        'deve atualizar o tipo de pessoa com sucesso',
+        () async {
+          when(
+            () => repositoryMock.updatePersonType(any()),
+          ).thenAnswer(
+            (_) async => const Success(unit),
+          );
+
+          await viewmodel.updatePersonType(1);
+
+          expect(viewmodel.serverError, false);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => repositoryMock.updatePersonType(1),
+          ).called(1);
+
+          verifyNever(
+            () => messageMock.showMessageError(any()),
+          );
+        },
+      );
+
+      test(
+        'deve exibir erro quando updatePersonType falhar',
+        () async {
+          when(
+            () => repositoryMock.updatePersonType(any()),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: TextConstant.errorUpdatePersonTypeMessage,
+                statusCode: 422,
+              ),
+            ),
+          );
+
+          when(() => messageMock.showMessageError(any())).thenReturn(null);
+
+          await viewmodel.updatePersonType(1);
+
+          expect(viewmodel.serverError, true);
+          expect(viewmodel.isLoading, false);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.errorUpdatePersonTypeMessage,
+            ),
+          ).called(1);
         },
       );
     });

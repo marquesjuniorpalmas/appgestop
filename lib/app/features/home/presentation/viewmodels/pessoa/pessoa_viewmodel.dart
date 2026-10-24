@@ -91,6 +91,27 @@ abstract class PessoaViewmodelBase with Store {
   }
 
   @action
+  Future<void> updatePersonType(int param) async {
+    isLoading = true;
+
+    final result = await pessoaRepository.updatePersonType(param);
+
+    result.fold(
+      (success) {
+        serverError = false;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
   clean() {
     person = null;
     fleetPerson = null;

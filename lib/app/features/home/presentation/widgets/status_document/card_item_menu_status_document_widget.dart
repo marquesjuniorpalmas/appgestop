@@ -59,7 +59,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
               title: title,
               subtitle: TextConstant.sendAt(subtitle),
               leadingIcon: leadingIcon,
-              trailingIcon: IconConstant.moreVert,
+              trailingIcon: IconConstant.arrowForwardIos,
               status: LabelIcon(
                 backgroundColor: ColorToken.semiWarning,
                 icon: IconLargeWarning(icon: IconConstant.schedule, padding: 0),
@@ -78,7 +78,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
               title: title,
               subtitle: TextConstant.sendAt(subtitle),
               leadingIcon: leadingIcon,
-              trailingIcon: IconConstant.moreVert,
+              trailingIcon: IconConstant.arrowForwardIos,
               status: LabelIcon(
                 backgroundColor: ColorToken.semiPrimary,
                 icon: IconLargePrimary(

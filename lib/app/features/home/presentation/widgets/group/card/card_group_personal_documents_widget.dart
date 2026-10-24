@@ -6,6 +6,7 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
 import 'package:gestop/app/features/home/domain/enums/document_status_enum.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/widgets/popup/menu/popup_menu_item_extra_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/status_document/card_item_menu_status_document_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -168,6 +169,24 @@ class CardGroupPersonalDocumentsWidget extends StatelessWidget {
                     ),
                     const DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
+                      trailing:
+                          certidaoCriminal.status == DocumentStatusEnum.VALIDADO
+                          ? PopupMenuItemExtraWidget(
+                              menuIcon: IconMediumSemiDark(
+                                icon: IconConstant.moreVert,
+                                padding: 0,
+                              ),
+                              firstLabel: TextConstant.resendDoc,
+                              firstIcon: IconConstant.docs,
+                              firtOnTap: () => context.push(
+                                '/document/register/filter',
+                                extra: {
+                                  'expectedIds': [11],
+                                  'insurance': true,
+                                },
+                              ),
+                            )
+                          : null,
                       documentStatusEnum: certidaoCriminal.status,
                       title: TextConstant.criminalRecord,
                       subtitle: certidaoCriminal.dataEnviado ?? '...',
@@ -176,8 +195,7 @@ class CardGroupPersonalDocumentsWidget extends StatelessWidget {
                         if ((certidaoCriminal.status ==
                                 DocumentStatusEnum.PENDENTE) ||
                             (certidaoCriminal.status ==
-                                DocumentStatusEnum.EXPIRADO) ||
-                            (certidaoCriminal.status == DocumentStatusEnum.VALIDADO)) {
+                                DocumentStatusEnum.EXPIRADO)) {
                           context.push(
                             '/document/register/filter',
                             extra: {

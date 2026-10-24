@@ -189,11 +189,11 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                         firstLabel: TextConstant.sendPhotoExtra,
                         firstIcon: IconConstant.photoCamera,
                         firtOnTap: () => context.push(
-                            '/document/register/filter',
-                            extra: {
-                              'expectedIds': [29],
-                              'insurance': true,
-                            },
+                          '/document/register/filter',
+                          extra: {
+                            'expectedIds': [29],
+                            'insurance': true,
+                          },
                         ),
                       ),
                       documentStatusEnum: seguro.status,
@@ -215,6 +215,23 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                     ),
                     DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
+                      trailing: inspencao.status == DocumentStatusEnum.VALIDADO
+                          ? PopupMenuItemExtraWidget(
+                              menuIcon: IconMediumSemiDark(
+                                icon: IconConstant.moreVert,
+                                padding: 0,
+                              ),
+                              firstLabel: TextConstant.resendDoc,
+                              firstIcon: IconConstant.docs,
+                              firtOnTap: () => context.push(
+                                '/document/register/filter',
+                                extra: {
+                                  'expectedIds': [22],
+                                  'insurance': true,
+                                },
+                              ),
+                            )
+                          : null,
                       borderRadiusOnTap: BorderRadius.only(
                         bottomLeft: Radius.circular(SizeToken.sm),
                         bottomRight: Radius.circular(SizeToken.sm),
@@ -225,8 +242,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       leadingIcon: IconConstant.eyeglasses,
                       onTap: () {
                         if ((inspencao.status == DocumentStatusEnum.PENDENTE) ||
-                            (inspencao.status == DocumentStatusEnum.EXPIRADO) ||
-                            (inspencao.status == DocumentStatusEnum.VALIDADO)) {
+                            (inspencao.status == DocumentStatusEnum.EXPIRADO)) {
                           context.push(
                             '/document/register/filter',
                             extra: {

@@ -11,6 +11,7 @@ void main() {
       'under_review': 1,
       'expired': 1,
       'pending': 1,
+      'person_type': 1, 
     };
 
     const tTipoDocumentoGeralModel = TipoDocumentoGeralModel(
@@ -20,6 +21,7 @@ void main() {
       underReview: 1,
       expired: 1,
       pending: 1,
+      personType: 1, 
     );
 
     test('deve ser uma subclasse de TipoDocumentoGeralEntity', () {
@@ -39,6 +41,7 @@ void main() {
           expect(result.underReview, 1);
           expect(result.expired, 1);
           expect(result.pending, 1);
+          expect(result.personType, 1); 
         },
       );
 
@@ -46,12 +49,13 @@ void main() {
         'deve lançar TypeError quando o campo total for String',
         () {
           final json = {
-            'total': '10', // Esperado int
+            'total': '10', 
             'sent': 4,
             'validated': 3,
             'under_review': 1,
             'expired': 1,
             'pending': 1,
+            'person_type': 1,
           };
 
           expect(
@@ -68,9 +72,30 @@ void main() {
             'total': 10,
             'sent': 4,
             'validated': 3,
-            'under_review': '1', // Esperado int
+            'under_review': '1',
             'expired': 1,
             'pending': 1,
+            'person_type': 1,
+          };
+
+          expect(
+            () => TipoDocumentoGeralModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando o campo person_type for String',
+        () {
+          final json = {
+            'total': 10,
+            'sent': 4,
+            'validated': 3,
+            'under_review': 1,
+            'expired': 1,
+            'pending': 1,
+            'person_type': '1', 
           };
 
           expect(
@@ -106,6 +131,7 @@ void main() {
               'under_review',
               'expired',
               'pending',
+              'person_type',
             ]),
           );
         },

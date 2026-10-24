@@ -5,4 +5,5 @@ abstract interface class PessoaRepository {
   AsyncResult<PessoaEntity> showTvdeCard();
   AsyncResult<PessoaEntity> showGeneralInformation();
   AsyncResult<PessoaEntity> showGestaoFrota();
+  AsyncResult<Unit> updatePersonType(int param);
 }
