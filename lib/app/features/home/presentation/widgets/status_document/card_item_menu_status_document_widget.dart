@@ -90,6 +90,28 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
             ),
           ),
         );
+      case DocumentStatusEnum.OUTRO:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuNeutral(
+              title: title,
+              subtitle: subtitle,
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.neutral,
+                icon: IconLargeDark(
+                  icon: IconConstant.model,
+                  padding: 0,
+                ),
+              ),
+              trailing: trailing,
+            ),
+          ),
+        );
       default:
         return InkWell(
           borderRadius: borderRadiusOnTap,

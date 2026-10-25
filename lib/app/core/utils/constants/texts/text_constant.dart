@@ -467,9 +467,13 @@ final class TextConstant {
   static String validDocument = "Documento válido";
   static String documentUnderReview = "Documento em análise";
   static String missingDocument = "Documento em falta";
-  static String needsUpdating = "Necessita de atualização";
+  static String needsUpdating = "Atualização Necessária";
+    static String opcionalSend = "Envio Opcional";
 
-  static String sendPhotoExtra = "Enviar foto extra";
+
+  static String photoExtraCar = "Fotos Extras Viatura (opcional)";
+
+  static String moreOneSend = "Você pode enviar mais de uma";
 
   static String extracts = "Extratos";
   static String myData = "Meus Dados";

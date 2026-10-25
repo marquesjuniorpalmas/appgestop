@@ -14,7 +14,7 @@ class LabelGroupStatusIconTextWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(
-            width: 80,
+            width: 64,
             child: Column(
               spacing: SizeToken.xs,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -35,7 +35,7 @@ class LabelGroupStatusIconTextWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 80,
+            width: 64,
             child: Column(
               spacing: SizeToken.xs,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -56,7 +56,7 @@ class LabelGroupStatusIconTextWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 80,
+            width: 64,
             child: Column(
               spacing: SizeToken.xs,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -74,7 +74,7 @@ class LabelGroupStatusIconTextWidget extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 80,
+            width: 64,
             child: Column(
               spacing: SizeToken.xs,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -89,6 +89,28 @@ class LabelGroupStatusIconTextWidget extends StatelessWidget {
                 ),
                 TextBodyB2Dark(
                   text: TextConstant.needsUpdating,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+
+          SizedBox(
+            width: 64,
+            child: Column(
+              spacing: SizeToken.xs,
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                LabelIcon(
+                  backgroundColor: ColorToken.neutral,
+                  icon: IconLargeDark(
+                    icon: IconConstant.model,
+                    padding: 0,
+                  ),
+                ),
+                TextBodyB2Dark(
+                  text: TextConstant.opcionalSend,
                   textAlign: TextAlign.center,
                 ),
               ],

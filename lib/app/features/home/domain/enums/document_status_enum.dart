@@ -4,6 +4,7 @@ enum DocumentStatusEnum {
   VALIDADO('Validado'),
   PENDENTE('Pendente'),
   EXPIRADO('Expirado'),
+  OUTRO('Outro'),
   EM_ANALISE('Em análise');
 
   final String status;
@@ -21,6 +22,9 @@ enum DocumentStatusEnum {
     }
     if (value == 'Expirado') {
       return DocumentStatusEnum.EXPIRADO;
+    }
+    if (value == 'Outro') {
+      return DocumentStatusEnum.OUTRO;
     }
     return DocumentStatusEnum.PENDENTE;
   }

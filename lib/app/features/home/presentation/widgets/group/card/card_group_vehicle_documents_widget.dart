@@ -6,7 +6,6 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_documento_entity.dart';
 import 'package:gestop/app/features/home/domain/enums/document_status_enum.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
-import 'package:gestop/app/features/home/presentation/widgets/popup/menu/popup_menu_item_extra_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/status_document/card_item_menu_status_document_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -119,7 +118,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       documentStatusEnum: certidaoCedencia.status,
                       title: TextConstant.letterAssignment,
                       subtitle: certidaoCedencia.dataEnviado ?? '...',
-                      leadingIcon: IconConstant.directionsCar,
+                      leadingIcon: IconConstant.verifieldUserSolid,
                       onTap: () {
                         if ((certidaoCedencia.status ==
                                 DocumentStatusEnum.PENDENTE) ||
@@ -181,25 +180,10 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
 
                     const DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
-                      trailing: PopupMenuItemExtraWidget(
-                        menuIcon: IconMediumSemiDark(
-                          icon: IconConstant.moreVert,
-                          padding: 0,
-                        ),
-                        firstLabel: TextConstant.sendPhotoExtra,
-                        firstIcon: IconConstant.photoCamera,
-                        firtOnTap: () => context.push(
-                          '/document/register/filter',
-                          extra: {
-                            'expectedIds': [29],
-                            'insurance': true,
-                          },
-                        ),
-                      ),
                       documentStatusEnum: seguro.status,
                       title: TextConstant.vehiclePhotos,
                       subtitle: seguro.dataEnviado ?? '...',
-                      leadingIcon: IconConstant.verifieldUserSolid,
+                      leadingIcon: IconConstant.directionsCar,
                       onTap: () {
                         if ((seguro.status == DocumentStatusEnum.PENDENTE) ||
                             (seguro.status == DocumentStatusEnum.EXPIRADO)) {
@@ -213,25 +197,32 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                         }
                       },
                     ),
-                    DividerDefault(thickness: 0.3, height: 0),
-                    CardItemMenuStatusDocumentWidget(
-                      trailing: inspencao.status == DocumentStatusEnum.VALIDADO
-                          ? PopupMenuItemExtraWidget(
-                              menuIcon: IconMediumSemiDark(
-                                icon: IconConstant.moreVert,
-                                padding: 0,
-                              ),
-                              firstLabel: TextConstant.resendDoc,
-                              firstIcon: IconConstant.docs,
-                              firtOnTap: () => context.push(
+                    if (seguro.status != DocumentStatusEnum.PENDENTE ||
+                        seguro.status != DocumentStatusEnum.EXPIRADO)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const DividerDefault(thickness: 0.3, height: 0),
+                          CardItemMenuStatusDocumentWidget(
+                            documentStatusEnum: DocumentStatusEnum.OUTRO,
+                            title: TextConstant.photoExtraCar,
+                            subtitle: TextConstant.moreOneSend,
+                            leadingIcon: IconConstant.directionsCar,
+                            onTap: () {
+                              context.push(
                                 '/document/register/filter',
                                 extra: {
-                                  'expectedIds': [22],
+                                  'expectedIds': [29],
                                   'insurance': true,
                                 },
-                              ),
-                            )
-                          : null,
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    DividerDefault(thickness: 0.3, height: 0),
+                    CardItemMenuStatusDocumentWidget(
                       borderRadiusOnTap: BorderRadius.only(
                         bottomLeft: Radius.circular(SizeToken.sm),
                         bottomRight: Radius.circular(SizeToken.sm),
@@ -242,7 +233,8 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       leadingIcon: IconConstant.eyeglasses,
                       onTap: () {
                         if ((inspencao.status == DocumentStatusEnum.PENDENTE) ||
-                            (inspencao.status == DocumentStatusEnum.EXPIRADO)) {
+                            (inspencao.status == DocumentStatusEnum.EXPIRADO) ||
+                            (inspencao.status == DocumentStatusEnum.VALIDADO)) {
                           context.push(
                             '/document/register/filter',
                             extra: {
