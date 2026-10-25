@@ -9,6 +9,7 @@ class TipoDocumentoGeralEntity extends Equatable {
   final int underReview;
   final int expired;
   final int pending;
+  final int personType;
   const TipoDocumentoGeralEntity({
     required this.total,
     required this.sent,
@@ -16,6 +17,7 @@ class TipoDocumentoGeralEntity extends Equatable {
     required this.underReview,
     required this.expired,
     required this.pending,
+    required this.personType,
   });
 
   @override
@@ -26,5 +28,6 @@ class TipoDocumentoGeralEntity extends Equatable {
     underReview,
     expired,
     pending,
+    personType,
   ];
 }

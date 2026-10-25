@@ -39,6 +39,7 @@ import 'package:gestop/app/features/home/data/repositories/pessoa_repository_imp
 import 'package:gestop/app/features/home/data/repositories/recibos_enviados_repository_impl.dart';
 import 'package:gestop/app/features/auth/data/repositories/system_unit_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/tipo_pessoa_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/repository/bancario_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/carro_repository.dart';
@@ -53,6 +54,7 @@ import 'package:gestop/app/features/home/domain/repository/pessoa_repository.dar
 import 'package:gestop/app/features/home/domain/repository/recibos_enviados_repository.dart';
 import 'package:gestop/app/features/auth/domain/repositories/system_unit_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/tipo_documento_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/tipo_pessoa_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/acerto/extrato/extrato_acerto_controller.dart';
@@ -67,6 +69,7 @@ import 'package:gestop/app/features/home/presentation/controller/pessoa_document
 import 'package:gestop/app/features/home/presentation/controller/recibos_enviados/recibos_enviados_controller.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_pessoa/tipo_pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/acerto/extrato/extrato_acerto_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/bancario/bancario_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/carro/carro_viewmodel.dart';
@@ -80,6 +83,7 @@ import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_document
 import 'package:gestop/app/features/home/presentation/viewmodels/recibos_enviados/recibos_enviados_viewmodels.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/system_unit/system_unit_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/tipo_documento/tipo_documento_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/tipo_pessoa/tipo_pessoa_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
 class AppBindings extends ApplicationBindings {
@@ -118,6 +122,10 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton<TipoDocumentoRepository>(
       (i) => TipoDocumentoRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.lazySingleton<TipoPessoaRepository>(
+      (i) => TipoPessoaRepositoryImpl(clientService: i()),
     ),
 
     Bind.lazySingleton<PasswordResetRepository>(
@@ -196,6 +204,13 @@ class AppBindings extends ApplicationBindings {
     Bind.lazySingleton(
       (i) => TipoDocumentoViewmodel(
         tipoDocumentoRepository: i(),
+        resultMessageService: i(),
+      ),
+    ),
+
+    Bind.lazySingleton(
+      (i) => TipoPessoaViewmodel(
+        tipoPessoaRepository: i(),
         resultMessageService: i(),
       ),
     ),
@@ -302,6 +317,8 @@ class AppBindings extends ApplicationBindings {
     Bind.lazySingleton((i) => CartaoFrotaController(cartaoFrotaViewmodel: i())),
 
     Bind.lazySingleton((i) => ContratoController(contratoViewmodel: i())),
+
+    Bind.lazySingleton((i) => TipoPessoaController(tipoPessoaViewmodel: i())),
 
     Bind.lazySingleton<ShareService>(
       (i) => ShareServiceImpl(clientService: i(), resultMessageService: i()),

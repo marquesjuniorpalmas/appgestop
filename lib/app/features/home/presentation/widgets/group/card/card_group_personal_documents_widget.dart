@@ -177,7 +177,8 @@ class CardGroupPersonalDocumentsWidget extends StatelessWidget {
                                 DocumentStatusEnum.PENDENTE) ||
                             (certidaoCriminal.status ==
                                 DocumentStatusEnum.EXPIRADO) ||
-                            (certidaoCriminal.status == DocumentStatusEnum.VALIDADO)) {
+                            (certidaoCriminal.status ==
+                                DocumentStatusEnum.VALIDADO)) {
                           context.push(
                             '/document/register/filter',
                             extra: {

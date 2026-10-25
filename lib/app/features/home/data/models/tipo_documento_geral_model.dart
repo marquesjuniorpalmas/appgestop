@@ -8,6 +8,7 @@ class TipoDocumentoGeralModel extends TipoDocumentoGeralEntity {
     required super.underReview,
     required super.expired,
     required super.pending,
+    required super.personType,
   });
 
   factory TipoDocumentoGeralModel.fromJson(Map<String, dynamic> json) {
@@ -18,6 +19,7 @@ class TipoDocumentoGeralModel extends TipoDocumentoGeralEntity {
       underReview: json['under_review'] as int,
       expired: json['expired'] as int,
       pending: json['pending'] as int,
+      personType: json['person_type'] as int,
     );
   }
 
@@ -29,6 +31,7 @@ class TipoDocumentoGeralModel extends TipoDocumentoGeralEntity {
       'under_review': underReview,
       'expired': expired,
       'pending': pending,
+      'person_type': personType,
     };
   }
 }

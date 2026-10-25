@@ -14,6 +14,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
   final String? replacePendingSubtitleText;
   final Function()? onTap;
   final BorderRadius? borderRadiusOnTap;
+  final Widget? trailing;
   const CardItemMenuStatusDocumentWidget({
     super.key,
     required this.documentStatusEnum,
@@ -23,6 +24,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
     this.replacePendingSubtitleText,
     this.onTap,
     this.borderRadiusOnTap,
+    this.trailing,
   });
 
   @override
@@ -43,6 +45,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
                 backgroundColor: ColorToken.semiSuccess,
                 icon: IconLargeSuccess(icon: IconConstant.success, padding: 0),
               ),
+              trailing: trailing,
             ),
           ),
         );
@@ -61,6 +64,7 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
                 backgroundColor: ColorToken.semiWarning,
                 icon: IconLargeWarning(icon: IconConstant.schedule, padding: 0),
               ),
+              trailing: trailing,
             ),
           ),
         );
@@ -82,6 +86,29 @@ class CardItemMenuStatusDocumentWidget extends StatelessWidget {
                   padding: 0,
                 ),
               ),
+              trailing: trailing,
+            ),
+          ),
+        );
+      case DocumentStatusEnum.OUTRO:
+        return InkWell(
+          borderRadius: borderRadiusOnTap,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SizeToken.sm),
+            child: CardItemMenuNeutral(
+              title: title,
+              subtitle: subtitle,
+              leadingIcon: leadingIcon,
+              trailingIcon: IconConstant.arrowForwardIos,
+              status: LabelIcon(
+                backgroundColor: ColorToken.neutral,
+                icon: IconLargeDark(
+                  icon: IconConstant.model,
+                  padding: 0,
+                ),
+              ),
+              trailing: trailing,
             ),
           ),
         );

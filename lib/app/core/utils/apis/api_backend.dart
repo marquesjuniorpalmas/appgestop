@@ -17,6 +17,7 @@ final class ApiBackend {
   static final String password = "$baseUrl/password";
   static final String person = "$baseUrl/pessoa";
   static final String personDocument = "$baseUrl/pessoa-documento";
+  static final String personType = "$baseUrl/tipo-pessoa";
   static final String receiptsSent = "$baseUrl/recibos-enviados";
   static final String systemUnit = "$baseUrl/empresa";
   static final String user = "$baseUrl/usuario";

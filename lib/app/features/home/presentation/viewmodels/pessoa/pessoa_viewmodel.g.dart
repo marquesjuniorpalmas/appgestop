@@ -113,6 +113,18 @@ mixin _$PessoaViewmodel on PessoaViewmodelBase, Store {
     return _$showGestaoFrotaAsyncAction.run(() => super.showGestaoFrota());
   }
 
+  late final _$updatePersonTypeAsyncAction = AsyncAction(
+    'PessoaViewmodelBase.updatePersonType',
+    context: context,
+  );
+
+  @override
+  Future<void> updatePersonType(int param) {
+    return _$updatePersonTypeAsyncAction.run(
+      () => super.updatePersonType(param),
+    );
+  }
+
   late final _$PessoaViewmodelBaseActionController = ActionController(
     name: 'PessoaViewmodelBase',
     context: context,

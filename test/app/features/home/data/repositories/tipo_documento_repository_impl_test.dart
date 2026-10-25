@@ -277,6 +277,7 @@ void main() {
                 'under_review': 4,
                 'expired': 0,
                 'pending': 15,
+                'person_type': 1, 
                 'has_morada': false,
                 'has_carro': false,
               },
@@ -294,6 +295,7 @@ void main() {
         expect(entity, isA<TipoDocumentoGeralEntity>());
         expect(entity?.total, 19);
         expect(entity?.sent, 4);
+        expect(entity?.personType, 1);
 
         verify(
           () => clientService.get(

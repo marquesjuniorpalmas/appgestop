@@ -29,7 +29,9 @@ class PopUpMenu extends StatelessWidget {
       menuPadding: menuPadding,
       itemBuilder: (context) => menuList,
       icon: icon,
-      elevation: 0,
+      style:
+          const ButtonStyle(padding: WidgetStatePropertyAll(EdgeInsets.zero), tapTargetSize: MaterialTapTargetSize.shrinkWrap, minimumSize: WidgetStatePropertyAll(Size(37, 37)),),
+      elevation:2,
       shape: RoundedRectangleBorder(
         side: const BorderSide(color: ColorToken.semiDark, width: 0.2),
         borderRadius: BorderRadius.circular(SizeToken.md),
