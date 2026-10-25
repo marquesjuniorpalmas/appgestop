@@ -26,13 +26,16 @@ class PessoaRepositoryImpl implements PessoaRepository {
       return Success(person);
     } on DioException catch (e) {
       return Failure(
-        ErrorHandler.handleDioException(e, TextConstant.errorDocumentDetailMessage),
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorDocumentDetailMessage,
+        ),
       );
     }
   }
 
   @override
-  AsyncResult<PessoaEntity> showGeneralInformation() async{
+  AsyncResult<PessoaEntity> showGeneralInformation() async {
     try {
       final Response response = await clientService.get(
         '${ApiBackend.person}/general-information',
@@ -42,14 +45,17 @@ class PessoaRepositoryImpl implements PessoaRepository {
       return Success(person);
     } on DioException catch (e) {
       return Failure(
-        ErrorHandler.handleDioException(e, TextConstant.errorDataDetailMessagem),
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorDataDetailMessagem,
+        ),
       );
     }
   }
 
   @override
-  AsyncResult<PessoaEntity> showGestaoFrota() async{
-     try {
+  AsyncResult<PessoaEntity> showGestaoFrota() async {
+    try {
       final Response response = await clientService.get(
         '${ApiBackend.person}/gestao-frota',
         requiresAuth: true,
@@ -58,7 +64,28 @@ class PessoaRepositoryImpl implements PessoaRepository {
       return Success(person);
     } on DioException catch (e) {
       return Failure(
-        ErrorHandler.handleDioException(e, TextConstant.errorDataDetailMessagem),
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorDataDetailMessagem,
+        ),
+      );
+    }
+  }
+
+  @override
+  AsyncResult<Unit> updatePersonType(int param) async {
+    try {
+      await clientService.patch('${ApiBackend.person}/update-tipo-pessoa', {
+        'tipo_pessoa_id': param,
+      }, requiresAuth: true);
+
+      return Success(unit);
+    } on DioException catch (e) {
+      return Failure(
+        ErrorHandler.handleDioException(
+          e,
+          TextConstant.errorUpdatePersonTypeMessage,
+        ),
       );
     }
   }

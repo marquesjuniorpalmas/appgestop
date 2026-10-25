@@ -36,6 +36,10 @@ abstract class PessoaControllerBase with Store {
     await pessoaViewmodel.showGestaoFrota();
   }
 
+  Future<void> updatePersonType(int param) async {
+    await pessoaViewmodel.updatePersonType(param);
+  }
+
   clean() {
     pessoaViewmodel.clean();
   }

@@ -170,6 +170,7 @@ void main() {
           underReview: 1,
           expired: 1,
           pending: 0,
+          personType: 1, 
         );
 
         when(
@@ -235,6 +236,7 @@ void main() {
             underReview: 1,
             expired: 1,
             pending: 0,
+            personType: 1, 
           );
 
           viewmodel.clear();

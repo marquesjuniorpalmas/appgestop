@@ -9,6 +9,7 @@ class CardItemMenuInfo extends StatelessWidget {
   final String trailingIcon;
   final bool isTrailing;
   final Widget? status;
+  final Widget? trailing;
   const CardItemMenuInfo({
     super.key,
     required this.title,
@@ -17,6 +18,7 @@ class CardItemMenuInfo extends StatelessWidget {
     required this.trailingIcon,
     this.isTrailing = true,
     this.status,
+    this.trailing,
   });
 
   @override
@@ -55,6 +57,7 @@ class CardItemMenuInfo extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     status ?? const SizedBox.shrink(),
+                    trailing??
                     IconMediumSemiDark(
                       icon: trailingIcon,
                       padding: SizeToken.sm,

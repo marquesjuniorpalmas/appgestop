@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
+import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/data/repositories/pessoa_repository_impl.dart';
 import 'package:gestop/app/features/home/domain/entities/pessoa_entity.dart';
@@ -184,6 +185,191 @@ void main() {
           error.message,
           TextConstant.errorServerMessage,
         );
+      },
+    );
+  });
+
+  group('showGeneralInformation', () {
+    test(
+      'deve retornar Success quando obter informações gerais com sucesso',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            data: {
+              'data': {
+                'id': 1,
+              },
+            },
+          ),
+        );
+
+        final result = await repository.showGeneralInformation();
+
+        expect(result.isSuccess(), isTrue);
+        final pessoa = result.getOrNull();
+        expect(pessoa, isNotNull);
+        expect(pessoa, isA<PessoaEntity>());
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.person}/general-information',
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro em showGeneralInformation',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 400,
+            ),
+          ),
+        );
+
+        final result = await repository.showGeneralInformation();
+
+        expect(result.isError(), isTrue);
+        final error = result.exceptionOrNull() as RestException;
+        expect(error.statusCode, 400);
+      },
+    );
+  });
+
+  group('showGestaoFrota', () {
+    test(
+      'deve retornar Success quando obter dados de gestão de frota com sucesso',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            data: {
+              'data': {
+                'id': 1,
+              },
+            },
+          ),
+        );
+
+        final result = await repository.showGestaoFrota();
+
+        expect(result.isSuccess(), isTrue);
+        final pessoa = result.getOrNull();
+        expect(pessoa, isNotNull);
+        expect(pessoa, isA<PessoaEntity>());
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.person}/gestao-frota',
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro em showGestaoFrota',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 500,
+            ),
+          ),
+        );
+
+        final result = await repository.showGestaoFrota();
+
+        expect(result.isError(), isTrue);
+        final error = result.exceptionOrNull() as RestException;
+        expect(error.statusCode, 500);
+      },
+    );
+  });
+
+  group('updatePersonType', () {
+    test(
+      'deve retornar Success(unit) quando atualizar o tipo de pessoa com sucesso',
+      () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 200,
+          ),
+        );
+
+        final result = await repository.updatePersonType(1);
+
+        expect(result.isSuccess(), isTrue);
+
+        verify(
+          () => clientService.patch(
+            '${ApiBackend.person}/update-tipo-pessoa',
+            {'tipo_pessoa_id': 1},
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure quando ocorrer erro ao atualizar o tipo de pessoa',
+      () async {
+        when(
+          () => clientService.patch(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 422,
+            ),
+          ),
+        );
+
+        final result = await repository.updatePersonType(1);
+
+        expect(result.isError(), isTrue);
+        final error = result.exceptionOrNull() as RestException;
+        expect(error.statusCode, 422);
       },
     );
   });

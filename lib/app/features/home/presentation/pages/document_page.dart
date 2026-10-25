@@ -3,10 +3,14 @@ import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/tipo_pessoa/tipo_pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_personal_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_personal_owner_documents_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_vehicle_documents_widget.dart';
+import 'package:gestop/app/features/home/presentation/widgets/group/card/card_group_vehicle_owner_documents_widget.dart';
 import 'package:gestop/app/features/home/presentation/widgets/group/label/label_group_status_icon_text_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
@@ -21,6 +25,11 @@ class DocumentPage extends StatefulWidget {
 class _DocumentPageState extends State<DocumentPage> {
   final tipoDocumentoController = Injector.get<TipoDocumentoController>();
   final pessoaDocumentoController = Injector.get<PessoaDocumentoController>();
+  final tipoPessoaController = Injector.get<TipoPessoaController>();
+  final pessoaController = Injector.get<PessoaController>();
+
+  final TextEditingController tipoPessoaTextController =
+      TextEditingController();
 
   @override
   void initState() {
@@ -32,6 +41,13 @@ class _DocumentPageState extends State<DocumentPage> {
     await tipoDocumentoController.generalInformations();
     if (!mounted) return;
     await pessoaDocumentoController.listMeActived();
+    await tipoPessoaController.listAllActive();
+  }
+
+  @override
+  void dispose() {
+    tipoPessoaTextController.dispose();
+    super.dispose();
   }
 
   @override
@@ -48,27 +64,69 @@ class _DocumentPageState extends State<DocumentPage> {
                   const SizedBox(height: SizeToken.md),
                   ContentDefault(
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Row(
+                          children: [
+                            IconButtonLargeDark(
+                              onTap: () {
+                                context.push('/home');
+                              },
+                              icon: IconConstant.arrowLeft,
+                            ),
+                            const SizedBox(width: SizeToken.sm),
+                            TextHeadlineH2(text: TextConstant.documents),
+                          ],
+                        ),
+                        const SizedBox(height: SizeToken.lg),
                         Observer(
                           builder: (context) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    IconButtonLargeDark(
-                                      onTap: () {
-                                        context.push('/home');
-                                      },
-                                      icon: IconConstant.arrowLeft,
-                                    ),
-                                    const SizedBox(width: SizeToken.sm),
-                                    TextHeadlineH2(
-                                      text: TextConstant.documents,
-                                    ),
-                                  ],
-                                ),
-                              ],
+                            final isLoading = tipoPessoaController.isLoading;
+                            final tipoPessoas =
+                                tipoPessoaController.tipoPessoas ?? [];
+
+                            tipoDocumentoController.getPersonTypeDefault(
+                              tipoPessoas,
+                            );
+
+                            final dropdownItems = tipoPessoas.map((tipo) {
+                              return DropdownMenuItem<String>(
+                                value: tipo.nome,
+                                child: Text(tipo.nome),
+                              );
+                            }).toList();
+
+                            return SelectForm(
+                              value: tipoDocumentoController
+                                  .selectedTipoPessoaNome,
+                              labelText: TextConstant.alterPersonType,
+                              sufixIcon: IconConstant.arrowDropDownCircle,
+                              hintText: isLoading
+                                  ? TextConstant.loading
+                                  : TextConstant.selectPersonType,
+                              controller: tipoPessoaTextController,
+                              textInputAction: TextInputAction.done,
+                              isLoading: isLoading,
+                              enable: !isLoading && tipoPessoas.isNotEmpty,
+                              items: dropdownItems,
+                              onChanged: (value) async {
+                                if (value == null) return;
+
+                                final selectedTipo = tipoPessoas.firstWhere(
+                                  (tipo) => tipo.nome == value,
+                                );
+
+                                tipoDocumentoController.selectedTipoPessoaId =
+                                    selectedTipo.id;
+                                tipoDocumentoController.selectedTipoPessoaNome =
+                                    value;
+                                tipoPessoaTextController.text = value;
+
+                                await pessoaController.updatePersonType(
+                                  selectedTipo.id,
+                                );
+                                init();
+                              },
                             );
                           },
                         ),
@@ -179,21 +237,80 @@ class _DocumentPageState extends State<DocumentPage> {
                 ),
                 child: DividerDefault(),
               ),
-              CardGroupPersonalDocumentsWidget(),
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: SizeToken.lg,
-                  bottom: SizeToken.xs,
-                ),
-                child: DividerDefault(),
-              ),
-              CardGroupVehicleDocumentsWidget(),
-              Padding(
-                padding: const EdgeInsets.only(
-                  top: SizeToken.lg,
-                  bottom: SizeToken.lg,
-                ),
-                child: DividerDefault(),
+              Observer(
+                builder: (context) {
+                  if (tipoDocumentoController.isLoading) {
+                    return Container(
+                      height: 300,
+                      alignment: Alignment.center,
+                      child: CircularProgressIndicator());
+                  }
+                  if (tipoDocumentoController.generalDocumentType?.personType ==
+                      9) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CardGroupPersonalDocumentsWidget(),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: SizeToken.lg,
+                            bottom: SizeToken.lg,
+                          ),
+                          child: DividerDefault(),
+                        ),
+                      ],
+                    );
+                  } else if (tipoDocumentoController
+                          .generalDocumentType
+                          ?.personType ==
+                      7) {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CardGroupPersonalOwnerDocumentsWidget(),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: SizeToken.lg,
+                            bottom: SizeToken.xs,
+                          ),
+                          child: DividerDefault(),
+                        ),
+                        CardGroupVehicleOwnerDocumentsWidget(),
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            top: SizeToken.lg,
+                            bottom: SizeToken.lg,
+                          ),
+                          child: DividerDefault(),
+                        ),
+                      ],
+                    );
+                  }
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CardGroupPersonalDocumentsWidget(),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: SizeToken.lg,
+                          bottom: SizeToken.xs,
+                        ),
+                        child: DividerDefault(),
+                      ),
+                      CardGroupVehicleDocumentsWidget(),
+                      Padding(
+                        padding: const EdgeInsets.only(
+                          top: SizeToken.lg,
+                          bottom: SizeToken.lg,
+                        ),
+                        child: DividerDefault(),
+                      ),
+                    ],
+                  );
+                },
               ),
               LabelGroupStatusIconTextWidget(),
               SizedBox(height: SizeToken.lg),

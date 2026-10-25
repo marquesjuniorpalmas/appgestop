@@ -8,6 +8,7 @@ class CardItemMenuPrimary extends StatelessWidget {
   final String leadingIcon;
   final String trailingIcon;
   final Widget status;
+  final Widget? trailing;
 
   const CardItemMenuPrimary({
     super.key,
@@ -16,6 +17,7 @@ class CardItemMenuPrimary extends StatelessWidget {
     required this.leadingIcon,
     required this.trailingIcon,
     required this.status,
+    this.trailing,
   });
 
   @override
@@ -53,6 +55,7 @@ class CardItemMenuPrimary extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   status,
+                  trailing??
                   IconMediumSemiDark(
                     icon: trailingIcon,
                     padding: SizeToken.sm,

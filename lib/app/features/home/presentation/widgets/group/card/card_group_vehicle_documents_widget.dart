@@ -118,7 +118,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       documentStatusEnum: certidaoCedencia.status,
                       title: TextConstant.letterAssignment,
                       subtitle: certidaoCedencia.dataEnviado ?? '...',
-                      leadingIcon: IconConstant.directionsCar,
+                      leadingIcon: IconConstant.verifieldUserSolid,
                       onTap: () {
                         if ((certidaoCedencia.status ==
                                 DocumentStatusEnum.PENDENTE) ||
@@ -183,7 +183,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       documentStatusEnum: seguro.status,
                       title: TextConstant.vehiclePhotos,
                       subtitle: seguro.dataEnviado ?? '...',
-                      leadingIcon: IconConstant.verifieldUserSolid,
+                      leadingIcon: IconConstant.directionsCar,
                       onTap: () {
                         if ((seguro.status == DocumentStatusEnum.PENDENTE) ||
                             (seguro.status == DocumentStatusEnum.EXPIRADO)) {
@@ -197,6 +197,30 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                         }
                       },
                     ),
+                    if (seguro.status != DocumentStatusEnum.PENDENTE ||
+                        seguro.status != DocumentStatusEnum.EXPIRADO)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          const DividerDefault(thickness: 0.3, height: 0),
+                          CardItemMenuStatusDocumentWidget(
+                            documentStatusEnum: DocumentStatusEnum.OUTRO,
+                            title: TextConstant.photoExtraCar,
+                            subtitle: TextConstant.moreOneSend,
+                            leadingIcon: IconConstant.directionsCar,
+                            onTap: () {
+                              context.push(
+                                '/document/register/filter',
+                                extra: {
+                                  'expectedIds': [29],
+                                  'insurance': true,
+                                },
+                              );
+                            },
+                          ),
+                        ],
+                      ),
                     DividerDefault(thickness: 0.3, height: 0),
                     CardItemMenuStatusDocumentWidget(
                       borderRadiusOnTap: BorderRadius.only(
@@ -209,7 +233,7 @@ class CardGroupVehicleDocumentsWidget extends StatelessWidget {
                       leadingIcon: IconConstant.eyeglasses,
                       onTap: () {
                         if ((inspencao.status == DocumentStatusEnum.PENDENTE) ||
-                            (inspencao.status == DocumentStatusEnum.EXPIRADO)||
+                            (inspencao.status == DocumentStatusEnum.EXPIRADO) ||
                             (inspencao.status == DocumentStatusEnum.VALIDADO)) {
                           context.push(
                             '/document/register/filter',

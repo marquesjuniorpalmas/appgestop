@@ -47,6 +47,50 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
         name: 'TipoDocumentoControllerBase.generalDocumentType',
       )).value;
 
+  late final _$selectedTipoPessoaIdAtom = Atom(
+    name: 'TipoDocumentoControllerBase.selectedTipoPessoaId',
+    context: context,
+  );
+
+  @override
+  int? get selectedTipoPessoaId {
+    _$selectedTipoPessoaIdAtom.reportRead();
+    return super.selectedTipoPessoaId;
+  }
+
+  @override
+  set selectedTipoPessoaId(int? value) {
+    _$selectedTipoPessoaIdAtom.reportWrite(
+      value,
+      super.selectedTipoPessoaId,
+      () {
+        super.selectedTipoPessoaId = value;
+      },
+    );
+  }
+
+  late final _$selectedTipoPessoaNomeAtom = Atom(
+    name: 'TipoDocumentoControllerBase.selectedTipoPessoaNome',
+    context: context,
+  );
+
+  @override
+  String? get selectedTipoPessoaNome {
+    _$selectedTipoPessoaNomeAtom.reportRead();
+    return super.selectedTipoPessoaNome;
+  }
+
+  @override
+  set selectedTipoPessoaNome(String? value) {
+    _$selectedTipoPessoaNomeAtom.reportWrite(
+      value,
+      super.selectedTipoPessoaNome,
+      () {
+        super.selectedTipoPessoaNome = value;
+      },
+    );
+  }
+
   late final _$listAllActiveByCategoryAsyncAction = AsyncAction(
     'TipoDocumentoControllerBase.listAllActiveByCategory',
     context: context,
@@ -77,6 +121,17 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
   );
 
   @override
+  void getPersonTypeDefault(List<TipoPessoaEntity> tipoPessoas) {
+    final _$actionInfo = _$TipoDocumentoControllerBaseActionController
+        .startAction(name: 'TipoDocumentoControllerBase.getPersonTypeDefault');
+    try {
+      return super.getPersonTypeDefault(tipoPessoas);
+    } finally {
+      _$TipoDocumentoControllerBaseActionController.endAction(_$actionInfo);
+    }
+  }
+
+  @override
   void clear() {
     final _$actionInfo = _$TipoDocumentoControllerBaseActionController
         .startAction(name: 'TipoDocumentoControllerBase.clear');
@@ -90,6 +145,8 @@ mixin _$TipoDocumentoController on TipoDocumentoControllerBase, Store {
   @override
   String toString() {
     return '''
+selectedTipoPessoaId: ${selectedTipoPessoaId},
+selectedTipoPessoaNome: ${selectedTipoPessoaNome},
 isLoading: ${isLoading},
 isServerError: ${isServerError},
 searched: ${searched},

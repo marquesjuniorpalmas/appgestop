@@ -59,6 +59,8 @@ final class TextConstant {
 
   static String resendCode = 'Reenviar código';
 
+  static String resendDoc = 'Reenviar documento';
+
   static String notReceiveCode = 'Não recebeu o código? ';
 
   static String subtitleWellcome =
@@ -128,6 +130,10 @@ final class TextConstant {
 
   static String select = 'Selecione...';
   static String selectCompany = 'Selecionar empresa...';
+
+  static String alterPersonType = 'Altere o seu tipo de condutor';
+
+  static String selectPersonType = 'Selecionar tipo de condutor';
 
   static String fileFieldTitle = 'Foto / Arquivo do documento';
   static String fileSelected = 'Arquivo selecionado: ';
@@ -228,6 +234,9 @@ final class TextConstant {
   static String errorDocumentFleetCardListMessage =
       'Houve um erro ao listar os cartões frotas! Tente novamente.';
 
+  static String errorPersonTypeListMessage =
+      'Houve um erro ao listar os tipos de pessoa! Tente novamente.';
+
   static String errorPersonDocumentSaveMessage =
       'Houve um erro ao salvar o documento! Tente novamente.';
 
@@ -275,6 +284,9 @@ final class TextConstant {
 
   static String errorUpdatePlayerIdMessage =
       'Houve um erro ao atualizar o ID de notificação! Tente novamente.';
+
+  static String errorUpdatePersonTypeMessage =
+      'Houve um erro ao atualizar o tipo de pessoa! Tente novamente.';
 
   static String errorDeleteAccountMessage =
       'Houve um erro ao excluir a conta! Tente novamente.';
@@ -455,7 +467,13 @@ final class TextConstant {
   static String validDocument = "Documento válido";
   static String documentUnderReview = "Documento em análise";
   static String missingDocument = "Documento em falta";
-  static String needsUpdating = "Necessita de atualização";
+  static String needsUpdating = "Atualização Necessária";
+    static String opcionalSend = "Envio Opcional";
+
+
+  static String photoExtraCar = "Fotos Extras Viatura (opcional)";
+
+  static String moreOneSend = "Você pode enviar mais de uma";
 
   static String extracts = "Extratos";
   static String myData = "Meus Dados";

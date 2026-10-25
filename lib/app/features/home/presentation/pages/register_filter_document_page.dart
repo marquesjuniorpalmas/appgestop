@@ -76,6 +76,10 @@ class _RegisterFilterDocumentPageState
         return false;
       }
 
+      if (tipo.id == 29) {
+        return true;
+      }
+
       final documentoEnviado = enviados
           .where((doc) => doc.tipoDocumentosId == tipo.id)
           .firstOrNull;

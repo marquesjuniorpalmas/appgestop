@@ -55,6 +55,9 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                   .toList();
 
               final disponiveisParaEnvio = docsEsperados.where((docEsperado) {
+                if (docEsperado.id == 29) {
+                  return true;
+                }
                 final documentoEnviado = enviados
                     .where((doc) => doc.tipoDocumentosId == docEsperado.id)
                     .firstOrNull;
@@ -63,9 +66,11 @@ class PessoaDocumentoFilterRegisterForm extends StatelessWidget {
                   return true;
                 }
 
-                if (documentoEnviado.statusDocumento?.trim().toLowerCase() == 'em análise') {
+                if (documentoEnviado.statusDocumento?.trim().toLowerCase() ==
+                    'em análise') {
                   return false;
                 }
+
                 return true;
               }).toList();
 
