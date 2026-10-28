@@ -23,20 +23,66 @@ mixin _$CarroController on CarroControllerBase, Store {
     () => super.isServerError,
     name: 'CarroControllerBase.isServerError',
   )).value;
-  Computed<CarroEntity?>? _$carComputed;
+  Computed<CarroCartaVerdeEntity?>? _$carCardComputed;
 
   @override
-  CarroEntity? get car => (_$carComputed ??= Computed<CarroEntity?>(
-    () => super.car,
-    name: 'CarroControllerBase.car',
+  CarroCartaVerdeEntity? get carCard =>
+      (_$carCardComputed ??= Computed<CarroCartaVerdeEntity?>(
+        () => super.carCard,
+        name: 'CarroControllerBase.carCard',
+      )).value;
+  Computed<List<CarroEntity>?>? _$carsComputed;
+
+  @override
+  List<CarroEntity>? get cars =>
+      (_$carsComputed ??= Computed<List<CarroEntity>?>(
+        () => super.cars,
+        name: 'CarroControllerBase.cars',
+      )).value;
+  Computed<int>? _$currentPageComputed;
+
+  @override
+  int get currentPage => (_$currentPageComputed ??= Computed<int>(
+    () => super.currentPage,
+    name: 'CarroControllerBase.currentPage',
   )).value;
+  Computed<int>? _$totalPagesComputed;
+
+  @override
+  int get totalPages => (_$totalPagesComputed ??= Computed<int>(
+    () => super.totalPages,
+    name: 'CarroControllerBase.totalPages',
+  )).value;
+
+  late final _$listAllAsyncAction = AsyncAction(
+    'CarroControllerBase.listAll',
+    context: context,
+  );
+
+  @override
+  Future<void> listAll({int page = 1}) {
+    return _$listAllAsyncAction.run(() => super.listAll(page: page));
+  }
+
+  late final _$changePageAsyncAction = AsyncAction(
+    'CarroControllerBase.changePage',
+    context: context,
+  );
+
+  @override
+  Future<void> changePage(int page) {
+    return _$changePageAsyncAction.run(() => super.changePage(page));
+  }
 
   @override
   String toString() {
     return '''
 isLoading: ${isLoading},
 isServerError: ${isServerError},
-car: ${car}
+carCard: ${carCard},
+cars: ${cars},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }
