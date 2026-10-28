@@ -231,6 +231,9 @@ final class TextConstant {
   static String errorDocumentDetailMessage =
       'Houve um erro ao detalhar o documento! Tente novamente.';
 
+  static String errorCarsListMessage =
+      'Houve um erro ao listar as viatuaras! Tente novamente.';
+
   static String errorDocumentFleetCardListMessage =
       'Houve um erro ao listar os cartões frotas! Tente novamente.';
 
@@ -468,8 +471,7 @@ final class TextConstant {
   static String documentUnderReview = "Documento em análise";
   static String missingDocument = "Documento em falta";
   static String needsUpdating = "Atualização Necessária";
-    static String opcionalSend = "Envio Opcional";
-
+  static String opcionalSend = "Envio Opcional";
 
   static String photoExtraCar = "Fotos Extras Viatura (opcional)";
 
@@ -528,7 +530,11 @@ final class TextConstant {
   static String copyIban = 'Copiar IBAN';
   static String tvdeCard = 'Cartão TVDE';
   static String household = 'Morada';
-  static String slotTable = 'Tabela de SLOT';
+  static String slotTableTitle = 'Tabela de SLOT';
+  static String slotTableDescription =
+      'Tabela de SLOT\n\nSEM VIAGENS, SEM SLOT!';
+  static String slotAlternativeOpcion =
+      'OPÇÃO ALTERNATIVA\n\nSLOT de 10% sobre os ganhos semanais.\n\nImportante:\n\n- Sem viagens, não paga SLOT.\n- Os valores apresentados não incluem o IVA de 6% sobre a faturação das plataformas.';
   static String aboutInsurance = 'Sobre o seguro';
   static String aboutFleetCard = 'Sobre o cartão frota';
   static String fleetCard = 'cartão frota';
@@ -644,5 +650,7 @@ final class TextConstant {
   static String searchSlotValue =
       "Consulte o valor do slot conforme o intervalo de faturação.";
   static String billing = "Faturação (€)";
-  static String fromToValue(String from, String to) => "De $from a $to €";
+  static String noTravel = "Sem viagens";
+
+  static String fromToValue(String from, String to) => "De $from € a $to €";
 }

@@ -51,7 +51,7 @@ class _GreenCardDocumentPageState extends State<GreenCardDocumentPage> {
             final isLoading = carroController.isLoading;
             final isServerError = carroController.isServerError;
 
-            final cartaoPath = carroController.car?.cartaVerde;
+            final cartaoPath = carroController.carCard?.cartaVerde;
             final url = (cartaoPath != null && cartaoPath.isNotEmpty)
                 ? "${urlFilesController.currentUrl}/$cartaoPath"
                 : "";

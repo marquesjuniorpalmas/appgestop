@@ -449,9 +449,9 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                             shape: Border(),
                             tilePadding: EdgeInsets.only(right: SizeToken.xs),
                             title: CardItemIndividualWidget(
-                              title: TextConstant.slotTable,
+                              title: TextConstant.slotTableTitle,
                               subtitle: TextConstant.accessAboutCompany(
-                                TextConstant.slotTable,
+                                TextConstant.slotTableTitle,
                                 isMale: false,
                               ),
                               leadingIcon: IconConstant.euroSymbol,
@@ -507,7 +507,8 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                                           spacing: SizeToken.md,
                                           children: [
                                             TextBodyB1Dark(
-                                              text: TextConstant.slotTable
+                                              text: TextConstant
+                                                  .slotTableDescription
                                                   .toUpperCase(),
                                             ),
                                           ],
@@ -574,8 +575,38 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                                                   ),
                                                   child: TextBodyB1Dark(
                                                     text:
+                                                        TextConstant.noTravel
+                                                  ),
+                                                ),
+                                              ),
+                                              Container(
+                                                alignment: Alignment.center,
+                                                color: ColorToken.light,
+                                                padding: const EdgeInsets.all(
+                                                  SizeToken.sm,
+                                                ),
+                                                child: TextBodyB1Dark(
+                                                  text: '0,00 €',
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          TableRow(
+                                            children: [
+                                              TableCell(
+                                                verticalAlignment:
+                                                    TableCellVerticalAlignment
+                                                        .fill,
+                                                child: Container(
+                                                  alignment: Alignment.center,
+                                                  color: ColorToken.light,
+                                                  padding: const EdgeInsets.all(
+                                                    SizeToken.sm,
+                                                  ),
+                                                  child: TextBodyB1Dark(
+                                                    text:
                                                         TextConstant.fromToValue(
-                                                          '0',
+                                                          '0,01',
                                                           '150,00',
                                                         ),
                                                   ),
@@ -728,6 +759,12 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                                         ],
                                       ),
                                     ),
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: SizeToken.sm),
+                                      child: TextBodyB1Dark(
+                                        text: TextConstant.slotAlternativeOpcion,
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -735,6 +772,7 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                           ),
                         ),
                       ),
+
                       Padding(
                         padding: EdgeInsetsGeometry.symmetric(
                           horizontal: SizeToken.lg,
