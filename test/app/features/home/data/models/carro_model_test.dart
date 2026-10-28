@@ -1,16 +1,50 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gestop/app/features/home/data/models/carro_categoria_model.dart';
+import 'package:gestop/app/features/home/data/models/carro_imagem_model.dart';
 import 'package:gestop/app/features/home/data/models/carro_model.dart';
 import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
 
 void main() {
   group('CarroModel', () {
-    const tCarroModel = CarroModel(
-      cartaVerde: 'app/output/2/carro/carta_verde.pdf',
-    );
-
-    const tCarroModelJson = {
-      'carta_verde': 'app/output/2/carro/carta_verde.pdf',
+    final tCarroModelJson = {
+      'id': 1,
+      'data_cobranca_aluguer': '2026-10-01',
+      'data_prevista_disponibilidade': '2026-10-05',
+      'ano': 2024,
+      'entrega_imediata': true,
+      'marca': 'Toyota',
+      'matricula': 'AA-00-AA',
+      'modelo': 'Corolla',
+      'status_reserva': 'Disponível',
+      'tipo_caixa': 'Automática',
+      'tipo_combustivel': 'Gasolina',
+      'valor_aluguer': 150.0,
+      'valor_caucao': 150.0, 
+      'categorias': [
+        {'id': 1, 'nome': 'SUV'}
+      ],
+      'imagens': [
+        {'id': 1, 'imagem': 'foto.jpg'}
+      ],
     };
+
+    const tCarroModel = CarroModel(
+      id: 1,
+      dataCobrancaAluguer: '2026-10-01',
+      dataPrevistaDisponibilidade: '2026-10-05',
+      ano: 2024,
+      entregaImediata: true,
+      marca: 'Toyota',
+      matricula: 'AA-00-AA',
+      modelo: 'Corolla',
+      statusReserva: 'Disponível',
+      tipoCaixa: 'Automática',
+      tipoCombustivel: 'Gasolina',
+      valorAluguer: 150.0,
+      valorCaucao: 150.0,
+      categorias: [CarroCategoriaModel(id: 1, nome: 'SUV')],
+      imagens: [CarroImagemModel(id: 1, imagem: 'foto.jpg')],
+    );
 
     test('deve ser uma subclasse de CarroEntity', () {
       expect(tCarroModel, isA<CarroEntity>());
@@ -18,50 +52,63 @@ void main() {
 
     group('fromJson', () {
       test(
-        'deve criar CarroModel corretamente quando carta_verde for válida',
+        'deve retornar um CarroModel válido quando o JSON estiver totalmente correto',
         () {
           final result = CarroModel.fromJson(tCarroModelJson);
 
           expect(result, isA<CarroModel>());
-          expect(result.cartaVerde, 'app/output/2/carro/carta_verde.pdf');
+          expect(result.id, 1);
+          expect(result.marca, 'Toyota');
+          expect(result.categorias, isA<List<CarroCategoriaModel>>());
+          expect(result.categorias.first.nome, 'SUV');
+          expect(result.imagens, isA<List<CarroImagemModel>>());
+          expect(result.imagens.first.imagem, 'foto.jpg');
         },
       );
 
       test(
-        'deve criar CarroModel corretamente quando carta_verde for nula',
+        'deve retornar listas vazias quando categorias e imagens forem nulas no JSON',
         () {
-          final json = {
-            'carta_verde': null,
+          final Map<String, dynamic> minimalJson = {
+            'id': 1,
+            'categorias': null,
+            'imagens': null,
           };
 
-          final result = CarroModel.fromJson(json);
+          final result = CarroModel.fromJson(minimalJson);
 
-          expect(result, isA<CarroModel>());
-          expect(result.cartaVerde, isNull);
+          expect(result.categorias, isEmpty);
+          expect(result.imagens, isEmpty);
         },
       );
 
       test(
-        'deve criar CarroModel corretamente quando o JSON estiver totalmente vazio',
+        'deve lançar TypeError quando o campo obrigatório "id" for nulo',
         () {
-          final Map<String, dynamic> emptyJson = {};
-
-          final result = CarroModel.fromJson(emptyJson);
-
-          expect(result, isA<CarroModel>());
-          expect(result.cartaVerde, isNull);
-        },
-      );
-
-      test(
-        'deve lançar TypeError quando carta_verde não for String',
-        () {
-          final json = {
-            'carta_verde': 12345, // Esperado String?
+          final Map<String, dynamic> invalidJson = {
+            'id': null,
+            'categorias': [],
+            'imagens': [],
           };
 
           expect(
-            () => CarroModel.fromJson(json),
+            () => CarroModel.fromJson(invalidJson),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando o tipo de "id" estiver incorreto',
+        () {
+          final Map<String, dynamic> wrongTypeJson = {
+            'id': '1', 
+            'categorias': [],
+            'imagens': [],
+          };
+
+          expect(
+            () => CarroModel.fromJson(wrongTypeJson),
             throwsA(isA<TypeError>()),
           );
         },
@@ -69,34 +116,41 @@ void main() {
     });
 
     group('toJson', () {
-      test(
-        'deve converter CarroModel com cartaVerde preenchido para Map<String, dynamic>',
-        () {
-          final result = tCarroModel.toJson();
-
-          expect(result, isA<Map<String, dynamic>>());
-          expect(result, tCarroModelJson);
-        },
-      );
-
-      test(
-        'deve converter CarroModel com cartaVerde nulo para Map com valor nulo',
-        () {
-          const emptyModel = CarroModel(cartaVerde: null);
-
-          final result = emptyModel.toJson();
-
-          expect(result, isA<Map<String, dynamic>>());
-          expect(result, {
-            'carta_verde': null,
-          });
-        },
-      );
-
-      test('deve conter a chave esperada no JSON gerado', () {
+      test('deve retornar um Map<String, dynamic> com os dados corretos', () {
         final result = tCarroModel.toJson();
 
-        expect(result.keys, containsAll(['carta_verde']));
+        expect(result, isA<Map<String, dynamic>>());
+        expect(result['id'], 1);
+        expect(result['marca'], 'Toyota');
+        expect(result['entrega_imediata'], true);
+      });
+
+      test('deve conter todas as chaves e tipos esperados no Map retornado', () {
+        final result = tCarroModel.toJson();
+
+        expect(
+          result.keys,
+          containsAll([
+            'id',
+            'data_cobranca_aluguer',
+            'data_prevista_disponibilidade',
+            'ano',
+            'entrega_imediata',
+            'marca',
+            'matricula',
+            'modelo',
+            'status_reserva',
+            'tipo_caixa',
+            'tipo_combustivel',
+            'valor_aluguer',
+            'valor_caucao',
+          ]),
+        );
+        expect(result['id'], isA<int>());
+        expect(result['ano'], isA<int>());
+        expect(result['entrega_imediata'], isA<bool>());
+        expect(result['marca'], isA<String>());
+        expect(result['valor_aluguer'], isA<double>());
       });
     });
   });

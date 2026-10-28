@@ -45,18 +45,75 @@ mixin _$CarroViewmodel on CarroViewmodelBase, Store {
     });
   }
 
-  late final _$carAtom = Atom(name: 'CarroViewmodelBase.car', context: context);
+  late final _$carCardAtom = Atom(
+    name: 'CarroViewmodelBase.carCard',
+    context: context,
+  );
 
   @override
-  CarroEntity? get car {
-    _$carAtom.reportRead();
-    return super.car;
+  CarroCartaVerdeEntity? get carCard {
+    _$carCardAtom.reportRead();
+    return super.carCard;
   }
 
   @override
-  set car(CarroEntity? value) {
-    _$carAtom.reportWrite(value, super.car, () {
-      super.car = value;
+  set carCard(CarroCartaVerdeEntity? value) {
+    _$carCardAtom.reportWrite(value, super.carCard, () {
+      super.carCard = value;
+    });
+  }
+
+  late final _$carsAtom = Atom(
+    name: 'CarroViewmodelBase.cars',
+    context: context,
+  );
+
+  @override
+  List<CarroEntity>? get cars {
+    _$carsAtom.reportRead();
+    return super.cars;
+  }
+
+  @override
+  set cars(List<CarroEntity>? value) {
+    _$carsAtom.reportWrite(value, super.cars, () {
+      super.cars = value;
+    });
+  }
+
+  late final _$currentPageAtom = Atom(
+    name: 'CarroViewmodelBase.currentPage',
+    context: context,
+  );
+
+  @override
+  int get currentPage {
+    _$currentPageAtom.reportRead();
+    return super.currentPage;
+  }
+
+  @override
+  set currentPage(int value) {
+    _$currentPageAtom.reportWrite(value, super.currentPage, () {
+      super.currentPage = value;
+    });
+  }
+
+  late final _$totalPagesAtom = Atom(
+    name: 'CarroViewmodelBase.totalPages',
+    context: context,
+  );
+
+  @override
+  int get totalPages {
+    _$totalPagesAtom.reportRead();
+    return super.totalPages;
+  }
+
+  @override
+  set totalPages(int value) {
+    _$totalPagesAtom.reportWrite(value, super.totalPages, () {
+      super.totalPages = value;
     });
   }
 
@@ -68,6 +125,16 @@ mixin _$CarroViewmodel on CarroViewmodelBase, Store {
   @override
   Future<void> showCartaVerde() {
     return _$showCartaVerdeAsyncAction.run(() => super.showCartaVerde());
+  }
+
+  late final _$listAllAsyncAction = AsyncAction(
+    'CarroViewmodelBase.listAll',
+    context: context,
+  );
+
+  @override
+  Future<void> listAll({int page = 1}) {
+    return _$listAllAsyncAction.run(() => super.listAll(page: page));
   }
 
   late final _$CarroViewmodelBaseActionController = ActionController(
@@ -92,7 +159,10 @@ mixin _$CarroViewmodel on CarroViewmodelBase, Store {
     return '''
 isLoading: ${isLoading},
 serverError: ${serverError},
-car: ${car}
+carCard: ${carCard},
+cars: ${cars},
+currentPage: ${currentPage},
+totalPages: ${totalPages}
     ''';
   }
 }

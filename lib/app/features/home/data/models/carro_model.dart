@@ -1,13 +1,75 @@
+import 'package:gestop/app/features/home/data/models/carro_categoria_model.dart';
+import 'package:gestop/app/features/home/data/models/carro_imagem_model.dart';
 import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
 
 class CarroModel extends CarroEntity {
-  const CarroModel({super.cartaVerde});
+  const CarroModel({
+    required super.id,
+    super.ano,
+    super.dataCobrancaAluguer,
+    super.dataPrevistaDisponibilidade,
+    super.entregaImediata,
+    super.marca,
+    super.matricula,
+    super.modelo,
+    super.statusReserva,
+    super.tipoCaixa,
+    super.tipoCombustivel,
+    super.valorAluguer,
+    super.valorCaucao,
+    required super.categorias,
+    required super.imagens,
+  });
 
   factory CarroModel.fromJson(Map<String, dynamic> json) {
-    return CarroModel(cartaVerde: json['carta_verde'] as String?);
+    return CarroModel(
+      id: json['id'] as int,
+      dataCobrancaAluguer: json['data_cobranca_aluguer'] as String?,
+      dataPrevistaDisponibilidade:
+          json['data_prevista_disponibilidade'] as String?,
+      ano: json['ano'] as int?,
+      entregaImediata: json['entrega_imediata'] as bool?,
+      marca: json['marca'] as String?,
+      matricula: json['matricula'] as String?,
+      modelo: json['modelo'] as String?,
+      statusReserva: json['status_reserva'] as String?,
+      tipoCaixa: json['tipo_caixa'] as String?,
+      tipoCombustivel: json['tipo_combustivel'] as String?,
+      valorAluguer: json['valor_aluguer'] as double?,
+      valorCaucao: json['valor_caucao'] as double?,
+      categorias: json['categorias'] != null
+          ? (json['categorias'] as List)
+                .map(
+                  (e) =>
+                      CarroCategoriaModel.fromJson(e as Map<String, dynamic>),
+                )
+                .toList()
+          : [],
+      imagens: json['imagens'] != null
+          ? (json['imagens'] as List)
+                .map(
+                  (e) => CarroImagemModel.fromJson(e as Map<String, dynamic>),
+                )
+                .toList()
+          : [],
+    );
   }
 
   Map<String, dynamic> toJson() {
-    return <String, dynamic>{'carta_verde': cartaVerde};
+    return <String, dynamic>{
+      'id': id,
+      'data_cobranca_aluguer': dataCobrancaAluguer,
+      'data_prevista_disponibilidade': dataPrevistaDisponibilidade,
+      'ano': ano,
+      'entrega_imediata': entregaImediata,
+      'marca': marca,
+      'matricula': matricula,
+      'modelo': modelo,
+      'status_reserva': statusReserva,
+      'tipo_caixa': tipoCaixa,
+      'tipo_combustivel': tipoCombustivel,
+      'valor_aluguer': valorAluguer,
+      'valor_caucao': valorAluguer,
+    };
   }
 }

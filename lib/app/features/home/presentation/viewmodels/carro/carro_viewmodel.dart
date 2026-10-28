@@ -1,5 +1,6 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
+import 'package:gestop/app/features/home/domain/entities/carro_carta_verde_entity.dart';
 import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
 import 'package:gestop/app/features/home/domain/repository/carro_repository.dart';
 import 'package:mobx/mobx.dart';
@@ -25,7 +26,16 @@ abstract class CarroViewmodelBase with Store {
   bool serverError = false;
 
   @observable
-  CarroEntity? car;
+  CarroCartaVerdeEntity? carCard;
+
+  @observable
+  List<CarroEntity>? cars;
+
+  @observable
+  int currentPage = 1;
+
+  @observable
+  int totalPages = 1;
 
   @action
   Future<void> showCartaVerde() async {
@@ -36,7 +46,32 @@ abstract class CarroViewmodelBase with Store {
     result.fold(
       (success) {
         serverError = false;
-        car = success;
+        carCard = success;
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> listAll({int page = 1}) async {
+    isLoading = true;
+
+    final result = await carroRepository.listAll(page: page);
+
+    result.fold(
+      (success) {
+        serverError = false;
+
+        cars = success.data;
+        currentPage = success.pagination?.currentPage ?? page;
+        totalPages = success.pagination?.totalPages ?? 1;
       },
       (failure) {
         serverError = true;
@@ -51,6 +86,6 @@ abstract class CarroViewmodelBase with Store {
 
   @action
   clean() {
-    car = null;
+    carCard = null;
   }
 }
