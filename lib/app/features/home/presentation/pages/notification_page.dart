@@ -37,11 +37,9 @@ class _NotificationPageState extends State<NotificationPage> {
         await userController.details();
       }
       await userController.syncPlayerIdByNotification();
-      if (notificacaoController.notifications == null) {
-        await notificacaoController.listMe(
-          page: notificacaoController.currentPage,
-        );
-      }
+      
+      await notificacaoController.listMe(page: 1);
+      
     } else {
       final router = GoRouter.of(context);
       router.go('/login');
