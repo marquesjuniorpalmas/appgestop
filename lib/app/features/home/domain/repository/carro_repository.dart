@@ -4,5 +4,5 @@ import 'package:result_dart/result_dart.dart';
 
 abstract interface class CarroRepository {
   AsyncResult<CarroCartaVerdeEntity> showCartaVerde();
-  AsyncResult<CarroGeralEntity> listAll({int page = 1});
+  AsyncResult<CarroGeralEntity> listAll({int page = 1, int perPage=10});
 }

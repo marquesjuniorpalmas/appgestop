@@ -6,11 +6,17 @@ class IconButtonMediumDark extends StatelessWidget {
   final void Function() onTap;
   final String icon;
   final bool isBackgroundColor;
+  final double? borderRadius;
+  final Color? backgroundColor;
+  final Color? colorIcon;
   const IconButtonMediumDark({
     super.key,
     required this.onTap,
     required this.icon,
     this.isBackgroundColor = true,
+    this.borderRadius,
+    this.backgroundColor,
+    this.colorIcon,
   });
 
   @override
@@ -21,7 +27,9 @@ class IconButtonMediumDark extends StatelessWidget {
       isBackgroundColor: isBackgroundColor,
       icon: icon,
       height: 13,
-      colorIcon: ColorToken.dark,
+      backgroundColor: backgroundColor,
+      colorIcon: colorIcon ?? ColorToken.dark,
+      borderRadius: borderRadius,
     );
   }
 }

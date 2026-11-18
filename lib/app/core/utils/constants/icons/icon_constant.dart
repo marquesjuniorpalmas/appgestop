@@ -11,14 +11,18 @@ final class IconConstant {
   static const String arrowLeft = 'assets/icons/arrow_left.svg';
   static const String badge = 'assets/icons/badge.svg';
   static const String badgeSolid = 'assets/icons/badge_solid.svg';
+  static const String block = 'assets/icons/block.svg';
   static const String bolt = 'assets/icons/bolt.svg';
   static const String calendarMonth = 'assets/icons/calendar_month.svg';
   static const String call = 'assets/icons/call.svg';
   static const String carCrash = 'assets/icons/car_crash.svg';
+  static const String carTag = 'assets/icons/car_tag.svg';
   static const String checkbook = 'assets/icons/checkbook.svg';
   static const String close = 'assets/icons/close.svg';
+  static const String closeSmall = 'assets/icons/close_small.svg';
   static const String confirmationNumber =
       'assets/icons/confirmation_number.svg';
+  static const String construction = 'assets/icons/construction.svg';
   static const String contentCopy = 'assets/icons/content_copy.svg';
   static const String delete = 'assets/icons/delete.svg';
   static const String directionsCar = 'assets/icons/directions_car.svg';
@@ -74,6 +78,8 @@ final class IconConstant {
   static const String sms = 'assets/icons/sms.svg';
   static const String stylusNote = 'assets/icons/stylus_note.svg';
   static const String success = 'assets/icons/success.svg';
+  static const String trafficJamSolid = 'assets/icons/traffic_jam_solid.svg';
+  static const String trafficJam = 'assets/icons/traffic_jam.svg';
   static const String verifieldUser = 'assets/icons/verified_user.svg';
   static const String verifieldUserSolid =
       'assets/icons/verified_user_solid.svg';

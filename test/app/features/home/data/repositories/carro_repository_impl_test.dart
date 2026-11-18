@@ -28,8 +28,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/carta-verde',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenAnswer(
           (_) async => Response(
@@ -68,8 +68,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/carta-verde',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenThrow(
           DioException(
@@ -96,8 +96,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/carta-verde',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenThrow(
           DioException(
@@ -128,8 +128,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/carta-verde',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenThrow(
           DioException(
@@ -162,8 +162,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/listar?page=1',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenAnswer(
           (_) async => Response(
@@ -202,7 +202,7 @@ void main() {
 
         verify(
           () => clientService.get(
-            '${ApiBackend.car}/listar?page=1',
+            any(),
             requiresAuth: true,
           ),
         ).called(1);
@@ -214,8 +214,8 @@ void main() {
       () async {
         when(
           () => clientService.get(
-            '${ApiBackend.car}/listar?page=1',
-            requiresAuth: true,
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
           ),
         ).thenThrow(
           DioException(

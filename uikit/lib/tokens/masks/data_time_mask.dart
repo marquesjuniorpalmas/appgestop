@@ -5,6 +5,19 @@ class DataTimeMask {
     return dateTime.replaceFirst(' ', 'h de ');
   }
 
+    static String toOnlyDateBr(String? dateTime) {
+    if (dateTime == null || dateTime.isEmpty) return '';
+
+    try {
+      final date = DateTime.parse(dateTime);
+      return '${date.day.toString().padLeft(2, '0')}/'
+          '${date.month.toString().padLeft(2, '0')}/'
+          '${date.year}';
+    } catch (_) {
+      return '';
+    }
+  }
+
   static String toDateBr(String? dateTime) {
     if (dateTime == null || dateTime.isEmpty) return '';
     try {

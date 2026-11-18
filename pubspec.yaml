@@ -54,6 +54,7 @@ dependencies:
   clipboard: ^3.0.14
   app_links: ^6.4.1
   cached_network_image: ^3.4.1
+  carousel_slider: ^5.1.2
 
 flutter_native_splash:
   color: "#ffffff"
@@ -91,6 +92,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/docs/
+    - assets/banners/
     - shorebird.yaml
 
   fonts:

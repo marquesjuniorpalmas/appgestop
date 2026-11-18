@@ -6,12 +6,14 @@ class ButtonProgress extends StatelessWidget {
   final String text;
   final bool isLoading;
   final bool isDark;
+  final Color? backgroundColor;
   final void Function()? onPressed;
   const ButtonProgress({
     super.key,
     required this.text,
     required this.isLoading,
     this.isDark = false,
+    this.backgroundColor,
     this.onPressed,
   });
 
@@ -19,7 +21,8 @@ class ButtonProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     return ButtonDefault(
       padding: const EdgeInsets.symmetric(vertical: SizeToken.md),
-      backgroundColor: isDark? ColorToken.dark: ColorToken.danger,
+      backgroundColor:
+          backgroundColor ?? (isDark ? ColorToken.dark : ColorToken.danger),
       onPressed: onPressed,
       child: isLoading
           ? const SizedBox(
@@ -31,6 +34,7 @@ class ButtonProgress extends StatelessWidget {
             )
           : TextLabelL2Light(
               text: text,
+              textAlign: TextAlign.center,
             ),
     );
   }

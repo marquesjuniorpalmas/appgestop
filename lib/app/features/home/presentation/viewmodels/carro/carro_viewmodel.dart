@@ -60,10 +60,10 @@ abstract class CarroViewmodelBase with Store {
   }
 
   @action
-  Future<void> listAll({int page = 1}) async {
+  Future<void> listAll({int page = 1, int perPage=10}) async {
     isLoading = true;
 
-    final result = await carroRepository.listAll(page: page);
+    final result = await carroRepository.listAll(page: page, perPage: perPage);
 
     result.fold(
       (success) {
