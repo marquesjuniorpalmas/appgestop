@@ -1,8 +1,13 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:gestop/app/features/home/domain/params/recibos_enviados/recibos_enviados_update_file_param.dart';
+import 'package:go_router/go_router.dart';
+import 'package:uikit/uikit.dart';
+
 import 'package:gestop/app/core/controllers/upload/local_upload_controller.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
@@ -10,11 +15,10 @@ import 'package:gestop/app/features/home/domain/params/recibos_enviados/recibos_
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/recibos_enviados/recibos_enviados_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/forms/conta_register_form.dart';
-import 'package:go_router/go_router.dart';
-import 'package:uikit/uikit.dart';
 
 class RegisterGreenReceiptsInvoicePage extends StatefulWidget {
-  const RegisterGreenReceiptsInvoicePage({super.key});
+  final int? id;
+  const RegisterGreenReceiptsInvoicePage({super.key, this.id});
 
   @override
   State<RegisterGreenReceiptsInvoicePage> createState() =>
@@ -127,6 +131,7 @@ class _RegisterGreenReceiptsInvoicePageState
                                     Observer(
                                       builder: (context) {
                                         return ContaRegisterForm(
+                                          id: widget.id,
                                           observationEC: observationEC,
                                           documentTypeEC: documentTypeEC,
                                           formKey: formKey,
@@ -152,78 +157,108 @@ class _RegisterGreenReceiptsInvoicePageState
                                             onPressed: () async {
                                               await localUploadController
                                                   .clicked();
-                                              if ((formKey.currentState
-                                                          ?.validate() ??
-                                                      false) &&
-                                                  (localUploadController.file !=
-                                                      null) &&
-                                                  (contaController
-                                                          .contaReadIaParam !=
-                                                      null)) {
-                                                String? camposFaltantes;
 
-                                                if (observationEC
-                                                    .text
-                                                    .isNotEmpty) {
-                                                  camposFaltantes =
-                                                      "${contaController.contaReadIaParam?.camposNaoLidos} | OBSERVAÇÃO DO MOTORISTA: ${observationEC.text}";
-                                                } else {
-                                                  camposFaltantes =
-                                                      contaController
-                                                          .contaReadIaParam
-                                                          ?.camposNaoLidos;
+                                              if (widget.id != null) {
+                                                if (localUploadController
+                                                        .file !=
+                                                    null) {
+                                                  final updateParam =
+                                                      RecibosEnviadosUpdateFileParam(
+                                                        id: widget.id!,
+                                                        documento:
+                                                            localUploadController
+                                                                .file!,
+                                                      );
+
+                                                  try {
+                                                    await recibosEnviadosController
+                                                        .updateDocumento(
+                                                          updateParam,
+                                                        );
+                                                  } finally {
+                                                    clearForm();
+                                                    if (context.mounted) {
+                                                      context.go('/home');
+                                                    }
+                                                  }
                                                 }
+                                                return;
+                                              } else {
+                                                if ((formKey.currentState
+                                                            ?.validate() ??
+                                                        false) &&
+                                                    (localUploadController
+                                                            .file !=
+                                                        null) &&
+                                                    (contaController
+                                                            .contaReadIaParam !=
+                                                        null)) {
+                                                  String? camposFaltantes;
 
-                                                final data = RecibosEnviadosRegisterParam(
-                                                  documento:
-                                                      localUploadController
-                                                          .file!,
-                                                  valor:
-                                                      contaController
-                                                              .contaReadIaParam
-                                                              ?.totalValue !=
-                                                          null
-                                                      ? double.parse(
-                                                          contaController
-                                                              .contaReadIaParam!
-                                                              .totalValue!,
-                                                        )
-                                                      : null,
-                                                  descricao: contaController
-                                                      .contaReadIaParam
-                                                      ?.invoiceNumber,
-                                                  dateCreated: contaController
-                                                      .contaReadIaParam
-                                                      ?.invoiceDate,
-                                                  iva:
-                                                      contaController
-                                                              .contaReadIaParam
-                                                              ?.invoiceDate !=
-                                                          null
-                                                      ? double.parse(
-                                                          contaController
-                                                              .contaReadIaParam!
-                                                              .vatAmount!,
-                                                        )
-                                                      : null,
-                                                  tipo: contaController
-                                                      .contaReadIaParam
-                                                      ?.tipo,
-                                                  contribuinte: contaController
-                                                      .contaReadIaParam
-                                                      ?.issuerTaxId,
-                                                  qrcode: contaController
-                                                      .contaReadIaParam
-                                                      ?.qrcode,
-                                                  camposFaltantes:
-                                                      camposFaltantes,
-                                                );
+                                                  if (observationEC
+                                                      .text
+                                                      .isNotEmpty) {
+                                                    camposFaltantes =
+                                                        "${contaController.contaReadIaParam?.camposNaoLidos} | OBSERVAÇÃO DO MOTORISTA: ${observationEC.text}";
+                                                  } else {
+                                                    camposFaltantes =
+                                                        contaController
+                                                            .contaReadIaParam
+                                                            ?.camposNaoLidos;
+                                                  }
 
-                                                try {
-                                                  await recibosEnviadosController
-                                                      .registerMe(data);
-                                                } finally {
-                                                  clearForm();
+                                                  final data = RecibosEnviadosRegisterParam(
+                                                    documento:
+                                                        localUploadController
+                                                            .file!,
+                                                    valor:
+                                                        contaController
+                                                                .contaReadIaParam
+                                                                ?.totalValue !=
+                                                            null
+                                                        ? double.parse(
+                                                            contaController
+                                                                .contaReadIaParam!
+                                                                .totalValue!,
+                                                          )
+                                                        : null,
+                                                    descricao: contaController
+                                                        .contaReadIaParam
+                                                        ?.invoiceNumber,
+                                                    dateCreated: contaController
+                                                        .contaReadIaParam
+                                                        ?.invoiceDate,
+                                                    iva:
+                                                        contaController
+                                                                .contaReadIaParam
+                                                                ?.invoiceDate !=
+                                                            null
+                                                        ? double.parse(
+                                                            contaController
+                                                                .contaReadIaParam!
+                                                                .vatAmount!,
+                                                          )
+                                                        : null,
+                                                    tipo: contaController
+                                                        .contaReadIaParam
+                                                        ?.tipo,
+                                                    contribuinte:
+                                                        contaController
+                                                            .contaReadIaParam
+                                                            ?.issuerTaxId,
+                                                    qrcode: contaController
+                                                        .contaReadIaParam
+                                                        ?.qrcode,
+                                                    camposFaltantes:
+                                                        camposFaltantes,
+                                                  );
+
+                                                  try {
+                                                    await recibosEnviadosController
+                                                        .registerMe(data);
+                                                  } finally {
+                                                    clearForm();
+                                                  }
                                                 }
                                               }
                                             },

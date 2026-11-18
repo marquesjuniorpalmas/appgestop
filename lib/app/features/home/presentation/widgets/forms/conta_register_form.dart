@@ -13,6 +13,7 @@ import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/presentation/controller/conta/conta_controller.dart';
 
 class ContaRegisterForm extends StatelessWidget {
+  final int? id;
   final GlobalKey<FormState> formKey;
 
   final TextEditingController invoiceDateEC;
@@ -29,6 +30,7 @@ class ContaRegisterForm extends StatelessWidget {
 
   ContaRegisterForm({
     super.key,
+    this.id,
     required this.formKey,
     required this.invoiceDateEC,
     required this.invoiceNumberEC,
@@ -46,6 +48,10 @@ class ContaRegisterForm extends StatelessWidget {
   final contaController = Injector.get<ContaController>();
 
   Future<void> autoReadWrite() async {
+    if (id != null) {
+      return;
+    }
+
     await contaController.readDocsIa(localUploadController.file!);
     final param = contaController.contaReadIaParam;
 

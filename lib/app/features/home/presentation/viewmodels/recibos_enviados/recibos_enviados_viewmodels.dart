@@ -2,6 +2,7 @@
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/params/recibos_enviados/recibos_enviados_register_param.dart';
+import 'package:gestop/app/features/home/domain/params/recibos_enviados/recibos_enviados_update_file_param.dart';
 import 'package:mobx/mobx.dart';
 
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
@@ -38,6 +39,31 @@ abstract class RecibosEnviadosViewmodelsBase with Store {
         resultMessageService.showMessageSuccess(
           TextConstant.sucessRegisterReceiptsInvoiceTitle,
           TextConstant.sucessRegisterReceiptsInvoiceMessage,
+        );
+      },
+      (failure) {
+        serverError = true;
+        resultMessageService.showMessageError(
+          RestException.getErrorMessage(failure),
+        );
+      },
+    );
+
+    isLoading = false;
+  }
+
+  @action
+  Future<void> updateDocumento(RecibosEnviadosUpdateFileParam data) async {
+    isLoading = true;
+
+    final result = await recibosEnviadosRepository.updateDocumento(data);
+
+    result.fold(
+      (success) async {
+        serverError = false;
+        resultMessageService.showMessageSuccess(
+          TextConstant.sucessUpdateReceiptsInvoiceTitle,
+          TextConstant.sucessUpdateReceiptsInvoiceMessage,
         );
       },
       (failure) {
