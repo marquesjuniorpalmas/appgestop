@@ -115,6 +115,13 @@ sealed class AppRoutes {
         builder: (context, state) => const RegisterGreenReceiptsInvoicePage(),
       ),
       GoRoute(
+        path: '/document/register/green-receipts-invoice/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '');
+          return RegisterGreenReceiptsInvoicePage(id: id);
+        },
+      ),
+      GoRoute(
         path: '/document/extract',
         builder: (context, state) => const ExtractPage(),
       ),

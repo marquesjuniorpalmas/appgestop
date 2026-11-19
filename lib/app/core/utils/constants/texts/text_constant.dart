@@ -187,6 +187,12 @@ final class TextConstant {
   static String sucessRegisterReceiptsInvoiceTitle =
       "Recibo/Fatura Enviado com Sucesso!";
 
+static String sucessUpdateReceiptsInvoiceTitle =
+      "Recibo/Fatura Atualizado com Sucesso!";
+
+        static String sucessUpdateReceiptsInvoiceMessage =
+      "O Recibo/Fatura foi atualizado e enviado com Sucesso!";
+
   static String sucessRegisterReceiptsInvoiceMessage =
       "O Recibo/Fatura foi enviado com Sucesso!";
 

@@ -55,6 +55,16 @@ mixin _$RecibosEnviadosViewmodels on RecibosEnviadosViewmodelsBase, Store {
     return _$registerMeAsyncAction.run(() => super.registerMe(data));
   }
 
+  late final _$updateDocumentoAsyncAction = AsyncAction(
+    'RecibosEnviadosViewmodelsBase.updateDocumento',
+    context: context,
+  );
+
+  @override
+  Future<void> updateDocumento(RecibosEnviadosUpdateFileParam data) {
+    return _$updateDocumentoAsyncAction.run(() => super.updateDocumento(data));
+  }
+
   @override
   String toString() {
     return '''
