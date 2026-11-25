@@ -21,7 +21,7 @@ import 'package:gestop/app/features/home/presentation/pages/notification_page.da
 import 'package:gestop/app/features/home/presentation/pages/register_filter_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/shortly_page.dart';
-import 'package:gestop/app/features/home/presentation/pages/tvde_card_document_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/company_data_page.dart';
 import 'package:gestop/app/features/home/presentation/widgets/details/extrato_detail_widget.dart';
 import 'package:go_router/go_router.dart';
 
@@ -142,7 +142,7 @@ sealed class AppRoutes {
       ),
       GoRoute(
         path: '/document/company-fleet',
-        builder: (context, state) => const TvdeCardDocumentPage(),
+        builder: (context, state) => const CompanyDataPage(),
       ),
       GoRoute(
         path: '/document/green-card',

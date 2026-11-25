@@ -8,14 +8,14 @@ import 'package:gestop/app/features/home/presentation/widgets/status_document/ca
 import 'package:uikit/uikit.dart';
 import 'package:go_router/go_router.dart';
 
-class TvdeCardDocumentPage extends StatefulWidget {
-  const TvdeCardDocumentPage({super.key});
+class CompanyDataPage extends StatefulWidget {
+  const CompanyDataPage({super.key});
 
   @override
-  State<TvdeCardDocumentPage> createState() => _TvdeCardDocumentPageState();
+  State<CompanyDataPage> createState() => _CompanyDataPageState();
 }
 
-class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
+class _CompanyDataPageState extends State<CompanyDataPage> {
   final shareService = Injector.get<ShareService>();
 
   @override
@@ -1221,8 +1221,8 @@ class _TvdeCardDocumentPageState extends State<TvdeCardDocumentPage> {
                                                     ),
                                                     child: TextBodyB1Dark(
                                                       text:
-                                                          TextConstant.upToValue(
-                                                            '750',
+                                                         TextConstant.franchiseValue(
+                                                            '0',
                                                           ),
                                                     ),
                                                   ),
