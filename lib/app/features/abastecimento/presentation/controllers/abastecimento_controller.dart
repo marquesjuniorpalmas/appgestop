@@ -166,7 +166,7 @@ class AbastecimentoController extends ChangeNotifier {
       );
       stations = list;
       if (list.length == 1 && list.first.online) {
-        selectStation(list.first);
+        await selectStation(list.first);
       } else if (list.isEmpty) {
         errorMessage =
             'Nenhuma estação no raio da sua localização. Aproxime-se do carregador.';
@@ -180,12 +180,35 @@ class AbastecimentoController extends ChangeNotifier {
     }
   }
 
-  void selectStation(OcppStation station) {
+  Future<void> selectStation(OcppStation station) async {
     selectedStation = station;
     selectedConnector = null;
-    final available = station.chargeConnectors;
-    if (available.length == 1) {
-      selectedConnector = available.first;
+    notifyListeners();
+
+    // `/nearby` costuma vir com connectors: {} — busca o detalhe da estação.
+    try {
+      final detail = await repository.getStation(station.chargePointId);
+      final merged = station.copyWith(
+        connectors: detail.connectors.isNotEmpty
+            ? detail.connectors
+            : station.connectors,
+        online: detail.online,
+        model: detail.model ?? station.model,
+        name: detail.name.isNotEmpty ? detail.name : station.name,
+      );
+      final index = stations.indexWhere(
+        (s) => s.chargePointId == station.chargePointId,
+      );
+      if (index >= 0) {
+        stations = [...stations]..[index] = merged;
+      }
+      selectedStation = merged;
+      final available = merged.chargeConnectors;
+      if (available.length == 1) {
+        selectedConnector = available.first;
+      }
+    } catch (e) {
+      resultMessageService.showMessageError(repository.mapError(e));
     }
     notifyListeners();
   }

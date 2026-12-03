@@ -76,6 +76,11 @@ class OcppRepository {
         .toList();
   }
 
+  Future<OcppStation> getStation(String chargePointId) async {
+    final response = await client.get('/api/stations/$chargePointId');
+    return OcppStation.fromJson(_extractObject(response.data));
+  }
+
   Future<void> remoteStart({
     required String chargePointId,
     required String idTag,

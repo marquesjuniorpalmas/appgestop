@@ -133,8 +133,9 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                                     selected: selected,
                                     distanceMeters: distance,
                                     withinRadius: true,
-                                    onTap: () =>
-                                        controller.selectStation(station),
+                                    onTap: () {
+                                      controller.selectStation(station);
+                                    },
                                   );
                                 }).toList(),
                               ),

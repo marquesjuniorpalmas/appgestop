@@ -59,6 +59,32 @@ class OcppStation {
   List<OcppConnector> get chargeConnectors =>
       connectors.where((c) => c.connectorId > 0).toList();
 
+  OcppStation copyWith({
+    String? chargePointId,
+    String? name,
+    String? location,
+    double? latitude,
+    double? longitude,
+    int? radiusMeters,
+    double? distanceMeters,
+    bool? online,
+    String? model,
+    List<OcppConnector>? connectors,
+  }) {
+    return OcppStation(
+      chargePointId: chargePointId ?? this.chargePointId,
+      name: name ?? this.name,
+      location: location ?? this.location,
+      latitude: latitude ?? this.latitude,
+      longitude: longitude ?? this.longitude,
+      radiusMeters: radiusMeters ?? this.radiusMeters,
+      distanceMeters: distanceMeters ?? this.distanceMeters,
+      online: online ?? this.online,
+      model: model ?? this.model,
+      connectors: connectors ?? this.connectors,
+    );
+  }
+
   factory OcppStation.fromJson(Map<String, dynamic> json) {
     final connectorsRaw = json['connectors'];
     final List<OcppConnector> connectors = [];
