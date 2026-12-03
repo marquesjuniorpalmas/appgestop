@@ -509,6 +509,11 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String supplyStartCharge = "Iniciar carga";
   static String supplyConnectCableHint =
       "No DC-G1, conecte o cabo no veículo antes de iniciar (conector em Preparing).";
+  static String supplyMeasurementsTable = "Tabela de medições";
+  static String supplyTimeline = "Linha do tempo";
+  static String supplyNoMeasurements =
+      "Nenhuma medição registrada nesta transação.";
+  static String supplyNoTimeline = "Nenhum evento encontrado para esta carga.";
   static String supplyLocationStep = "Localização";
   static String supplyStationStep = "Estações próximas";
   static String supplyConnectorStep = "Escolha o conector";

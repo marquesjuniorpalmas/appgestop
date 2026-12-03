@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:gestop/app/core/services/ocpp/ocpp_client.dart';
+import 'package:gestop/app/features/abastecimento/data/models/ocpp_event.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:gestop/app/features/abastecimento/data/ocpp_api_exception.dart';
@@ -36,6 +37,92 @@ class OcppRepository {
     final data = response.data;
     final map = _extractObject(data);
     return OcppTransaction.fromJson(map);
+  }
+
+  /// Busca eventos da estação na janela da transação (API não filtra por data).
+  Future<List<OcppEvent>> listEventsForTransaction(
+    OcppTransaction transaction, {
+    int maxPages = 8,
+  }) async {
+    final start = DateTime.tryParse(transaction.startTimestamp ?? '');
+    final stop = DateTime.tryParse(transaction.stopTimestamp ?? '') ??
+        DateTime.now().toUtc();
+    if (start == null) return const [];
+
+    final windowStart = start.toUtc().subtract(const Duration(minutes: 5));
+    final windowEnd = stop.toUtc().add(const Duration(minutes: 5));
+    final relevantActions = {
+      'RemoteStartTransaction',
+      'RemoteStopTransaction',
+      'StartTransaction',
+      'StopTransaction',
+      'Authorize',
+      'StatusNotification',
+      'MeterValues',
+      'AppSessionStarted',
+      'UnlockConnector',
+      'ChangeAvailability',
+    };
+
+    final collected = <OcppEvent>[];
+    for (var page = 1; page <= maxPages; page++) {
+      final response = await client.get(
+        '/api/events',
+        queryParameters: {
+          'chargePointId': transaction.chargePointId,
+          'page': page,
+          'limit': 50,
+        },
+      );
+      final list = _extractList(response.data);
+      if (list.isEmpty) break;
+
+      var reachedOlder = false;
+      for (final raw in list.whereType<Map>()) {
+        final event = OcppEvent.fromJson(Map<String, dynamic>.from(raw));
+        final created = DateTime.tryParse(event.createdAt)?.toUtc();
+        if (created == null) continue;
+        if (created.isAfter(windowEnd)) continue;
+        if (created.isBefore(windowStart)) {
+          reachedOlder = true;
+          continue;
+        }
+        if (!relevantActions.contains(event.action)) continue;
+
+        final eventTx = event.transactionId;
+        final eventConnector = event.connectorId;
+        final matchesTx =
+            eventTx == null || eventTx == transaction.transactionId;
+        final matchesConnector = eventConnector == null ||
+            eventConnector == 0 ||
+            eventConnector == transaction.connectorId;
+        if (matchesTx && matchesConnector) {
+          collected.add(event);
+        }
+      }
+
+      final oldest = list
+          .whereType<Map>()
+          .map((e) => DateTime.tryParse(e['createdAt']?.toString() ?? ''))
+          .whereType<DateTime>()
+          .map((e) => e.toUtc())
+          .fold<DateTime?>(null, (prev, e) {
+        if (prev == null || e.isBefore(prev)) return e;
+        return prev;
+      });
+      if (reachedOlder &&
+          oldest != null &&
+          oldest.isBefore(windowStart)) {
+        break;
+      }
+    }
+
+    collected.sort((a, b) {
+      final aTs = DateTime.tryParse(a.createdAt) ?? DateTime.fromMillisecondsSinceEpoch(0);
+      final bTs = DateTime.tryParse(b.createdAt) ?? DateTime.fromMillisecondsSinceEpoch(0);
+      return aTs.compareTo(bTs);
+    });
+    return collected;
   }
 
   Future<List<OcppStation>> listStations({

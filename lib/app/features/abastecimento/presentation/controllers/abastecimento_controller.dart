@@ -3,9 +3,12 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/features/abastecimento/data/models/ocpp_event.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
+import 'package:gestop/app/features/abastecimento/data/models/ocpp_timeline_item.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:gestop/app/features/abastecimento/data/ocpp_repository.dart';
+import 'package:gestop/app/features/abastecimento/presentation/utils/ocpp_detail_formatters.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
 class AbastecimentoController extends ChangeNotifier {
@@ -25,6 +28,8 @@ class AbastecimentoController extends ChangeNotifier {
 
   List<OcppTransaction> transactions = [];
   OcppTransaction? selectedTransaction;
+  List<OcppEvent> transactionEvents = [];
+  List<OcppTimelineItem> timelineItems = [];
   List<OcppStation> stations = [];
 
   Position? currentPosition;
@@ -67,10 +72,22 @@ class AbastecimentoController extends ChangeNotifier {
   Future<void> loadTransactionDetail(int id) async {
     isLoading = true;
     errorMessage = null;
+    transactionEvents = [];
+    timelineItems = [];
     notifyListeners();
 
     try {
-      selectedTransaction = await repository.getTransaction(id);
+      final tx = await repository.getTransaction(id);
+      selectedTransaction = tx;
+      try {
+        transactionEvents = await repository.listEventsForTransaction(tx);
+      } catch (_) {
+        transactionEvents = [];
+      }
+      timelineItems = buildTransactionTimeline(
+        transaction: tx,
+        events: transactionEvents,
+      );
     } catch (e) {
       errorMessage = repository.mapError(e);
       resultMessageService.showMessageError(errorMessage);
