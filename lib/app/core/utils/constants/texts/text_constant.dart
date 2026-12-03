@@ -488,9 +488,9 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String newSupply = "Novo abastecimento";
   static String supplyDetail = "Detalhe do abastecimento";
   static String supplyListHint =
-      "Suas transações de carregamento aparecem aqui.";
+      "Aqui aparecem só os carregamentos iniciados com o seu usuário.";
   static String supplyEmpty =
-      "Nenhum abastecimento encontrado. Toque em Novo abastecimento para começar.";
+      "Nenhum abastecimento seu ainda. Inicie pelo app (Novo abastecimento) para gerar histórico com o seu idTag.";
   static String supplyActive = "Em andamento";
   static String supplyFinished = "Finalizado";
   static String supplyStation = "Estação";
