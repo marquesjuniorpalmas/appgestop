@@ -76,7 +76,9 @@ class _AbastecimentoListPageState extends State<AbastecimentoListPage> {
                   const SizedBox(height: SizeToken.md),
                   ContentDefault(
                     child: Text(
-                      TextConstant.supplyListHint,
+                      controller.idTag.isEmpty
+                          ? TextConstant.supplyListHint
+                          : '${TextConstant.supplyListHint} (seu idTag: ${controller.idTag})',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
@@ -140,6 +142,8 @@ class _AbastecimentoListPageState extends State<AbastecimentoListPage> {
                     return _TransactionTile(
                       transaction: item,
                       startLabel: _formatDate(item.startTimestamp),
+                      isMine: controller.idTag.isNotEmpty &&
+                          item.idTag == controller.idTag,
                       onTap: () => context.push(
                         '/abastecimento/${item.transactionId}',
                       ),
@@ -158,11 +162,13 @@ class _TransactionTile extends StatelessWidget {
   const _TransactionTile({
     required this.transaction,
     required this.startLabel,
+    required this.isMine,
     required this.onTap,
   });
 
   final OcppTransaction transaction;
   final String startLabel;
+  final bool isMine;
   final VoidCallback onTap;
 
   @override
@@ -200,6 +206,17 @@ class _TransactionTile extends StatelessWidget {
                     Text(
                       'Conector ${transaction.connectorId} · $startLabel',
                       style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      isMine
+                          ? 'idTag: ${transaction.idTag} · seu'
+                          : 'idTag: ${transaction.idTag}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: isMine
+                                ? Colors.blue.shade700
+                                : Colors.grey.shade600,
+                          ),
                     ),
                   ],
                 ),

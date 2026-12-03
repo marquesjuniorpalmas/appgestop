@@ -9,14 +9,14 @@ class OcppRepository {
   final OcppClient client;
 
   Future<List<OcppTransaction>> listTransactions({
-    required String idTag,
+    String? idTag,
     int page = 1,
     int limit = 50,
   }) async {
     final response = await client.get(
       '/api/transactions',
       queryParameters: {
-        'idTag': idTag,
+        if (idTag != null && idTag.isNotEmpty) 'idTag': idTag,
         'page': page,
         'limit': limit,
       },

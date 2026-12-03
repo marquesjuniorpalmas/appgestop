@@ -41,18 +41,15 @@ class AbastecimentoController extends ChangeNotifier {
   }
 
   Future<void> loadTransactions() async {
-    if (idTag.isEmpty) {
-      errorMessage = 'Usuário não identificado. Faça login novamente.';
-      notifyListeners();
-      return;
-    }
-
     isLoading = true;
     errorMessage = null;
     notifyListeners();
 
     try {
-      transactions = await repository.listTransactions(idTag: idTag);
+      // Lista geral da CSMS. Início de carga continua usando idTag = user.id.
+      // Cargas locais no carregador costumam vir como LOCAL_UNKNOWN e não batem
+      // com o id do app — filtrar só por idTag escondia o histórico real.
+      transactions = await repository.listTransactions();
     } catch (e) {
       errorMessage = repository.mapError(e);
       resultMessageService.showMessageError(errorMessage);
