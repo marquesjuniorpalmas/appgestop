@@ -178,6 +178,13 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                     ),
                   ),
                 ],
+                  const SizedBox(height: SizeToken.sm),
+                ContentDefault(
+                  child: Text(
+                    TextConstant.supplyConnectCableHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
                 const SizedBox(height: SizeToken.lg),
                 ContentDefault(
                   child: FilledButton.icon(

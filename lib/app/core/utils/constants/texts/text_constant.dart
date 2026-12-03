@@ -507,6 +507,8 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String supplyUnlockAvailability = "Liberar conector";
   static String supplyUnlockConnector = "Destrancar conector";
   static String supplyStartCharge = "Iniciar carga";
+  static String supplyConnectCableHint =
+      "No DC-G1, conecte o cabo no veículo antes de iniciar (conector em Preparing).";
   static String supplyLocationStep = "Localização";
   static String supplyStationStep = "Estações próximas";
   static String supplyConnectorStep = "Escolha o conector";

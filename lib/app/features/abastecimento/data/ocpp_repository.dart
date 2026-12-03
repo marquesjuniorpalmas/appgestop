@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:gestop/app/core/services/ocpp/ocpp_client.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
+import 'package:gestop/app/features/abastecimento/data/ocpp_api_exception.dart';
 
 class OcppRepository {
   OcppRepository({required this.client});
@@ -88,7 +89,7 @@ class OcppRepository {
     required double latitude,
     required double longitude,
   }) async {
-    await client.post(
+    final response = await client.post(
       '/api/stations/$chargePointId/remote-start',
       data: {
         'idTag': idTag,
@@ -97,6 +98,8 @@ class OcppRepository {
         'longitude': longitude,
       },
     );
+
+    _ensureCommandAccepted(response.data, fallback: 'Falha ao iniciar carga.');
   }
 
   Future<void> remoteStop({
@@ -104,13 +107,14 @@ class OcppRepository {
     required int transactionId,
     int? connectorId,
   }) async {
-    await client.post(
+    final response = await client.post(
       '/api/stations/$chargePointId/remote-stop',
       data: {
         'transactionId': transactionId,
         if (connectorId != null) 'connectorId': connectorId,
       },
     );
+    _ensureCommandAccepted(response.data, fallback: 'Falha ao parar carga.');
   }
 
   Future<void> changeAvailability({
@@ -118,12 +122,16 @@ class OcppRepository {
     required int connectorId,
     required String type,
   }) async {
-    await client.post(
+    final response = await client.post(
       '/api/stations/$chargePointId/change-availability',
       data: {
         'connectorId': connectorId,
         'type': type,
       },
+    );
+    _ensureCommandAccepted(
+      response.data,
+      fallback: 'Falha ao alterar disponibilidade do conector.',
     );
   }
 
@@ -131,24 +139,72 @@ class OcppRepository {
     required String chargePointId,
     required int connectorId,
   }) async {
-    await client.post(
+    final response = await client.post(
       '/api/stations/$chargePointId/unlock',
       data: {
         'connectorId': connectorId,
       },
     );
+    _ensureCommandAccepted(
+      response.data,
+      fallback: 'Falha ao destrancar o conector.',
+    );
+  }
+
+  void _ensureCommandAccepted(dynamic body, {required String fallback}) {
+    if (body is! Map) return;
+
+    final data = body['data'];
+    final status = data is Map
+        ? data['status']?.toString()
+        : body['status']?.toString();
+    final code = body['code']?.toString();
+    final note = body['note']?.toString();
+    final message = body['message']?.toString();
+
+    if (status == null) {
+      // Resposta sem status explícito: não força falha.
+      return;
+    }
+
+    final normalized = status.toLowerCase();
+    final accepted = normalized == 'accepted' || normalized == 'ok';
+    if (accepted) return;
+
+    throw OcppApiException(
+      code: code,
+      message: (note != null && note.isNotEmpty)
+          ? note
+          : (message != null && message.isNotEmpty)
+              ? message
+              : '$fallback Status: $status${code != null ? ' ($code)' : ''}.',
+    );
   }
 
   String mapError(Object error) {
+    if (error is OcppApiException) {
+      return error.message;
+    }
     if (error is DioException) {
       final status = error.response?.statusCode;
       final body = error.response?.data;
       String? message;
 
       if (body is Map) {
-        message = body['message']?.toString() ??
+        message = body['note']?.toString() ??
+            body['message']?.toString() ??
             body['error']?.toString() ??
             body['detail']?.toString();
+
+        final data = body['data'];
+        if ((message == null || message.isEmpty) && data is Map) {
+          final dataStatus = data['status']?.toString();
+          if (dataStatus != null &&
+              dataStatus.toLowerCase() != 'accepted' &&
+              dataStatus.toLowerCase() != 'ok') {
+            message = 'Comando rejeitado pela estação ($dataStatus).';
+          }
+        }
       } else if (body is String && body.isNotEmpty) {
         message = body;
       }
