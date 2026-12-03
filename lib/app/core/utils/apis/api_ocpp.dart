@@ -4,6 +4,7 @@ final class ApiOcpp {
       '1d75361d03eb904afa68f2709f3c773e6731741dc49e324e0429647ea9d367fc';
 
   static const String stations = '$baseUrl/api/stations';
+  static const String stationsNearby = '$stations/nearby';
   static const String transactions = '$baseUrl/api/transactions';
 
   static String stationById(String id) => '$stations/$id';

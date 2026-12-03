@@ -36,6 +36,7 @@ class OcppStation {
     this.latitude,
     this.longitude,
     this.radiusMeters,
+    this.distanceMeters,
     this.online = false,
     this.model,
     this.connectors = const [],
@@ -47,6 +48,7 @@ class OcppStation {
   final double? latitude;
   final double? longitude;
   final int? radiusMeters;
+  final double? distanceMeters;
   final bool online;
   final String? model;
   final List<OcppConnector> connectors;
@@ -94,6 +96,7 @@ class OcppStation {
       latitude: _asDouble(json['latitude']),
       longitude: _asDouble(json['longitude']),
       radiusMeters: _asIntNullable(json['radiusMeters']),
+      distanceMeters: _asDouble(json['distanceMeters']),
       online: json['online'] == true || json['connected'] == true,
       model: json['model']?.toString(),
       connectors: connectors,

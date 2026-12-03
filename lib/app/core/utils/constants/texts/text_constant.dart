@@ -508,13 +508,15 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String supplyUnlockConnector = "Destrancar conector";
   static String supplyStartCharge = "Iniciar carga";
   static String supplyLocationStep = "Localização";
-  static String supplyStationStep = "Escolha a estação";
+  static String supplyStationStep = "Estações próximas";
   static String supplyConnectorStep = "Escolha o conector";
   static String supplyLocationWaiting = "Aguardando localização...";
   static String supplyUpdateLocation = "Atualizar localização";
   static String supplyOnline = "Online";
   static String supplyOffline = "Offline";
   static String supplyOutOfRadius = "Fora do raio";
+  static String supplyNoNearbyStations =
+      "Nenhuma estação no raio da sua localização. Aproxime-se do carregador e atualize a localização.";
   static String supplyNoConnectors = "Nenhum conector disponível nesta estação.";
   static String supplyNotFound = "Transação não encontrada.";
   static String tryAgain = "Tentar novamente";

@@ -56,6 +56,26 @@ class OcppRepository {
         .toList();
   }
 
+  /// Estações dentro do raio (`distanceMeters <= radiusMeters`), mais perto primeiro.
+  Future<List<OcppStation>> listNearbyStations({
+    required double latitude,
+    required double longitude,
+  }) async {
+    final response = await client.post(
+      '/api/stations/nearby',
+      data: {
+        'latitude': latitude,
+        'longitude': longitude,
+      },
+    );
+
+    final list = _extractList(response.data);
+    return list
+        .whereType<Map>()
+        .map((e) => OcppStation.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+  }
+
   Future<void> remoteStart({
     required String chargePointId,
     required String idTag,

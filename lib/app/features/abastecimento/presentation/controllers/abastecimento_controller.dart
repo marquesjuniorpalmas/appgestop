@@ -85,8 +85,17 @@ class AbastecimentoController extends ChangeNotifier {
     errorMessage = null;
     notifyListeners();
 
-    await ensureLocation();
-    await loadStations();
+    final ok = await ensureLocation();
+    if (ok) {
+      await loadNearbyStations();
+    }
+  }
+
+  Future<bool> refreshLocationAndNearby() async {
+    final ok = await ensureLocation();
+    if (!ok) return false;
+    await loadNearbyStations();
+    return true;
   }
 
   Future<bool> ensureLocation() async {
@@ -138,19 +147,33 @@ class AbastecimentoController extends ChangeNotifier {
     }
   }
 
-  Future<void> loadStations() async {
+  Future<void> loadNearbyStations() async {
+    final position = currentPosition;
+    if (position == null) {
+      stations = [];
+      errorMessage = 'Localização necessária para encontrar estações próximas.';
+      notifyListeners();
+      return;
+    }
+
     isLoading = true;
+    errorMessage = null;
+    selectedStation = null;
+    selectedConnector = null;
     notifyListeners();
 
     try {
-      final list = await repository.listStations();
-      list.sort((a, b) {
-        if (a.online == b.online) {
-          return a.name.compareTo(b.name);
-        }
-        return a.online ? -1 : 1;
-      });
+      final list = await repository.listNearbyStations(
+        latitude: position.latitude,
+        longitude: position.longitude,
+      );
       stations = list;
+      if (list.length == 1 && list.first.online) {
+        selectStation(list.first);
+      } else if (list.isEmpty) {
+        errorMessage =
+            'Nenhuma estação no raio da sua localização. Aproxime-se do carregador.';
+      }
     } catch (e) {
       errorMessage = repository.mapError(e);
       resultMessageService.showMessageError(errorMessage);
@@ -176,6 +199,9 @@ class AbastecimentoController extends ChangeNotifier {
   }
 
   double? distanceToStation(OcppStation station) {
+    if (station.distanceMeters != null) {
+      return station.distanceMeters;
+    }
     final position = currentPosition;
     if (position == null ||
         station.latitude == null ||
@@ -191,6 +217,8 @@ class AbastecimentoController extends ChangeNotifier {
   }
 
   bool isWithinRadius(OcppStation station) {
+    // `/nearby` já devolve só estações dentro do raio.
+    if (station.distanceMeters != null) return true;
     if (!station.hasGeofence) return true;
     final distance = distanceToStation(station);
     if (distance == null) return false;

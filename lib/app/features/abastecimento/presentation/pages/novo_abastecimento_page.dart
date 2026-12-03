@@ -98,7 +98,7 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                         ),
                         const SizedBox(height: SizeToken.sm),
                         OutlinedButton.icon(
-                          onPressed: controller.ensureLocation,
+                          onPressed: controller.refreshLocationAndNearby,
                           icon: const Icon(Icons.my_location),
                           label: Text(TextConstant.supplyUpdateLocation),
                         ),
@@ -116,24 +116,28 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                             padding: EdgeInsets.all(SizeToken.md),
                             child: Center(child: CircularProgressIndicator()),
                           )
-                        : Column(
-                            children: controller.stations.map((station) {
-                              final selected =
-                                  selectedStation?.chargePointId ==
-                                      station.chargePointId;
-                              final distance =
-                                  controller.distanceToStation(station);
-                              final within =
-                                  controller.isWithinRadius(station);
-                              return _StationTile(
-                                station: station,
-                                selected: selected,
-                                distanceMeters: distance,
-                                withinRadius: within,
-                                onTap: () => controller.selectStation(station),
-                              );
-                            }).toList(),
-                          ),
+                        : controller.stations.isEmpty
+                            ? Text(
+                                controller.errorMessage ??
+                                    TextConstant.supplyNoNearbyStations,
+                              )
+                            : Column(
+                                children: controller.stations.map((station) {
+                                  final selected =
+                                      selectedStation?.chargePointId ==
+                                          station.chargePointId;
+                                  final distance =
+                                      controller.distanceToStation(station);
+                                  return _StationTile(
+                                    station: station,
+                                    selected: selected,
+                                    distanceMeters: distance,
+                                    withinRadius: true,
+                                    onTap: () =>
+                                        controller.selectStation(station),
+                                  );
+                                }).toList(),
+                              ),
                   ),
                 ),
                 if (selectedStation != null) ...[
@@ -271,10 +275,12 @@ class _StationTile extends StatelessWidget {
       subtitle = '$subtitle · ${station.model}';
     }
     if (distanceMeters != null) {
-      subtitle =
-          '$subtitle · ${distanceMeters!.toStringAsFixed(0)} m';
+      subtitle = '$subtitle · ${distanceMeters!.toStringAsFixed(0)} m';
     }
-    if (station.hasGeofence && !withinRadius) {
+    if (station.radiusMeters != null) {
+      subtitle = '$subtitle · raio ${station.radiusMeters} m';
+    }
+    if (!withinRadius) {
       subtitle = '$subtitle · ${TextConstant.supplyOutOfRadius}';
     }
 
