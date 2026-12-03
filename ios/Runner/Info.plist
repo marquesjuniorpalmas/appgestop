@@ -63,6 +63,8 @@
 			<true/>
 		</dict>
 		<!-- INÍCIO DA ALTERAÇÃO DAS PERMISSÕES DE PRIVACIDADE - ARQUIVOS E CAMERA -->
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>O GESTOP usa sua localização para verificar se você está próximo da estação de carregamento e liberar o abastecimento com segurança.</string>
 		<key>NSCameraUsageDescription</key>
 		<string>O GESTOP utiliza a câmera para anexar e digitalizar documentos importantes aos seus registros de gestão, como fotos de apólices de seguro, documentos pessoais e documentos da sua viatura. Estes dados são protegidos pela LGPD e RGPD. Caso deseje solicitar a remoção ou alteração, utilize o botão de ajuda na tela inicial, no menu lateral ou em 'suporte' nas seções de autenticação do app.</string>
 		<key>NSPhotoLibraryAddUsageDescription</key>

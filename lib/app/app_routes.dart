@@ -5,6 +5,9 @@ import 'package:gestop/app/features/auth/presentation/pages/register_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/reset_password_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
+import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_detail_page.dart';
+import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_list_page.dart';
+import 'package:gestop/app/features/abastecimento/presentation/pages/novo_abastecimento_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/cartao_tvde_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/contract_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/declaracao_amigavel_page.dart';
@@ -80,6 +83,21 @@ sealed class AppRoutes {
       ),
       GoRoute(path: '/home', builder: (context, state) => const HomePage()),
       GoRoute(path: '/me', builder: (context, state) => const MyDataPage()),
+      GoRoute(
+        path: '/abastecimento',
+        builder: (context, state) => const AbastecimentoListPage(),
+      ),
+      GoRoute(
+        path: '/abastecimento/novo',
+        builder: (context, state) => const NovoAbastecimentoPage(),
+      ),
+      GoRoute(
+        path: '/abastecimento/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+          return AbastecimentoDetailPage(transactionId: id);
+        },
+      ),
 
       GoRoute(
         path: '/notification',

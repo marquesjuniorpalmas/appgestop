@@ -11,6 +11,11 @@ class ListQuickCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Widget> shortcuts = [
+      QuickShortcutsCardPrimary(
+        label: TextConstant.supply,
+        icon: IconConstant.bolt,
+        onTap: () => context.push('/abastecimento'),
+      ),
       QuickShortcutsCardSecundary(
         label: TextConstant.extracts,
         icon: IconConstant.receiptLong,

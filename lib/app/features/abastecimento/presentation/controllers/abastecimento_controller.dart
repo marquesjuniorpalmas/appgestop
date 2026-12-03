@@ -1,0 +1,349 @@
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:gestop/app/core/services/messages/result_message_service.dart';
+import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
+import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
+import 'package:gestop/app/features/abastecimento/data/ocpp_repository.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
+
+class AbastecimentoController extends ChangeNotifier {
+  AbastecimentoController({
+    required this.repository,
+    required this.userViewmodel,
+    required this.resultMessageService,
+  });
+
+  final OcppRepository repository;
+  final UserViewmodel userViewmodel;
+  final ResultMessageService resultMessageService;
+
+  bool isLoading = false;
+  bool isSubmitting = false;
+  String? errorMessage;
+
+  List<OcppTransaction> transactions = [];
+  OcppTransaction? selectedTransaction;
+  List<OcppStation> stations = [];
+
+  Position? currentPosition;
+  String? locationStatus;
+  bool locationReady = false;
+
+  OcppStation? selectedStation;
+  OcppConnector? selectedConnector;
+
+  String get idTag {
+    final id = userViewmodel.user?.id;
+    if (id == null) return '';
+    return id.toString();
+  }
+
+  Future<void> loadTransactions() async {
+    if (idTag.isEmpty) {
+      errorMessage = 'Usuário não identificado. Faça login novamente.';
+      notifyListeners();
+      return;
+    }
+
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      transactions = await repository.listTransactions(idTag: idTag);
+    } catch (e) {
+      errorMessage = repository.mapError(e);
+      resultMessageService.showMessageError(errorMessage);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadTransactionDetail(int id) async {
+    isLoading = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      selectedTransaction = await repository.getTransaction(id);
+    } catch (e) {
+      errorMessage = repository.mapError(e);
+      resultMessageService.showMessageError(errorMessage);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> prepareNovoAbastecimento() async {
+    selectedStation = null;
+    selectedConnector = null;
+    stations = [];
+    errorMessage = null;
+    notifyListeners();
+
+    await ensureLocation();
+    await loadStations();
+  }
+
+  Future<bool> ensureLocation() async {
+    locationReady = false;
+    locationStatus = 'Obtendo localização...';
+    notifyListeners();
+
+    try {
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        locationStatus =
+            'Ative o GPS do aparelho para iniciar o abastecimento.';
+        notifyListeners();
+        return false;
+      }
+
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied) {
+        locationStatus = 'Permissão de localização negada.';
+        notifyListeners();
+        return false;
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        locationStatus =
+            'Permissão de localização bloqueada. Libere nas configurações do aparelho.';
+        notifyListeners();
+        return false;
+      }
+
+      currentPosition = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
+      );
+      locationReady = true;
+      locationStatus =
+          'Localização OK (${currentPosition!.latitude.toStringAsFixed(5)}, ${currentPosition!.longitude.toStringAsFixed(5)})';
+      notifyListeners();
+      return true;
+    } catch (_) {
+      locationStatus = 'Não foi possível obter a localização.';
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> loadStations() async {
+    isLoading = true;
+    notifyListeners();
+
+    try {
+      final list = await repository.listStations();
+      list.sort((a, b) {
+        if (a.online == b.online) {
+          return a.name.compareTo(b.name);
+        }
+        return a.online ? -1 : 1;
+      });
+      stations = list;
+    } catch (e) {
+      errorMessage = repository.mapError(e);
+      resultMessageService.showMessageError(errorMessage);
+    } finally {
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  void selectStation(OcppStation station) {
+    selectedStation = station;
+    selectedConnector = null;
+    final available = station.chargeConnectors;
+    if (available.length == 1) {
+      selectedConnector = available.first;
+    }
+    notifyListeners();
+  }
+
+  void selectConnector(OcppConnector connector) {
+    selectedConnector = connector;
+    notifyListeners();
+  }
+
+  double? distanceToStation(OcppStation station) {
+    final position = currentPosition;
+    if (position == null ||
+        station.latitude == null ||
+        station.longitude == null) {
+      return null;
+    }
+    return _haversineMeters(
+      position.latitude,
+      position.longitude,
+      station.latitude!,
+      station.longitude!,
+    );
+  }
+
+  bool isWithinRadius(OcppStation station) {
+    if (!station.hasGeofence) return true;
+    final distance = distanceToStation(station);
+    if (distance == null) return false;
+    return distance <= station.radiusMeters!;
+  }
+
+  Future<bool> startCharge() async {
+    if (idTag.isEmpty) {
+      resultMessageService.showMessageError('Usuário não identificado.');
+      return false;
+    }
+    if (!locationReady || currentPosition == null) {
+      final ok = await ensureLocation();
+      if (!ok) {
+        resultMessageService.showMessageError(
+          locationStatus ?? 'Localização necessária.',
+        );
+        return false;
+      }
+    }
+    final station = selectedStation;
+    final connector = selectedConnector;
+    if (station == null || connector == null) {
+      resultMessageService.showMessageError(
+        'Selecione a estação e o conector.',
+      );
+      return false;
+    }
+    if (!station.online) {
+      resultMessageService.showMessageError('A estação está offline.');
+      return false;
+    }
+    if (station.hasGeofence && !isWithinRadius(station)) {
+      resultMessageService.showMessageError(
+        'Você está fora do raio permitido da estação.',
+      );
+      return false;
+    }
+
+    isSubmitting = true;
+    notifyListeners();
+
+    try {
+      await repository.remoteStart(
+        chargePointId: station.chargePointId,
+        idTag: idTag,
+        connectorId: connector.connectorId,
+        latitude: currentPosition!.latitude,
+        longitude: currentPosition!.longitude,
+      );
+      resultMessageService.showMessageSuccess(
+        'Abastecimento',
+        'Comando de início de carga enviado.',
+      );
+      return true;
+    } catch (e) {
+      resultMessageService.showMessageError(repository.mapError(e));
+      return false;
+    } finally {
+      isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> stopCharge(OcppTransaction transaction) async {
+    isSubmitting = true;
+    notifyListeners();
+    try {
+      await repository.remoteStop(
+        chargePointId: transaction.chargePointId,
+        transactionId: transaction.transactionId,
+        connectorId: transaction.connectorId,
+      );
+      resultMessageService.showMessageSuccess(
+        'Abastecimento',
+        'Comando de parada enviado.',
+      );
+      await loadTransactionDetail(transaction.transactionId);
+    } catch (e) {
+      resultMessageService.showMessageError(repository.mapError(e));
+    } finally {
+      isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> lockConnector(OcppTransaction transaction) async {
+    await _changeAvailability(transaction, 'Inoperative', 'Conector bloqueado.');
+  }
+
+  Future<void> unlockAvailability(OcppTransaction transaction) async {
+    await _changeAvailability(transaction, 'Operative', 'Conector liberado.');
+  }
+
+  Future<void> unlockConnector(OcppTransaction transaction) async {
+    isSubmitting = true;
+    notifyListeners();
+    try {
+      await repository.unlockConnector(
+        chargePointId: transaction.chargePointId,
+        connectorId: transaction.connectorId,
+      );
+      resultMessageService.showMessageSuccess(
+        'Abastecimento',
+        'Comando de destrancar enviado.',
+      );
+    } catch (e) {
+      resultMessageService.showMessageError(repository.mapError(e));
+    } finally {
+      isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> _changeAvailability(
+    OcppTransaction transaction,
+    String type,
+    String successMessage,
+  ) async {
+    isSubmitting = true;
+    notifyListeners();
+    try {
+      await repository.changeAvailability(
+        chargePointId: transaction.chargePointId,
+        connectorId: transaction.connectorId,
+        type: type,
+      );
+      resultMessageService.showMessageSuccess('Abastecimento', successMessage);
+    } catch (e) {
+      resultMessageService.showMessageError(repository.mapError(e));
+    } finally {
+      isSubmitting = false;
+      notifyListeners();
+    }
+  }
+
+  double _haversineMeters(
+    double lat1,
+    double lon1,
+    double lat2,
+    double lon2,
+  ) {
+    const earthRadius = 6371000.0;
+    final dLat = _toRad(lat2 - lat1);
+    final dLon = _toRad(lon2 - lon1);
+    final a = math.sin(dLat / 2) * math.sin(dLat / 2) +
+        math.cos(_toRad(lat1)) *
+            math.cos(_toRad(lat2)) *
+            math.sin(dLon / 2) *
+            math.sin(dLon / 2);
+    final c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a));
+    return earthRadius * c;
+  }
+
+  double _toRad(double degrees) => degrees * math.pi / 180;
+}
