@@ -21,6 +21,7 @@ class CarroModel extends CarroEntity {
     required super.imagens,
     required super.reservouCarro,
     required super.temCarroReservado,
+    required super.status,
   });
 
   factory CarroModel.fromJson(Map<String, dynamic> json) {
@@ -41,6 +42,7 @@ class CarroModel extends CarroEntity {
       valorCaucao: json['valor_caucao'] as double?,
       reservouCarro: json['reservou_carro'] as bool,
       temCarroReservado: json['tem_carro_reservado'] as bool,
+      status: json['status'] as String,
       categorias: json['categorias'] != null
           ? (json['categorias'] as List)
                 .map(
@@ -69,6 +71,7 @@ class CarroModel extends CarroEntity {
       'marca': marca,
       'matricula': matricula,
       'modelo': modelo,
+      'status': status,
       'status_reserva': statusReserva,
       'tipo_caixa': tipoCaixa,
       'tipo_combustivel': tipoCombustivel,

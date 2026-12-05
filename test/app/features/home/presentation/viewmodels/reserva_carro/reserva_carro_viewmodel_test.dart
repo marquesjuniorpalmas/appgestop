@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
+import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
 import 'package:gestop/app/features/home/domain/entities/paginacao_entity.dart';
 import 'package:gestop/app/features/home/domain/entities/reserva_carro_entity.dart';
 import 'package:gestop/app/features/home/domain/entities/reserva_carro_geral_entity.dart';
@@ -11,7 +14,7 @@ import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_car
 import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_carro_update_proof.dart';
 import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_carro_update_return_data.dart';
 import 'package:gestop/app/features/home/domain/repository/reserva_carro_repository.dart';
-import 'package:gestop/app/features/home/presentation/viewmodels/reserva_carro/reserva_carro_viewmodel.dart'; // Ajuste o import conforme a estrutura do projeto
+import 'package:gestop/app/features/home/presentation/viewmodels/reserva_carro/reserva_carro_viewmodel.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:result_dart/result_dart.dart';
 
@@ -26,13 +29,21 @@ class ReservaCarroGeralEntityMock extends Mock
 
 class PaginacaoEntityMock extends Mock implements PaginacaoEntity {}
 
+class CarroEntityMock extends Mock implements CarroEntity {}
+
 void main() {
   late ReservaCarroRepositoryMock repositoryMock;
   late ResultMessageServiceMock messageMock;
   late ReservaCarroViewmodel viewmodel;
 
+  setUpAll(() {
+    registerFallbackValue(CancelToken());
+  });
+
+  final tCarro = CarroEntityMock();
+
   final tReservas = [
-    const ReservaCarroEntity(
+    ReservaCarroEntity(
       id: 1,
       pessoaId: 10,
       carroId: 5,
@@ -41,9 +52,10 @@ void main() {
       comprovanteTransferencia: 'comprovante1.pdf',
       dataCriacao: '2026-10-01 10:00:00',
       dataAtualizacao: '2026-10-02 12:00:00',
-      carros: [],
+      statusReserva: 'Confirmada',
+      carro: tCarro,
     ),
-    const ReservaCarroEntity(
+    ReservaCarroEntity(
       id: 2,
       pessoaId: 10,
       carroId: 8,
@@ -52,7 +64,8 @@ void main() {
       comprovanteTransferencia: 'comprovante2.pdf',
       dataCriacao: '2026-10-03 10:00:00',
       dataAtualizacao: '2026-10-04 12:00:00',
-      carros: [],
+      statusReserva: 'Pendente',
+      carro: tCarro,
     ),
   ];
 
@@ -88,12 +101,18 @@ void main() {
             () => repositoryMock.listAllMe(
               page: any(named: 'page'),
               tipoReserva: any(named: 'tipoReserva'),
+              statusReserva: any(named: 'statusReserva'),
+              cancelToken: any(named: 'cancelToken'),
             ),
           ).thenAnswer(
             (_) async => Success(tGeralEntityMock),
           );
 
-          await viewmodel.listAllMe(page: 2, tipoReserva: 'Padrão');
+          await viewmodel.listAllMe(
+            page: 2,
+            tipoReserva: 'Padrão',
+            statusReserva: 'Confirmada',
+          );
 
           expect(viewmodel.serverError, false);
           expect(viewmodel.isLoading, false);
@@ -102,7 +121,12 @@ void main() {
           expect(viewmodel.totalPages, equals(4));
 
           verify(
-            () => repositoryMock.listAllMe(page: 2, tipoReserva: 'Padrão'),
+            () => repositoryMock.listAllMe(
+              page: 2,
+              tipoReserva: 'Padrão',
+              statusReserva: 'Confirmada',
+              cancelToken: any(named: 'cancelToken'),
+            ),
           ).called(1);
 
           verifyNever(
@@ -120,6 +144,8 @@ void main() {
             () => repositoryMock.listAllMe(
               page: any(named: 'page'),
               tipoReserva: any(named: 'tipoReserva'),
+              statusReserva: any(named: 'statusReserva'),
+              cancelToken: any(named: 'cancelToken'),
             ),
           ).thenAnswer(
             (_) async => Success(tGeralEntityMock),
@@ -135,12 +161,60 @@ void main() {
       );
 
       test(
+        'deve cancelar requisição anterior quando um novo listAllMe for chamado antes de concluir',
+        () async {
+          final completer1 = Completer<Result<ReservaCarroGeralEntity>>();
+          final completer2 = Completer<Result<ReservaCarroGeralEntity>>();
+
+          CancelToken? firstToken;
+          CancelToken? secondToken;
+          var callCount = 0;
+
+          when(
+            () => repositoryMock.listAllMe(
+              page: any(named: 'page'),
+              tipoReserva: any(named: 'tipoReserva'),
+              statusReserva: any(named: 'statusReserva'),
+              cancelToken: any(named: 'cancelToken'),
+            ),
+          ).thenAnswer((invocation) {
+            callCount++;
+            if (callCount == 1) {
+              firstToken = invocation.namedArguments[#cancelToken] as CancelToken?;
+              return completer1.future;
+            }
+            secondToken = invocation.namedArguments[#cancelToken] as CancelToken?;
+            return completer2.future;
+          });
+
+          final future1 = viewmodel.listAllMe(page: 1);
+          final future2 = viewmodel.listAllMe(page: 2);
+
+          expect(firstToken?.isCancelled, isTrue);
+          expect(secondToken?.isCancelled, isFalse);
+
+          completer1.complete(Success(tGeralEntityMock));
+          await future1;
+
+          expect(viewmodel.reservas, isNull);
+
+          completer2.complete(Success(tGeralEntityMock));
+          await future2;
+
+          expect(viewmodel.reservas, equals(tReservas));
+          expect(viewmodel.isLoading, isFalse);
+        },
+      );
+
+      test(
         'deve exibir erro ao falhar na listagem com RestException',
         () async {
           when(
             () => repositoryMock.listAllMe(
               page: any(named: 'page'),
               tipoReserva: any(named: 'tipoReserva'),
+              statusReserva: any(named: 'statusReserva'),
+              cancelToken: any(named: 'cancelToken'),
             ),
           ).thenAnswer(
             (_) async => Failure(
@@ -361,6 +435,8 @@ void main() {
 
           expect(viewmodel.serverError, true);
           expect(viewmodel.isLoading, false);
+
+      
         },
       );
     });

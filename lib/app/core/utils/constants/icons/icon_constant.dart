@@ -17,6 +17,7 @@ final class IconConstant {
   static const String call = 'assets/icons/call.svg';
   static const String carCrash = 'assets/icons/car_crash.svg';
   static const String carTag = 'assets/icons/car_tag.svg';
+  static const String carTagSolid = 'assets/icons/car_tag_solid.svg';
   static const String checkbook = 'assets/icons/checkbook.svg';
   static const String close = 'assets/icons/close.svg';
   static const String closeSmall = 'assets/icons/close_small.svg';

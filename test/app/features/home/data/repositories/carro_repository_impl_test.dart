@@ -35,8 +35,8 @@ void main() {
           (_) async => Response(
             requestOptions: RequestOptions(path: ''),
             statusCode: 200,
-            data: {
-              'data': {
+            data: <String, dynamic>{
+              'data': <String, dynamic>{
                 'id': 1,
                 'carta_verde': 'app/output/2/carro/carta_verde.png',
               },
@@ -157,8 +157,27 @@ void main() {
   });
 
   group('listAll', () {
+    final tCarroListResponseJson = <String, dynamic>{
+      'data': [
+        <String, dynamic>{
+          'id': 1,
+          'marca': 'Toyota',
+          'modelo': 'Corolla',
+          'reservou_carro': false,
+          'tem_carro_reservado': false,
+          'status': 'ativo',
+        },
+      ],
+      'pagination': <String, dynamic>{
+        'current_page': 1,
+        'per_page': 10,
+        'total_items': 1,
+        'total_pages': 1,
+      },
+    };
+
     test(
-      'deve retornar Success com CarroGeralEntity quando listar os carros com sucesso',
+      'deve retornar Success com CarroGeralEntity usando page e perPage padrão',
       () async {
         when(
           () => clientService.get(
@@ -169,23 +188,7 @@ void main() {
           (_) async => Response(
             requestOptions: RequestOptions(path: ''),
             statusCode: 200,
-            data: {
-              'data': [
-                {
-                  'id': 1,
-                  'marca': 'Toyota',
-                  'modelo': 'Corolla',
-                  'categorias': [],
-                  'imagens': [],
-                }
-              ],
-              'pagination': {
-                'current_page': 1,
-                'per_page': 10,
-                'total_items': 1,
-                'total_pages': 1,
-              },
-            },
+            data: tCarroListResponseJson,
           ),
         );
 
@@ -199,13 +202,74 @@ void main() {
         expect(carroGeral, isA<CarroGeralEntity>());
         expect(carroGeral?.data.length, 1);
         expect(carroGeral?.data.first.marca, 'Toyota');
+        expect(carroGeral?.data.first.status, 'ativo');
+        expect(carroGeral?.data.first.reservouCarro, isFalse);
+        expect(carroGeral?.data.first.temCarroReservado, isFalse);
 
         verify(
           () => clientService.get(
-            any(),
+            '${ApiBackend.car}/listar?page=1&per_page=10',
             requiresAuth: true,
           ),
         ).called(1);
+      },
+    );
+
+    test(
+      'deve enviar page e perPage customizados na URL',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            requestOptions: RequestOptions(path: ''),
+            statusCode: 200,
+            data: tCarroListResponseJson,
+          ),
+        );
+
+        final result = await repository.listAll(page: 2, perPage: 25);
+
+        expect(result.isSuccess(), isTrue);
+
+        verify(
+          () => clientService.get(
+            '${ApiBackend.car}/listar?page=2&per_page=25',
+            requiresAuth: true,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
+      'deve retornar Failure com mensagem customizada quando ocorrer erro 422 em listAll',
+      () async {
+        when(
+          () => clientService.get(
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              requestOptions: RequestOptions(path: ''),
+              statusCode: 422,
+            ),
+          ),
+        );
+
+        final result = await repository.listAll(page: 1);
+
+        expect(result.isError(), isTrue);
+
+        final error = result.exceptionOrNull() as RestException;
+
+        expect(error.statusCode, 422);
+        expect(error.message, TextConstant.errorCarsListMessage);
       },
     );
 
@@ -234,6 +298,7 @@ void main() {
         final error = result.exceptionOrNull() as RestException;
 
         expect(error.statusCode, 500);
+        expect(error.message, TextConstant.errorServerMessage);
       },
     );
   });

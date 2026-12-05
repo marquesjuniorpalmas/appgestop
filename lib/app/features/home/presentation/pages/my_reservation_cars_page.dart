@@ -59,7 +59,13 @@ class _MyReservationCarsPageState extends State<MyReservationCarsPage> {
                         return Row(
                           children: [
                             IconButtonLargeDark(
-                              onTap: () => context.pop(),
+                              onTap: () {
+                                if (context.canPop()) {
+                                  context.pop();
+                                } else {
+                                  context.go('/home');
+                                }
+                              },
                               icon: IconConstant.arrowLeft,
                             ),
                             const SizedBox(width: SizeToken.sm),
@@ -96,12 +102,12 @@ class _MyReservationCarsPageState extends State<MyReservationCarsPage> {
                     fourthOnTap: () async =>
                         await reservedCarsController.changeStatusReserva(
                           reservedCarsController.currentPage,
-                          StatusReservaCarroEnum.DEVOLVIDO.status,
+                          StatusReservaCarroEnum.ALUGADO.status,
                         ),
                     fifthOnTap: () async =>
                         await reservedCarsController.changeStatusReserva(
                           reservedCarsController.currentPage,
-                          StatusReservaCarroEnum.CANCELADO.status,
+                          StatusReservaCarroEnum.DEVOLVIDO.status,
                         ),
                   ),
                   Padding(
@@ -116,7 +122,9 @@ class _MyReservationCarsPageState extends State<MyReservationCarsPage> {
             ),
             SliverFillRemaining(
               hasScrollBody: true,
-              child: ListAllReservationCarsWidgets(reservaAtiva: userController.user!.reservaAtiva,),
+              child: ListAllReservationCarsWidgets(
+                reservaAtiva: userController.user?.reservaAtiva ?? false,
+              ),
             ),
           ],
         ),

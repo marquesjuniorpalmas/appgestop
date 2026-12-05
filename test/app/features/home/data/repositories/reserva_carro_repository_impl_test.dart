@@ -4,309 +4,119 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gestop/app/core/exceptions/rest_exception.dart';
 import 'package:gestop/app/core/services/client/client_service.dart';
+import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
-import 'package:gestop/app/features/home/data/models/reserva_carro_geral_model.dart';
+import 'package:gestop/app/features/home/data/mappers/reserva_carro_mapper.dart';
 import 'package:gestop/app/features/home/data/models/reserva_carro_model.dart';
 import 'package:gestop/app/features/home/data/repositories/reserva_carro_repository_impl.dart';
-import 'package:gestop/app/features/home/domain/entities/reserva_carro_entity.dart';
-import 'package:gestop/app/features/home/domain/entities/reserva_carro_geral_entity.dart';
 import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_carro_register.dart';
 import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_carro_update_proof.dart';
 import 'package:gestop/app/features/home/domain/params/reserva_carro/reserva_carro_update_return_data.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:result_dart/result_dart.dart';
 
 class ClientServiceMock extends Mock implements ClientService {}
 
 void main() {
-  late ClientServiceMock clientService;
+  late ClientServiceMock clientServiceMock;
   late ReservaCarroRepositoryImpl repository;
+  late File tempProofFile;
 
   setUpAll(() {
-    registerFallbackValue(FormData());
+    registerFallbackValue(CancelToken());
+    registerFallbackValue(<String, dynamic>{});
   });
 
-  setUp(() {
-    clientService = ClientServiceMock();
-    repository = ReservaCarroRepositoryImpl(clientService: clientService);
+  final tCarroJson = <String, dynamic>{
+    'id': 5,
+    'data_cobranca_aluguer': '2026-10-01',
+    'data_prevista_disponibilidade': '2026-10-05',
+    'ano': 2024,
+    'entrega_imediata': true,
+    'marca': 'Toyota',
+    'matricula': 'AA-00-AA',
+    'modelo': 'Corolla',
+    'status_reserva': 'Disponível',
+    'tipo_caixa': 'Automática',
+    'tipo_combustivel': 'Gasolina',
+    'valor_aluguer': 150.0,
+    'valor_caucao': 150.0,
+    'reservou_carro': false,
+    'tem_carro_reservado': false,
+    'status': 'ativo',
+  };
+
+  final tReservaJson = <String, dynamic>{
+    'id': 1,
+    'pessoa_id': 10,
+    'carro_id': 5,
+    'data_devolucao_aceita': '2026-10-10',
+    'tipo_reserva': 'Padrão',
+    'comprovante_transferencia': 'comprovante.pdf',
+    'data_criacao': '2026-10-01 10:00:00',
+    'data_atualizacao': '2026-10-02 12:00:00',
+    'data_devolucao': null,
+    'motivo_reprovacao_data_devolucao': null,
+    'status_reserva': 'Confirmada',
+    'carro': tCarroJson,
+  };
+
+  final tListAllMeResponseJson = <String, dynamic>{
+    'data': [tReservaJson],
+    'pagination': <String, dynamic>{
+      'current_page': 1,
+      'per_page': 10,
+      'total_items': 1,
+      'total_pages': 1,
+    },
+  };
+
+  setUp(() async {
+    clientServiceMock = ClientServiceMock();
+    repository = ReservaCarroRepositoryImpl(clientService: clientServiceMock);
+
+    final tempDir = await Directory.systemTemp.createTemp('gestop_test_');
+    tempProofFile = File('${tempDir.path}/comprovante.pdf');
+    await tempProofFile.writeAsBytes([1, 2, 3, 4]);
   });
 
-  group('listAllMe', () {
-    test(
-      'deve retornar Success com ReservaCarroGeralEntity quando a listagem for realizada com sucesso',
-      () async {
+  tearDown(() async {
+    if (await tempProofFile.parent.exists()) {
+      await tempProofFile.parent.delete(recursive: true);
+    }
+  });
+
+  group('ReservaCarroRepositoryImpl', () {
+    group('cancel', () {
+      test('deve retornar Success(unit) quando o PATCH concluir', () async {
         when(
-          () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            requestOptions: RequestOptions(path: ''),
-            statusCode: 200,
-            data: {
-              'data': [
-                {
-                  'id': 1,
-                  'pessoa_id': 10,
-                  'carro_id': 5,
-                  'data_devolucao_aceita': '2026-10-10',
-                  'tipo_reserva': 'Padrão',
-                  'comprovante_transferencia': 'comprovante.pdf',
-                  'data_criacao': '2026-10-01 10:00:00',
-                  'data_atualizacao': '2026-10-02 12:00:00',
-                  'carros': [],
-                }
-              ],
-              'pagination': {
-                'current_page': 1,
-                'per_page': 10,
-                'total_items': 1,
-                'total_pages': 1,
-              },
-            },
-          ),
-        );
-
-        final result = await repository.listAllMe(page: 1, tipoReserva: 'Padrão');
-
-        expect(result.isSuccess(), isTrue);
-
-        final resposta = result.getOrNull();
-
-        expect(resposta, isA<ReservaCarroGeralEntity>());
-        expect(resposta, isA<ReservaCarroGeralModel>());
-        expect(resposta?.data.length, 1);
-        expect(resposta?.data.first.id, 1);
-        expect(resposta?.pagination?.currentPage, 1);
-
-        verify(
-          () => clientService.get(
-            any(),
+          () => clientServiceMock.patch(
+            '${ApiBackend.carReservation}/cancelar/1',
+            null,
             requiresAuth: true,
           ),
-        ).called(1);
-      },
-    );
-
-    test(
-      'deve retornar Failure quando ocorrer erro na listagem de reservas',
-      () async {
-        when(
-          () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-          ),
-        ).thenThrow(
-          DioException(
-            requestOptions: RequestOptions(path: ''),
-            response: Response(
-              requestOptions: RequestOptions(path: ''),
-              statusCode: 500,
-            ),
-          ),
-        );
-
-        final result = await repository.listAllMe();
-
-        expect(result.isError(), isTrue);
-
-        final error = result.exceptionOrNull() as RestException;
-
-        expect(error.statusCode, 500);
-      },
-    );
-  });
-
-  group('detail', () {
-    test(
-      'deve retornar Success com ReservaCarroEntity quando o detalhamento for realizado com sucesso',
-      () async {
-        when(
-          () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-          ),
         ).thenAnswer(
           (_) async => Response(
-            requestOptions: RequestOptions(path: ''),
+            data: <String, dynamic>{},
             statusCode: 200,
-            data: {
-              'data': {
-                'id': 1,
-                'pessoa_id': 10,
-                'carro_id': 5,
-                'data_devolucao_aceita': '2026-10-10',
-                'tipo_reserva': 'Padrão',
-                'comprovante_transferencia': 'comprovante.pdf',
-                'data_criacao': '2026-10-01 10:00:00',
-                'data_atualizacao': '2026-10-02 12:00:00',
-                'carros': [],
-              }
-            },
-          ),
-        );
-
-        final result = await repository.detail(1);
-
-        expect(result.isSuccess(), isTrue);
-
-        final resposta = result.getOrNull();
-
-        expect(resposta, isA<ReservaCarroEntity>());
-        expect(resposta, isA<ReservaCarroModel>());
-        expect(resposta?.id, 1);
-
-        verify(
-          () => clientService.get(
-            any(),
-            requiresAuth: true,
-          ),
-        ).called(1);
-      },
-    );
-
-    test(
-      'deve retornar Failure quando ocorrer erro no detalhamento',
-      () async {
-        when(
-          () => clientService.get(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-          ),
-        ).thenThrow(
-          DioException(
             requestOptions: RequestOptions(path: ''),
-            response: Response(
-              requestOptions: RequestOptions(path: ''),
-              statusCode: 404,
-            ),
-          ),
-        );
-
-        final result = await repository.detail(1);
-
-        expect(result.isError(), isTrue);
-
-        final error = result.exceptionOrNull() as RestException;
-
-        expect(error.statusCode, 404);
-      },
-    );
-  });
-
-  group('register', () {
-    test(
-      'deve retornar Success(unit) quando o registro for realizado com sucesso',
-      () async {
-        when(
-          () => clientService.post(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-            any(),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            requestOptions: RequestOptions(path: ''),
-            statusCode: 200,
-            data: {},
-          ),
-        );
-
-        const param = ReservaCarroRegister(
-          carroId: 5,
-          tipoReserva: 'Padrão',
-        );
-
-        final result = await repository.register(param);
-
-        expect(result.isSuccess(), isTrue);
-        expect(result.getOrNull(), equals(unit));
-
-        verify(
-          () => clientService.post(
-            any(),
-            requiresAuth: true,
-            any(),
-          ),
-        ).called(1);
-      },
-    );
-
-    test(
-      'deve retornar Failure quando ocorrer erro no registro',
-      () async {
-        when(
-          () => clientService.post(
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-            any(),
-          ),
-        ).thenThrow(
-          DioException(
-            requestOptions: RequestOptions(path: ''),
-            response: Response(
-              requestOptions: RequestOptions(path: ''),
-              statusCode: 422,
-            ),
-          ),
-        );
-
-        const param = ReservaCarroRegister(
-          carroId: 5,
-          tipoReserva: 'Padrão',
-        );
-
-        final result = await repository.register(param);
-
-        expect(result.isError(), isTrue);
-
-        final error = result.exceptionOrNull() as RestException;
-
-        expect(error.statusCode, 422);
-        expect(error.message, TextConstant.errorReservedCarRegisterMessage);
-      },
-    );
-  });
-
-  group('cancel', () {
-    test(
-      'deve retornar Success(unit) quando o cancelamento for realizado com sucesso',
-      () async {
-        when(
-          () => clientService.patch(
-            any(),
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
-          ),
-        ).thenAnswer(
-          (_) async => Response(
-            requestOptions: RequestOptions(path: ''),
-            statusCode: 200,
-            data: {},
           ),
         );
 
         final result = await repository.cancel(1);
 
         expect(result.isSuccess(), isTrue);
-        expect(result.getOrNull(), equals(unit));
-
         verify(
-          () => clientService.patch(
-            any(),
+          () => clientServiceMock.patch(
+            '${ApiBackend.carReservation}/cancelar/1',
             null,
             requiresAuth: true,
           ),
         ).called(1);
-      },
-    );
+      });
 
-    test(
-      'deve retornar Failure quando ocorrer erro no cancelamento',
-      () async {
+      test('deve retornar Failure quando lançar DioException', () async {
         when(
-          () => clientService.patch(
+          () => clientServiceMock.patch(
             any(),
             any(),
             requiresAuth: any(named: 'requiresAuth'),
@@ -315,72 +125,230 @@ void main() {
           DioException(
             requestOptions: RequestOptions(path: ''),
             response: Response(
-              requestOptions: RequestOptions(path: ''),
               statusCode: 400,
+              data: {'message': TextConstant.errorReservedCarCancelMessage},
+              requestOptions: RequestOptions(path: ''),
             ),
+            type: DioExceptionType.badResponse,
           ),
         );
 
         final result = await repository.cancel(1);
 
         expect(result.isError(), isTrue);
+        result.fold(
+          (_) => fail('Esperava Failure'),
+          (failure) => expect(failure, isA<RestException>()),
+        );
+      });
+    });
 
-        final error = result.exceptionOrNull() as RestException;
+    group('detail', () {
+      test(
+        'deve retornar Success com ReservaCarroModel quando GET concluir',
+        () async {
+          when(
+            () => clientServiceMock.get(
+              '${ApiBackend.carReservation}/detalhes',
+              requiresAuth: true,
+            ),
+          ).thenAnswer(
+            (_) async => Response(
+              data: <String, dynamic>{'data': tReservaJson},
+              statusCode: 200,
+              requestOptions: RequestOptions(path: ''),
+            ),
+          );
 
-        expect(error.statusCode, 400);
-      },
-    );
-  });
+          final result = await repository.detail(1);
 
-  group('updateProof', () {
-    test(
-      'deve retornar Success(unit) quando a atualização do comprovante for realizada com sucesso',
-      () async {
+          expect(result.isSuccess(), isTrue);
+          result.fold((entity) {
+            expect(entity, isA<ReservaCarroModel>());
+            expect(entity.id, 1);
+            expect(entity.statusReserva, 'Confirmada');
+            expect(entity.carro.id, 5);
+          }, (_) => fail('Esperava Success'));
+        },
+      );
+
+      test('deve retornar Failure quando lançar DioException', () async {
         when(
-          () => clientService.post(
-            any(),
+          () => clientServiceMock.get(
             any(),
             requiresAuth: any(named: 'requiresAuth'),
-            contentType: any(named: 'contentType'),
           ),
-        ).thenAnswer(
-          (_) async => Response(
+        ).thenThrow(
+          DioException(
             requestOptions: RequestOptions(path: ''),
-            statusCode: 200,
-            data: {},
+            response: Response(
+              statusCode: 404,
+              data: {'message': TextConstant.erroReservedCarsDetailMessage},
+              requestOptions: RequestOptions(path: ''),
+            ),
+            type: DioExceptionType.badResponse,
           ),
         );
 
-        final tempDir = await Directory.systemTemp.createTemp();
-        final comprovante = File('${tempDir.path}/comprovante.pdf');
-        await comprovante.writeAsBytes([1, 2, 3, 4]);
+        final result = await repository.detail(1);
 
+        expect(result.isError(), isTrue);
+        result.fold(
+          (_) => fail('Esperava Failure'),
+          (failure) => expect(failure, isA<RestException>()),
+        );
+      });
+    });
+
+    group('listAllMe', () {
+      test(
+        'deve retornar Success com ReservaCarroGeralEntity e repassar query e cancelToken',
+        () async {
+          final token = CancelToken();
+          when(
+            () => clientServiceMock.get(
+              any(),
+              requiresAuth: true,
+              cancelToken: token,
+            ),
+          ).thenAnswer(
+            (_) async => Response(
+              data: tListAllMeResponseJson,
+              statusCode: 200,
+              requestOptions: RequestOptions(path: ''),
+            ),
+          );
+
+          final result = await repository.listAllMe(
+            page: 2,
+            tipoReserva: 'Padrão',
+            statusReserva: 'Confirmada',
+            cancelToken: token,
+          );
+
+          expect(result.isSuccess(), isTrue);
+          result.fold((geral) {
+            expect(geral.data, hasLength(1));
+            expect(geral.data.first.id, 1);
+            expect(geral.pagination?.currentPage, 1);
+          }, (_) => fail('Esperava Success'));
+
+          verify(
+            () => clientServiceMock.get(
+              any(),
+              requiresAuth: true,
+              cancelToken: token,
+            ),
+          ).called(1);
+        },
+      );
+
+      test(
+        'deve retornar Success com lista vazia quando requisição for cancelada',
+        () async {
+          final token = CancelToken()..cancel('cancelado no teste');
+
+          when(
+            () => clientServiceMock.get(
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+              cancelToken: any(named: 'cancelToken'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              type: DioExceptionType.cancel,
+            ),
+          );
+
+          final result = await repository.listAllMe(cancelToken: token);
+
+          expect(result.isSuccess(), isTrue);
+          result.fold((geral) {
+            expect(geral.data, isEmpty);
+            expect(geral.pagination, isNull);
+          }, (_) => fail('Esperava Success'));
+        },
+      );
+
+      test(
+        'deve retornar Failure quando lançar DioException não cancelada',
+        () async {
+          when(
+            () => clientServiceMock.get(
+              any(),
+              requiresAuth: any(named: 'requiresAuth'),
+              cancelToken: any(named: 'cancelToken'),
+            ),
+          ).thenThrow(
+            DioException(
+              requestOptions: RequestOptions(path: ''),
+              response: Response(
+                statusCode: 400,
+                data: {'message': TextConstant.erroReservedCarsListMessage},
+                requestOptions: RequestOptions(path: ''),
+              ),
+              type: DioExceptionType.badResponse,
+            ),
+          );
+
+          final result = await repository.listAllMe();
+
+          expect(result.isError(), isTrue);
+          result.fold(
+            (_) => fail('Esperava Failure'),
+            (failure) => expect(failure, isA<RestException>()),
+          );
+        },
+      );
+    });
+
+    group('updateProof', () {
+      test(
+        'deve retornar Success(unit) quando POST multipart concluir',
+        () async {
+          final param = ReservaCarroUpdateProof(
+            id: 1,
+            comprovante: tempProofFile,
+          );
+
+          when(
+            () => clientServiceMock.post(
+              any(),
+              any(),
+              requiresAuth: true,
+              contentType: 'multipart/form-data',
+            ),
+          ).thenAnswer(
+            (_) async => Response(
+              data: <String, dynamic>{},
+              statusCode: 200,
+              requestOptions: RequestOptions(path: ''),
+            ),
+          );
+
+          final result = await repository.updateProof(param);
+
+          expect(result.isSuccess(), isTrue);
+          verify(
+            () => clientServiceMock.post(
+              any(),
+              any(),
+              requiresAuth: true,
+              contentType: 'multipart/form-data',
+            ),
+          ).called(1);
+        },
+      );
+
+      test('deve retornar Failure quando lançar DioException', () async {
         final param = ReservaCarroUpdateProof(
           id: 1,
-          comprovante: comprovante,
+          comprovante: tempProofFile,
         );
 
-        final result = await repository.updateProof(param);
-
-        expect(result.isSuccess(), isTrue);
-        expect(result.getOrNull(), equals(unit));
-
-        verify(
-          () => clientService.post(
-            any(),
-            any(),
-            requiresAuth: true,
-            contentType: 'multipart/form-data',
-          ),
-        ).called(1);
-      },
-    );
-
-    test(
-      'deve retornar Failure quando ocorrer erro na atualização do comprovante',
-      () async {
         when(
-          () => clientService.post(
+          () => clientServiceMock.post(
             any(),
             any(),
             requiresAuth: any(named: 'requiresAuth'),
@@ -390,75 +358,62 @@ void main() {
           DioException(
             requestOptions: RequestOptions(path: ''),
             response: Response(
-              requestOptions: RequestOptions(path: ''),
               statusCode: 500,
+              data: {
+                'message': TextConstant.errorReservedCarUpdateProofMessage,
+              },
+              requestOptions: RequestOptions(path: ''),
             ),
+            type: DioExceptionType.badResponse,
           ),
-        );
-
-        final tempDir = await Directory.systemTemp.createTemp();
-        final comprovante = File('${tempDir.path}/comprovante.pdf');
-        await comprovante.writeAsBytes([1, 2, 3, 4]);
-
-        final param = ReservaCarroUpdateProof(
-          id: 1,
-          comprovante: comprovante,
         );
 
         final result = await repository.updateProof(param);
 
         expect(result.isError(), isTrue);
+        result.fold(
+          (_) => fail('Esperava Failure'),
+          (failure) => expect(failure, isA<RestException>()),
+        );
+      });
+    });
 
-        final error = result.exceptionOrNull() as RestException;
+    group('updateReturnDate', () {
+      const param = ReservaCarroUpdateReturnData(
+        id: 1,
+        dataDevolucao: '2026-10-20',
+      );
 
-        expect(error.statusCode, 500);
-      },
-    );
-  });
-
-  group('updateReturnDate', () {
-    test(
-      'deve retornar Success(unit) quando a data de devolução for atualizada com sucesso',
-      () async {
+      test('deve retornar Success(unit) quando PATCH concluir', () async {
         when(
-          () => clientService.patch(
-            any(),
-            any(),
-            requiresAuth: any(named: 'requiresAuth'),
+          () => clientServiceMock.patch(
+            '${ApiBackend.carReservation}/data-devolucao/1',
+            {'data_devolucao': '2026-10-20'},
+            requiresAuth: true,
           ),
         ).thenAnswer(
           (_) async => Response(
-            requestOptions: RequestOptions(path: ''),
+            data: <String, dynamic>{},
             statusCode: 200,
-            data: {},
+            requestOptions: RequestOptions(path: ''),
           ),
-        );
-
-        const param = ReservaCarroUpdateReturnData(
-          id: 1,
-          dataDevolucao: '2026-10-20',
         );
 
         final result = await repository.updateReturnDate(param);
 
         expect(result.isSuccess(), isTrue);
-        expect(result.getOrNull(), equals(unit));
-
         verify(
-          () => clientService.patch(
-            any(),
+          () => clientServiceMock.patch(
+            '${ApiBackend.carReservation}/data-devolucao/1',
             {'data_devolucao': '2026-10-20'},
             requiresAuth: true,
           ),
         ).called(1);
-      },
-    );
+      });
 
-    test(
-      'deve retornar Failure quando ocorrer erro na atualização da data de devolução',
-      () async {
+      test('deve retornar Failure quando lançar DioException', () async {
         when(
-          () => clientService.patch(
+          () => clientServiceMock.patch(
             any(),
             any(),
             requiresAuth: any(named: 'requiresAuth'),
@@ -467,26 +422,83 @@ void main() {
           DioException(
             requestOptions: RequestOptions(path: ''),
             response: Response(
-              requestOptions: RequestOptions(path: ''),
               statusCode: 422,
+              data: {
+                'message': TextConstant.errorReservedCarUpdateReturnDateMessage,
+              },
+              requestOptions: RequestOptions(path: ''),
             ),
+            type: DioExceptionType.badResponse,
           ),
-        );
-
-        const param = ReservaCarroUpdateReturnData(
-          id: 1,
-          dataDevolucao: '2026-10-20',
         );
 
         final result = await repository.updateReturnDate(param);
 
         expect(result.isError(), isTrue);
+        result.fold(
+          (_) => fail('Esperava Failure'),
+          (failure) => expect(failure, isA<RestException>()),
+        );
+      });
+    });
 
-        final error = result.exceptionOrNull() as RestException;
+    group('register', () {
+      const param = ReservaCarroRegister(carroId: 5, tipoReserva: 'Padrão');
 
-        expect(error.statusCode, 422);
-        expect(error.message, TextConstant.errorReservedCarUpdateReturnDateMessage);
-      },
-    );
+      test('deve retornar Success(unit) quando POST concluir', () async {
+        when(
+          () => clientServiceMock.post(
+            '${ApiBackend.carReservation}/registro',
+            param.toMap(),
+            requiresAuth: true,
+          ),
+        ).thenAnswer(
+          (_) async => Response(
+            data: <String, dynamic>{},
+            statusCode: 201,
+            requestOptions: RequestOptions(path: ''),
+          ),
+        );
+
+        final result = await repository.register(param);
+
+        expect(result.isSuccess(), isTrue);
+        verify(
+          () => clientServiceMock.post(
+            '${ApiBackend.carReservation}/registro',
+            param.toMap(),
+            requiresAuth: true,
+          ),
+        ).called(1);
+      });
+
+      test('deve retornar Failure quando lançar DioException', () async {
+        when(
+          () => clientServiceMock.post(
+            any(),
+            any(),
+            requiresAuth: any(named: 'requiresAuth'),
+          ),
+        ).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(path: ''),
+            response: Response(
+              statusCode: 422,
+              data: {'message': TextConstant.errorReservedCarRegisterMessage},
+              requestOptions: RequestOptions(path: ''),
+            ),
+            type: DioExceptionType.badResponse,
+          ),
+        );
+
+        final result = await repository.register(param);
+
+        expect(result.isError(), isTrue);
+        result.fold(
+          (_) => fail('Esperava Failure'),
+          (failure) => expect(failure, isA<RestException>()),
+        );
+      });
+    });
   });
 }

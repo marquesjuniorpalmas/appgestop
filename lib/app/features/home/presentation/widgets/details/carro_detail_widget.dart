@@ -52,75 +52,80 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      bottomNavigationBar: (widget.data!.reservouCarro || widget.data!.temCarroReservado)
-          ? null
-          : SafeArea(
-              child: Container(
-                height: 80,
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SizeToken.sm,
-                  vertical: SizeToken.xs,
+      bottomNavigationBar: Observer(
+        builder: (context) {
+          if (carController.isLoading) {
+            return const SizedBox.shrink();
+          }
+
+          final carroAtual =
+              carController.cars?.where((c) => c.id == widget.id).firstOrNull ??
+              widget.data;
+
+          final jaReservadoOuBloqueado =
+              (carroAtual?.reservouCarro ?? false) ||
+              (carroAtual?.temCarroReservado ?? false) ||
+              carroAtual?.status == "2";
+
+          if (jaReservadoOuBloqueado) {
+            return const SizedBox.shrink();
+          }
+          return SafeArea(
+            child: Container(
+              height: 80,
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(
+                horizontal: SizeToken.sm,
+                vertical: SizeToken.xs,
+              ),
+              decoration: BoxDecoration(
+                color: ColorToken.light,
+                border: Border(
+                  top: BorderSide(
+                    color: ColorToken.dark.withValues(alpha: 0.3),
+                    width: 0.4,
+                  ),
                 ),
-                decoration: BoxDecoration(color: ColorToken.light, border: Border(top: BorderSide(color: ColorToken.dark.withValues(alpha: 0.3), width: 0.4))),
-                child: Padding(
-                  padding: const EdgeInsets.all(SizeToken.xxs),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      
-                      color: ColorToken.dark,
-                      borderRadius: BorderRadius.circular(SizeToken.sm)
-                    ),
-                    child: Observer(
-                      builder: (context) {
-                        final bool isLoading = carController.isLoading;
-                    
-                        return InkWell(
-                          onTap: isLoading
-                              ? null
-                              : () {
-                                  showModalBottomSheet(
-                                    isScrollControlled: true,
-                                    context: context,
-                                    builder: (context) => Observer(
-                                      builder: (context) {
-                                        return ModalSheet(
-                                          iconBack: IconConstant.arrowLeft,
-                                          title: TextConstant.reserveCarTitle,
-                                          cancelIsDark: true,
-                                          backgroundColorProgressButton:
-                                              ColorToken.info,
-                                          description: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            spacing: SizeToken.md,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.symmetric(
-                                                  vertical: SizeToken.xs,
-                                                ),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  spacing: SizeToken.md,
-                                                  children: [
-                                                    TextLabelL1Dark(
-                                                      text:
-                                                          '${TextConstant.immediateBooking}:',
-                                                    ),
-                                                    TextBodyB1Dark(
-                                                      text: TextConstant
-                                                          .reserveCarImmediateBookingMessage,
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                    
-                                              Column(
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(SizeToken.xxs),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: ColorToken.dark,
+                    borderRadius: BorderRadius.circular(SizeToken.sm),
+                  ),
+                  child: Observer(
+                    builder: (context) {
+                      final bool isLoading = carController.isLoading;
+
+                      return InkWell(
+                        onTap: isLoading
+                            ? null
+                            : () {
+                                showModalBottomSheet(
+                                  isScrollControlled: true,
+                                  context: context,
+                                  builder: (context) => Observer(
+                                    builder: (context) {
+                                      return ModalSheet(
+                                        iconBack: IconConstant.arrowLeft,
+                                        title: TextConstant.reserveCarTitle,
+                                        cancelIsDark: true,
+                                        backgroundColorProgressButton:
+                                            ColorToken.info,
+                                        description: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          spacing: SizeToken.md,
+                                          children: [
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: SizeToken.xs,
+                                                  ),
+                                              child: Column(
                                                 crossAxisAlignment:
                                                     CrossAxisAlignment.start,
                                                 mainAxisAlignment:
@@ -129,187 +134,211 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                                 children: [
                                                   TextLabelL1Dark(
                                                     text:
-                                                        '${TextConstant.application}:',
+                                                        '${TextConstant.immediateBooking}:',
                                                   ),
                                                   TextBodyB1Dark(
                                                     text: TextConstant
-                                                        .reserveCarApplicationMessage,
+                                                        .reserveCarImmediateBookingMessage,
                                                   ),
                                                 ],
                                               ),
-                                            ],
-                                          ),
-                                          isLoading:
-                                              reservedCarsController.isLoading,
-                                          cancelText:
-                                              TextConstant.applicationButton,
-                                          continueText:
-                                              TextConstant.immediateBookingButton,
-                    
-                                          cancelOnTap: () async {
-                                            if (widget.reservaAtiva) {
-                                              showModalBottomSheet(
-                                                isScrollControlled: true,
-                                                context: context,
-                                                builder: (context) => Observer(
-                                                  builder: (context) => ModalSheet(
-                                                    iconBack:
-                                                        IconConstant.arrowLeft,
-                                                    title: TextConstant
-                                                        .youAreSureReservationOutherCarTitle,
-                                                    description: TextBodyB1Dark(
-                                                      text: TextConstant
-                                                          .youAreSureReservationOutherCarDescription,
-                                                    ),
-                                                    cancelText: TextConstant.cancel,
-                                                    progressIsDark: true,
-                                                    isLoading:
-                                                        reservedCarsController
-                                                            .isLoading,
-                                                    continueText:
-                                                        TextConstant.confirm,
-                                                    cancelOnTap: () =>
-                                                        context.pop(),
-                                                    continueOnTap: () async {
-                                                      final data =
-                                                          ReservaCarroRegister(
-                                                            carroId: widget.id,
-                                                            tipoReserva:
-                                                                'CANDIDATURA',
-                                                          );
-                                                      try {
-                                                        await reservedCarsController
-                                                            .register(data);
-                                                        context.pop();
-                                                        context.push(
-                                                          '/reservation-car/me',
-                                                          extra:
-                                                              StatusReservaCarroEnum
-                                                                  .SOLICITADO
-                                                                  .status,
-                                                        );
-                                                      } catch (e) {
-                                                        context.pop();
-                                                      }
-                                                    },
-                                                  ),
+                                            ),
+
+                                            Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              spacing: SizeToken.md,
+                                              children: [
+                                                TextLabelL1Dark(
+                                                  text:
+                                                      '${TextConstant.application}:',
                                                 ),
-                                              );
-                                            } else {
-                                              final data = ReservaCarroRegister(
-                                                carroId: widget.id,
-                                                tipoReserva: 'CANDIDATURA',
-                                              );
-                                              try {
-                                                await reservedCarsController
-                                                    .register(data);
-                                                context.pop();
-                                                context.push(
-                                                  '/reservation-car/me',
-                                                  extra: StatusReservaCarroEnum
-                                                      .SOLICITADO
-                                                      .status,
-                                                );
-                                              } catch (e) {
-                                                context.pop();
-                                              }
-                                            }
-                                          },
-                                          continueOnTap: () async {
-                                            if (widget.reservaAtiva) {
-                                              showModalBottomSheet(
-                                                isScrollControlled: true,
-                                                context: context,
-                                                builder: (context) => Observer(
-                                                  builder: (context) => ModalSheet(
-                                                    iconBack:
-                                                        IconConstant.arrowLeft,
-                                                    title: TextConstant
-                                                        .youAreSureReservationOutherCarTitle,
-                                                    description: TextBodyB1Dark(
-                                                      text: TextConstant
-                                                          .youAreSureReservationOutherCarDescription,
-                                                    ),
-                                                    cancelText: TextConstant.cancel,
-                                                    progressIsDark: true,
-                                                    isLoading:
-                                                        reservedCarsController
-                                                            .isLoading,
-                                                    continueText:
-                                                        TextConstant.confirm,
-                    
-                                                    cancelOnTap: () =>
-                                                        context.pop(),
-                                                    continueOnTap: () async {
-                                                      final data =
-                                                          ReservaCarroRegister(
-                                                            carroId: widget.id,
-                                                            tipoReserva: 'IMEDIATA',
-                                                          );
-                                                      try {
-                                                        await reservedCarsController
-                                                            .register(data);
-                                                        context.pop();
-                                                        context.push(
-                                                          '/reservation-car/me',
-                                                          extra: StatusReservaCarroEnum
-                                                              .RESERVADO_PARCIALMENTE
-                                                              .status,
-                                                        );
-                                                      } catch (e) {
-                                                        context.pop();
-                                                      }
-                                                    },
-                                                  ),
+                                                TextBodyB1Dark(
+                                                  text: TextConstant
+                                                      .reserveCarApplicationMessage,
                                                 ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                        isLoading:
+                                            reservedCarsController.isLoading,
+                                        cancelText:
+                                            TextConstant.applicationButton,
+                                        continueText:
+                                            TextConstant.immediateBookingButton,
+
+                                        cancelOnTap: () async {
+                                          if (widget.reservaAtiva) {
+                                            showModalBottomSheet(
+                                              isScrollControlled: true,
+                                              context: context,
+                                              builder: (context) => Observer(
+                                                builder: (context) => ModalSheet(
+                                                  iconBack:
+                                                      IconConstant.arrowLeft,
+                                                  title: TextConstant
+                                                      .youAreSureReservationOutherCarTitle,
+                                                  description: TextBodyB1Dark(
+                                                    text: TextConstant
+                                                        .youAreSureReservationOutherCarDescription,
+                                                  ),
+                                                  cancelText:
+                                                      TextConstant.cancel,
+                                                  progressIsDark: true,
+                                                  isLoading:
+                                                      reservedCarsController
+                                                          .isLoading,
+                                                  continueText:
+                                                      TextConstant.confirm,
+                                                  cancelOnTap: () =>
+                                                      context.pop(),
+                                                  continueOnTap: () async {
+                                                    final data =
+                                                        ReservaCarroRegister(
+                                                          carroId: widget.id,
+                                                          tipoReserva:
+                                                              'CANDIDATURA',
+                                                        );
+                                                    try {
+                                                      await reservedCarsController
+                                                          .register(data);
+                                                      context.pop();
+                                                      context.push(
+                                                        '/reservation-car/me',
+                                                        extra:
+                                                            StatusReservaCarroEnum
+                                                                .SOLICITADO
+                                                                .status,
+                                                      );
+                                                    } catch (e) {
+                                                      context.pop();
+                                                    }
+                                                  },
+                                                ),
+                                              ),
+                                            );
+                                          } else {
+                                            final data = ReservaCarroRegister(
+                                              carroId: widget.id,
+                                              tipoReserva: 'CANDIDATURA',
+                                            );
+                                            try {
+                                              await reservedCarsController
+                                                  .register(data);
+                                              context.pop();
+                                              context.push(
+                                                '/reservation-car/me',
+                                                extra: StatusReservaCarroEnum
+                                                    .SOLICITADO
+                                                    .status,
                                               );
-                                            } else {
-                                              final data = ReservaCarroRegister(
-                                                carroId: widget.id,
-                                                tipoReserva: 'IMEDIATA',
-                                              );
-                                              try {
-                                                await reservedCarsController
-                                                    .register(data);
-                                                context.pop();
-                                                context.push(
-                                                  '/reservation-car/me',
-                                                  extra: StatusReservaCarroEnum
-                                                      .RESERVADO_PARCIALMENTE
-                                                      .status,
-                                                );
-                                              } catch (e) {
-                                                context.pop();
-                                              }
+                                            } catch (e) {
+                                              context.pop();
                                             }
-                                          },
-                                        );
-                                      },
-                                    ),
-                                  );
-                                },
-                          child: Center(
-                            child: isLoading
-                                ? const SizedBox(
-                                    height: SizeToken.md,
-                                    width: SizeToken.md,
-                                    child: CircularProgressIndicator(
-                                      color: ColorToken.light,
-                                    ),
-                                  )
-                                : TextButtonIconLargeLight(
-                                    icon: IconConstant.carTag,
-                    
-                                    text: TextConstant.rentCar.toUpperCase(),
+                                          }
+                                        },
+                                        continueOnTap: () async {
+                                          if (widget.reservaAtiva) {
+                                            showModalBottomSheet(
+                                              isScrollControlled: true,
+                                              context: context,
+                                              builder: (context) => Observer(
+                                                builder: (context) => ModalSheet(
+                                                  iconBack:
+                                                      IconConstant.arrowLeft,
+                                                  title: TextConstant
+                                                      .youAreSureReservationOutherCarTitle,
+                                                  description: TextBodyB1Dark(
+                                                    text: TextConstant
+                                                        .youAreSureReservationOutherCarDescription,
+                                                  ),
+                                                  cancelText:
+                                                      TextConstant.cancel,
+                                                  progressIsDark: true,
+                                                  isLoading:
+                                                      reservedCarsController
+                                                          .isLoading,
+                                                  continueText:
+                                                      TextConstant.confirm,
+
+                                                  cancelOnTap: () =>
+                                                      context.pop(),
+                                                  continueOnTap: () async {
+                                                    final data =
+                                                        ReservaCarroRegister(
+                                                          carroId: widget.id,
+                                                          tipoReserva:
+                                                              'IMEDIATA',
+                                                        );
+                                                    try {
+                                                      await reservedCarsController
+                                                          .register(data);
+                                                      context.pop();
+                                                      context.push(
+                                                        '/reservation-car/me',
+                                                        extra: StatusReservaCarroEnum
+                                                            .RESERVADO_PARCIALMENTE
+                                                            .status,
+                                                      );
+                                                    } catch (e) {
+                                                      context.pop();
+                                                    }
+                                                  },
+                                                ),
+                                              ),
+                                            );
+                                          } else {
+                                            final data = ReservaCarroRegister(
+                                              carroId: widget.id,
+                                              tipoReserva: 'IMEDIATA',
+                                            );
+                                            try {
+                                              await reservedCarsController
+                                                  .register(data);
+                                              context.pop();
+                                              context.push(
+                                                '/reservation-car/me',
+                                                extra: StatusReservaCarroEnum
+                                                    .RESERVADO_PARCIALMENTE
+                                                    .status,
+                                              );
+                                            } catch (e) {
+                                              context.pop();
+                                            }
+                                          }
+                                        },
+                                      );
+                                    },
                                   ),
-                          ),
-                        );
-                      },
-                    ),
+                                );
+                              },
+                        child: Center(
+                          child: isLoading
+                              ? const SizedBox(
+                                  height: SizeToken.md,
+                                  width: SizeToken.md,
+                                  child: CircularProgressIndicator(
+                                    color: ColorToken.light,
+                                  ),
+                                )
+                              : TextButtonIconLargeLight(
+                                  icon: IconConstant.carTag,
+
+                                  text: TextConstant.rentCar.toUpperCase(),
+                                ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
             ),
+          );
+        },
+      ),
       body: Observer(
         builder: (context) {
           if (carController.isLoading) {
@@ -461,10 +490,10 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                 children: [
                                   TextHeadlineH2(
                                     text: widget.data?.valorAluguer != null
-                                        ? TextConstant.monetaryValue(
+                                        ? TextConstant.monetaryValueWk(
                                             widget.data!.valorAluguer!,
                                           )
-                                        : TextConstant.monetaryValue(0.00),
+                                        : TextConstant.monetaryValueWk(0.00),
                                   ),
                                   TextLabelL4Dark(
                                     text: TextConstant.monetaryDepositValue(

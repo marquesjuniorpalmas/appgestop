@@ -173,6 +173,17 @@ sealed class AppRoutes {
           return MyReservationCarsPage(initialStatus: status);
         },
       ),
+
+      GoRoute(
+        path: '/reservation-car/me/:status',
+        builder: (context, state) {
+          final rawStatus = state.pathParameters['status'];
+          final status = rawStatus != null && rawStatus.isNotEmpty
+              ? Uri.decodeComponent(rawStatus)
+              : (state.extra as String?);
+          return MyReservationCarsPage(initialStatus: status);
+        },
+      ),
     ],
   );
 }

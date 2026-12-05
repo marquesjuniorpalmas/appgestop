@@ -32,123 +32,143 @@ void main() {
 
   group('UserViewmodel', () {
     group('details', () {
-      test('deve carregar usuário com sucesso e gerenciar isLoading corretamente', () async {
-        final user = UserEntity(
-          id: 1,
-          name: 'Lázaro Alexandre',
-          email: 'test@email.com',
-          playerId: 'player-123',
-          createdAt: '22:58 08/06/2026',
-        );
+      test(
+        'deve carregar usuário com sucesso e gerenciar isLoading corretamente',
+        () async {
+          const user = UserEntity(
+            id: 1,
+            name: 'Lázaro Alexandre',
+            email: 'test@email.com',
+            playerId: 'player-123',
+            createdAt: '22:58 08/06/2026',
+            reservaAtiva: true,
+          );
 
-        when(
-          () => repositoryMock.getUser(),
-        ).thenAnswer((_) async => Success(user));
+          when(
+            () => repositoryMock.getUser(),
+          ).thenAnswer((_) async => const Success(user));
 
-        final future = viewmodel.details();
+          final future = viewmodel.details();
 
-        expect(viewmodel.isLoading, isTrue);
+          expect(viewmodel.isLoading, isTrue);
 
-        await future;
+          await future;
 
-        expect(viewmodel.serverError, isFalse);
-        expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.isLoading, isFalse);
 
-        expect(viewmodel.user, isNotNull);
-        expect(viewmodel.user?.id, 1);
-        expect(viewmodel.user?.name, 'Lázaro Alexandre');
-        expect(viewmodel.user?.email, 'test@email.com');
-        expect(viewmodel.user?.playerId, 'player-123');
+          expect(viewmodel.user, isNotNull);
+          expect(viewmodel.user?.id, 1);
+          expect(viewmodel.user?.name, 'Lázaro Alexandre');
+          expect(viewmodel.user?.email, 'test@email.com');
+          expect(viewmodel.user?.playerId, 'player-123');
+          expect(viewmodel.user?.reservaAtiva, isTrue);
 
-        verify(() => repositoryMock.getUser()).called(1);
-        verifyNever(() => messageMock.showMessageError(any()));
-      });
+          verify(() => repositoryMock.getUser()).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
+        },
+      );
 
-      test('deve exibir erro customizado quando receber RestException 422', () async {
-        when(
-          () => repositoryMock.getUser(),
-        ).thenAnswer(
-          (_) async => Failure(
-            RestException(
-              message: TextConstant.errorUserDetailMessage,
-              statusCode: 422,
+      test(
+        'deve exibir erro customizado quando receber RestException 422',
+        () async {
+          when(
+            () => repositoryMock.getUser(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: TextConstant.errorUserDetailMessage,
+                statusCode: 422,
+              ),
             ),
-          ),
-        );
+          );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        final future = viewmodel.details();
+          final future = viewmodel.details();
 
-        expect(viewmodel.isLoading, isTrue);
+          expect(viewmodel.isLoading, isTrue);
 
-        await future;
+          await future;
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.user, isNull);
-        expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.user, isNull);
+          expect(viewmodel.isLoading, isFalse);
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.errorUserDetailMessage,
-          ),
-        ).called(1);
-      });
-
-      test('deve exibir mensagem genérica quando receber RestException 500', () async {
-        when(
-          () => repositoryMock.getUser(),
-        ).thenAnswer(
-          (_) async => Failure(
-             RestException(
-              message: 'erro interno',
-              statusCode: 500,
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.errorUserDetailMessage,
             ),
-          ),
-        );
+          ).called(1);
+        },
+      );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+      test(
+        'deve exibir mensagem genérica quando receber RestException 500',
+        () async {
+          when(
+            () => repositoryMock.getUser(),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: 'erro interno',
+                statusCode: 500,
+              ),
+            ),
+          );
 
-        final future = viewmodel.details();
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        expect(viewmodel.isLoading, isTrue);
+          final future = viewmodel.details();
 
-        await future;
+          expect(viewmodel.isLoading, isTrue);
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.isLoading, isFalse);
+          await future;
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.serverError,
-          ),
-        ).called(1);
-      });
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
-      test('deve exibir erro inesperado quando não receber RestException', () async {
-        when(
-          () => repositoryMock.getUser(),
-        ).thenAnswer(
-          (_) async => Failure(Exception()),
-        );
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.serverError,
+            ),
+          ).called(1);
+        },
+      );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+      test(
+        'deve exibir erro inesperado quando não receber RestException',
+        () async {
+          when(
+            () => repositoryMock.getUser(),
+          ).thenAnswer(
+            (_) async => Failure(Exception()),
+          );
 
-        final future = viewmodel.details();
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        expect(viewmodel.isLoading, isTrue);
+          final future = viewmodel.details();
 
-        await future;
+          expect(viewmodel.isLoading, isTrue);
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.isLoading, isFalse);
+          await future;
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.unexpectedError,
-          ),
-        ).called(1);
-      });
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+        },
+      );
     });
 
     group('updatePlayerId', () {
@@ -160,119 +180,139 @@ void main() {
         );
       });
 
-      test('deve atualizar playerId com sucesso e gerenciar isLoading corretamente', () async {
-        final user = UserEntity(
-          id: 1,
-          name: 'Lázaro Alexandre',
-          email: 'test@email.com',
-          playerId: 'player-999',
-          createdAt: '22:58 08/06/2026',
-        );
+      test(
+        'deve atualizar playerId com sucesso e gerenciar isLoading corretamente',
+        () async {
+          const user = UserEntity(
+            id: 1,
+            name: 'Lázaro Alexandre',
+            email: 'test@email.com',
+            playerId: 'player-999',
+            createdAt: '22:58 08/06/2026',
+            reservaAtiva: false,
+          );
 
-        when(
-          () => repositoryMock.updatePlayerId(param),
-        ).thenAnswer((_) async => Success(user));
+          when(
+            () => repositoryMock.updatePlayerId(param),
+          ).thenAnswer((_) async => const Success(user));
 
-        final future = viewmodel.updatePlayerId(param);
+          final future = viewmodel.updatePlayerId(param);
 
-        expect(viewmodel.isLoading, isTrue);
+          expect(viewmodel.isLoading, isTrue);
 
-        await future;
+          await future;
 
-        expect(viewmodel.serverError, isFalse);
-        expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isFalse);
+          expect(viewmodel.isLoading, isFalse);
 
-        expect(viewmodel.user, isNotNull);
-        expect(viewmodel.user?.playerId, 'player-999');
+          expect(viewmodel.user, isNotNull);
+          expect(viewmodel.user?.playerId, 'player-999');
+          expect(viewmodel.user?.reservaAtiva, isFalse);
 
-        verify(() => repositoryMock.updatePlayerId(param)).called(1);
-        verifyNever(() => messageMock.showMessageError(any()));
-      });
+          verify(() => repositoryMock.updatePlayerId(param)).called(1);
+          verifyNever(() => messageMock.showMessageError(any()));
+        },
+      );
 
-      test('deve exibir erro customizado quando receber RestException 422', () async {
-        when(
-          () => repositoryMock.updatePlayerId(param),
-        ).thenAnswer(
-          (_) async => Failure(
-             RestException(
-              message: TextConstant.errorUpdatePlayerIdMessage,
-              statusCode: 422,
+      test(
+        'deve exibir erro customizado quando receber RestException 422',
+        () async {
+          when(
+            () => repositoryMock.updatePlayerId(param),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: TextConstant.errorUpdatePlayerIdMessage,
+                statusCode: 422,
+              ),
             ),
-          ),
-        );
+          );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        final future = viewmodel.updatePlayerId(param);
+          final future = viewmodel.updatePlayerId(param);
 
-        expect(viewmodel.isLoading, isTrue);
+          expect(viewmodel.isLoading, isTrue);
 
-        await future;
+          await future;
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.isLoading, isFalse);
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.errorUpdatePlayerIdMessage,
-          ),
-        ).called(1);
-      });
-
-      test('deve exibir mensagem genérica quando receber RestException 500', () async {
-        when(
-          () => repositoryMock.updatePlayerId(param),
-        ).thenAnswer(
-          (_) async => Failure(
-             RestException(
-              message: 'erro interno',
-              statusCode: 500,
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.errorUpdatePlayerIdMessage,
             ),
-          ),
-        );
+          ).called(1);
+        },
+      );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+      test(
+        'deve exibir mensagem genérica quando receber RestException 500',
+        () async {
+          when(
+            () => repositoryMock.updatePlayerId(param),
+          ).thenAnswer(
+            (_) async => Failure(
+              RestException(
+                message: 'erro interno',
+                statusCode: 500,
+              ),
+            ),
+          );
 
-        final future = viewmodel.updatePlayerId(param);
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        expect(viewmodel.isLoading, isTrue);
+          final future = viewmodel.updatePlayerId(param);
 
-        await future;
+          expect(viewmodel.isLoading, isTrue);
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.isLoading, isFalse);
+          await future;
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.serverError,
-          ),
-        ).called(1);
-      });
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
 
-      test('deve exibir erro inesperado quando não receber RestException', () async {
-        when(
-          () => repositoryMock.updatePlayerId(param),
-        ).thenAnswer(
-          (_) async => Failure(Exception()),
-        );
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.serverError,
+            ),
+          ).called(1);
+        },
+      );
 
-        when(() => messageMock.showMessageError(any())).thenAnswer((_) async {});
+      test(
+        'deve exibir erro inesperado quando não receber RestException',
+        () async {
+          when(
+            () => repositoryMock.updatePlayerId(param),
+          ).thenAnswer(
+            (_) async => Failure(Exception()),
+          );
 
-        final future = viewmodel.updatePlayerId(param);
+          when(
+            () => messageMock.showMessageError(any()),
+          ).thenAnswer((_) async {});
 
-        expect(viewmodel.isLoading, isTrue);
+          final future = viewmodel.updatePlayerId(param);
 
-        await future;
+          expect(viewmodel.isLoading, isTrue);
 
-        expect(viewmodel.serverError, isTrue);
-        expect(viewmodel.isLoading, isFalse);
+          await future;
 
-        verify(
-          () => messageMock.showMessageError(
-            TextConstant.unexpectedError,
-          ),
-        ).called(1);
-      });
+          expect(viewmodel.serverError, isTrue);
+          expect(viewmodel.isLoading, isFalse);
+
+          verify(
+            () => messageMock.showMessageError(
+              TextConstant.unexpectedError,
+            ),
+          ).called(1);
+        },
+      );
     });
 
     group('clean', () {

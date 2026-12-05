@@ -104,7 +104,9 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
               'dd/MM/yyyy',
             ).format(dataSelecionada);
 
-            final dataFormatadaEnvio = DateFormat('yyyy-MM-dd HH:mm:ss').format(dataSelecionada);
+            final dataFormatadaEnvio = DateFormat(
+              'yyyy-MM-dd HH:mm:ss',
+            ).format(dataSelecionada);
             return ModalSheet(
               progressIsDark: true,
               iconBack: IconConstant.arrowLeft,
@@ -133,7 +135,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                   context.pop();
                   context.push(
                     '/reservation-car/me',
-                    extra: StatusReservaCarroEnum.RESERVADO.status,
+                    extra: StatusReservaCarroEnum.ALUGADO.status,
                   );
                 } catch (e) {
                   context.pop();
@@ -150,7 +152,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final statusEnum = StatusReservaCarroEnum.fromText(status);
     switch (statusEnum) {
-      case StatusReservaCarroEnum.RESERVADO:
+      case StatusReservaCarroEnum.ALUGADO:
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(SizeToken.xs),
@@ -159,7 +161,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                   (reserva.dataDevolucao != null &&
                       reserva.dataDevolucaoAceita == 'REPROVADO')
                   ? ColorToken.danger
-                  : ColorToken.success,
+                  : ColorToken.primary,
               width: 0.2,
             ),
           ),
@@ -172,7 +174,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                     (reserva.dataDevolucao != null &&
                         reserva.dataDevolucaoAceita == 'REPROVADO')
                     ? ColorToken.semiDanger.withValues(alpha: 0.1)
-                    : ColorToken.semiSuccess.withValues(alpha: 0.1),
+                    : ColorToken.semiPrimary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(SizeToken.xs),
               ),
               padding: const EdgeInsets.all(SizeToken.sm),
@@ -198,9 +200,9 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 LabelSmallIcon(
-                                  backgroundColor: ColorToken.semiSuccess,
-                                  icon: IconMediumSuccess(
-                                    icon: IconConstant.success,
+                                  backgroundColor: ColorToken.semiPrimary,
+                                  icon: IconMediumPrimary(
+                                    icon: IconConstant.carTag,
                                     padding: 1.6,
                                   ),
                                 ),
@@ -317,18 +319,18 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
             ),
           ),
         );
-      case StatusReservaCarroEnum.DEVOLVIDO:
+      case StatusReservaCarroEnum.RESERVADO:
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(SizeToken.xs),
-            border: Border.all(color: ColorToken.primary, width: 0.2),
+            border: Border.all(color: ColorToken.success, width: 0.2),
           ),
           child: InkWell(
             borderRadius: borderRadiusOnTap,
             onTap: onTap,
             child: Container(
               decoration: BoxDecoration(
-                color: ColorToken.semiPrimary.withValues(alpha: 0.1),
+                color: ColorToken.semiSuccess.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(SizeToken.xs),
               ),
               padding: const EdgeInsets.all(SizeToken.sm),
@@ -351,9 +353,9 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             LabelSmallIcon(
-                              backgroundColor: ColorToken.semiPrimary,
+                              backgroundColor: ColorToken.semiSuccess,
                               icon: IconMediumPrimary(
-                                icon: IconConstant.directorySync,
+                                icon: IconConstant.success,
                                 padding: 1.6,
                               ),
                             ),
@@ -563,7 +565,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
             ),
           ),
         );
-      case StatusReservaCarroEnum.CANCELADO:
+      case StatusReservaCarroEnum.DEVOLVIDO:
         return Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(SizeToken.xs),
@@ -602,7 +604,7 @@ class CardItemMenuStatusReservationCarWidget extends StatelessWidget {
                             LabelSmallIcon(
                               backgroundColor: ColorToken.neutral,
                               icon: IconMediumDark(
-                                icon: IconConstant.block,
+                                icon: IconConstant.directorySync,
                                 padding: 1.6,
                               ),
                             ),

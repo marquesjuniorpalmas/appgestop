@@ -20,6 +20,7 @@ class CarroEntity extends Equatable {
   final String? statusReserva;
   final bool reservouCarro;
   final bool temCarroReservado;
+  final String status;
   final List<CarroCategoriaEntity> categorias;
   final List<CarroImagemEntity> imagens;
   const CarroEntity({
@@ -38,6 +39,7 @@ class CarroEntity extends Equatable {
     this.statusReserva,
     required this.reservouCarro,
     required this.temCarroReservado,
+    required this.status,
     required this.categorias,
     required this.imagens,
   });
@@ -62,6 +64,7 @@ class CarroEntity extends Equatable {
       imagens,
       reservouCarro,
       temCarroReservado,
+      status,
     ];
   }
 }

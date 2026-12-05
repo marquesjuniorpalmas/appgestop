@@ -52,76 +52,81 @@ class ListAllReservationCarsWidgets extends StatelessWidget {
             child: Column(
               children: [
                 Column(
-                  children: reserve
-                      .map(
-                        (e) => Padding(
-                          padding: const EdgeInsets.only(bottom: SizeToken.sm),
-                          child: CardItemMenuStatusReservationCarWidget(
-                            reserva: e,
-                            subtitleWidget: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                TextLabelL5Success(
-                                  text: TextConstant.monetaryRentValue(
-                                    e.carro.valorAluguer ?? 0,
-                                  ),
-                                ),
-                                TextLabelL7Dark(
-                                  text: TextConstant.monetaryDepositValue(
-                                    e.carro.valorCaucao ?? 0,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => CarroDetailWidget(
-                                  reservaAtiva: reservaAtiva,
-                                  id: e.carro.id,
-                                  data: e.carro,
-                                ),
+                  children: reserve.map((e) {
+                    final carro = e.carro;
+                    final imagens = carro.imagens;
+                    final primeiraImagem =
+                        (imagens.isNotEmpty)
+                        ? (imagens.first.imagem)
+                        : '';
+
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: SizeToken.sm),
+                      child: CardItemMenuStatusReservationCarWidget(
+                        reserva: e,
+                        subtitleWidget: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextLabelL5Success(
+                              text: TextConstant.monetaryRentValue(
+                                carro.valorAluguer ?? 0,
                               ),
                             ),
-                            status: e.statusReserva,
-                            image: SizedBox(
-                              height: 80,
-                              width: 80,
-                              child: SmartNetworkImage(
-                                borderRadius: BorderRadius.circular(
-                                  SizeToken.xxs,
-                                ),
-                                imagePath: e.carro.imagens.first.imagem,
-                                baseUrl: urlFilesController.currentUrl,
-                                fit: BoxFit.cover,
-                                errorWidget: (context, url, error) {
-                                  if (!urlFilesController.isUsingFallback) {
-                                    WidgetsBinding.instance
-                                        .addPostFrameCallback((_) {
-                                          urlFilesController.tryFallbackUrl();
-                                        });
-                                    return const Center(
-                                      child: CircularProgressIndicator(),
-                                    );
-                                  }
-                                  return Center(
-                                    child: IconLargeDark(
-                                      icon: IconConstant.directionsCar,
-                                      height: SizeToken.md,
-                                    ),
-                                  );
-                                },
+                            TextLabelL7Dark(
+                              text: TextConstant.monetaryDepositValue(
+                                carro.valorCaucao ?? 0,
                               ),
                             ),
-                            leadingIcon: IconConstant.carTag,
-                            subtitle: e.tipoReserva,
-                            title:
-                                '${e.carro.marca ?? ''} ${e.carro.modelo ?? ''} ${e.carro.ano ?? ''}',
+                          ],
+                        ),
+                        onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => CarroDetailWidget(
+                                    reservaAtiva: reservaAtiva,
+                                    id: carro.id,
+                                    data: carro,
+                                  ),
+                                ),
+                              ),
+                        status: e.statusReserva ,
+                        image: SizedBox(
+                          height: 80,
+                          width: 80,
+                          child: SmartNetworkImage(
+                            borderRadius: BorderRadius.circular(SizeToken.xxs),
+                            imagePath: primeiraImagem,
+                            baseUrl: urlFilesController.currentUrl ,
+                            fit: BoxFit.cover,
+                            errorWidget: (context, url, error) {
+                              if (!(urlFilesController.isUsingFallback)) {
+                                WidgetsBinding.instance.addPostFrameCallback((
+                                  _,
+                                ) {
+                                  urlFilesController.tryFallbackUrl();
+                                });
+                                return const Center(
+                                  child: CircularProgressIndicator(),
+                                );
+                              }
+                              return Center(
+                                child: IconLargeDark(
+                                  icon: IconConstant.directionsCar,
+                                  height: SizeToken.md,
+                                ),
+                              );
+                            },
                           ),
                         ),
-                      )
-                      .toList(),
+                        leadingIcon: IconConstant.carTag,
+                        subtitle: e.tipoReserva,
+                        title:
+                            '${carro.marca ?? ''} ${carro.modelo ?? ''} ${carro.ano ?? ''}'
+                                .trim(),
+                      ),
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: SizeToken.md),
                 PageItemWidget(

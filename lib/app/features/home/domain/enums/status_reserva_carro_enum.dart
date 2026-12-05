@@ -4,6 +4,7 @@ enum StatusReservaCarroEnum {
   SOLICITADO('SOLICITADO'),
   RESERVADO_PARCIALMENTE('RESERVADO PARCIALMENTE'),
   RESERVADO('RESERVADO'),
+  ALUGADO('ALUGADO'),
   DEVOLVIDO('DEVOLVIDO'),
   CANCELADO('CANCELADO');
 
@@ -21,6 +22,9 @@ enum StatusReservaCarroEnum {
     }
     if (value == 'DEVOLVIDO') {
       return StatusReservaCarroEnum.DEVOLVIDO;
+    }
+    if (value == 'ALUGADO') {
+      return StatusReservaCarroEnum.ALUGADO;
     }
     if (value == 'CANCELADO') {
       return StatusReservaCarroEnum.CANCELADO;

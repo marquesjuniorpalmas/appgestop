@@ -46,7 +46,7 @@ class CarouselSliderHomeWidget extends StatelessWidget {
         break;
       case 3:
         const String urlOriginal =
-            'https://wa.me/+351934647747?text=Olá, Contabilista Gestop!\n\nEu gostaria de falar sobre alguns assuntos. Você poderia me ajudar?';
+            'https://wa.me/+351968264009?text=Olá, Contabilista Gestop!\n\nEu gostaria de falar sobre alguns assuntos. Você poderia me ajudar?';
         if (Platform.isIOS) {
           final Uri iosUri = Uri.parse(Uri.encodeFull(urlOriginal));
           await launchUrl(iosUri, mode: LaunchMode.externalApplication);

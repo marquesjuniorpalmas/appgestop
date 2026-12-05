@@ -48,11 +48,15 @@ class LabelStatusReservationGroupIconTextWidget extends StatelessWidget {
               ),
               _buildItem(
                 onTap: secoundOnTap,
-                statusValue: StatusReservaCarroEnum.RESERVADO_PARCIALMENTE.status,
+                statusValue:
+                    StatusReservaCarroEnum.RESERVADO_PARCIALMENTE.status,
                 currentStatus: currentStatus,
                 label: TextConstant.pending,
                 backgroundColor: ColorToken.semiSecundary,
-                icon: IconLargeSecundary(icon: IconConstant.euroSymbol, padding: 0),
+                icon: IconLargeSecundary(
+                  icon: IconConstant.euroSymbol,
+                  padding: 0,
+                ),
               ),
               _buildItem(
                 onTap: thirthOnTap,
@@ -64,19 +68,22 @@ class LabelStatusReservationGroupIconTextWidget extends StatelessWidget {
               ),
               _buildItem(
                 onTap: fourthOnTap,
-                statusValue: StatusReservaCarroEnum.DEVOLVIDO.status,
+                statusValue: StatusReservaCarroEnum.ALUGADO.status,
                 currentStatus: currentStatus,
-                label: TextConstant.returned,
+                label: TextConstant.rented,
                 backgroundColor: ColorToken.semiPrimary,
-                icon: IconLargePrimary(icon: IconConstant.directorySync, padding: 0),
+                icon: IconLargePrimary(
+                  icon: IconConstant.carTagSolid,
+                  padding: 0,
+                ),
               ),
               _buildItem(
                 onTap: fifthOnTap,
-                statusValue: StatusReservaCarroEnum.CANCELADO.status,
+                statusValue: StatusReservaCarroEnum.DEVOLVIDO.status,
                 currentStatus: currentStatus,
-                label: TextConstant.canceled,
+                label: TextConstant.returned,
                 backgroundColor: ColorToken.neutral,
-                icon: IconLargeDark(icon: IconConstant.block, padding: 0),
+                icon: IconLargeDark(icon: IconConstant.directorySync, padding: 0),
               ),
             ],
           ),
@@ -104,19 +111,10 @@ class LabelStatusReservationGroupIconTextWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            LabelIcon(
-              backgroundColor: backgroundColor,
-              icon: icon,
-            ),
+            LabelIcon(backgroundColor: backgroundColor, icon: icon),
             isSelected
-                ? TextBodyB2Info(
-                    text: label,
-                    textAlign: TextAlign.center,
-                  )
-                : TextBodyB2Dark(
-                    text: label,
-                    textAlign: TextAlign.center,
-                  ),
+                ? TextBodyB2Info(text: label, textAlign: TextAlign.center)
+                : TextBodyB2Dark(text: label, textAlign: TextAlign.center),
           ],
         ),
       ),

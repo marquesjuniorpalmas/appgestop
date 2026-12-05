@@ -543,7 +543,7 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String updateReturnDateValue(String date) =>
       'Devolução: Em análise ($date)';
 
-  static String failedReturnDateValue = 'Devolução: Data reprovada';
+  static String failedReturnDateValue = 'Devolução: Data Pendente';
 
   static String successReturnDateValue(String date) =>
       'Devolução: Aprovada ($date)';
@@ -552,7 +552,7 @@ static String sucessUpdateReceiptsInvoiceTitle =
       'A data para devolver a viatura foi aprovada! Devolva em ($date).';
 
   static String failedReturnDateMessage(String date, String message) =>
-      'A data para devolver a viatura em "$date" foi reprovada! Motivo: $message';
+      'A data para devolver a viatura em "$date" está pendente! Motivo: $message';
 
   static String updateReturnDateMessage(String date) =>
       'A data para devolver a viatura em "$date" foi solicitada e está em análise. Você pode alterar esta data a qualquer momento.';
@@ -819,9 +819,14 @@ static String sucessUpdateReceiptsInvoiceTitle =
     return '$formatted €';
   }
 
+  static String monetaryValueWk(double value) {
+    final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
+    return '$formatted € / sem.';
+  }
+
   static String monetaryRentValue(double value) {
     final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
-    return '$formatted € por mês';
+    return '$formatted € por semana';
   }
 
   static String monetaryDepositValue(double value) {
@@ -843,4 +848,5 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String pending = 'Pendente';
   static String returned = 'Devolvido';
   static String canceled = 'Cancelado';
+  static String rented = 'Alugado';
 }
