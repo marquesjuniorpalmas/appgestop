@@ -178,13 +178,12 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                     ),
                   ),
                 ],
-                  const SizedBox(height: SizeToken.sm),
-                ContentDefault(
-                  child: Text(
-                    TextConstant.supplyConnectCableHint,
-                    style: Theme.of(context).textTheme.bodySmall,
+                if (controller.selectedConnector != null) ...[
+                  const SizedBox(height: SizeToken.md),
+                  ContentDefault(
+                    child: _CableWarningCard(),
                   ),
-                ),
+                ],
                 const SizedBox(height: SizeToken.lg),
                 ContentDefault(
                   child: FilledButton.icon(
@@ -207,6 +206,62 @@ class _NovoAbastecimentoPageState extends State<NovoAbastecimentoPage> {
                 const SizedBox(height: SizeToken.xl3),
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CableWarningCard extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(SizeToken.md),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF8E6),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFF0C36A)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.ev_station, color: Colors.orange.shade800),
+              const SizedBox(width: SizeToken.sm),
+              Expanded(
+                child: Text(
+                  TextConstant.supplyConnectCableTitle,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: Colors.orange.shade900,
+                      ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: SizeToken.sm),
+          Text(
+            TextConstant.supplyConnectCableHint,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  height: 1.35,
+                  color: Colors.brown.shade900,
+                ),
+          ),
+          const SizedBox(height: SizeToken.sm),
+          Text(
+            TextConstant.supplyConnectCableStep1,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          Text(
+            TextConstant.supplyConnectCableStep2,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          Text(
+            TextConstant.supplyConnectCableStep3,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
       ),

@@ -111,7 +111,6 @@ class AppBindings extends ApplicationBindings {
       (i) => AbastecimentoController(
         repository: i(),
         userViewmodel: i(),
-        resultMessageService: i(),
       ),
     ),
 

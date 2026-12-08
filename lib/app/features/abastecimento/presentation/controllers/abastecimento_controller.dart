@@ -2,12 +2,12 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:gestop/app/core/services/messages/result_message_service.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_event.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_timeline_item.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:gestop/app/features/abastecimento/data/ocpp_repository.dart';
+import 'package:gestop/app/features/abastecimento/presentation/utils/abastecimento_message_helper.dart';
 import 'package:gestop/app/features/abastecimento/presentation/utils/ocpp_detail_formatters.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
@@ -15,12 +15,10 @@ class AbastecimentoController extends ChangeNotifier {
   AbastecimentoController({
     required this.repository,
     required this.userViewmodel,
-    required this.resultMessageService,
   });
 
   final OcppRepository repository;
   final UserViewmodel userViewmodel;
-  final ResultMessageService resultMessageService;
 
   bool isLoading = false;
   bool isSubmitting = false;
@@ -62,7 +60,7 @@ class AbastecimentoController extends ChangeNotifier {
       transactions = await repository.listTransactions(idTag: idTag);
     } catch (e) {
       errorMessage = repository.mapError(e);
-      resultMessageService.showMessageError(errorMessage);
+      AbastecimentoMessageHelper.showError(errorMessage ?? 'Erro inesperado.');
     } finally {
       isLoading = false;
       notifyListeners();
@@ -90,7 +88,7 @@ class AbastecimentoController extends ChangeNotifier {
       );
     } catch (e) {
       errorMessage = repository.mapError(e);
-      resultMessageService.showMessageError(errorMessage);
+      AbastecimentoMessageHelper.showError(errorMessage ?? 'Erro inesperado.');
     } finally {
       isLoading = false;
       notifyListeners();
@@ -195,7 +193,7 @@ class AbastecimentoController extends ChangeNotifier {
       }
     } catch (e) {
       errorMessage = repository.mapError(e);
-      resultMessageService.showMessageError(errorMessage);
+      AbastecimentoMessageHelper.showError(errorMessage ?? 'Erro inesperado.');
     } finally {
       isLoading = false;
       notifyListeners();
@@ -230,7 +228,7 @@ class AbastecimentoController extends ChangeNotifier {
         selectedConnector = available.first;
       }
     } catch (e) {
-      resultMessageService.showMessageError(repository.mapError(e));
+      AbastecimentoMessageHelper.showError(repository.mapError(e));
     }
     notifyListeners();
   }
@@ -269,13 +267,13 @@ class AbastecimentoController extends ChangeNotifier {
 
   Future<bool> startCharge() async {
     if (idTag.isEmpty) {
-      resultMessageService.showMessageError('Usuário não identificado.');
+      AbastecimentoMessageHelper.showError('Usuário não identificado.');
       return false;
     }
     if (!locationReady || currentPosition == null) {
       final ok = await ensureLocation();
       if (!ok) {
-        resultMessageService.showMessageError(
+        AbastecimentoMessageHelper.showError(
           locationStatus ?? 'Localização necessária.',
         );
         return false;
@@ -284,17 +282,17 @@ class AbastecimentoController extends ChangeNotifier {
     final station = selectedStation;
     final connector = selectedConnector;
     if (station == null || connector == null) {
-      resultMessageService.showMessageError(
+      AbastecimentoMessageHelper.showError(
         'Selecione a estação e o conector.',
       );
       return false;
     }
     if (!station.online) {
-      resultMessageService.showMessageError('A estação está offline.');
+      AbastecimentoMessageHelper.showError('A estação está offline.');
       return false;
     }
     if (station.hasGeofence && !isWithinRadius(station)) {
-      resultMessageService.showMessageError(
+      AbastecimentoMessageHelper.showError(
         'Você está fora do raio permitido da estação.',
       );
       return false;
@@ -311,13 +309,13 @@ class AbastecimentoController extends ChangeNotifier {
         latitude: currentPosition!.latitude,
         longitude: currentPosition!.longitude,
       );
-      resultMessageService.showMessageSuccess(
+      AbastecimentoMessageHelper.showSuccess(
         'Abastecimento',
         'Comando de início de carga enviado.',
       );
       return true;
     } catch (e) {
-      resultMessageService.showMessageError(repository.mapError(e));
+      AbastecimentoMessageHelper.showError(repository.mapError(e));
       return false;
     } finally {
       isSubmitting = false;
@@ -334,13 +332,13 @@ class AbastecimentoController extends ChangeNotifier {
         transactionId: transaction.transactionId,
         connectorId: transaction.connectorId,
       );
-      resultMessageService.showMessageSuccess(
+      AbastecimentoMessageHelper.showSuccess(
         'Abastecimento',
         'Comando de parada enviado.',
       );
       await loadTransactionDetail(transaction.transactionId);
     } catch (e) {
-      resultMessageService.showMessageError(repository.mapError(e));
+      AbastecimentoMessageHelper.showError(repository.mapError(e));
     } finally {
       isSubmitting = false;
       notifyListeners();
@@ -363,12 +361,12 @@ class AbastecimentoController extends ChangeNotifier {
         chargePointId: transaction.chargePointId,
         connectorId: transaction.connectorId,
       );
-      resultMessageService.showMessageSuccess(
+      AbastecimentoMessageHelper.showSuccess(
         'Abastecimento',
         'Comando de destrancar enviado.',
       );
     } catch (e) {
-      resultMessageService.showMessageError(repository.mapError(e));
+      AbastecimentoMessageHelper.showError(repository.mapError(e));
     } finally {
       isSubmitting = false;
       notifyListeners();
@@ -388,9 +386,9 @@ class AbastecimentoController extends ChangeNotifier {
         connectorId: transaction.connectorId,
         type: type,
       );
-      resultMessageService.showMessageSuccess('Abastecimento', successMessage);
+      AbastecimentoMessageHelper.showSuccess('Abastecimento', successMessage);
     } catch (e) {
-      resultMessageService.showMessageError(repository.mapError(e));
+      AbastecimentoMessageHelper.showError(repository.mapError(e));
     } finally {
       isSubmitting = false;
       notifyListeners();
