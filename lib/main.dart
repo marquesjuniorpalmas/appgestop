@@ -7,10 +7,15 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:gestop/firebase_options.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:gestop/app/core/utils/envied/env.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  tz.initializeTimeZones();
+  tz.setLocalLocation(tz.getLocation('Europe/Lisbon'));
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 

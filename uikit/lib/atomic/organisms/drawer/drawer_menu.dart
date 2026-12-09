@@ -9,6 +9,8 @@ class DrawerMenu extends StatefulWidget {
   final void Function() secoundOnPressed;
   final void Function() thirdOnPressed;
   final void Function() fourthOnPressed;
+  final void Function() fifthOnPressed;
+  final void Function() sixthOnPressed;
   final void Function() shareAppOnPressed;
   final void Function() privacyPolicyOnPressed;
   final void Function() deleteAccountOnPressed;
@@ -19,6 +21,8 @@ class DrawerMenu extends StatefulWidget {
   final String secoundText;
   final String thirdText;
   final String fourthText;
+  final String fifthText;
+  final String sixthText;
   final String privacyPolicyText;
   final String deleteAccountText;
   final String logoutText;
@@ -27,12 +31,15 @@ class DrawerMenu extends StatefulWidget {
   final String secoundIcon;
   final String thirdIcon;
   final String fourthIcon;
+  final String fifthIcon;
+  final String sixthIcon;
   final String privacyPolicyIcon;
   final String deleteAccountIcon;
   final String logoutIcon;
   final String shareIcon;
   final String logo;
   final bool isLoading;
+
   const DrawerMenu({
     super.key,
     required this.menuOnPressed,
@@ -40,6 +47,7 @@ class DrawerMenu extends StatefulWidget {
     required this.secoundOnPressed,
     required this.thirdOnPressed,
     required this.fourthOnPressed,
+    required this.fifthOnPressed,
     required this.shareAppOnPressed,
     required this.privacyPolicyOnPressed,
     required this.deleteAccountOnPressed,
@@ -50,6 +58,7 @@ class DrawerMenu extends StatefulWidget {
     required this.secoundText,
     required this.thirdText,
     required this.fourthText,
+    required this.fifthText,
     required this.privacyPolicyText,
     required this.deleteAccountText,
     required this.logoutText,
@@ -58,12 +67,16 @@ class DrawerMenu extends StatefulWidget {
     required this.secoundIcon,
     required this.thirdIcon,
     required this.fourthIcon,
+    required this.fifthIcon,
     required this.privacyPolicyIcon,
     required this.deleteAccountIcon,
     required this.logoutIcon,
     required this.shareIcon,
     required this.logo,
     this.isLoading = false,
+    required this.sixthOnPressed,
+    required this.sixthText,
+    required this.sixthIcon,
   });
 
   @override
@@ -175,6 +188,16 @@ class _DrawerMenuState extends State<DrawerMenu> {
                                 text: widget.thirdText,
                                 icon: widget.thirdIcon,
                                 onPressed: widget.thirdOnPressed,
+                              ),
+                              MenuItem(
+                                text: widget.fifthText,
+                                icon: widget.fifthIcon,
+                                onPressed: widget.fifthOnPressed,
+                              ),
+                              MenuItem(
+                                text: widget.sixthText,
+                                icon: widget.sixthIcon,
+                                onPressed: widget.sixthOnPressed,
                               ),
                               const SizedBox(
                                 height: SizeToken.sm,

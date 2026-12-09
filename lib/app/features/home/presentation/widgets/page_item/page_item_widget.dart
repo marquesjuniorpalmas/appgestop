@@ -15,15 +15,16 @@ class PageItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: SizeToken.xs),
-          child: DividerDefault(height: 0.3),
-        ),
-        if (totalPages > 1)
+    if (totalPages > 1) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: SizeToken.xs),
+            child: DividerDefault(height: 0.3),
+          ),
+
           Padding(
             padding: const EdgeInsets.symmetric(
               vertical: SizeToken.md,
@@ -50,7 +51,9 @@ class PageItemWidget extends StatelessWidget {
               ),
             ),
           ),
-      ],
-    );
+        ],
+      );
+    }
+    return SizedBox.shrink();
   }
 }

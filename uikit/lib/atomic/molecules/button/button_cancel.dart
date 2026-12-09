@@ -5,11 +5,17 @@ import 'package:uikit/uikit.dart';
 class ButtonCancel extends StatelessWidget {
   final String text;
   final String? icon;
+  final Color? backgroundColor;
+  final bool isDark;
+  final bool isLoading;
   final void Function()? onPressed;
   const ButtonCancel({
     super.key,
     required this.text,
     this.icon,
+    this.backgroundColor,
+    this.isDark = false,
+    required this.isLoading,
     this.onPressed,
   });
 
@@ -17,7 +23,8 @@ class ButtonCancel extends StatelessWidget {
   Widget build(BuildContext context) {
     return ButtonDefault(
       padding: const EdgeInsets.symmetric(vertical: SizeToken.md),
-      backgroundColor: ColorToken.neutral,
+      backgroundColor:
+          backgroundColor ?? (isDark ? ColorToken.dark : ColorToken.neutral),
       onPressed: onPressed,
       icon: icon != null
           ? IconMediumDark(
@@ -26,7 +33,23 @@ class ButtonCancel extends StatelessWidget {
               padding: 0,
             )
           : null,
-      child: TextLabelL2Dark(text: text),
+      child: isLoading
+          ? SizedBox(
+              height: SizeToken.md,
+              width: SizeToken.md,
+              child: CircularProgressIndicator(
+                color: isDark ? ColorToken.light : ColorToken.dark,
+              ),
+            )
+          : isDark
+              ? TextLabelL2Light(
+                  text: text,
+                  textAlign: TextAlign.center,
+                )
+              : TextLabelL2Dark(
+                  text: text,
+                  textAlign: TextAlign.center,
+                ),
     );
   }
 }

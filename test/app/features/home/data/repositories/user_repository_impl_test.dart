@@ -26,13 +26,14 @@ void main() {
       test(
         'deve retornar Success<UserEntity> quando buscar usuário com sucesso',
         () async {
-          final responseData = {
-            'data': {
+          final responseData = <String, dynamic>{
+            'data': <String, dynamic>{
               'id': 1,
               'name': 'Lázaro Alexandre',
               'email': 'test@email.com',
               'created_at': '04/06/2026 12:00:00',
               'player_id': 'player-123',
+              'reserva_ativa': true,
             },
           };
 
@@ -60,6 +61,7 @@ void main() {
           expect(user?.email, 'test@email.com');
           expect(user?.playerId, 'player-123');
           expect(user?.createdAt, '04/06/2026 12:00:00');
+          expect(user?.reservaAtiva, isTrue);
 
           verify(() => clientService.get(any(), requiresAuth: true)).called(1);
         },
@@ -187,20 +189,22 @@ void main() {
       late UpdatePlayerIdParam param;
 
       setUp(() {
-        param = UpdatePlayerIdParam(playerId: 'player-456');
+        param = const UpdatePlayerIdParam(playerId: 'player-456');
       });
 
       test(
         'deve retornar Success<UserEntity> quando atualizar playerId com sucesso',
         () async {
-          final responseData = {
-            'data':{
-            'id': 1,
-            'name': 'Lázaro Alexandre',
-            'email': 'test@email.com',
-            'created_at': '04/06/2026 12:00:00',
-            'player_id': 'player-456',
-          }};
+          final responseData = <String, dynamic>{
+            'data': <String, dynamic>{
+              'id': 1,
+              'name': 'Lázaro Alexandre',
+              'email': 'test@email.com',
+              'created_at': '04/06/2026 12:00:00',
+              'player_id': 'player-456',
+              'reserva_ativa': false,
+            },
+          };
 
           when(
             () => clientService.patch(
@@ -223,6 +227,7 @@ void main() {
 
           expect(user, isA<UserEntity>());
           expect(user?.playerId, 'player-456');
+          expect(user?.reservaAtiva, isFalse);
 
           verify(
             () => clientService.patch(any(), param.toMap(), requiresAuth: true),

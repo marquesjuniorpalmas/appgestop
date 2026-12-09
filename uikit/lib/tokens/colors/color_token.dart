@@ -12,6 +12,7 @@ final class ColorToken {
   static const Color success = Color(0xff029101);
   static const Color semiSuccess = Color(0xffe8f7e4);
   static const Color primary = Color(0xff0074f0);
+  static const Color primaryDark = Color(0xff0033A0);
   static const Color semiPrimary = Color(0xffdeeefe);
   static const Color secundary = Color(0xff8d27f8);
   static const Color semiSecundary = Color(0xfff1ebfd);

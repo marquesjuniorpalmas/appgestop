@@ -61,4 +61,10 @@ final class Style {
       fontWeight: FontWeight.w400,
       fontFamily: 'Inter',
       color: color);
+  
+    static TextStyle l7({Color? color}) => TextStyle(
+      fontSize: Font.xxxs,
+      fontWeight: FontWeight.w400,
+      fontFamily: 'Inter',
+      color: color);
 }

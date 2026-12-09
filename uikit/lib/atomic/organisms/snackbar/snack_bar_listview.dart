@@ -46,6 +46,7 @@ class SnackBarListview extends SnackBar {
               subtitle: TextBodyB2Dark(
                 text: subtitle,
                 overflow: true,
+                maxLines: 3,
               ),
               leading: isSuccess
                   ? IconLargerCircularSuccess(icon: iconLeading)

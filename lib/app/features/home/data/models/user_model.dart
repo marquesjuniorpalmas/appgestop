@@ -7,6 +7,7 @@ class UserModel extends UserEntity {
     required super.email,
     required super.createdAt,
     super.playerId,
+    required super.reservaAtiva,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -16,6 +17,7 @@ class UserModel extends UserEntity {
       email: json['email'] as String,
       createdAt: json['created_at'] as String,
       playerId: json['player_id'] as String?,
+      reservaAtiva: json['reserva_ativa'] as bool,
     );
   }
 
@@ -26,6 +28,7 @@ class UserModel extends UserEntity {
       'email': email,
       'created_at': createdAt,
       'player_id': playerId,
+      'reserva_ativa': reservaAtiva,
     };
   }
 }
