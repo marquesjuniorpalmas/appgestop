@@ -11,8 +11,8 @@ class IconLargeDark extends StatelessWidget {
   final String? count;
   final double? borderRadius;
   final Color? backgroundColor;
-    final String? messageTootip;
-
+  final String? messageTootip;
+  final double? height;
 
   const IconLargeDark({
     super.key,
@@ -25,6 +25,7 @@ class IconLargeDark extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.messageTootip,
+    this.height,
   });
 
   @override
@@ -32,11 +33,11 @@ class IconLargeDark extends StatelessWidget {
     return Stack(
       children: [
         IconDefault(
-                    messageTootip: messageTootip,
+          messageTootip: messageTootip,
           padding: padding ?? (isNarrow != false ? SizeToken.sm : SizeToken.md),
           onTap: onTap,
           icon: icon,
-          height: 19,
+          height: height ?? 19,
           isBackgroundColor: isBackgroundColor,
           backgroundColor: isBackgroundColor == true
               ? backgroundColor ?? ColorToken.semiDark

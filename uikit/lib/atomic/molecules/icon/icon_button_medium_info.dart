@@ -6,11 +6,13 @@ class IconButtonMediumInfo extends StatelessWidget {
   final void Function() onTap;
   final String icon;
   final bool isBackgroundColor;
+  final double? borderRadius;
   const IconButtonMediumInfo({
     super.key,
     required this.onTap,
     required this.icon,
     this.isBackgroundColor = true,
+    this.borderRadius,
   });
 
   @override
@@ -23,6 +25,7 @@ class IconButtonMediumInfo extends StatelessWidget {
       icon: icon,
       height: 13,
       colorIcon: ColorToken.info,
+      borderRadius: borderRadius,
     );
   }
 }

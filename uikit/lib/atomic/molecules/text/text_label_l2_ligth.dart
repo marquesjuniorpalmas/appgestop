@@ -7,21 +7,23 @@ class TextLabelL2Light extends StatelessWidget {
   final String text;
   final bool overflow;
   final Color? color;
-  final TextAlign? textAlign;  
-    final bool dropShadow;
+  final TextAlign? textAlign;
+  final bool dropShadow;
   const TextLabelL2Light({
     super.key,
     this.maxLines,
     required this.text,
     this.overflow = false,
-    this.color, this.textAlign, this.dropShadow = false,
+    this.color,
+    this.textAlign,
+    this.dropShadow = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return TextDefault(
       text: text,
-      textStyle: Style.l2(color: ColorToken.light),
+      textStyle: Style.l2(color: color ?? ColorToken.light),
       overflow: overflow,
       maxLines: maxLines,
       textAlign: textAlign,

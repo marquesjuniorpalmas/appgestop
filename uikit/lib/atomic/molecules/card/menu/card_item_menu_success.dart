@@ -6,18 +6,22 @@ class CardItemMenuSuccess extends StatelessWidget {
   final String title;
   final String subtitle;
   final String leadingIcon;
-  final String trailingIcon;
-  final Widget status;
+  final String? trailingIcon;
+  final Widget? status;
   final Widget? trailing;
+  final Widget? image;
+  final Widget? subtitleWidget;
 
   const CardItemMenuSuccess({
     super.key,
     required this.title,
     required this.subtitle,
+    this.subtitleWidget,
     required this.leadingIcon,
-    required this.trailingIcon,
-    required this.status,
+    this.trailingIcon,
+    this.status,
     this.trailing,
+    this.image,
   });
 
   @override
@@ -32,10 +36,11 @@ class CardItemMenuSuccess extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: SizeToken.sm,
             children: [
-              LabelIcon(
-                backgroundColor: ColorToken.semiSuccess,
-                icon: IconLargeSuccess(icon: leadingIcon, padding: 0),
-              ),
+              image ??
+                  LabelIcon(
+                    backgroundColor: ColorToken.semiSuccess,
+                    icon: IconLargeSuccess(icon: leadingIcon, padding: 0),
+                  ),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -44,24 +49,31 @@ class CardItemMenuSuccess extends StatelessWidget {
                     TextLabelL4Dark(
                       text: title,
                     ),
-                    TextBodyB2SemiDark(
-                      text: subtitle,
-                    ),
+                    subtitleWidget ??
+                        TextBodyB2SemiDark(
+                          text: subtitle,
+                        ),
                   ],
                 ),
               ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  status,
-                  trailing ??
-                      IconMediumSemiDark(
-                        icon: trailingIcon,
-                        padding: SizeToken.sm,
-                      ),
-                ],
-              ),
+              if (trailing != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [status?? const SizedBox.shrink(), trailing!],
+                ),
+              if (trailingIcon != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    status?? const SizedBox.shrink(),
+                    IconMediumSemiDark(
+                      icon: trailingIcon!,
+                      padding: SizeToken.sm,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

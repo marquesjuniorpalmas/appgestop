@@ -7,14 +7,20 @@ class ButtonSmallDark extends StatelessWidget {
   final bool isLoading;
   final bool isActive;
   final String? icon;
+  final Color? backgroundColor;
   final void Function()? onPressed;
+  final double? borderRadius;
+  final Color? colorText;
   const ButtonSmallDark({
     super.key,
     required this.text,
     this.isLoading = false,
     this.isActive = true,
     this.icon,
+    this.backgroundColor,
     this.onPressed,
+    this.borderRadius,
+    this.colorText,
   });
 
   @override
@@ -25,22 +31,24 @@ class ButtonSmallDark extends StatelessWidget {
               icon: icon!,
               isBackgroundColor: false,
               padding: 0,
+              colorIcon: colorText,
             )
           : null,
-      borderRadius: SizeToken.md,
+      borderRadius: borderRadius ?? SizeToken.md,
       padding: const EdgeInsets.symmetric(
           horizontal: SizeToken.lg, vertical: SizeToken.sm),
-      backgroundColor: isActive ? ColorToken.dark : ColorToken.semiDark,
+      backgroundColor:
+          backgroundColor ?? (isActive ? ColorToken.dark : ColorToken.semiDark),
       onPressed: (isLoading || !isActive) ? null : onPressed,
       child: isLoading
-          ? const SizedBox(
+          ? SizedBox(
               height: SizeToken.lg,
               width: SizeToken.lg,
               child: CircularProgressIndicator(
-                color: ColorToken.light,
+                color: colorText?? ColorToken.light,
               ),
             )
-          : TextLabelL2Light(text: text),
+          : TextLabelL2Light(text: text, color: colorText,),
     );
   }
 }

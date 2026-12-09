@@ -60,8 +60,10 @@ mixin _$CarroController on CarroControllerBase, Store {
   );
 
   @override
-  Future<void> listAll({int page = 1}) {
-    return _$listAllAsyncAction.run(() => super.listAll(page: page));
+  Future<void> listAll({int page = 1, int perPage = 10}) {
+    return _$listAllAsyncAction.run(
+      () => super.listAll(page: page, perPage: perPage),
+    );
   }
 
   late final _$changePageAsyncAction = AsyncAction(

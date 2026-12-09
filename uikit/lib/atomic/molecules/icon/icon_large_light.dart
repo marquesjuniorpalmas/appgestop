@@ -12,6 +12,7 @@ class IconLargeLigth extends StatelessWidget {
   final double? borderRadius;
   final Color? backgroundColor;
   final String? messageTootip;
+  final Color? colorIcon;
 
   const IconLargeLigth({
     super.key,
@@ -24,6 +25,7 @@ class IconLargeLigth extends StatelessWidget {
     this.borderRadius,
     this.backgroundColor,
     this.messageTootip,
+    this.colorIcon,
   });
 
   @override
@@ -40,7 +42,7 @@ class IconLargeLigth extends StatelessWidget {
           backgroundColor: isBackgroundColor == true
               ? backgroundColor ?? ColorToken.info
               : null,
-          colorIcon: ColorToken.light,
+          colorIcon: colorIcon?? ColorToken.light,
           borderRadius: borderRadius,
         ),
         Positioned(

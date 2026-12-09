@@ -20,8 +20,9 @@ void main() {
       'tipo_combustivel': 'Gasolina',
       'valor_aluguer': 150.0,
       'valor_caucao': 150.0,
-      'categorias': [],
-      'imagens': [],
+      'reservou_carro': false,
+      'tem_carro_reservado': false,
+      'status': 'ativo',
     };
 
     final tPaginacaoJson = <String, dynamic>{
@@ -47,7 +48,7 @@ void main() {
       test(
         'deve criar CarroGeralModel corretamente com todos os campos válidos',
         () {
-          final json = {
+          final json = <String, dynamic>{
             'data': [tCarroJson],
             'pagination': tPaginacaoJson,
           };
@@ -61,6 +62,9 @@ void main() {
           expect(result.data.first.marca, 'Toyota');
           expect(result.data.first.ano, 2024);
           expect(result.data.first.entregaImediata, true);
+          expect(result.data.first.reservouCarro, isFalse);
+          expect(result.data.first.temCarroReservado, isFalse);
+          expect(result.data.first.status, 'ativo');
           expect(result.pagination, isA<PaginacaoModel>());
           expect(result.pagination?.currentPage, 1);
         },
@@ -96,7 +100,7 @@ void main() {
       test(
         'deve lançar TypeError quando data não for uma List',
         () {
-          final json = {
+          final json = <String, dynamic>{
             'data': 'lista_invalida',
             'pagination': tPaginacaoJson,
           };
@@ -111,12 +115,32 @@ void main() {
       test(
         'deve lançar TypeError quando um item de data tiver campo com tipo inválido em CarroModel',
         () {
-          final json = {
+          final json = <String, dynamic>{
             'data': [
-              {
-                'id': '1', 
-                'marca': 'Toyota',
-              }
+              <String, dynamic>{
+                ...tCarroJson,
+                'id': '1',
+              },
+            ],
+            'pagination': tPaginacaoJson,
+          };
+
+          expect(
+            () => CarroGeralModel.fromJson(json),
+            throwsA(isA<TypeError>()),
+          );
+        },
+      );
+
+      test(
+        'deve lançar TypeError quando um item de data tiver campo obrigatório nulo em CarroModel',
+        () {
+          final json = <String, dynamic>{
+            'data': [
+              <String, dynamic>{
+                ...tCarroJson,
+                'status': null,
+              },
             ],
             'pagination': tPaginacaoJson,
           };
@@ -131,7 +155,7 @@ void main() {
       test(
         'deve lançar TypeError quando pagination não for um Map<String, dynamic>',
         () {
-          final json = {
+          final json = <String, dynamic>{
             'data': [tCarroJson],
             'pagination': 'paginacao_invalida',
           };
@@ -146,10 +170,10 @@ void main() {
       test(
         'deve lançar TypeError quando pagination contiver campo com tipo inválido',
         () {
-          final json = {
+          final json = <String, dynamic>{
             'data': [tCarroJson],
-            'pagination': {
-              'current_page': '1', 
+            'pagination': <String, dynamic>{
+              'current_page': '1',
               'per_page': 10,
               'total_items': 50,
               'total_pages': 5,

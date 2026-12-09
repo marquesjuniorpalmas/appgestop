@@ -8,14 +8,16 @@ class UserEntity extends Equatable {
   final String email;
   final String? playerId;
   final String createdAt;
+  final bool reservaAtiva;
   const UserEntity({
     required this.id,
     required this.name,
     required this.email,
     this.playerId,
     required this.createdAt,
+    required this.reservaAtiva,
   });
-  
+
   @override
-  List<Object?> get props => [id, name, email, playerId, createdAt];
+  List<Object?> get props => [id, name, email, playerId, createdAt, reservaAtiva];
 }

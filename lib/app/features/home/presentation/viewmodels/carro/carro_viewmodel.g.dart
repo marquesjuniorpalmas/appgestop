@@ -133,8 +133,10 @@ mixin _$CarroViewmodel on CarroViewmodelBase, Store {
   );
 
   @override
-  Future<void> listAll({int page = 1}) {
-    return _$listAllAsyncAction.run(() => super.listAll(page: page));
+  Future<void> listAll({int page = 1, int perPage = 10}) {
+    return _$listAllAsyncAction.run(
+      () => super.listAll(page: page, perPage: perPage),
+    );
   }
 
   late final _$CarroViewmodelBaseActionController = ActionController(

@@ -6,20 +6,24 @@ class CardItemMenuDanger extends StatelessWidget {
   final String title;
   final String subtitle;
   final String leadingIcon;
-  final String trailingIcon;
-  final Widget status;
+  final String? trailingIcon;
+  final Widget? status;
   final bool isPeding;
   final Widget? trailing;
+  final Widget? image;
+  final Widget? subtitleWidget;
 
   const CardItemMenuDanger({
     super.key,
     required this.title,
     required this.subtitle,
     required this.leadingIcon,
-    required this.trailingIcon,
-    required this.status,
+    this.trailingIcon,
+    this.status,
     this.isPeding = false,
     this.trailing,
+    this.image,
+    this.subtitleWidget,
   });
 
   @override
@@ -34,10 +38,11 @@ class CardItemMenuDanger extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: SizeToken.sm,
             children: [
-              LabelIcon(
-                backgroundColor: ColorToken.semiDanger,
-                icon: IconLargeDanger(icon: leadingIcon, padding: 0),
-              ),
+              image ??
+                  LabelIcon(
+                    backgroundColor: ColorToken.semiDanger,
+                    icon: IconLargeDanger(icon: leadingIcon, padding: 0),
+                  ),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -47,25 +52,32 @@ class CardItemMenuDanger extends StatelessWidget {
                       text: title,
                     ),
                     isPeding
-                        ? TextBodyB2Danger(text: subtitle)
-                        : TextBodyB2SemiDark(
-                            text: subtitle,
-                          ),
+                        ? subtitleWidget ?? TextBodyB2Danger(text: subtitle)
+                        : subtitleWidget ??
+                            TextBodyB2SemiDark(
+                              text: subtitle,
+                            ),
                   ],
                 ),
               ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  status,
-                  trailing ??
-                      IconMediumSemiDark(
-                        icon: trailingIcon,
-                        padding: SizeToken.sm,
-                      ),
-                ],
-              ),
+              if (trailing != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [status?? const SizedBox.shrink(), trailing!],
+                ),
+              if (trailingIcon != null)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    status?? const SizedBox.shrink(),
+                    IconMediumSemiDark(
+                      icon: trailingIcon!,
+                      padding: SizeToken.sm,
+                    ),
+                  ],
+                ),
             ],
           ),
         ),

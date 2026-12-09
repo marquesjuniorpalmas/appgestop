@@ -15,10 +15,13 @@ class ModalSheet extends StatelessWidget {
   final String? iconBannerCenter;
   final String? iconBannerRigth;
   final bool progressIsDark;
+  final bool cancelIsDark;
   final bool isLoading;
   final void Function()? continueOnTap;
   final void Function()? cancelOnTap;
   final void Function()? alternativeOnTap;
+  final Color? backgroundColorCancelButton;
+  final Color? backgroundColorProgressButton;
 
   const ModalSheet({
     super.key,
@@ -33,105 +36,116 @@ class ModalSheet extends StatelessWidget {
     this.iconBannerCenter,
     this.iconBannerRigth,
     this.progressIsDark = false,
+    this.cancelIsDark = false,
     this.isLoading = false,
     this.continueOnTap,
     this.cancelOnTap,
     this.alternativeOnTap,
+    this.backgroundColorCancelButton,
+    this.backgroundColorProgressButton,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
-      ),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-            horizontal: SizeToken.md, vertical: SizeToken.lg),
-        child: Wrap(
-          children: [
-            Row(
-              children: [
-                if (iconBack != null)
-                  IconButtonLargeDark(
-                      onTap: () => context.pop(), icon: iconBack.toString()),
-                const SizedBox(
-                  width: SizeToken.md,
-                ),
-                if (title != null)
-                  Flexible(
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: SizeToken.md,
+            vertical: SizeToken.md,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  if (iconBack != null)
+                    IconButtonLargeDark(
+                      onTap: () => context.pop(),
+                      icon: iconBack.toString(),
+                    ),
+                  const SizedBox(width: SizeToken.md),
+                  if (title != null)
+                    Flexible(
                       child: TextLabelL1Dark(
-                    text: title.toString(),
-                  ))
-              ],
-            ),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (description != null)
-                  Padding(
+                        text: title.toString(),
+                      ),
+                    ),
+                ],
+              ),
+              if (description != null)
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Padding(
                       padding: const EdgeInsets.only(
-                          top: SizeToken.md,
-                          bottom: SizeToken.lg,
-                          left: SizeToken.md,
-                          right: SizeToken.md),
-                      child: description),
-              ],
-            ),
-            if (iconBannerLeft != null &&
-                iconBannerCenter != null &&
-                iconBannerRigth != null)
-              Row(
-                spacing: SizeToken.sm,
-                children: [
-                  Expanded(
-                    child: ButtonBanner(
-                      text: cancelText.toString(),
-                      icon: iconBannerLeft.toString(),
-                      onPressed: cancelOnTap,
+                        top: SizeToken.md,
+                        bottom: SizeToken.lg,
+                        left: SizeToken.md,
+                        right: SizeToken.md,
+                      ),
+                      child: description,
                     ),
                   ),
-                  Expanded(
-                    child: ButtonBanner(
-                      text: alternativeText.toString(),
-                      icon: iconBannerCenter.toString(),
-                      onPressed: alternativeOnTap,
+                ),
+              if (iconBannerLeft != null &&
+                  iconBannerCenter != null &&
+                  iconBannerRigth != null)
+                Row(
+                  spacing: SizeToken.sm,
+                  children: [
+                    Expanded(
+                      child: ButtonBanner(
+                        text: cancelText.toString(),
+                        icon: iconBannerLeft.toString(),
+                        onPressed: cancelOnTap,
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: ButtonBanner(
-                      text: continueText.toString(),
-                      icon: iconBannerRigth.toString(),
-                      onPressed: continueOnTap,
+                    Expanded(
+                      child: ButtonBanner(
+                        text: alternativeText.toString(),
+                        icon: iconBannerCenter.toString(),
+                        onPressed: alternativeOnTap,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            if (iconBannerLeft == null && iconBannerRigth == null)
-              Row(
-                children: [
-                  Expanded(
-                    child: ButtonCancel(
-                      icon: iconCancel,
-                      text: cancelText.toString(),
-                      onPressed: cancelOnTap,
+                    Expanded(
+                      child: ButtonBanner(
+                        text: continueText.toString(),
+                        icon: iconBannerRigth.toString(),
+                        onPressed: continueOnTap,
+                      ),
                     ),
-                  ),
-                  const SizedBox(
-                    width: SizeToken.md,
-                  ),
-                  Expanded(
-                    child: ButtonProgress(
-                      text: continueText.toString(),
-                      onPressed: continueOnTap,
-                      isLoading: isLoading,
-                      isDark: progressIsDark,
+                  ],
+                ),
+              if (iconBannerLeft == null && iconBannerRigth == null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: ButtonCancel(
+                        isLoading: isLoading,
+                        icon: iconCancel,
+                        text: cancelText.toString(),
+                        onPressed: isLoading ? null : cancelOnTap,
+                        isDark: cancelIsDark,
+                        backgroundColor: backgroundColorCancelButton,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-          ],
+                    const SizedBox(width: SizeToken.md),
+                    Expanded(
+                      child: ButtonProgress(
+                        text: continueText.toString(),
+                        onPressed: isLoading ? null : continueOnTap,
+                        isLoading: isLoading,
+                        isDark: progressIsDark,
+                        backgroundColor: backgroundColorProgressButton,
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
         ),
       ),
     );
