@@ -14,6 +14,7 @@ class ReservaCarroEntity extends Equatable {
   final String? comprovanteTransferencia;
   final String dataCriacao;
   final String dataAtualizacao;
+  final String? dataRetirada;
   final String statusReserva;
   final CarroEntity carro;
   const ReservaCarroEntity({
@@ -27,6 +28,7 @@ class ReservaCarroEntity extends Equatable {
     this.comprovanteTransferencia,
     required this.dataCriacao,
     required this.dataAtualizacao,
+    this.dataRetirada,
     required this.statusReserva,
     required this.carro,
   });
@@ -45,7 +47,8 @@ class ReservaCarroEntity extends Equatable {
       dataCriacao,
       dataAtualizacao,
       carro,
-      statusReserva
+      statusReserva,
+      dataRetirada,
     ];
   }
 }

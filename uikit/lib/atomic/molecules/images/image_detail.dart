@@ -6,6 +6,7 @@ import 'package:uikit/uikit.dart';
 class ImageDetail extends StatefulWidget {
   final List<String>? images;
   final String? baseUrl;
+  final String? fallbackBaseUrl;
   final String iconLeft;
   final String? iconRigth;
   final String? iconDown;
@@ -22,6 +23,7 @@ class ImageDetail extends StatefulWidget {
     super.key,
     this.images,
     this.baseUrl,
+    this.fallbackBaseUrl,
     required this.iconLeft,
     this.iconRigth,
     this.iconDown,
@@ -80,21 +82,18 @@ class _ImageDetailState extends State<ImageDetail> {
                     itemCount: listImages.length,
                     itemBuilder: (context, index) {
                       final img = listImages[index];
-                      final fullUrl =
-                          img.isNotEmpty ? "${widget.baseUrl ?? ''}/$img" : '';
-
                       return GestureDetector(
                         onTap: () => widget.onImageTap?.call(index),
-                        child: CachedNetworkImage(
-                          imageUrl: fullUrl,
-                          key: ValueKey(fullUrl),
-                          fit: BoxFit.cover,
+                        child: SizedBox(
                           width: double.infinity,
                           height: MediaQuery.of(context).size.width,
-                          placeholder: (context, url) => const Center(
-                            child: CircularProgressIndicator(),
+                          child: SmartNetworkImage(
+                            imagePath: img,
+                            baseUrl: widget.baseUrl,
+                            fallbackBaseUrl: widget.fallbackBaseUrl,
+                            fit: BoxFit.cover,
+                            errorWidget: widget.errorWidget,
                           ),
-                          errorWidget: widget.errorWidget,
                         ),
                       );
                     },
@@ -155,8 +154,6 @@ class _ImageDetailState extends State<ImageDetail> {
                       const SizedBox(width: SizeToken.xs),
                   itemBuilder: (context, index) {
                     final img = listImages[index];
-                    final fullUrl =
-                        img.isNotEmpty ? "${widget.baseUrl ?? ''}/$img" : '';
                     final isSelected = _currentIndex == index;
 
                     return GestureDetector(
@@ -183,13 +180,14 @@ class _ImageDetailState extends State<ImageDetail> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(SizeToken.xs - 2),
-                          child: CachedNetworkImage(
-                            imageUrl: fullUrl,
+                          child: SmartNetworkImage(
+                            imagePath: img,
+                            baseUrl: widget.baseUrl,
+                            fallbackBaseUrl: widget.fallbackBaseUrl,
                             fit: BoxFit.cover,
-                            placeholder: (context, url) =>
-                                Container(color: ColorToken.neutral),
-                            errorWidget: (context, url, error) =>
-                                Container(color: ColorToken.neutral),
+                            errorWidget: (context, url, error) {
+                              return Container(color: ColorToken.neutral);
+                            },
                           ),
                         ),
                       ),

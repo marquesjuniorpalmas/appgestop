@@ -67,6 +67,8 @@ void main() {
           expect(result, isA<CarroModel>());
           expect(result.id, 1);
           expect(result.marca, 'Toyota');
+          expect(result.valorAluguer, 150.0);
+          expect(result.valorCaucao, 300.0);
           expect(result.reservouCarro, isFalse);
           expect(result.temCarroReservado, isFalse);
           expect(result.status, 'ativo');
@@ -80,6 +82,38 @@ void main() {
           expect(result.imagens.first, isA<CarroImagemModel>());
           expect(result.imagens.first.id, 1);
           expect(result.imagens.first.imagem, 'foto.jpg');
+        },
+      );
+
+      test(
+        'deve converter valores numéricos e strings com vírgula para double em valorAluguer e valorCaucao',
+        () {
+          final jsonWithNumericStrings = <String, dynamic>{
+            ...tCarroModelJson,
+            'valor_aluguer': '125,50',
+            'valor_caucao': 250,
+          };
+
+          final result = CarroModel.fromJson(jsonWithNumericStrings);
+
+          expect(result.valorAluguer, 125.5);
+          expect(result.valorCaucao, 250.0);
+        },
+      );
+
+      test(
+        'deve retornar null para valorAluguer e valorCaucao quando forem inválidos',
+        () {
+          final jsonWithInvalidDecimals = <String, dynamic>{
+            ...tCarroModelJson,
+            'valor_aluguer': 'abc',
+            'valor_caucao': ['invalido'],
+          };
+
+          final result = CarroModel.fromJson(jsonWithInvalidDecimals);
+
+          expect(result.valorAluguer, isNull);
+          expect(result.valorCaucao, isNull);
         },
       );
 
@@ -137,30 +171,32 @@ void main() {
       );
 
       test(
-        'deve lançar TypeError quando o campo obrigatório "id" for nulo',
+        'deve lançar TypeError quando campos obrigatórios forem nulos ou de tipo inválido',
         () {
-          final invalidJson = <String, dynamic>{
-            ...tCarroModelJson,
-            'id': null,
-          };
+          for (final field in [
+            'id',
+            'reservou_carro',
+            'tem_carro_reservado',
+            'status',
+          ]) {
+            final nullFieldJson = <String, dynamic>{
+              ...tCarroModelJson,
+              field: null,
+            };
 
-          expect(
-            () => CarroModel.fromJson(invalidJson),
-            throwsA(isA<TypeError>()),
-          );
-        },
-      );
+            expect(
+              () => CarroModel.fromJson(nullFieldJson),
+              throwsA(isA<TypeError>()),
+              reason: 'Falhou quando "$field" é null',
+            );
+          }
 
-      test(
-        'deve lançar TypeError quando o tipo de "id" estiver incorreto',
-        () {
-          final wrongTypeJson = <String, dynamic>{
+          final wrongIdJson = <String, dynamic>{
             ...tCarroModelJson,
             'id': '1',
           };
-
           expect(
-            () => CarroModel.fromJson(wrongTypeJson),
+            () => CarroModel.fromJson(wrongIdJson),
             throwsA(isA<TypeError>()),
           );
         },
@@ -175,6 +211,8 @@ void main() {
         expect(result['marca'], 'Toyota');
         expect(result['status'], 'ativo');
         expect(result['entrega_imediata'], true);
+        expect(result['valor_aluguer'], 150.0);
+        expect(result['valor_caucao'], 300.0);
       });
 
       test('deve conter todas as chaves e tipos esperados no Map retornado', () {

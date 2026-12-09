@@ -4,7 +4,7 @@ import 'package:flutter_getit/flutter_getit.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:uikit/uikit.dart';
 
-import 'package:gestop/app/core/controllers/url_files/url_files_controller.dart';
+import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/images/image_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
@@ -17,7 +17,6 @@ class ListAllReservationCarsWidgets extends StatelessWidget {
   final bool reservaAtiva;
   ListAllReservationCarsWidgets({super.key, this.reservaAtiva = false});
   final reservedCarsController = Injector.get<ReservaCarroController>();
-  final urlFilesController = Injector.get<UrlFilesController>();
 
   @override
   Widget build(BuildContext context) {
@@ -97,19 +96,10 @@ class ListAllReservationCarsWidgets extends StatelessWidget {
                           child: SmartNetworkImage(
                             borderRadius: BorderRadius.circular(SizeToken.xxs),
                             imagePath: primeiraImagem,
-                            baseUrl: urlFilesController.currentUrl ,
+                            baseUrl: ApiBackend.baseWebAppAdmin,
+                            fallbackBaseUrl: ApiBackend.baseWebAppOld,
                             fit: BoxFit.cover,
                             errorWidget: (context, url, error) {
-                              if (!(urlFilesController.isUsingFallback)) {
-                                WidgetsBinding.instance.addPostFrameCallback((
-                                  _,
-                                ) {
-                                  urlFilesController.tryFallbackUrl();
-                                });
-                                return const Center(
-                                  child: CircularProgressIndicator(),
-                                );
-                              }
                               return Center(
                                 child: IconLargeDark(
                                   icon: IconConstant.directionsCar,

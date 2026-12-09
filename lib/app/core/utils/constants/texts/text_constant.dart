@@ -21,6 +21,9 @@ final class TextConstant {
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
 
+  static String pickUpAddressAt(String address) =>
+      'Levantar na Morada: $address.';
+
   static String clickFieldIbanAbove =
       'Clique no número do IBAN acima para copiá-lo';
 
@@ -119,7 +122,7 @@ final class TextConstant {
       'Envie uma foto/arquivo abaixo para ser lido.';
 
   static String sendFillOutFormWithFileProofPayment =
-      'Enviar comprovante de pagamento';
+      'Enviar comprovante (50,00 €)';
 
   static String fillOutFormWithFileProofPayment =
       'Envie uma foto/arquivo do comprovante de pagamento da reserva imediata abaixo.';
@@ -187,10 +190,10 @@ final class TextConstant {
   static String sucessRegisterReceiptsInvoiceTitle =
       "Recibo/Fatura Enviado com Sucesso!";
 
-static String sucessUpdateReceiptsInvoiceTitle =
+  static String sucessUpdateReceiptsInvoiceTitle =
       "Recibo/Fatura Atualizado com Sucesso!";
 
-        static String sucessUpdateReceiptsInvoiceMessage =
+  static String sucessUpdateReceiptsInvoiceMessage =
       "O Recibo/Fatura foi atualizado e enviado com Sucesso!";
 
   static String sucessRegisterReceiptsInvoiceMessage =
@@ -246,6 +249,8 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String errorTitle = 'Erro!';
 
   static String unexpectedError = 'Erro inesperado!';
+
+  static String invalidScheduleError = 'Horário Inválido!';
 
   static String toSing = "Assinar";
 
@@ -497,7 +502,7 @@ static String sucessUpdateReceiptsInvoiceTitle =
       'Envie e acompanhe seus documentos';
 
   static String helpDescription = 'Tire dúvidas ou fale com o suporte';
-
+  
   static String myNotificationsDescription = 'Veja suas notificações e alertas';
 
   static String quickShortcut = 'Atalhos rápidos';
@@ -528,6 +533,9 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String sendProofPaymentionReserved = 'Enviar comprovante de pagamento';
   static String proofUnderReview = 'Comprovante em análise';
 
+  static String waitPickupDate = 'Aguarde a data de levantamento';
+  static String removeVehicleAt(String date) => 'Levantar em ($date)';
+
   static String application = '⚫ CANDIDATAR A VIATURA';
   static String applicationButton = 'Candidatar a viatura';
   static String applicationReserved = 'Candidatura';
@@ -540,22 +548,20 @@ static String sucessUpdateReceiptsInvoiceTitle =
 
   static String addReturnDate = 'Adicionar data de devolução';
 
-  static String updateReturnDateValue(String date) =>
-      'Devolução: Em análise ($date)';
+  static String updateReturnDateValue(String date) => 'Em análise ($date)';
 
   static String failedReturnDateValue = 'Devolução: Data Pendente';
 
-  static String successReturnDateValue(String date) =>
-      'Devolução: Aprovada ($date)';
+  static String successReturnDateValue(String date) => 'Devolução: ($date)';
 
   static String successReturnDateMessage(String date) =>
-      'A data para devolver a viatura foi aprovada! Devolva em ($date).';
+      'A data para devolver a viatura foi aprovada! Devolva a ($date).';
 
   static String failedReturnDateMessage(String date, String message) =>
-      'A data para devolver a viatura em "$date" está pendente! Motivo: $message';
+      'A data para devolver a viatura a "$date" está pendente! Motivo: $message';
 
   static String updateReturnDateMessage(String date) =>
-      'A data para devolver a viatura em "$date" foi solicitada e está em análise. Você pode alterar esta data a qualquer momento.';
+      'O pedido de devolução da viatura a "$date" foi efetuado e encontra-se em análise. Pode alterar esta data a qualquer momento.';
 
   static String defaultReturnDateMessage =
       'Clique no botão "$addReturnDate" apenas quando quiser devolver o viatura.';
@@ -564,14 +570,35 @@ static String sucessUpdateReceiptsInvoiceTitle =
 
   static String rentCar = 'Alugar viatura';
 
+  static String vehicleReturnInfo(String date) =>
+      'Viatura devolvida a $date! Muito obrigado pela confiança.';
+
+  static String errorTimerPortugal =
+      'A hora e os minutos não podem ser anteriores ao horário atual de Portugal.';
+
+  static String vehicleReturnDateAddInfo =
+      'Parabéns! Sua viatura está oficialmente alugada. $defaultReturnDateMessage';
+  static String vehicleReturnDateSuccessInfo(String date) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${successReturnDateMessage(date)}';
+  static String vehicleReturnDateFailedInfo(String date, String message) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${failedReturnDateMessage(date, message)}';
+  static String vehicleReturnDateUpdateInfo(String date) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${updateReturnDateMessage(date)}';
+
+  static String waitVehiclePickUpDate =
+      'Parabéns! Sua viatura está oficialmente reservada. Agora aguarde! Estamos definindo a melhor data para o levantamento dessa viatura. Após definirmos, informaremos a data, hora e morada para o levantamento.';
+
+  static String waitVehiclePickUpDateAt(String date, String address) =>
+      'Parabéns! Sua viatura está oficialmente reservada. Poderá levantar a viatura no dia $date, na morada $address. Ficamos a aguardar a sua chegada!';
+
   static String updateProofPaymentMessage =
-      'Envie o comprovante de pagamento da reserva imediata no valor de 50,00 € para o IBAN $ibanCurrent. Após o envio, analisaremos o comprovante antes de confirmar a sua reserva. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") acima.';
+      'Envie o comprovante de pagamento da reserva imediata no valor de 50,00 € para o IBAN $ibanCurrent. Após o envio, analisaremos o comprovante antes de confirmar a sua reserva. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") abaixo.';
 
   static String sentProofPaymentMessage =
       'Estamos analisando o comprovante de pagamento da reserva imediata enviado. Após confirmarmos o pagamento, a sua viatura será reservada.';
 
   static String defaultApplicationMessage =
-      'Estamos analisando a sua candidatura de reserva da vitaura. Não é garantido que você reservará esta viatura, já que você está em uma lista de espera com outros candidatos também. Caso deseje reservar imediatamente a viatura, atualize a sua reseva para "Reserva Imediata" clicando neste mesmo card. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") acima.';
+      'Estamos analisando a sua candidatura de reserva da vitaura. Não é garantido que você reservará esta viatura, já que você está em uma lista de espera com outros candidatos também. Caso deseje reservar imediatamente a viatura, atualize a sua reseva para "Reserva Imediata" clicando neste mesmo card. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") abaixo.';
 
   static String reserveCarImmediateBookingMessage =
       '🚗 GARANTA JÁ A SUA VIATURA COM APENAS 50,00 €!.\n\nNão perca a oportunidade de ficar com o viatura que escolheu!\n\nCom apenas 50,00 € de sinal da caução, garante a reserva da sua viatura após a confirmação do pagamento.\n\n✅ Viatura reservada para si.\n✅ Os 50,00 € são descontados do valor total da caução.\n✅ Evita que outro motorista reserve primeiro.\n\nReserve agora e garanta a sua próxima viatura!';
@@ -590,7 +617,7 @@ static String sucessUpdateReceiptsInvoiceTitle =
 
   static String returnMyCarReservationTitle(String value, String data) =>
       'Tem certeza que deseja devolver a viatura "$value" em "$data"?';
-      
+
   static String returnMyCarReservationDescription(String data) =>
       'Ao clicar no botão "Devolver", seremos notificados de que pretende devolver a viatura no dia $data. A partir desse momento, iremos analisar a data e o pedido de entrega e entraremos em contacto consigo. Pode alterar esta data até que a confirmemos internamente. Após a confirmação, deverá entregar a viatura no dia exato que escolheu.';
 

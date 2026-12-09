@@ -24,6 +24,13 @@ class CarroModel extends CarroEntity {
     required super.status,
   });
 
+  static double? _toDouble(dynamic value) {
+    if (value == null) return null;
+    if (value is num) return value.toDouble();
+    if (value is String) return double.tryParse(value.replaceAll(',', '.'));
+    return null;
+  }
+
   factory CarroModel.fromJson(Map<String, dynamic> json) {
     return CarroModel(
       id: json['id'] as int,
@@ -38,8 +45,8 @@ class CarroModel extends CarroEntity {
       statusReserva: json['status_reserva'] as String?,
       tipoCaixa: json['tipo_caixa'] as String?,
       tipoCombustivel: json['tipo_combustivel'] as String?,
-      valorAluguer: json['valor_aluguer'] as double?,
-      valorCaucao: json['valor_caucao'] as double?,
+      valorAluguer: _toDouble(json['valor_aluguer']),
+      valorCaucao: _toDouble(json['valor_caucao']),
       reservouCarro: json['reservou_carro'] as bool,
       temCarroReservado: json['tem_carro_reservado'] as bool,
       status: json['status'] as String,
@@ -76,7 +83,7 @@ class CarroModel extends CarroEntity {
       'tipo_caixa': tipoCaixa,
       'tipo_combustivel': tipoCombustivel,
       'valor_aluguer': valorAluguer,
-      'valor_caucao': valorAluguer,
+      'valor_caucao': valorCaucao,
     };
   }
 }

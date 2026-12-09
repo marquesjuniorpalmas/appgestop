@@ -15,6 +15,7 @@ class ReservaCarroModel extends ReservaCarroEntity {
     required super.dataAtualizacao,
     required super.statusReserva,
     required super.carro, 
+    super.dataRetirada,
   });
 
   factory ReservaCarroModel.fromJson(Map<String, dynamic> json) {
@@ -31,6 +32,7 @@ class ReservaCarroModel extends ReservaCarroEntity {
       dataDevolucao: json['data_devolucao'] as String?,
       motivoReprovacaoDataDevolucao: json['motivo_reprovacao_data_devolucao'] as String?,
       statusReserva: json['status_reserva'] as String,
+      dataRetirada: json['data_retirada'] as String?,
     );
   }
 
@@ -47,6 +49,7 @@ class ReservaCarroModel extends ReservaCarroEntity {
       'data_devolucao': dataDevolucao,
       'status_reserva': statusReserva,
       'motivo_reprovacao_data_devolucao': motivoReprovacaoDataDevolucao,
+      'data_retirada': dataRetirada,
       'carro': (carro as CarroModel).toJson(),
     };
   }

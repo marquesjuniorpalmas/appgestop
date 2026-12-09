@@ -333,17 +333,30 @@ class _HomePageState extends State<HomePage> {
                 spacing: SizeToken.xxs,
                 children: [
                   FloatingActionButton(
-                    onPressed: () => context.push('/document'),
+                    backgroundColor: ColorToken.success,
+                    onPressed: () async {
+                      const String urlOriginal =
+                          'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                      if (Platform.isIOS) {
+                        final Uri iosUri = Uri.parse(
+                          Uri.encodeFull(urlOriginal),
+                        );
+                        await launchUrl(
+                          iosUri,
+                          mode: LaunchMode.externalApplication,
+                        );
+                      } else {
+                        await launchUrlString(urlOriginal);
+                      }
+                    },
                     elevation: 1,
                     focusColor: ColorToken.dark.withValues(alpha: 0.25),
-                    shape: const CircleBorder(),
-                    child: IconSuperLargeLight(icon: IconConstant.add),
+
+                    child: IconSuperLargeLight(icon: IconConstant.whatsapp),
                   ),
-                  TextLabelL6Dark(
-                    text: TextConstant.sendDocuments,
-                    isCenter: true,
+                  TextLabelL6Success(
+                    text: TextConstant.suport,
                     dropShadow: true,
-                    dropShadowColor: ColorToken.neutral,
                   ),
                 ],
               ),

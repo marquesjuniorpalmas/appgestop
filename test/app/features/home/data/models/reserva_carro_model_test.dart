@@ -62,6 +62,7 @@ void main() {
       'data_criacao': '2026-10-01 10:00:00',
       'data_atualizacao': '2026-10-02 12:00:00',
       'data_devolucao': '2026-10-15',
+      'data_retirada': '2026-10-03 09:00:00',
       'motivo_reprovacao_data_devolucao': null,
       'status_reserva': 'Confirmada',
       'carro': tCarroJson,
@@ -77,6 +78,7 @@ void main() {
       dataCriacao: '2026-10-01 10:00:00',
       dataAtualizacao: '2026-10-02 12:00:00',
       dataDevolucao: '2026-10-15',
+      dataRetirada: '2026-10-03 09:00:00',
       motivoReprovacaoDataDevolucao: null,
       statusReserva: 'Confirmada',
       carro: tCarroModel,
@@ -98,6 +100,7 @@ void main() {
           expect(result.carroId, 5);
           expect(result.statusReserva, 'Confirmada');
           expect(result.dataDevolucao, '2026-10-15');
+          expect(result.dataRetirada, '2026-10-03 09:00:00');
 
           expect(result.carro, isA<CarroModel>());
           expect(result.carro.id, 5);
@@ -124,6 +127,7 @@ void main() {
             'data_criacao': '2026-10-01 10:00:00',
             'data_atualizacao': '2026-10-02 12:00:00',
             'data_devolucao': null,
+            'data_retirada': null,
             'motivo_reprovacao_data_devolucao': null,
             'status_reserva': 'Pendente',
             'carro': {
@@ -137,6 +141,7 @@ void main() {
 
           expect(result.comprovanteTransferencia, isNull);
           expect(result.dataDevolucao, isNull);
+          expect(result.dataRetirada, isNull);
           expect(result.motivoReprovacaoDataDevolucao, isNull);
           expect(result.carro.categorias, isEmpty);
           expect(result.carro.imagens, isEmpty);
@@ -196,8 +201,17 @@ void main() {
             'carro': null,
           };
 
+          final nonMapCarroJson = <String, dynamic>{
+            ...tReservaCarroModelJson,
+            'carro': 'invalido',
+          };
+
           expect(
             () => ReservaCarroModel.fromJson(missingCarroJson),
+            throwsA(isA<TypeError>()),
+          );
+          expect(
+            () => ReservaCarroModel.fromJson(nonMapCarroJson),
             throwsA(isA<TypeError>()),
           );
         },
@@ -234,6 +248,7 @@ void main() {
         expect(result['tipo_reserva'], 'Padrão');
         expect(result['status_reserva'], 'Confirmada');
         expect(result['data_devolucao'], '2026-10-15');
+        expect(result['data_retirada'], '2026-10-03 09:00:00');
 
         final carroMap = result['carro'] as Map<String, dynamic>;
         expect(carroMap['id'], 5);
@@ -258,6 +273,7 @@ void main() {
               'data_criacao',
               'data_atualizacao',
               'data_devolucao',
+              'data_retirada',
               'status_reserva',
               'motivo_reprovacao_data_devolucao',
               'carro',
@@ -269,6 +285,7 @@ void main() {
           expect(result['tipo_reserva'], isA<String>());
           expect(result['status_reserva'], isA<String>());
           expect(result['comprovante_transferencia'], isA<String>());
+          expect(result['data_retirada'], isA<String>());
         },
       );
     });

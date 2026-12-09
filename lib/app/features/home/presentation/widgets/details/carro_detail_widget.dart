@@ -5,7 +5,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uikit/uikit.dart';
 
-import 'package:gestop/app/core/controllers/url_files/url_files_controller.dart';
+import 'package:gestop/app/core/utils/apis/api_backend.dart';
 import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/home/domain/entities/carro_entity.dart';
@@ -31,7 +31,6 @@ class CarroDetailWidget extends StatefulWidget {
 }
 
 class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
-  final urlFilesController = Injector.get<UrlFilesController>();
   final carController = Injector.get<CarroController>();
   final reservedCarsController = Injector.get<ReservaCarroController>();
 
@@ -45,7 +44,7 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
   Future<void> init() async {
     await carController.listAll();
     isReserved =
-        widget.data?.statusReserva != null &&
+        widget.data?.statusReserva != null ||
         widget.data?.statusReserva == StatusCarroEnum.RESERVADO.status;
   }
 
@@ -345,10 +344,6 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
             return const Center(child: CircularProgressIndicator());
           }
 
-          if (carController.cars == null || carController.cars!.isEmpty) {
-            return const SizedBox.shrink();
-          }
-
           return RefreshIndicator(
             onRefresh: () async => await init(),
             child: SingleChildScrollView(
@@ -358,7 +353,8 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                 children: [
                   ImageDetail(
                     images: widget.data?.imagens.map((e) => e.imagem).toList(),
-                    baseUrl: urlFilesController.currentUrl,
+                    baseUrl: ApiBackend.baseWebAppAdmin,
+                    fallbackBaseUrl: ApiBackend.baseWebAppOld,
                     iconLeft: IconConstant.arrowLeft,
                     onTapIconLeft: () => context.pop(),
                     onImageTap: (index) {
@@ -372,7 +368,8 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                             builder: (context) => FullScreenImageViewer(
                               iconBack: IconConstant.arrowLeft,
                               images: imagesList,
-                              baseUrl: urlFilesController.currentUrl,
+                              baseUrl: ApiBackend.baseWebAppAdmin,
+                              fallbackBaseUrl: ApiBackend.baseWebAppOld,
                               initialIndex: index,
                             ),
                           ),
@@ -380,12 +377,6 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                       }
                     },
                     errorWidget: (context, url, error) {
-                      if (!urlFilesController.isUsingFallback) {
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          urlFilesController.tryFallbackUrl();
-                        });
-                        return const Center(child: CircularProgressIndicator());
-                      }
                       return Center(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -687,74 +678,38 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                       ),
                                     ],
                                   ),
-                                  Row(
+                                  Column(
+                                    spacing: SizeToken.xxs,
+
                                     mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Expanded(
-                                        child: Column(
-                                          spacing: SizeToken.xxs,
-
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            TextLabelL4Dark(
-                                              text:
-                                                  "${TextConstant.categories}:",
-                                            ),
-                                            Wrap(
-                                              spacing: SizeToken.xs,
-                                              runSpacing: SizeToken.xs,
-                                              children:
-                                                  widget.data?.categorias !=
-                                                          null &&
-                                                      widget
-                                                          .data!
-                                                          .categorias
-                                                          .isNotEmpty
-                                                  ? widget.data!.categorias
-                                                        .map(
-                                                          (cat) =>
-                                                              LabelTextNeutral(
-                                                                text: cat.nome,
-                                                              ),
-                                                        )
-                                                        .toList()
-                                                  : [
-                                                      TextBodyB1Dark(
-                                                        text: TextConstant
-                                                            .unavailable,
-                                                      ),
-                                                    ],
-                                            ),
-                                          ],
-                                        ),
+                                      TextLabelL4Dark(
+                                        text: "${TextConstant.categories}:",
                                       ),
-                                      const SizedBox(width: SizeToken.xs),
-
-                                      Expanded(
-                                        child: Column(
-                                          spacing: SizeToken.xxs,
-
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            TextLabelL4Dark(
-                                              text:
-                                                  "${TextConstant.billingDate}:",
-                                            ),
-                                            TextBodyB1Dark(
-                                              text:
-                                                  widget
-                                                      .data
-                                                      ?.dataCobrancaAluguer ??
-                                                  TextConstant.unavailable,
-                                            ),
-                                          ],
-                                        ),
+                                      Wrap(
+                                        spacing: SizeToken.xs,
+                                        runSpacing: SizeToken.xs,
+                                        children:
+                                            widget.data?.categorias != null &&
+                                                widget
+                                                    .data!
+                                                    .categorias
+                                                    .isNotEmpty
+                                            ? widget.data!.categorias
+                                                  .map(
+                                                    (cat) => LabelTextNeutral(
+                                                      text: cat.nome,
+                                                    ),
+                                                  )
+                                                  .toList()
+                                            : [
+                                                TextBodyB1Dark(
+                                                  text:
+                                                      TextConstant.unavailable,
+                                                ),
+                                              ],
                                       ),
                                     ],
                                   ),
@@ -778,9 +733,15 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                             TextBodyB1Dark(
                                               text:
                                                   widget
-                                                      .data
-                                                      ?.dataPrevistaDisponibilidade ??
-                                                  TextConstant.unavailable,
+                                                          .data
+                                                          ?.dataPrevistaDisponibilidade !=
+                                                      null
+                                                  ? DataTimeMask.toDateTimeAsBr(
+                                                      widget
+                                                          .data
+                                                          ?.dataPrevistaDisponibilidade,
+                                                    )
+                                                  : TextConstant.unavailable,
                                             ),
                                           ],
                                         ),
@@ -867,22 +828,11 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                           imageWidget = SmartNetworkImage(
                                             hasFilterGrey: isReserved,
                                             imagePath: imageName,
-                                            baseUrl:
-                                                urlFilesController.currentUrl,
+                                            baseUrl: ApiBackend.baseWebAppAdmin,
+                                            fallbackBaseUrl:
+                                                ApiBackend.baseWebAppOld,
                                             fit: BoxFit.cover,
                                             errorWidget: (context, url, error) {
-                                              if (!urlFilesController
-                                                  .isUsingFallback) {
-                                                WidgetsBinding.instance
-                                                    .addPostFrameCallback((_) {
-                                                      urlFilesController
-                                                          .tryFallbackUrl();
-                                                    });
-                                                return const Center(
-                                                  child:
-                                                      CircularProgressIndicator(),
-                                                );
-                                              }
                                               return Center(
                                                 child: IconLargeDark(
                                                   icon: IconConstant
