@@ -43,9 +43,12 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
 
   Future<void> init() async {
     await carController.listAll();
+    final carroAtual =
+        carController.cars?.where((c) => c.id == widget.id).firstOrNull ??
+        widget.data;
     isReserved =
-        widget.data?.statusReserva != null ||
-        widget.data?.statusReserva == StatusCarroEnum.RESERVADO.status;
+        carroAtual?.statusReserva == null ||
+        carroAtual?.statusReserva != StatusCarroEnum.DISPONIVEL.status;
   }
 
   @override
@@ -61,7 +64,12 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
               carController.cars?.where((c) => c.id == widget.id).firstOrNull ??
               widget.data;
 
+          final estaDisponivel =
+              carroAtual?.statusReserva != null &&
+              carroAtual?.statusReserva == StatusCarroEnum.DISPONIVEL.status;
+
           final jaReservadoOuBloqueado =
+              !estaDisponivel ||
               (carroAtual?.reservouCarro ?? false) ||
               (carroAtual?.temCarroReservado ?? false) ||
               carroAtual?.status == "2";
@@ -344,6 +352,10 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
             return const Center(child: CircularProgressIndicator());
           }
 
+          final carroAtual =
+              carController.cars?.where((c) => c.id == widget.id).firstOrNull ??
+              widget.data;
+
           return RefreshIndicator(
             onRefresh: () async => await init(),
             child: SingleChildScrollView(
@@ -352,14 +364,14 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ImageDetail(
-                    images: widget.data?.imagens.map((e) => e.imagem).toList(),
+                    images: carroAtual?.imagens.map((e) => e.imagem).toList(),
                     baseUrl: ApiBackend.baseWebAppAdmin,
                     fallbackBaseUrl: ApiBackend.baseWebAppOld,
                     iconLeft: IconConstant.arrowLeft,
                     onTapIconLeft: () => context.pop(),
                     onImageTap: (index) {
                       final imagesList =
-                          widget.data?.imagens.map((e) => e.imagem).toList() ??
+                          carroAtual?.imagens.map((e) => e.imagem).toList() ??
                           [];
                       if (imagesList.isNotEmpty) {
                         Navigator.push(
@@ -425,7 +437,7 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                   children: [
                                     TextHeadlineH2(
                                       text:
-                                          '${widget.data?.marca ?? ''} ${widget.data?.modelo ?? ''} ${widget.data?.ano ?? ''}',
+                                          '${carroAtual?.marca ?? ''} ${carroAtual?.modelo ?? ''} ${carroAtual?.ano ?? ''}',
                                       maxLines: 2,
                                       overflow: true,
                                     ),
@@ -436,16 +448,16 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                       crossAxisAlignment:
                                           WrapCrossAlignment.start,
                                       children: [
-                                        widget.data?.statusReserva != null &&
-                                                widget.data?.statusReserva ==
+                                        carroAtual?.statusReserva != null &&
+                                                carroAtual?.statusReserva ==
                                                     StatusCarroEnum
-                                                        .RESERVADO
+                                                        .DISPONIVEL
                                                         .status
-                                            ? LabelTextNeutral(
-                                                text: TextConstant.reserved,
-                                              )
-                                            : LabelTextSuccess(
+                                            ? LabelTextSuccess(
                                                 text: TextConstant.available,
+                                              )
+                                            : LabelTextNeutral(
+                                                text: TextConstant.reserved,
                                               ),
                                         if (widget.data?.categorias != null &&
                                             widget.data!.categorias.isNotEmpty)
@@ -480,15 +492,15 @@ class _ExtratoDetailWidgetState extends State<CarroDetailWidget> {
                                 spacing: SizeToken.xxs,
                                 children: [
                                   TextHeadlineH2(
-                                    text: widget.data?.valorAluguer != null
+                                    text: carroAtual?.valorAluguer != null
                                         ? TextConstant.monetaryValueWk(
-                                            widget.data!.valorAluguer!,
+                                            carroAtual!.valorAluguer!,
                                           )
                                         : TextConstant.monetaryValueWk(0.00),
                                   ),
                                   TextLabelL4Dark(
                                     text: TextConstant.monetaryDepositValue(
-                                      widget.data!.valorCaucao ?? 0.00,
+                                      carroAtual?.valorCaucao ?? 0.00,
                                     ),
                                   ),
                                 ],
