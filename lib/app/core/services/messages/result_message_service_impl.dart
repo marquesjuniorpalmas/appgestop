@@ -12,11 +12,11 @@ class ResultMessageServiceImpl implements ResultMessageService {
   ResultMessageServiceImpl({required this.navigatorKey});
 
   @override
-  void showMessageError(String? message) {
+  void showMessageError(String? message, {String? title}) {
     if (navigatorKey.currentContext != null && message != null) {
       ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
         SnackBarListview(
-          title: TextConstant.errorTitle,
+          title: title ?? TextConstant.errorTitle,
           subtitle: message,
           iconLeading: IconConstant.error,
           iconTrailing: IconConstant.close,

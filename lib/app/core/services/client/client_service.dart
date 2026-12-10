@@ -7,6 +7,7 @@ abstract interface class ClientService {
     String contentType,
     ResponseType? responseType,
     Map<String, dynamic>? headers,
+    CancelToken? cancelToken,
   });
   Future post(String uri, Object? value,
       {bool requiresAuth, String contentType});

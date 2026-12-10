@@ -36,8 +36,8 @@ abstract class CarroControllerBase with Store {
   }
 
   @action
-  Future<void> listAll({int page = 1}) async {
-    await carroViewmodel.listAll(page: page);
+  Future<void> listAll({int page = 1, int perPage = 10}) async {
+    await carroViewmodel.listAll(page: page, perPage: perPage);
   }
 
   @action

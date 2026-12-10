@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: 'none' 
 
-version: 1.2.0+24
+version: 1.2.1+27
 
 environment:
   sdk: ^3.9.2
@@ -55,6 +55,8 @@ dependencies:
   clipboard: ^3.0.14
   app_links: ^6.4.1
   cached_network_image: ^3.4.1
+  carousel_slider: ^5.1.2
+  timezone: ^0.10.1
 
 flutter_native_splash:
   color: "#ffffff"
@@ -92,6 +94,7 @@ flutter:
     - assets/icons/
     - assets/images/
     - assets/docs/
+    - assets/banners/
     - shorebird.yaml
 
   fonts:

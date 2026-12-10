@@ -12,6 +12,8 @@ import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/core/utils/extensions/extension_text.dart';
 import 'package:gestop/app/core/utils/platforms/platform_app.dart';
+import 'package:gestop/app/features/home/presentation/controller/banner/home_banner_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/carro/carro_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/widgets/wellcome/wellcome_with_menu_widget.dart';
 import 'package:go_router/go_router.dart';
@@ -35,6 +37,8 @@ class _HomePageState extends State<HomePage> {
   final tipoDocumetoController = Injector.get<TipoDocumentoController>();
   final upgradeVersionService = Injector.get<UpgraderVersionService>();
   final shareService = Injector.get<ShareService>();
+  final carController = Injector.get<CarroController>();
+  final homeBannerController = Injector.get<HomeBannerController>();
 
   @override
   void initState() {
@@ -62,6 +66,7 @@ class _HomePageState extends State<HomePage> {
       }
     }
     await tipoDocumetoController.generalInformations();
+    await carController.listAll(perPage: 5);
     await upgradeVersionService.checkVersion();
     if (mounted) {
       setState(() {});
@@ -186,6 +191,14 @@ class _HomePageState extends State<HomePage> {
                   await launchUrlString(urlOriginal);
                 }
               },
+              fifthOnPressed: () {
+                context.push('/car');
+              },
+              sixthOnPressed: () {
+                context.push('/reservation-car/me');
+              },
+              sixthIcon: IconConstant.carTag,
+              sixthText: TextConstant.myReservations,
               logoutOnPressed: () async {
                 final router = GoRouter.of(context);
                 router.go('/login');
@@ -204,11 +217,13 @@ class _HomePageState extends State<HomePage> {
               secoundText: TextConstant.sendDocuments,
               thirdText: TextConstant.myNotifications,
               fourthText: TextConstant.help,
+              fifthText: TextConstant.carsAvailable,
               logoutText: TextConstant.logout,
               firstIcon: IconConstant.home,
               secoundIcon: IconConstant.editDocument,
               thirdIcon: IconConstant.notifications,
               fourthIcon: IconConstant.whatsapp,
+              fifthIcon: IconConstant.trafficJam,
               logoutIcon: IconConstant.logout,
               logo: TextConstant.appName,
               deleteAccountOnPressed: () {
@@ -318,17 +333,30 @@ class _HomePageState extends State<HomePage> {
                 spacing: SizeToken.xxs,
                 children: [
                   FloatingActionButton(
-                    onPressed: () => context.push('/document'),
+                    backgroundColor: ColorToken.success,
+                    onPressed: () async {
+                      const String urlOriginal =
+                          'https://wa.me/+351917086042?text=Olá, Gestop!\n\nEu gostaria de tirar algumas dúvidas. Você poderia me ajudar?';
+                      if (Platform.isIOS) {
+                        final Uri iosUri = Uri.parse(
+                          Uri.encodeFull(urlOriginal),
+                        );
+                        await launchUrl(
+                          iosUri,
+                          mode: LaunchMode.externalApplication,
+                        );
+                      } else {
+                        await launchUrlString(urlOriginal);
+                      }
+                    },
                     elevation: 1,
                     focusColor: ColorToken.dark.withValues(alpha: 0.25),
-                    shape: const CircleBorder(),
-                    child: IconSuperLargeLight(icon: IconConstant.add),
+
+                    child: IconSuperLargeLight(icon: IconConstant.whatsapp),
                   ),
-                  TextLabelL6Dark(
-                    text: TextConstant.sendDocuments,
-                    isCenter: true,
+                  TextLabelL6Success(
+                    text: TextConstant.suport,
                     dropShadow: true,
-                    dropShadowColor: ColorToken.neutral,
                   ),
                 ],
               ),

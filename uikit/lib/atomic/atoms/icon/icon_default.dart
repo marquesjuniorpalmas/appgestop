@@ -32,6 +32,7 @@ class IconDefault extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget iconWidget = InkWell(
+      borderRadius: BorderRadius.circular(borderRadius ?? (padding != 0 ? SizeToken.xxl : 0)),
       onTap: onTap,
       radius: padding != 0 ? SizeToken.xxl : 0,
       child: Container(

@@ -8,6 +8,7 @@ import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart
 import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_detail_page.dart';
 import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_list_page.dart';
 import 'package:gestop/app/features/abastecimento/presentation/pages/novo_abastecimento_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/cars_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/cartao_tvde_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/contract_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/declaracao_amigavel_page.dart';
@@ -18,6 +19,7 @@ import 'package:gestop/app/features/home/presentation/pages/extract_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/green_card_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/my_data_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/home_page.dart';
+import 'package:gestop/app/features/home/presentation/pages/my_reservation_cars_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/notification_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_filter_document_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/register_green_receipts_invoice_page.dart';
@@ -179,6 +181,26 @@ sealed class AppRoutes {
       GoRoute(
         path: '/shortly',
         builder: (context, state) => const ShortlyPage(),
+      ),
+      GoRoute(path: '/car', builder: (context, state) => const CarsPage()),
+
+      GoRoute(
+        path: '/reservation-car/me',
+        builder: (context, state) {
+          final status = state.extra as String?;
+          return MyReservationCarsPage(initialStatus: status);
+        },
+      ),
+
+      GoRoute(
+        path: '/reservation-car/me/:status',
+        builder: (context, state) {
+          final rawStatus = state.pathParameters['status'];
+          final status = rawStatus != null && rawStatus.isNotEmpty
+              ? Uri.decodeComponent(rawStatus)
+              : (state.extra as String?);
+          return MyReservationCarsPage(initialStatus: status);
+        },
       ),
     ],
   );

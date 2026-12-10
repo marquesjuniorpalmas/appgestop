@@ -22,6 +22,7 @@ class ClientServiceImpl implements ClientService {
     String contentType = Headers.jsonContentType,
     ResponseType? responseType,
     Map<String, dynamic>? headers,
+    CancelToken? cancelToken,
   }) async {
     return await dio.get(
       uri,
@@ -31,6 +32,7 @@ class ClientServiceImpl implements ClientService {
         extra: {'requiredAuth': requiresAuth},
         contentType: contentType,
       ),
+      cancelToken: cancelToken,
     );
   }
 

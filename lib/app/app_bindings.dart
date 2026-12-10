@@ -41,6 +41,7 @@ import 'package:gestop/app/features/home/data/repositories/pessoa_documento_repo
 import 'package:gestop/app/features/home/data/repositories/pessoa_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/recibos_enviados_repository_impl.dart';
 import 'package:gestop/app/features/auth/data/repositories/system_unit_repository_impl.dart';
+import 'package:gestop/app/features/home/data/repositories/reserva_carro_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_documento_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/tipo_pessoa_repository_impl.dart';
 import 'package:gestop/app/features/home/data/repositories/user_repository_impl.dart';
@@ -56,12 +57,14 @@ import 'package:gestop/app/features/home/domain/repository/pessoa_documento_repo
 import 'package:gestop/app/features/home/domain/repository/pessoa_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/recibos_enviados_repository.dart';
 import 'package:gestop/app/features/auth/domain/repositories/system_unit_repository.dart';
+import 'package:gestop/app/features/home/domain/repository/reserva_carro_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/tipo_documento_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/tipo_pessoa_repository.dart';
 import 'package:gestop/app/features/home/domain/repository/user_repository.dart';
 import 'package:gestop/app/core/controllers/notificacao/notificacao_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/acerto/extrato/extrato_acerto_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/bancario/bancario_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/banner/home_banner_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/carro/carro_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/cartao_frota/cartao_frota_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/categoria_tipo_documento/categoria_tipo_documento_controller.dart';
@@ -71,6 +74,7 @@ import 'package:gestop/app/features/home/presentation/controller/pessoa/pessoa_c
 import 'package:gestop/app/features/home/presentation/controller/pessoa_documento/pessoa_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/recibos_enviados/recibos_enviados_controller.dart';
 import 'package:gestop/app/features/auth/presentation/controllers/system_unit/system_unit_controller.dart';
+import 'package:gestop/app/features/home/presentation/controller/reserva_carro/reserva_carro_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_documento/tipo_documento_controller.dart';
 import 'package:gestop/app/features/home/presentation/controller/tipo_pessoa/tipo_pessoa_controller.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/acerto/extrato/extrato_acerto_viewmodel.dart';
@@ -85,6 +89,7 @@ import 'package:gestop/app/features/home/presentation/viewmodels/pessoa/pessoa_v
 import 'package:gestop/app/features/home/presentation/viewmodels/pessoa_documento/pessoa_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/recibos_enviados/recibos_enviados_viewmodels.dart';
 import 'package:gestop/app/features/auth/presentation/viewmodels/system_unit/system_unit_viewmodel.dart';
+import 'package:gestop/app/features/home/presentation/viewmodels/reserva_carro/reserva_carro_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/tipo_documento/tipo_documento_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/tipo_pessoa/tipo_pessoa_viewmodel.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
@@ -182,6 +187,10 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton<ContratoRepository>(
       (i) => ContratoRepositoryImpl(clientService: i()),
+    ),
+
+    Bind.lazySingleton<ReservaCarroRepository>(
+      (i) => ReservaCarroRepositoryImpl(clientService: i()),
     ),
 
     Bind.singleton(
@@ -288,6 +297,13 @@ class AppBindings extends ApplicationBindings {
           ContratoViewmodel(contratoRepository: i(), resultMessageService: i()),
     ),
 
+    Bind.lazySingleton(
+      (i) => ReservaCarroViewmodel(
+        reservaCarroRepository: i(),
+        resultMessageService: i(),
+      ),
+    ),
+
     Bind.lazySingleton<NotificationService>((i) => NotificationServiceImpl()),
 
     Bind.singleton((i) => AuthController(authViewmodel: i())),
@@ -342,11 +358,15 @@ class AppBindings extends ApplicationBindings {
 
     Bind.lazySingleton((i) => CarroController(carroViewmodel: i())),
 
+    Bind.lazySingleton((i) => ReservaCarroController(reservaCarroViewmodel: i())),
+
     Bind.lazySingleton((i) => LocalUploadController()),
     Bind.lazySingleton((i) => SelectInputController()),
 
     Bind.lazySingleton((i) => UrlFilesController()),
 
     Bind.lazySingleton((i) => SignatureUploadController()),
+
+    Bind.lazySingleton((i) => HomeBannerController()),
   ];
 }

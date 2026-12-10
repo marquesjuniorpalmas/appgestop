@@ -39,10 +39,10 @@ class CarroRepositoryImpl implements CarroRepository {
   }
 
   @override
-  AsyncResult<CarroGeralEntity> listAll({int page = 1}) async {
+  AsyncResult<CarroGeralEntity> listAll({int page = 1, int perPage=10}) async {
         try {
       final Response response = await clientService.get(
-        "${ApiBackend.car}/listar?page=$page",
+        "${ApiBackend.car}/listar?page=$page&per_page=$perPage",
         requiresAuth: true,
       );
       final resposta = CarroGeralModel.fromJson(

@@ -7,6 +7,10 @@ final class TextConstant {
   static String companyTaxpayerCurrent = '517 422 999';
   static String generalInformation = 'Informações Gerais';
 
+  static String immediateDelivery = 'ENTREGA IMEDIATA';
+
+  static String returnedAt(String date) => 'Devolvido em: $date';
+
   static String appDownloadsLinks =
       'Baixe o Gestop pelos links abaixo:\n\nPlay Store (Android): https://play.google.com/store/apps/details?id=br.com.conceptsconsultoria.gestop\n\nApple Store (iOS): https://apps.apple.com/pt/app/gestop/id6790575233';
 
@@ -16,6 +20,9 @@ final class TextConstant {
 
   static String addressApp =
       'Av. Don António Bento Martins Junior, 292, Vila do Conde, 4480-664';
+
+  static String pickUpAddressAt(String address) =>
+      'Levantar na Morada: $address.';
 
   static String clickFieldIbanAbove =
       'Clique no número do IBAN acima para copiá-lo';
@@ -38,6 +45,8 @@ final class TextConstant {
 
   static String registerAccount = 'Registrar Conta';
 
+  static String myReservations = 'Minhas Reservas';
+
   static String openFiles = 'Abrir Arquivos';
   static String subtitleLogo = 'Gestor de Frotas Fácil';
 
@@ -54,11 +63,13 @@ final class TextConstant {
   static String suport = 'Suporte';
   static String home = 'Home';
 
+  static String carsAvailable = 'Carros disponíveis';
+
   static String wellcomeUser(String name) => 'Bem-vindo, $name!';
   static String waitTime(String time) => 'Aguarde: $time';
 
   static String resendCode = 'Reenviar código';
-
+  static String back = 'Voltar';
   static String resendDoc = 'Reenviar documento';
 
   static String notReceiveCode = 'Não recebeu o código? ';
@@ -93,10 +104,14 @@ final class TextConstant {
   static String emptyCard = 'Cartões não encontrados!';
 
   static String emptyExtracts = 'Extratos não encontradas!';
+  static String emptyCars = 'Carros não encontradas!';
 
   static String emptyContracts = 'Contratos não encontradas!';
 
   static String emptyGreenCard = 'Carta ver não encontrada!';
+
+  static String imageNotFound =
+      'Imagem não encontrada! Recarregue a tela, por favor.';
 
   static String emptyTvdeCard = 'Cartão TVDE não encontrado!';
 
@@ -105,6 +120,12 @@ final class TextConstant {
 
   static String fillOutFormWithFileRead =
       'Envie uma foto/arquivo abaixo para ser lido.';
+
+  static String sendFillOutFormWithFileProofPayment =
+      'Enviar comprovante (50,00 €)';
+
+  static String fillOutFormWithFileProofPayment =
+      'Envie uma foto/arquivo do comprovante de pagamento da reserva imediata abaixo.';
 
   static String companyFleetDocumentsDescription =
       'Consulte documentos e informações da empresa abaixo:';
@@ -169,14 +190,37 @@ final class TextConstant {
   static String sucessRegisterReceiptsInvoiceTitle =
       "Recibo/Fatura Enviado com Sucesso!";
 
-static String sucessUpdateReceiptsInvoiceTitle =
+  static String sucessUpdateReceiptsInvoiceTitle =
       "Recibo/Fatura Atualizado com Sucesso!";
 
-        static String sucessUpdateReceiptsInvoiceMessage =
+  static String sucessUpdateReceiptsInvoiceMessage =
       "O Recibo/Fatura foi atualizado e enviado com Sucesso!";
 
   static String sucessRegisterReceiptsInvoiceMessage =
       "O Recibo/Fatura foi enviado com Sucesso!";
+
+  static String sucessRegisterReservedCarTitle =
+      "Pedido de Reserva Enviado com Sucesso!";
+
+  static String sucessRegisterReservedCarMessage =
+      "O seu pedido de reserva de viatura foi enviado e está em análise.";
+
+  static String sucessCancelReservedCarTitle = "Reserva Cancelada com Sucesso!";
+
+  static String sucessCancelReservedCarMessage =
+      "Sua reserva de viatura foi cancelada com sucesso.";
+
+  static String sucessUpdateProofReservedCarTitle =
+      "Comprovante Enviado com Sucesso!";
+
+  static String sucessUpdateProofReservedCarMessage =
+      "O comprovante de transferência da sua reserva foi recebido com sucesso.";
+
+  static String sucessUpdateReturnDataReservedCarTitle =
+      "Data de Devolução Solicitada com Sucesso!";
+
+  static String sucessUpdateReturnDataReservedCarMessage =
+      "A alteração da data de devolução foi solicitada e está em análise.";
 
   static String sucessRegisterDocumentMessage(String documentName) =>
       "O documento '$documentName' foi enviado com Sucesso!";
@@ -206,12 +250,17 @@ static String sucessUpdateReceiptsInvoiceTitle =
 
   static String unexpectedError = 'Erro inesperado!';
 
+  static String invalidScheduleError = 'Horário Inválido!';
+
   static String toSing = "Assinar";
 
   static String errorLoginMessage =
       'E-mail ou senha incorretos! Tente novamente.';
 
   static String errorRegisterMessage = 'Conta já cadastrada! Tente novamente.';
+
+  static String errorReservedCarRegisterMessage =
+      'Houve um erro ao criar a reserva! Tente novamente.';
 
   static String errorForgotPassword =
       'Houve um erro ao enviar o código neste e-mail! Tente novamente.';
@@ -261,6 +310,12 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String errorContractListMessage =
       'Houve um erro ao listar contratos! Tente novamente.';
 
+  static String erroReservedCarsListMessage =
+      'Houve um erro ao listar carros reservados! Tente novamente.';
+
+  static String erroReservedCarsDetailMessage =
+      'Houve um erro ao detalhar o viatura reservado! Tente novamente.';
+
   static String errorContractSignatureMessage =
       'Houve um erro ao assinar o contrato! Tente novamente.';
 
@@ -300,6 +355,15 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String errorDeleteAccountMessage =
       'Houve um erro ao excluir a conta! Tente novamente.';
 
+  static String errorReservedCarCancelMessage =
+      'Houve um erro ao cancelar a reserva! Tente novamente.';
+
+  static String errorReservedCarUpdateReturnDateMessage =
+      'Houve um erro ao editar a data de devolução! Tente novamente.';
+
+  static String errorReservedCarUpdateProofMessage =
+      'Houve um erro ao enviar o comprovante! Tente novamente.';
+
   static String confirm = 'Confirmar';
   static String verify = 'Verificar';
   static String clean = 'Limpar';
@@ -331,6 +395,8 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String getSituation(String fleet) => 'Situação: $fleet';
 
   static String unavailable = "Indisponível";
+  static String available = "Disponível";
+  static String reserved = "Reservado";
   static String fieldError = "Campo obrigatório!";
   static String fieldErrorNumberSendAgain =
       "Campo obrigatório! Carregue novamente o arquivo com uma imagem mais legível.";
@@ -436,10 +502,15 @@ static String sucessUpdateReceiptsInvoiceTitle =
       'Envie e acompanhe seus documentos';
 
   static String helpDescription = 'Tire dúvidas ou fale com o suporte';
-
+  
   static String myNotificationsDescription = 'Veja suas notificações e alertas';
 
   static String quickShortcut = 'Atalhos rápidos';
+
+  static String carsForRent = 'Carros para alugar';
+
+  static String outherOptions = 'Outras opções';
+  static String carDetails = 'Detalhes do viatura';
 
   static String youHavePendingTitle = 'Há documentos pendentes!';
   static String youHaveNotPendingTitle = 'Não há documentos pendentes!';
@@ -447,13 +518,114 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String pendingDescription =
       'Mantenha suas informações sempre atualizadas.';
 
+  static String reserveCarTitle =
+      'Por meio de qual modalidade você deseja reservar esta viatura?';
+
+  static String youAreSureReservationOutherCarTitle =
+      'Você tem certeza que deseja alugar outra viatura?';
+
+  static String youAreSureReservationOutherCarDescription =
+      'ATENÇÃO!\n\nSó pode alugar uma viatura de cada vez. Ao confirmar, todas as suas reservas atuais ou pedidos em fila de candidatura serão cancelados automaticamente para concluir esta reserva.';
+
+  static String reserveCarChoiceMessage =
+      'Escolha a modalidade ideal para você:';
+
+  static String sendProofPaymentionReserved = 'Enviar comprovante de pagamento';
+  static String proofUnderReview = 'Comprovante em análise';
+
+  static String waitPickupDate = 'Aguarde a data de levantamento';
+  static String removeVehicleAt(String date) => 'Levantar em ($date)';
+
+  static String application = '⚫ CANDIDATAR A VIATURA';
+  static String applicationButton = 'Candidatar a viatura';
+  static String applicationReserved = 'Candidatura';
+
+  static String reserveCarApplicationMessage =
+      'Tem interesse nesta viatura? Apresente a sua candidatura gratuitamente!\n\n✅ Sem qualquer pagamento antecipado.\n✅ Candidatura simples e gratuita.\n\n⚠️ Importante: a candidatura não garante a reserva. A viatura poderá ser reservada por outro motorista.\n\nA escolha é sua: garanta já a viatura com 50,00 € de sinal ou candidate-se gratuitamente!';
+
+  static String immediateBooking = '🟠 RESERVA IMEDIATA — 50,00 €';
+  static String immediateBookingButton = 'Reserva Imediata';
+
+  static String addReturnDate = 'Adicionar data de devolução';
+
+  static String updateReturnDateValue(String date) => 'Em análise ($date)';
+
+  static String failedReturnDateValue = 'Devolução: Data Pendente';
+
+  static String successReturnDateValue(String date) => 'Devolução: ($date)';
+
+  static String successReturnDateMessage(String date) =>
+      'A data para devolver a viatura foi aprovada! Devolva a ($date).';
+
+  static String failedReturnDateMessage(String date, String message) =>
+      'A data para devolver a viatura a "$date" está pendente! Motivo: $message';
+
+  static String updateReturnDateMessage(String date) =>
+      'O pedido de devolução da viatura a "$date" foi efetuado e encontra-se em análise. Pode alterar esta data a qualquer momento.';
+
+  static String defaultReturnDateMessage =
+      'Clique no botão "$addReturnDate" apenas quando quiser devolver o viatura.';
+
+  static String immediateBookingReserved = 'Reserva Imediata — 50,00 €';
+
+  static String rentCar = 'Alugar viatura';
+
+  static String vehicleReturnInfo(String date) =>
+      'Viatura devolvida a $date! Muito obrigado pela confiança.';
+
+  static String errorTimerPortugal =
+      'A hora e os minutos não podem ser anteriores ao horário atual de Portugal.';
+
+  static String vehicleReturnDateAddInfo =
+      'Parabéns! Sua viatura está oficialmente alugada. $defaultReturnDateMessage';
+  static String vehicleReturnDateSuccessInfo(String date) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${successReturnDateMessage(date)}';
+  static String vehicleReturnDateFailedInfo(String date, String message) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${failedReturnDateMessage(date, message)}';
+  static String vehicleReturnDateUpdateInfo(String date) =>
+      'Parabéns! Sua viatura está oficialmente alugada. ${updateReturnDateMessage(date)}';
+
+  static String waitVehiclePickUpDate =
+      'Parabéns! Sua viatura está oficialmente reservada. Agora aguarde! Estamos definindo a melhor data para o levantamento dessa viatura. Após definirmos, informaremos a data, hora e morada para o levantamento.';
+
+  static String waitVehiclePickUpDateAt(String date, String address) =>
+      'Parabéns! Sua viatura está oficialmente reservada. Poderá levantar a viatura no dia $date, na morada $address. Ficamos a aguardar a sua chegada!';
+
+  static String updateProofPaymentMessage =
+      'Envie o comprovante de pagamento da reserva imediata no valor de 50,00 € para o IBAN $ibanCurrent. Após o envio, analisaremos o comprovante antes de confirmar a sua reserva. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") abaixo.';
+
+  static String sentProofPaymentMessage =
+      'Estamos analisando o comprovante de pagamento da reserva imediata enviado. Após confirmarmos o pagamento, a sua viatura será reservada.';
+
+  static String defaultApplicationMessage =
+      'Estamos analisando a sua candidatura de reserva da vitaura. Não é garantido que você reservará esta viatura, já que você está em uma lista de espera com outros candidatos também. Caso deseje reservar imediatamente a viatura, atualize a sua reseva para "Reserva Imediata" clicando neste mesmo card. Você poderá cancelar esta reserva clicando no ícone de fechar ("X") abaixo.';
+
+  static String reserveCarImmediateBookingMessage =
+      '🚗 GARANTA JÁ A SUA VIATURA COM APENAS 50,00 €!.\n\nNão perca a oportunidade de ficar com o viatura que escolheu!\n\nCom apenas 50,00 € de sinal da caução, garante a reserva da sua viatura após a confirmação do pagamento.\n\n✅ Viatura reservada para si.\n✅ Os 50,00 € são descontados do valor total da caução.\n✅ Evita que outro motorista reserve primeiro.\n\nReserve agora e garanta a sua próxima viatura!';
+
   static String deleteMyAccount = 'Excluir minha conta';
+
+  static String seeMore = 'ver mais';
+
+  static String returnData = 'Devolver';
 
   static String deleteMyAccountTitle =
       'Tem certeza que deseja excluir sua conta?';
 
   static String deleteMyAccountDescription =
       'Ao excluir sua conta, todos os seus dados serão permanentemente removidos do sistema. Esta ação não pode ser desfeita.';
+
+  static String returnMyCarReservationTitle(String value, String data) =>
+      'Tem certeza que deseja devolver a viatura "$value" em "$data"?';
+
+  static String returnMyCarReservationDescription(String data) =>
+      'Ao clicar no botão "Devolver", seremos notificados de que pretende devolver a viatura no dia $data. A partir desse momento, iremos analisar a data e o pedido de entrega e entraremos em contacto consigo. Pode alterar esta data até que a confirmemos internamente. Após a confirmação, deverá entregar a viatura no dia exato que escolheu.';
+
+  static String cancelMyCarReservationTitle(String value) =>
+      'Tem certeza que deseja cancelar a reserva da viatura "$value"?';
+
+  static String cancelMyCarReservationDescription(String value) =>
+      'Ao cancelar a reserva da viatura "$value", você sairá da lista de espera ou da reserva imediata. Esta ação é gratuita! Você poderá efetuar uma nova reserva assim que a viatura fique disponível novamente.';
 
   static String onlyHasDav = "Apenas se tiver DAV";
   static String citizenCard = "Cartão Cidadão";
@@ -642,7 +814,7 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String thirdPartyLiabilyInsuranceTitle = "1. SEGURO CONTRA TERCEIROS";
 
   static String thirdPartyLiabilyInsuranceDescriptionFirst =
-      "SE VOCÊ CAUSAR O ACIDENTE: o seguro paga o prejuízo do outro carro, mas NÃO paga o conserto do nosso carro.\n\nSe outro motorista bater no nosso carro e a culpa for dele, o seguro dele deverá pagar o prejuízo do nosso carro.\n\nOUTRAS COBERTURAS:\n\n- Assistência em viagem, conforme as condições da apólice.\n- Despesas de tratamento do condutor: até 1.500 €.\n- Despesas de tratamento dos ocupantes: até 1.000 €.\n- Morte ou invalidez permanente: até 10.000 €.\n\nATENÇÃO: não possui carro de substituição. Pneu furado não dá direito a reboque.\n\nVALOR E FORMA DE PAGAMENTO";
+      "SE VOCÊ CAUSAR O ACIDENTE: o seguro paga o prejuízo do outro viatura, mas NÃO paga o conserto do nosso viatura.\n\nSe outro motorista bater no nosso viatura e a culpa for dele, o seguro dele deverá pagar o prejuízo do nosso viatura.\n\nOUTRAS COBERTURAS:\n\n- Assistência em viagem, conforme as condições da apólice.\n- Despesas de tratamento do condutor: até 1.500 €.\n- Despesas de tratamento dos ocupantes: até 1.000 €.\n- Morte ou invalidez permanente: até 10.000 €.\n\nATENÇÃO: não possui viatura de substituição. Pneu furado não dá direito a reboque.\n\nVALOR E FORMA DE PAGAMENTO";
 
   static String monthlyValue = "Valor mensal";
 
@@ -660,19 +832,19 @@ static String sucessUpdateReceiptsInvoiceTitle =
       "2. SEGURO TODOS OS RISCOS — DANOS PRÓPRIOS";
 
   static String allRisksInsuranceDescription =
-      "A principal diferença: mesmo que você seja o culpado pelo acidente, este seguro pode também cobrir o conserto do nosso próprio carro, conforme as condições da apólice.\n\nPRINCIPAIS COBERTURAS";
+      "A principal diferença: mesmo que você seja o culpado pelo acidente, este seguro pode também cobrir o conserto do nosso próprio viatura, conforme as condições da apólice.\n\nPRINCIPAIS COBERTURAS";
 
   static String quickSummary = "RESUMO RÁPIDO";
 
   static String thirdParties = "TERCEIROS";
 
   static String youCausedAccidentThirdParties =
-      "Você causou o acidente --> paga o outro carro, mas NÃO o nosso.";
+      "Você causou o acidente --> paga o outro viatura, mas NÃO o nosso.";
 
   static String allRisks = "TODOS OS RISCOS";
 
   static String youCausedAccidentAllRisks =
-      "Você causou o acidente --> pode cobrir o outro e também o nosso carro.";
+      "Você causou o acidente --> pode cobrir o outro e também o nosso viatura.";
 
   static String importantAllRiscks =
       'IMPORTANTE: “Todos os riscos” não significa que tudo está coberto. Existem franquias, condições e exclusões previstas na apólice.';
@@ -697,6 +869,11 @@ static String sucessUpdateReceiptsInvoiceTitle =
 
   static String franchiseValue(String value) => "franquia $value%";
 
+  static String? subtitleCarItemVertical(String? vafuelType, String? boxType) {
+    final parts = [vafuelType, boxType].whereType<String>().toList();
+    return parts.isEmpty ? null : parts.join(' | ');
+  }
+
   static String franchisePolicyConditionsValue(String value) =>
       "franquia $value% — conforme as condições da apólice";
 
@@ -709,4 +886,44 @@ static String sucessUpdateReceiptsInvoiceTitle =
   static String noTravel = "Sem viagens";
 
   static String fromToValue(String from, String to) => "De $from € a $to €";
+
+  static String availableAt(String date) => "Disponível em $date";
+
+  static String billingDateAt(String date) => "Data de cobrança: $date";
+
+  static String monetaryValue(double value) {
+    final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
+    return '$formatted €';
+  }
+
+  static String monetaryValueWk(double value) {
+    final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
+    return '$formatted € / sem.';
+  }
+
+  static String monetaryRentValue(double value) {
+    final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
+    return '$formatted € por semana';
+  }
+
+  static String monetaryDepositValue(double value) {
+    final formatted = value.toStringAsFixed(2).replaceAll('.', ',');
+    return 'Caução: $formatted €';
+  }
+
+  static String billingDate = 'Data de Cobrança';
+  static String categories = 'Categorias';
+  static String fuelType = 'Tipo de Combustível';
+  static String cashBoxType = 'Tipo de Caixa';
+  static String year = 'Ano';
+  static String model = 'Modelo';
+  static String make = 'Marca';
+  static String registrationNumber = 'Matrícula';
+  static String estimatedAvailability = 'Previsão de Disponibilidade';
+
+  static String requested = 'Solicitado';
+  static String pending = 'Pendente';
+  static String returned = 'Devolvido';
+  static String canceled = 'Cancelado';
+  static String rented = 'Alugado';
 }
