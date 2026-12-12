@@ -659,6 +659,12 @@ final class TextConstant {
   static String supply = "Abastecimento";
   static String newSupply = "Novo abastecimento";
   static String supplyDetail = "Detalhe do abastecimento";
+  static String supplyNearbyStations = "Estações próximas";
+  static String supplyNearbyStationsHint =
+      "Mostramos até 5 estações mais perto de você, com status de ocupação e estimativa de tempo restante.";
+  static String supplyNearbyStationsEmpty =
+      "Nenhuma estação encontrada perto de você.";
+  static String supplyConnectorFree = "Disponível para iniciar carga";
   static String supplyListHint =
       "Aqui aparecem só os carregamentos iniciados com o seu usuário.";
   static String supplyEmpty =

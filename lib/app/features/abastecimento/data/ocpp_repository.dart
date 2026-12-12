@@ -12,6 +12,7 @@ class OcppRepository {
 
   Future<List<OcppTransaction>> listTransactions({
     String? idTag,
+    bool? active,
     int page = 1,
     int limit = 50,
   }) async {
@@ -19,6 +20,7 @@ class OcppRepository {
       '/api/transactions',
       queryParameters: {
         if (idTag != null && idTag.isNotEmpty) 'idTag': idTag,
+        if (active != null) 'active': active,
         'page': page,
         'limit': limit,
       },
@@ -30,6 +32,13 @@ class OcppRepository {
         .whereType<Map>()
         .map((e) => OcppTransaction.fromJson(Map<String, dynamic>.from(e)))
         .toList();
+  }
+
+  Future<List<OcppTransaction>> listActiveTransactions({
+    int page = 1,
+    int limit = 50,
+  }) {
+    return listTransactions(active: true, page: page, limit: limit);
   }
 
   Future<OcppTransaction> getTransaction(int id) async {

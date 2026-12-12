@@ -82,6 +82,15 @@ class _AbastecimentoListPageState extends State<AbastecimentoListPage> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
+                  const SizedBox(height: SizeToken.sm),
+                  ContentDefault(
+                    child: OutlinedButton.icon(
+                      onPressed: () =>
+                          context.push('/abastecimento/estacoes'),
+                      icon: const Icon(Icons.ev_station_outlined),
+                      label: Text(TextConstant.supplyNearbyStations),
+                    ),
+                  ),
                   const SizedBox(height: SizeToken.md),
                 ],
               ),

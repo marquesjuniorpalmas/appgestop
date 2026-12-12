@@ -7,6 +7,7 @@ import 'package:gestop/app/features/auth/presentation/pages/splash_page.dart';
 import 'package:gestop/app/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_detail_page.dart';
 import 'package:gestop/app/features/abastecimento/presentation/pages/abastecimento_list_page.dart';
+import 'package:gestop/app/features/abastecimento/presentation/pages/estacoes_proximas_page.dart';
 import 'package:gestop/app/features/abastecimento/presentation/pages/novo_abastecimento_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/cars_page.dart';
 import 'package:gestop/app/features/home/presentation/pages/cartao_tvde_page.dart';
@@ -92,6 +93,10 @@ sealed class AppRoutes {
       GoRoute(
         path: '/abastecimento/novo',
         builder: (context, state) => const NovoAbastecimentoPage(),
+      ),
+      GoRoute(
+        path: '/abastecimento/estacoes',
+        builder: (context, state) => const EstacoesProximasPage(),
       ),
       GoRoute(
         path: '/abastecimento/:id',

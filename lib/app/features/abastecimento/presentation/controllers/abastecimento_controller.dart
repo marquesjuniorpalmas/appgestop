@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:gestop/app/features/abastecimento/data/models/nearby_station_info.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_event.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_station.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_timeline_item.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:gestop/app/features/abastecimento/data/ocpp_repository.dart';
 import 'package:gestop/app/features/abastecimento/presentation/utils/abastecimento_message_helper.dart';
+import 'package:gestop/app/features/abastecimento/presentation/utils/charge_eta_estimator.dart';
 import 'package:gestop/app/features/abastecimento/presentation/utils/ocpp_detail_formatters.dart';
 import 'package:gestop/app/features/home/presentation/viewmodels/user/user_viewmodel.dart';
 
@@ -29,6 +31,9 @@ class AbastecimentoController extends ChangeNotifier {
   List<OcppEvent> transactionEvents = [];
   List<OcppTimelineItem> timelineItems = [];
   List<OcppStation> stations = [];
+  List<NearbyStationInfo> nearbyStationsOverview = [];
+  bool isLoadingNearbyOverview = false;
+  String? nearbyOverviewError;
 
   Position? currentPosition;
   String? locationStatus;
@@ -91,6 +96,97 @@ class AbastecimentoController extends ChangeNotifier {
       AbastecimentoMessageHelper.showError(errorMessage ?? 'Erro inesperado.');
     } finally {
       isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> loadNearbyStationsOverview({int maxStations = 5}) async {
+    isLoadingNearbyOverview = true;
+    nearbyOverviewError = null;
+    notifyListeners();
+
+    try {
+      final ok = await ensureLocation();
+      if (!ok || currentPosition == null) {
+        nearbyStationsOverview = [];
+        nearbyOverviewError =
+            locationStatus ?? 'Ative a localização para ver as estações próximas.';
+        return;
+      }
+
+      final position = currentPosition!;
+      final stationsList = await repository.listStations(limit: 100);
+      final withDistance = stationsList.map((station) {
+        final distance = (station.latitude != null && station.longitude != null)
+            ? _haversineMeters(
+                position.latitude,
+                position.longitude,
+                station.latitude!,
+                station.longitude!,
+              )
+            : null;
+        return station.copyWith(distanceMeters: distance);
+      }).toList();
+
+      withDistance.sort((a, b) {
+        final da = a.distanceMeters;
+        final db = b.distanceMeters;
+        if (da == null && db == null) return a.name.compareTo(b.name);
+        if (da == null) return 1;
+        if (db == null) return -1;
+        return da.compareTo(db);
+      });
+
+      final nearest = withDistance.take(maxStations).toList();
+      final activeTxs = await repository.listActiveTransactions(limit: 100);
+
+      final enriched = <NearbyStationInfo>[];
+      for (final station in nearest) {
+        OcppStation detailed = station;
+        try {
+          final detail = await repository.getStation(station.chargePointId);
+          detailed = station.copyWith(
+            connectors: detail.connectors.isNotEmpty
+                ? detail.connectors
+                : station.connectors,
+            online: detail.online,
+            model: detail.model ?? station.model,
+            name: detail.name.isNotEmpty ? detail.name : station.name,
+          );
+        } catch (_) {
+          // Mantém dados da listagem se o detalhe falhar.
+        }
+
+        final connectors = detailed.chargeConnectors.map((connector) {
+          OcppTransaction? active;
+          for (final tx in activeTxs) {
+            if (tx.chargePointId == detailed.chargePointId &&
+                tx.connectorId == connector.connectorId) {
+              active = tx;
+              break;
+            }
+          }
+          return NearbyConnectorInfo(
+            connector: connector,
+            activeTransaction: active,
+            estimatedRemaining: active == null
+                ? null
+                : ChargeEtaEstimator.estimateRemaining(active),
+          );
+        }).toList();
+
+        enriched.add(
+          NearbyStationInfo(station: detailed, connectors: connectors),
+        );
+      }
+
+      nearbyStationsOverview = enriched;
+    } catch (e) {
+      nearbyStationsOverview = [];
+      nearbyOverviewError = repository.mapError(e);
+      AbastecimentoMessageHelper.showError(nearbyOverviewError!);
+    } finally {
+      isLoadingNearbyOverview = false;
       notifyListeners();
     }
   }
