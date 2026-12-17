@@ -3,16 +3,39 @@ import 'package:gestop/app/features/abastecimento/data/models/ocpp_meter_value.d
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_timeline_item.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:intl/intl.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 final _dateTimeFormat = DateFormat('dd/MM/yyyy HH:mm:ss');
+final _dateTimeShortFormat = DateFormat('dd/MM/yyyy HH:mm');
 final _numberPt = NumberFormat('#,##0.000', 'pt_BR');
 final _numberPt2 = NumberFormat('#,##0.00', 'pt_BR');
 
-String formatOcppDateTime(String? value) {
-  if (value == null || value.isEmpty) return '-';
+tz.Location get _portugalLocation => tz.getLocation('Europe/Lisbon');
+
+/// Converte qualquer instante para horário de Portugal (Europe/Lisbon).
+tz.TZDateTime toPortugalTime(DateTime value) {
+  return tz.TZDateTime.from(value.toUtc(), _portugalLocation);
+}
+
+/// Converte timestamps OCPP para o fuso do Gestop (Europe/Lisbon).
+tz.TZDateTime? parseOcppDateTime(String? value) {
+  if (value == null || value.isEmpty) return null;
   final parsed = DateTime.tryParse(value);
-  if (parsed == null) return value;
-  return _dateTimeFormat.format(parsed.toLocal());
+  if (parsed == null) return null;
+  return toPortugalTime(parsed);
+}
+
+String formatOcppDateTime(String? value, {bool short = false}) {
+  final local = parseOcppDateTime(value);
+  if (local == null) {
+    return (value == null || value.isEmpty) ? '-' : value;
+  }
+  return (short ? _dateTimeShortFormat : _dateTimeFormat).format(local);
+}
+
+String formatPortugalDateTime(DateTime value, {bool short = false}) {
+  final local = toPortugalTime(value);
+  return (short ? _dateTimeShortFormat : _dateTimeFormat).format(local);
 }
 
 String formatKwh(num? value, {int decimals = 3}) {
@@ -81,7 +104,7 @@ List<OcppTimelineItem> buildTransactionTimeline({
       OcppTimelineItem(
         title: meterContextLabel(meter.context),
         subtitle: 'Medições do conector',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: _meterDetails(meter),
       ),
     );
@@ -95,7 +118,7 @@ List<OcppTimelineItem> buildTransactionTimeline({
       OcppTimelineItem(
         title: 'Início da carga',
         subtitle: 'Tag ${transaction.idTag} · Conector ${transaction.connectorId}',
-        timestamp: startTs.toLocal(),
+        timestamp: toPortugalTime(startTs),
         details: [
           if (transaction.meterStart != null)
             'Medidor inicial: ${formatMeterWhAsKwh(transaction.meterStart)}',
@@ -110,7 +133,7 @@ List<OcppTimelineItem> buildTransactionTimeline({
       OcppTimelineItem(
         title: 'Fim da carga',
         subtitle: 'Motivo: ${stopReasonLabel(transaction.reason)}',
-        timestamp: stopTs.toLocal(),
+        timestamp: toPortugalTime(stopTs),
         details: [
           if (transaction.meterStop != null)
             'Medidor final: ${formatMeterWhAsKwh(transaction.meterStop)}',
@@ -132,19 +155,19 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
       return OcppTimelineItem(
         title: 'Início remoto',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
     case 'RemoteStopTransaction':
       return OcppTimelineItem(
         title: 'Parada remota',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
     case 'Authorize':
       return OcppTimelineItem(
         title: 'Autorização',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: [
           if (event.payload['idTag'] != null)
             'Tag: ${event.payload['idTag']}',
@@ -157,7 +180,7 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
         title: 'Início da carga',
         subtitle:
             'Tag ${event.payload['idTag'] ?? '—'} · Conector ${event.payload['connectorId'] ?? '—'}',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: [
           if (event.payload['meterStart'] != null)
             'Medidor inicial: ${formatMeterWhAsKwh(event.payload['meterStart'] as num)}',
@@ -169,7 +192,7 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
       return OcppTimelineItem(
         title: 'Fim da carga',
         subtitle: 'Motivo: ${stopReasonLabel(reason)}',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: [
           if (meterStop is num)
             'Medidor final: ${formatMeterWhAsKwh(meterStop)}',
@@ -179,7 +202,7 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
       return OcppTimelineItem(
         title: 'Status do conector',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: [
           if (event.payload['status'] != null)
             'Status: ${event.payload['status']}',
@@ -191,7 +214,7 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
       return OcppTimelineItem(
         title: 'Sessão do app',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
         details: [
           if (event.payload['idTag'] != null)
             'Tag ${event.payload['idTag']} · Conector ${event.payload['connectorId'] ?? '—'}',
@@ -201,13 +224,13 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
       return OcppTimelineItem(
         title: 'Medições do conector',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
     case 'UnlockConnector':
       return OcppTimelineItem(
         title: 'Destrancar conector',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
     case 'ChangeAvailability':
       final type = event.payload['type']?.toString();
@@ -216,13 +239,13 @@ OcppTimelineItem _timelineFromEvent(OcppEvent event, DateTime ts) {
             ? 'Bloquear conector'
             : 'Liberar conector',
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
     default:
       return OcppTimelineItem(
         title: event.action,
         subtitle: 'Evento OCPP',
-        timestamp: ts.toLocal(),
+        timestamp: toPortugalTime(ts),
       );
   }
 }

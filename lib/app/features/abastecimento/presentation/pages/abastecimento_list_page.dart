@@ -4,8 +4,8 @@ import 'package:gestop/app/core/utils/constants/icons/icon_constant.dart';
 import 'package:gestop/app/core/utils/constants/texts/text_constant.dart';
 import 'package:gestop/app/features/abastecimento/data/models/ocpp_transaction.dart';
 import 'package:gestop/app/features/abastecimento/presentation/controllers/abastecimento_controller.dart';
+import 'package:gestop/app/features/abastecimento/presentation/utils/ocpp_detail_formatters.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
 import 'package:uikit/uikit.dart';
 
 class AbastecimentoListPage extends StatefulWidget {
@@ -38,10 +38,7 @@ class _AbastecimentoListPageState extends State<AbastecimentoListPage> {
   }
 
   String _formatDate(String? value) {
-    if (value == null || value.isEmpty) return '-';
-    final parsed = DateTime.tryParse(value);
-    if (parsed == null) return value;
-    return DateFormat('dd/MM/yyyy HH:mm').format(parsed.toLocal());
+    return formatOcppDateTime(value, short: true);
   }
 
   @override

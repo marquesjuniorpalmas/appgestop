@@ -37,28 +37,6 @@ class _EstacoesProximasPageState extends State<EstacoesProximasPage> {
     super.dispose();
   }
 
-  String _statusLabel(String status) {
-    switch (status.toLowerCase()) {
-      case 'available':
-        return 'Livre';
-      case 'preparing':
-        return 'Preparando';
-      case 'charging':
-        return 'Ocupado (carregando)';
-      case 'suspendedevse':
-      case 'suspendedev':
-        return 'Ocupado (suspenso)';
-      case 'finishing':
-        return 'Finalizando';
-      case 'faulted':
-        return 'Com falha';
-      case 'unavailable':
-        return 'Indisponível';
-      default:
-        return status;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -154,7 +132,6 @@ class _EstacoesProximasPageState extends State<EstacoesProximasPage> {
                     return _StationOverviewCard(
                       info: info,
                       rank: index + 1,
-                      statusLabel: _statusLabel,
                     );
                   },
                 ),
@@ -170,12 +147,10 @@ class _StationOverviewCard extends StatelessWidget {
   const _StationOverviewCard({
     required this.info,
     required this.rank,
-    required this.statusLabel,
   });
 
   final NearbyStationInfo info;
   final int rank;
-  final String Function(String status) statusLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +242,7 @@ class _StationOverviewCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Conector ${connectorInfo.connector.connectorId} · ${statusLabel(connectorInfo.connector.status)}',
+                      'Conector ${connectorInfo.connector.connectorId} · ${connectorInfo.occupancyLabel}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
@@ -300,7 +275,9 @@ class _StationOverviewCard extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
                         child: Text(
-                          TextConstant.supplyConnectorFree,
+                          station.online
+                              ? TextConstant.supplyConnectorFree
+                              : TextConstant.supplyOffline,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),

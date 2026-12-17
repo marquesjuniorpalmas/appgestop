@@ -387,7 +387,7 @@ class _TimelineTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      formatOcppDateTime(item.timestamp.toIso8601String()),
+                      formatPortugalDateTime(item.timestamp),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     if (item.details.isNotEmpty) ...[

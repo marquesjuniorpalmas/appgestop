@@ -161,13 +161,15 @@ class AbastecimentoController extends ChangeNotifier {
           OcppTransaction? active;
           for (final tx in activeTxs) {
             if (tx.chargePointId == detailed.chargePointId &&
-                tx.connectorId == connector.connectorId) {
+                tx.connectorId == connector.connectorId &&
+                tx.isActive) {
               active = tx;
               break;
             }
           }
           return NearbyConnectorInfo(
             connector: connector,
+            stationOnline: detailed.online,
             activeTransaction: active,
             estimatedRemaining: active == null
                 ? null
